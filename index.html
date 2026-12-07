@@ -2,405 +2,730 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Junayed Digital Studio - Creative Portfolio</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Junayed Ahmed | Graphic &amp; Web Designer: Branding, Packaging, Thumbnails, Websites</title>
+    <meta name="description" content="Junayed Ahmed is a graphic and web designer from Sylhet, Bangladesh, designing since 2019. Logos, brand kits, packaging, social media posts, YouTube thumbnails, ads and websites for small businesses and creators.">
+    <meta name="author" content="Junayed Ahmed">
+    <meta name="theme-color" content="#0b1324">
+    <link rel="canonical" href="https://junayed-digital-studio.github.io/Portfolio/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Junayed Ahmed | Graphic &amp; Web Designer">
+    <meta property="og:description" content="Branding, packaging, social media, thumbnails, ads and websites. Designing since 2019.">
+    <meta property="og:url" content="https://junayed-digital-studio.github.io/Portfolio/">
+    <meta property="og:image" content="https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/5.jpeg?raw=true">
+    <meta name="twitter:card" content="summary_large_image">
+    <!-- FAVICON: Concept 3 icon_J -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect x=%220%22 y=%220%22 width=%22512%22 height=%22512%22 rx=%22112.64%22 fill=%22%230b1324%22/%3E%3Cpath fill=%22%23ffffff%22 fill-rule=%22evenodd%22 d=%22M230.89 399.36 L224.81 396.84 L169.64 341.67 L167.12 335.59 L167.12 264.60 L175.72 256.00 L215.86 256.00 L224.46 264.60 L224.46 342.02 L287.54 342.02 L287.54 121.24 L296.14 112.64 L336.28 112.64 L344.88 121.24 L344.88 375.73 L342.36 381.81 L327.33 396.84 L321.25 399.36Z%22/%3E%3C/svg%3E">
+    <!-- /FAVICON -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
+        // apply saved theme before paint (default: dark)
+        (function () {
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light') document.documentElement.classList.remove('dark');
+                else document.documentElement.classList.add('dark');
+            } catch (e) { document.documentElement.classList.add('dark'); }
+        })();
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['"Manrope"', 'sans-serif'],
+                        sans: ['Manrope', 'system-ui', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'Manrope', 'sans-serif'],
                     },
                     colors: {
-                        brand: {
-                            cyan: '#06b6d4',      
-                            teal: '#0f766e',      
-                            dark: '#0f172a',      
-                            light: '#ecfeff',     
-                            accent: '#f59e0b'     
-                        }
-                    },
-                    boxShadow: {
-                        'bottom-card': '0 10px 20px -5px rgba(0, 0, 0, 0.1)',
-                        'glow': '0 0 20px rgba(6, 182, 212, 0.5)',
-                    },
-                    animation: {
-                        'marquee': 'marquee 60s linear infinite',
-                    },
-                    keyframes: {
-                        marquee: {
-                            '0%': { transform: 'translateX(0)' },
-                            '100%': { transform: 'translateX(-50%)' },
-                        }
+                        ink: { 950: '#070b14', 900: '#0b1324', 800: '#111a2e', 700: '#1c2740' },
+                        brand: { cyan: '#06b6d4', blue: '#0ea5e9', teal: '#0e7490', amber: '#f59e0b' }
                     }
                 }
             }
         }
     </script>
     <style>
-        /* Base Styles */
-        body { 
-            font-family: 'Manrope', sans-serif;
-            overflow-x: hidden; 
-        }
-        
-        /* PAPER TEXTURE BACKGROUND */
-        .texture-bg {
-            background-color: #fcfcfc;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
-        }
-        
-        .dark .texture-bg {
-            background-color: #0f172a;
-            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
-        }
-
-        /* Glassmorphism Navigation */
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.90);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0,0,0,0.05);
-        }
-        .dark .glass-nav {
-            background: rgba(15, 23, 42, 0.90);
-            border-bottom: 1px solid rgba(255,255,255,0.05);
-        }
-
-        /* Portfolio Card Animations */
-        .portfolio-card {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            border-radius: 3px !important; 
-        }
-        .portfolio-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 15px 30px -5px rgba(6, 182, 212, 0.2);
-        }
-        .portfolio-img-wrapper {
-            border-radius: 3px 3px 0 0 !important;
-            overflow: hidden;
-        }
-        .portfolio-img-wrapper img {
-            transition: transform 0.6s ease;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .portfolio-card:hover img {
-            transform: scale(1.05);
-        }
-
-        /* Testimonial Marquee Styles */
-        .marquee-wrapper {
-            mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-            -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-        }
-        .testimonial-card {
-            flex: 0 0 350px; 
-        }
-        .marquee-track:hover {
-            animation-play-state: paused;
-        }
-
-        /* Modal Transitions */
-        #orderModal, #imageModal {
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        #orderModal.hidden, #imageModal.hidden {
-            opacity: 0;
-            visibility: hidden;
-            pointer-events: none;
-        }
-        .modal-content {
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        }
-        .hidden .modal-content {
-            transform: scale(0.9);
+        html { -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Manrope', system-ui, sans-serif; overflow-x: hidden; }
+        .grad-text { background: linear-gradient(100deg, #22d3ee 0%, #06b6d4 50%, #0ea5e9 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .grad-border { position: relative; }
+        .grad-border::before { content: ""; position: absolute; inset: 0; padding: 1px; border-radius: inherit; background: linear-gradient(140deg, rgba(6,182,212,.7), rgba(59,130,246,.15) 40%, rgba(14,165,233,.55)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+        .grid-bg { background-image: linear-gradient(rgba(100,116,139,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(100,116,139,.12) 1px, transparent 1px); background-size: 56px 56px; -webkit-mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%); }
+        .nav-glass { background: rgba(255,255,255,.78); backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px); }
+        .dark .nav-glass { background: rgba(7,11,20,.72); }
+        .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+        .reveal.in { opacity: 1; transform: none; }
+        .work-card img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+        .work-card:hover img { transform: scale(1.04); }
+        .work-card .overlay { opacity: 0; transition: opacity .3s ease; }
+        .work-card:hover .overlay, .work-card:focus-visible .overlay { opacity: 1; }
+                .masonry { column-gap: 1rem; columns: 2; }
+        @media (min-width: 768px) { .masonry { columns: 3; column-gap: 1.25rem; } }
+        @media (min-width: 1280px) { .masonry { columns: 4; } }
+        .masonry > * { break-inside: avoid; margin-bottom: 1rem; }
+        @media (min-width: 768px) { .masonry > * { margin-bottom: 1.25rem; } }
+        .marquee { animation: marquee 38s linear infinite; }
+        @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+        @keyframes floaty { 0%,100% { transform: translateY(0) rotate(var(--r,0deg)); } 50% { transform: translateY(-10px) rotate(var(--r,0deg)); } }
+        .floaty { animation: floaty 7s ease-in-out infinite; }
+        .modal { transition: opacity .25s ease, visibility .25s ease; }
+        .modal.hidden-modal { opacity: 0; visibility: hidden; pointer-events: none; }
+        .modal .panel { transition: transform .3s cubic-bezier(.34,1.4,.64,1); }
+        .modal.hidden-modal .panel { transform: scale(.94); }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details[open] .faq-icon { transform: rotate(45deg); }
+        .filter-btn.active { background: #06b6d4; color: #06121f; border-color: #06b6d4; }
+        @media (prefers-reduced-motion: reduce) { .marquee, .floaty { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
+        .logo-slot svg { height: 100%; width: auto; display: block; }
+        /* ================= MOTION LAYER ================= */
+        @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+        main, footer { position: relative; z-index: 1; }
+        #bg-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+        #bg-canvas.on { opacity: 1; }
+        /* scroll progress */
+        #scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg,#22d3ee,#06b6d4,#0ea5e9); box-shadow: 0 0 12px rgba(34,211,238,.7); pointer-events: none; }
+        /* preloader */
+        html.pl-active, html.pl-active body { overflow: hidden; }
+        #preloader { position: fixed; inset: 0; z-index: 300; background: #070b14; color: #94a3b8; display: none; font-family: 'Manrope', sans-serif; clip-path: inset(0 0 0 0); }
+        html.pl-active #preloader { display: block; }
+        #preloader .pl-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 80%); mask-image: radial-gradient(ellipse at 50% 50%, #000 35%, transparent 80%); opacity: 0; animation: plFade .5s ease forwards; }
+        #preloader .pl-ruler-x { position: absolute; top: 0; left: 22px; right: 0; height: 22px; border-bottom: 1px solid rgba(148,163,184,.15); background: #0a1020 repeating-linear-gradient(90deg, rgba(148,163,184,.35) 0 1px, transparent 1px 10px) bottom/100% 6px no-repeat; opacity: 0; animation: plFade .4s .05s ease forwards; }
+        #preloader .pl-ruler-x::after { content: ""; position: absolute; inset: auto 0 0 0; height: 11px; background: repeating-linear-gradient(90deg, rgba(148,163,184,.45) 0 1px, transparent 1px 50px); }
+        #preloader .pl-ruler-y { position: absolute; top: 22px; left: 0; bottom: 0; width: 22px; border-right: 1px solid rgba(148,163,184,.15); background: #0a1020 repeating-linear-gradient(180deg, rgba(148,163,184,.35) 0 1px, transparent 1px 10px) right/6px 100% no-repeat; opacity: 0; animation: plFade .4s .05s ease forwards; }
+        #preloader .pl-corner { position: absolute; top: 0; left: 0; width: 22px; height: 22px; background: #0a1020; border-right: 1px solid rgba(148,163,184,.15); border-bottom: 1px solid rgba(148,163,184,.15); }
+        #preloader .pl-tab { position: absolute; top: 34px; left: 40px; font-size: 11px; letter-spacing: .04em; color: #cbd5e1; background: #111a2e; border: 1px solid rgba(148,163,184,.18); border-radius: 6px; padding: 5px 10px; display: flex; gap: 8px; align-items: center; opacity: 0; animation: plFade .4s .15s ease forwards; }
+        #preloader .pl-tab b { color: #22d3ee; font-weight: 700; }
+        #preloader .pl-tools { position: absolute; left: 40px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 6px; padding: 8px; background: #0f1729; border: 1px solid rgba(148,163,184,.15); border-radius: 10px; opacity: 0; animation: plFade .4s .2s ease forwards; }
+        #preloader .pl-tools span { width: 26px; height: 26px; border-radius: 6px; display: grid; place-items: center; color: #64748b; font-size: 12px; }
+        #preloader .pl-tools span.on { background: rgba(6,182,212,.18); color: #22d3ee; box-shadow: inset 0 0 0 1px rgba(34,211,238,.5); }
+        #preloader .pl-panel { position: absolute; right: 32px; top: 50%; transform: translateY(-50%); width: 170px; background: #0f1729; border: 1px solid rgba(148,163,184,.15); border-radius: 12px; padding: 12px; font-size: 11px; opacity: 0; animation: plFade .4s .25s ease forwards; }
+        #preloader .pl-panel h6 { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #64748b; margin-bottom: 8px; font-weight: 700; }
+        #preloader .pl-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; color: #64748b; transition: background .25s, color .25s; }
+        #preloader .pl-layer i { width: 10px; height: 10px; border-radius: 2px; border: 1px solid currentColor; }
+        #preloader .pl-layer.on { background: rgba(6,182,212,.14); color: #e2e8f0; }
+        #preloader .pl-layer.on i { background: #22d3ee; border-color: #22d3ee; }
+        #preloader .pl-swatches { display: flex; gap: 6px; margin-top: 12px; }
+        #preloader .pl-swatches span { width: 22px; height: 22px; border-radius: 5px; border: 1px solid rgba(255,255,255,.15); transform: scale(0); transition: transform .35s cubic-bezier(.34,1.6,.64,1); }
+        #preloader .pl-swatches span.on { transform: scale(1); }
+        #preloader .pl-stage { position: absolute; left: 50%; top: 50%; width: min(620px, 78vw); transform: translate(-50%,-50%); }
+        #pl-logo { width: 100%; height: auto; overflow: visible; display: block; }
+        .pl-letter { fill: #fff; fill-opacity: 0; stroke: #22d3ee; stroke-width: 1.3; stroke-dasharray: 1 1; stroke-dashoffset: 1; stroke-linejoin: round; }
+        .pl-anchor { fill: #070b14; stroke: #22d3ee; stroke-width: 1; vector-effect: non-scaling-stroke; opacity: 0; transform-box: fill-box; transform-origin: center; }
+        .pl-guide { stroke: #ec4899; stroke-width: 1; vector-effect: non-scaling-stroke; stroke-dasharray: 4 4; opacity: 0; }
+        .pl-bar { fill: #22d3ee; opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 0 rgba(34,211,238,0)); }
+        .pl-tag { fill: #94a3b8; }
+        .pl-caret { fill: #22d3ee; opacity: 0; }
+        .pl-sel { opacity: 0; }
+        .pl-selbox { fill: none; stroke: #22d3ee; stroke-width: 1; vector-effect: non-scaling-stroke; }
+        .pl-handle { fill: #070b14; stroke: #22d3ee; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+        #pl-pen { position: absolute; left: 0; top: 0; width: 22px; height: 22px; font-size: 20px; line-height: 1; color: #fff; opacity: 0; pointer-events: none; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); will-change: transform; }
+        #pl-pen i { display: block; transform: translate(0, -100%); text-shadow: 0 0 10px rgba(34,211,238,.8); }
+        .pl-active #cur-dot, .pl-active #cur-ring { opacity: 0 !important; }
+        #preloader .pl-status { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); width: min(320px, 70vw); text-align: center; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #64748b; opacity: 0; animation: plFade .4s .3s ease forwards; }
+        #preloader .pl-track { height: 2px; background: rgba(148,163,184,.15); border-radius: 2px; overflow: hidden; margin-top: 10px; }
+        #preloader .pl-fill { height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg,#06b6d4,#22d3ee); }
+        #preloader .pl-pct { color: #e2e8f0; font-variant-numeric: tabular-nums; }
+        #preloader .pl-toast { position: absolute; left: 50%; top: calc(50% + min(150px, 22vw)); transform: translate(-50%, 10px); font-size: 12px; color: #a7f3d0; background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.35); padding: 6px 12px; border-radius: 999px; opacity: 0; transition: opacity .3s, transform .3s; white-space: nowrap; }
+        #preloader .pl-toast.on { opacity: 1; transform: translate(-50%, 0); }
+        #preloader .pl-skip { position: absolute; right: 24px; bottom: 22px; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #64748b; border: 1px solid rgba(148,163,184,.25); padding: 8px 14px; border-radius: 999px; background: transparent; cursor: pointer; opacity: 0; animation: plFade .4s .6s ease forwards; }
+        #preloader .pl-skip:hover { color: #22d3ee; border-color: #22d3ee; }
+        @keyframes plFade { to { opacity: 1; } }
+        @media (max-width: 767px) { #preloader .pl-tools, #preloader .pl-panel { display: none; } #preloader .pl-stage { width: 86vw; } #preloader .pl-tab { left: 34px; top: 32px; font-size: 10px; } }
+        .pl-fly { position: fixed; z-index: 310; pointer-events: none; transform-origin: 0 0; will-change: transform; }
+        /* page intro (after preloader) */
+                .split-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+        .split-word > span { display: inline-block; transform: translateY(110%); filter: blur(6px); opacity: 0; transition: transform .9s cubic-bezier(.2,.8,.2,1), filter .9s ease, opacity .6s ease; transition-delay: calc(var(--w) * 70ms + 80ms); }
+        .hero-go .split-word > span { transform: none; filter: none; opacity: 1; }
+        .js-motion .hero-fade { opacity: 0; transform: translateY(20px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0ms); }
+        .hero-go .hero-fade { opacity: 1; transform: none; }
+        .grad-sweep { background: linear-gradient(100deg, #22d3ee 0%, #06b6d4 25%, #a5f3fc 45%, #0ea5e9 60%, #22d3ee 100%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: sweep 5s linear infinite; }
+        @keyframes sweep { from { background-position: 100% 0; } to { background-position: -150% 0; } }
+        .js-motion .collage-card { opacity: 0; transform: translateY(40px) scale(.92); transition: opacity .9s ease, transform 1.1s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--c) * 120ms + 350ms); }
+        .hero-go .collage-card { opacity: 1; transform: none; }
+        .parallax-layer { will-change: transform; transition: transform .25s ease-out; }
+        /* reveal upgrade */
+        .reveal { opacity: 0; transform: translateY(34px); filter: blur(8px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1), filter .9s ease; transition-delay: var(--rd, 0ms); }
+        .reveal.in { opacity: 1; transform: none; filter: none; }
+        .title-line { display: block; height: 3px; width: 72px; margin-top: 18px; border-radius: 3px; background: linear-gradient(90deg,#06b6d4,#22d3ee,transparent); transform: scaleX(0); transform-origin: 0 50%; transition: transform 1s cubic-bezier(.2,.8,.2,1) .35s; }
+        .title-line.center { margin-left: auto; margin-right: auto; transform-origin: 50% 50%; }
+        .in .title-line { transform: scaleX(1); }
+        /* service cards: spotlight + tilt */
+        .svc-card { position: relative; overflow: hidden; transform-style: preserve-3d; }
+        .svc-card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(320px circle at var(--mx,50%) var(--my,0%), rgba(34,211,238,.16), transparent 60%); opacity: 0; transition: opacity .35s; pointer-events: none; }
+        .svc-card:hover::after { opacity: 1; }
+        .svc-card.reveal.in { transition: opacity .9s ease, transform .35s ease-out, filter .9s ease, border-color .3s; }
+        .svc-card .svc-icon { transition: transform .5s cubic-bezier(.34,1.6,.64,1), box-shadow .4s; }
+        .svc-card:hover .svc-icon { transform: translateY(-4px) rotate(-8deg) scale(1.08); box-shadow: 0 10px 30px -8px rgba(6,182,212,.6); }
+        .svc-icon i { animation: iconBob 4s ease-in-out infinite; animation-delay: var(--ib, 0s); }
+        @keyframes iconBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+        /* work grid */
+        .work-card.wc { opacity: 0; transform: translateY(30px) scale(.97); transition: opacity .7s ease, transform .8s cubic-bezier(.2,.8,.2,1), box-shadow .4s; transition-delay: var(--wd, 0ms); }
+        .work-card.wc.in { opacity: 1; transform: none; }
+        .work-card.wc.in:hover { transform: translateY(-4px); box-shadow: 0 24px 50px -20px rgba(6,182,212,.45); }
+        .work-card .overlay { transform: translateY(14px); transition: opacity .35s ease, transform .45s cubic-bezier(.2,.8,.2,1); }
+        .work-card:hover .overlay, .work-card:focus-visible .overlay { transform: none; }
+        .work-card img { transition: transform .9s cubic-bezier(.2,.7,.2,1); }
+        .work-card:hover img { transform: scale(1.07); }
+        #work-grid { transition: opacity .3s ease; }
+        #work-grid.swap { opacity: 0; }
+        .filter-btn { transition: background .3s, color .3s, border-color .3s, transform .2s; }
+        .filter-btn:active { transform: scale(.95); }
+        /* process progress line */
+        .proc-track { position: relative; height: 2px; background: rgba(255,255,255,.08); border-radius: 2px; margin-bottom: 28px; }
+        .proc-fill { position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX(0); background: linear-gradient(90deg,#06b6d4,#22d3ee); box-shadow: 0 0 14px rgba(34,211,238,.8); border-radius: 2px; }
+        .proc-dot { position: absolute; top: 50%; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #0b1324; border: 2px solid rgba(255,255,255,.2); transition: background .3s, border-color .3s, box-shadow .3s; }
+        .proc-dot.on { background: #22d3ee; border-color: #22d3ee; box-shadow: 0 0 0 6px rgba(34,211,238,.18); }
+        .proc-step { transition: border-color .4s, background .4s, transform .4s; }
+        .proc-step.on { border-color: rgba(34,211,238,.45); background: rgba(34,211,238,.06); }
+        /* pricing */
+        .price-card { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, opacity .9s, filter .9s; }
+        .price-card.reveal.in:hover { transform: translateY(-10px); box-shadow: 0 30px 70px -30px rgba(6,182,212,.5); }
+        .glow-ring { position: absolute; inset: -2px; border-radius: inherit; padding: 2px; background: conic-gradient(from var(--ang), transparent 0deg, #22d3ee 60deg, transparent 120deg, transparent 180deg, #0ea5e9 240deg, transparent 300deg); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: spinAng 4s linear infinite; pointer-events: none; }
+        @keyframes spinAng { to { --ang: 360deg; } }
+        /* magnetic */
+        .magnetic { transition: transform .3s cubic-bezier(.2,.8,.2,1), background .3s, color .3s, border-color .3s; will-change: transform; }
+        /* nav link underline */
+        .nav-u { position: relative; }
+        .nav-u::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: #22d3ee; border-radius: 2px; transform: scaleX(0); transform-origin: right; transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+        .nav-u:hover::after { transform: scaleX(1); transform-origin: left; }
+        /* custom cursor */
+        .has-cursor, .has-cursor a, .has-cursor button, .has-cursor summary { cursor: none; }
+        #cur-dot, #cur-ring { position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; border-radius: 50%; opacity: 0; transition: opacity .3s; }
+        #cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #22d3ee; }
+        #cur-ring { width: 36px; height: 36px; margin: -18px 0 0 -18px; border: 1.5px solid rgba(34,211,238,.6); display: grid; place-items: center; font-size: 10px; font-weight: 800; letter-spacing: .12em; color: #06121f; transition: width .3s, height .3s, margin .3s, background .3s, border-color .3s, opacity .3s; }
+        .cur-on #cur-dot, .cur-on #cur-ring { opacity: 1; }
+        #cur-ring.hover { width: 56px; height: 56px; margin: -28px 0 0 -28px; background: rgba(34,211,238,.12); }
+        #cur-ring.view { width: 78px; height: 78px; margin: -39px 0 0 -39px; background: #22d3ee; border-color: #22d3ee; }
+        #cur-ring span { opacity: 0; transition: opacity .2s; }
+        #cur-ring.view span { opacity: 1; }
+        /* back to top */
+        #to-top { position: fixed; right: 20px; bottom: 20px; z-index: 45; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: rgba(11,19,36,.85); color: #e2e8f0; border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(8px); opacity: 0; transform: translateY(20px) scale(.8); transition: opacity .35s, transform .35s cubic-bezier(.34,1.5,.64,1), background .3s; pointer-events: none; }
+        #to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+        #to-top:hover { background: #06b6d4; color: #06121f; }
+        #to-top svg { position: absolute; inset: -1px; width: 50px; height: 50px; transform: rotate(-90deg); }
+        #to-top circle { fill: none; stroke: #22d3ee; stroke-width: 2; stroke-dasharray: 150.8; stroke-dashoffset: 150.8; }
+        @media (max-width: 639px) { #to-top { bottom: 88px; right: 22px; width: 44px; height: 44px; } #to-top svg { width: 44px; height: 44px; } }
+        html:not(.dark) #to-top { background: rgba(255,255,255,.9); color: #0b1324; border-color: rgba(15,23,42,.1); }
+        .marquee-wrap:hover .marquee { animation-play-state: paused; }
+        .wa-pulse { animation: waPulse 2.6s ease-out infinite; }
+        @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 70%,100% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } }
+        ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .split-word > span, .hero-fade, .collage-card, .work-card.wc { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+            .grad-sweep, .glow-ring, .svc-icon i, .wa-pulse { animation: none !important; }
+            .title-line { transform: scaleX(1); transition: none; }
+            #bg-canvas { display: none; }
         }
     </style>
 </head>
-<body class="texture-bg text-gray-800 dark:text-gray-100 antialiased transition-colors duration-300">
+<body class="bg-slate-50 text-slate-800 dark:bg-ink-950 dark:text-slate-200 antialiased transition-colors duration-300">
 
-    <!-- Navigation -->
-    <nav class="fixed top-0 w-full z-50 glass-nav h-20 flex items-center transition-colors duration-300">
-        <div class="max-w-[1400px] w-full mx-auto px-4 md:px-8 flex justify-between items-center">
-            
-            <!-- Logo Placeholder Image -->
-            <a href="#" class="flex items-center opacity-90 hover:opacity-100 transition">
-                <img src="https://raw.githubusercontent.com/junayed-digital-studio/portfolio-images/ca45ebd5110be01667630fb92d6a71e354fe656d/Website%20Logo/Website%20Logo-01.svg" 
-                     alt="Junayed Digital Studio" 
-                     class="h-10 md:h-12 w-auto object-contain">
+    <!-- ================= PRELOADER: logo built live ================= -->
+    <script>
+        (function () {
+            try {
+                var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                var seen = sessionStorage.getItem('jds_intro') === '1';
+                var force = /[?&]intro=1/.test(location.search);
+                if (!rm) document.documentElement.classList.add('js-motion');
+                if ((!seen || force) && !rm) document.documentElement.classList.add('pl-active', 'intro-wait');
+            } catch (e) {}
+        })();
+    </script>
+    <div id="preloader" aria-hidden="true">
+        <div class="pl-grid"></div>
+        <div class="pl-ruler-x"></div><div class="pl-ruler-y"></div><div class="pl-corner"></div>
+        <div class="pl-tab"><span>junayed_logo.ai</span><span>@ 200%</span><b>(RGB/Preview)</b></div>
+        <div class="pl-tools">
+            <span><i class="fas fa-arrow-pointer"></i></span>
+            <span class="on" id="pl-tool-pen"><i class="fas fa-pen-nib"></i></span>
+            <span id="pl-tool-shape"><i class="far fa-square"></i></span>
+            <span id="pl-tool-type"><i class="fas fa-font"></i></span>
+            <span><i class="fas fa-eye-dropper"></i></span>
+        </div>
+        <div class="pl-panel">
+            <h6>Layers</h6>
+            <div class="pl-layer" id="pl-ly-1"><i></i>Wordmark</div>
+            <div class="pl-layer" id="pl-ly-2"><i></i>Pixel crossbar</div>
+            <div class="pl-layer" id="pl-ly-3"><i></i>Tagline</div>
+            <h6 style="margin-top:14px">Swatches</h6>
+            <div class="pl-swatches"><span style="background:#0b1324"></span><span style="background:#ffffff"></span><span style="background:#22d3ee"></span><span style="background:#94a3b8"></span></div>
+        </div>
+        <div class="pl-stage">
+            <!-- PRELOADER-LOGO --><svg id="pl-logo" viewBox="0 0 579.3 182.3" xmlns="http://www.w3.org/2000/svg" data-starts="18.5,97.5;91.6,101.4;171.6,114.6;298.5,18.5;338.6,53.6;423.6,114.6;494.6,17.6" aria-hidden="true"><g class="pl-guides"><line class="pl-guide" x1="-40" x2="620" y1="17.6" y2="17.6"/><line class="pl-guide" x1="-40" x2="620" y1="117.6" y2="117.6"/><line class="pl-guide v" y1="-30" y2="200" x1="17.6" x2="17.6"/><line class="pl-guide v" y1="-30" y2="200" x1="562" x2="562"/></g><path class="pl-letter" style="--i:0" fill-rule="evenodd" pathLength="1" d="M18.52 97.52 L17.64 95.40 L17.64 70.64 L20.64 67.64 L34.64 67.64 L37.64 70.64 L37.64 97.64 L59.64 97.64 L59.64 20.64 L62.64 17.64 L76.64 17.64 L79.64 20.64 L79.64 109.40 L78.76 111.52 L73.52 116.76 L71.40 117.64 L39.88 117.64 L37.76 116.76Z"/><path class="pl-letter" style="--i:1" fill-rule="evenodd" pathLength="1" d="M91.64 101.40 L91.64 20.64 L94.64 17.64 L108.64 17.64 L111.64 20.64 L111.64 97.64 L139.64 97.64 L139.64 20.64 L142.64 17.64 L156.64 17.64 L159.64 20.64 L159.64 101.40 L158.76 103.52 L145.52 116.76 L143.40 117.64 L107.88 117.64 L105.76 116.76 L92.52 103.52Z"/><path class="pl-letter" style="--i:2" fill-rule="evenodd" pathLength="1" d="M171.64 114.64 L171.64 20.64 L174.64 17.64 L195.68 17.64 L198.43 19.43 L221.64 72.19 L221.64 20.64 L224.64 17.64 L238.64 17.64 L241.64 20.64 L241.64 114.64 L238.64 117.64 L217.60 117.64 L214.85 115.85 L191.64 63.09 L191.64 114.64 L188.64 117.64 L174.64 117.64Z"/><path class="pl-letter" style="--i:3" fill-rule="evenodd" pathLength="1" d="M298.52 18.52 L326.76 46.76 L327.64 48.88 L327.64 114.64 L324.64 117.64 L310.64 117.64 L307.64 114.64 L307.64 55.92 L290.64 38.92 L273.64 55.92 L273.64 114.64 L270.64 117.64 L256.64 117.64 L253.64 114.64 L253.64 48.88 L254.52 46.76 L282.76 18.52 L284.88 17.64 L296.40 17.64Z"/><path class="pl-letter" style="--i:4" fill-rule="evenodd" pathLength="1" d="M338.60 53.57 L337.64 51.37 L337.64 20.64 L340.64 17.64 L355.14 17.64 L358.14 20.64 L358.14 43.06 L375.64 59.31 L393.14 43.06 L393.14 20.64 L396.14 17.64 L410.64 17.64 L413.64 20.64 L413.64 51.37 L412.68 53.57 L385.64 78.68 L385.64 114.64 L382.64 117.64 L368.64 117.64 L365.64 114.64 L365.64 78.68Z"/><path class="pl-letter" style="--i:5" fill-rule="evenodd" pathLength="1" d="M423.64 114.64 L423.64 20.64 L426.64 17.64 L476.64 17.64 L479.64 20.64 L479.64 34.64 L476.64 37.64 L443.64 37.64 L443.64 57.64 L464.64 57.64 L467.64 60.64 L467.64 74.64 L464.64 77.64 L443.64 77.64 L443.64 97.64 L476.64 97.64 L479.64 100.64 L479.64 114.64 L476.64 117.64 L426.64 117.64Z"/><path class="pl-letter" style="--i:6" fill-rule="evenodd" pathLength="1" d="M494.64 17.64 L535.40 17.64 L537.52 18.52 L560.76 41.76 L561.64 43.88 L561.64 109.40 L560.76 111.52 L555.52 116.76 L553.40 117.64 L494.64 117.64 L491.64 114.64 L491.64 20.64Z M541.64 97.64 L541.64 37.64 L511.64 37.64 L511.64 97.64Z"/><g class="pl-anchors"><rect class="pl-anchor" data-i="0" x="15.9" y="94.9" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="15.0" y="68.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="32.0" y="65.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="35.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="57.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="57.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="74.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="77.0" y="106.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="70.9" y="114.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="37.3" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="89.0" y="98.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="89.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="106.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="109.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="137.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="137.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="154.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="157.0" y="98.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="142.9" y="114.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="105.3" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="169.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="169.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="193.1" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="219.0" y="69.6" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="219.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="236.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="239.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="215.0" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="189.0" y="60.5" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="189.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="295.9" y="15.9" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="324.2" y="44.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="325.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="308.0" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="305.0" y="53.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="288.0" y="36.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="271.0" y="53.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="271.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="254.0" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="251.0" y="46.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="336.0" y="51.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="335.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="352.5" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="355.5" y="40.5" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="373.0" y="56.7" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="390.5" y="40.5" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="390.5" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="408.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="411.0" y="48.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="383.0" y="76.1" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="421.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="421.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="474.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="477.0" y="32.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="35.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="55.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="462.0" y="55.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="465.0" y="72.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="75.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="492.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="532.8" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="558.2" y="39.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="559.0" y="106.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="552.9" y="114.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="492.0" y="115.0" width="5.2" height="5.2"/></g><path class="pl-bar" d="M308.14 87.64 L308.14 70.64 L273.14 70.64 L273.14 87.64Z"/><defs><clipPath id="pl-tagclip"><rect id="pl-tagrect" x="0" y="130" width="0" height="45"/></clipPath></defs><path class="pl-tag" clip-path="url(#pl-tagclip)" d="M18.39 139.64 L29.16 139.64 L29.69 139.86 L34.92 145.09 L35.14 145.62 L35.14 158.66 L34.92 159.19 L29.69 164.42 L29.16 164.64 L18.39 164.64 L17.64 163.89 L17.64 140.39ZM31.14 146.97 L27.81 143.64 L21.64 143.64 L21.64 160.64 L27.81 160.64 L31.14 157.31ZM63.99 140.39 L64.74 139.64 L67.24 139.64 L67.99 140.39 L67.99 163.89 L67.24 164.64 L64.74 164.64 L63.99 163.89ZM96.85 140.39 L97.60 139.64 L113.10 139.64 L113.85 140.39 L113.85 142.89 L113.10 143.64 L100.85 143.64 L100.85 160.64 L111.85 160.64 L111.85 154.64 L107.10 154.64 L106.35 153.89 L106.35 151.39 L107.10 150.64 L115.10 150.64 L115.85 151.39 L115.85 163.89 L115.10 164.64 L97.60 164.64 L96.85 163.89ZM144.70 163.89 L144.70 140.39 L145.45 139.64 L147.95 139.64 L148.70 140.39 L148.70 163.89 L147.95 164.64 L145.45 164.64ZM183.31 143.64 L178.31 143.64 L177.56 142.89 L177.56 140.39 L178.31 139.64 L192.31 139.64 L193.06 140.39 L193.06 142.89 L192.31 143.64 L187.31 143.64 L187.31 163.89 L186.56 164.64 L184.06 164.64 L183.31 163.89ZM236.41 156.64 L225.91 156.64 L225.91 163.89 L225.16 164.64 L222.66 164.64 L221.91 163.89 L221.91 147.62 L222.13 147.09 L229.36 139.86 L229.89 139.64 L232.43 139.64 L232.96 139.86 L240.19 147.09 L240.41 147.62 L240.41 163.89 L239.66 164.64 L237.16 164.64 L236.41 163.89ZM225.91 152.64 L236.41 152.64 L236.41 148.97 L231.16 143.72 L225.91 148.97ZM282.52 164.64 L270.02 164.64 L269.27 163.89 L269.27 140.39 L270.02 139.64 L272.52 139.64 L273.27 140.39 L273.27 160.64 L282.52 160.64 L283.27 161.39 L283.27 163.89ZM341.74 151.33 L342.37 152.07 L342.37 160.66 L342.15 161.19 L338.92 164.42 L338.39 164.64 L326.62 164.64 L325.87 163.89 L325.87 159.39 L326.62 158.64 L329.12 158.64 L329.87 159.39 L329.87 160.64 L337.04 160.64 L338.37 159.31 L338.37 154.85 L326.50 152.95 L325.87 152.21 L325.87 143.62 L326.09 143.09 L329.32 139.86 L329.85 139.64 L341.62 139.64 L342.37 140.39 L342.37 144.89 L341.62 145.64 L339.12 145.64 L338.37 144.89 L338.37 143.64 L331.20 143.64 L329.87 144.97 L329.87 149.43ZM376.97 143.64 L371.97 143.64 L371.22 142.89 L371.22 140.39 L371.97 139.64 L385.97 139.64 L386.72 140.39 L386.72 142.89 L385.97 143.64 L380.97 143.64 L380.97 163.89 L380.22 164.64 L377.72 164.64 L376.97 163.89ZM431.83 139.64 L432.58 140.39 L432.58 163.89 L431.83 164.64 L416.33 164.64 L415.58 163.89 L415.58 140.39 L416.33 139.64 L418.83 139.64 L419.58 140.39 L419.58 160.64 L428.58 160.64 L428.58 140.39 L429.33 139.64ZM472.95 139.64 L473.48 139.86 L478.71 145.09 L478.93 145.62 L478.93 158.66 L478.71 159.19 L473.48 164.42 L472.95 164.64 L462.18 164.64 L461.43 163.89 L461.43 140.39 L462.18 139.64ZM471.60 143.64 L465.43 143.64 L465.43 160.64 L471.60 160.64 L474.93 157.31 L474.93 146.97ZM507.79 140.39 L508.54 139.64 L511.04 139.64 L511.79 140.39 L511.79 163.89 L511.04 164.64 L508.54 164.64 L507.79 163.89ZM560.89 139.64 L561.64 140.39 L561.64 163.89 L560.89 164.64 L541.39 164.64 L540.64 163.89 L540.64 140.39 L541.39 139.64ZM544.64 160.64 L557.64 160.64 L557.64 143.64 L544.64 143.64Z"/><rect class="pl-caret" x="16" y="138" width="2.2" height="30"/><g class="pl-sel"><rect class="pl-selbox" x="8" y="8" width="563" height="166"/><rect class="pl-handle" x="4" y="4" width="8" height="8"/><rect class="pl-handle" x="285.5" y="4" width="8" height="8"/><rect class="pl-handle" x="567" y="4" width="8" height="8"/><rect class="pl-handle" x="4" y="87" width="8" height="8"/><rect class="pl-handle" x="567" y="87" width="8" height="8"/><rect class="pl-handle" x="4" y="170" width="8" height="8"/><rect class="pl-handle" x="285.5" y="170" width="8" height="8"/><rect class="pl-handle" x="567" y="170" width="8" height="8"/></g></svg><!-- /PRELOADER-LOGO -->
+            <div id="pl-pen"><i class="fas fa-pen-nib"></i></div>
+        </div>
+        <div class="pl-toast" id="pl-toast"><i class="fas fa-check mr-1"></i> junayed_logo.ai saved</div>
+        <div class="pl-status"><span id="pl-label">Drawing letterforms</span> · <span class="pl-pct" id="pl-pct">0%</span><div class="pl-track"><div class="pl-fill" id="pl-fill"></div></div></div>
+        <button type="button" class="pl-skip" id="pl-skip">Skip intro</button>
+    </div>
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div id="scroll-progress" aria-hidden="true"></div>
+    <div id="cur-dot" aria-hidden="true"></div><div id="cur-ring" aria-hidden="true"><span>VIEW</span></div>
+
+    <a href="#work" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[200] focus:bg-brand-cyan focus:text-ink-950 focus:px-4 focus:py-2 focus:rounded-lg">Skip to work</a>
+
+    <!-- ================= NAV ================= -->
+    <header id="top" class="fixed top-0 inset-x-0 z-50 nav-glass border-b border-slate-200/70 dark:border-white/5">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 h-16 md:h-[72px] flex items-center justify-between gap-6">
+            <a href="#top" aria-label="Junayed Digital Studio home" class="shrink-0 flex items-center">
+                <!-- LOGO-NAV: Concept 3 logo (light/dark via fill classes) -->
+                <span class="logo-slot block h-9 md:h-10 text-ink-900 dark:text-white">
+                    <svg viewBox="0 0 579.3 182.3" role="img" aria-label="Junayed Digital Studio" xmlns="http://www.w3.org/2000/svg"><path class="fill-[#0b1324] dark:fill-white" fill-rule="evenodd" d="M18.52 97.52 L17.64 95.40 L17.64 70.64 L20.64 67.64 L34.64 67.64 L37.64 70.64 L37.64 97.64 L59.64 97.64 L59.64 20.64 L62.64 17.64 L76.64 17.64 L79.64 20.64 L79.64 109.40 L78.76 111.52 L73.52 116.76 L71.40 117.64 L39.88 117.64 L37.76 116.76ZM91.64 101.40 L91.64 20.64 L94.64 17.64 L108.64 17.64 L111.64 20.64 L111.64 97.64 L139.64 97.64 L139.64 20.64 L142.64 17.64 L156.64 17.64 L159.64 20.64 L159.64 101.40 L158.76 103.52 L145.52 116.76 L143.40 117.64 L107.88 117.64 L105.76 116.76 L92.52 103.52ZM171.64 114.64 L171.64 20.64 L174.64 17.64 L195.68 17.64 L198.43 19.43 L221.64 72.19 L221.64 20.64 L224.64 17.64 L238.64 17.64 L241.64 20.64 L241.64 114.64 L238.64 117.64 L217.60 117.64 L214.85 115.85 L191.64 63.09 L191.64 114.64 L188.64 117.64 L174.64 117.64ZM298.52 18.52 L326.76 46.76 L327.64 48.88 L327.64 114.64 L324.64 117.64 L310.64 117.64 L307.64 114.64 L307.64 55.92 L290.64 38.92 L273.64 55.92 L273.64 114.64 L270.64 117.64 L256.64 117.64 L253.64 114.64 L253.64 48.88 L254.52 46.76 L282.76 18.52 L284.88 17.64 L296.40 17.64ZM338.60 53.57 L337.64 51.37 L337.64 20.64 L340.64 17.64 L355.14 17.64 L358.14 20.64 L358.14 43.06 L375.64 59.31 L393.14 43.06 L393.14 20.64 L396.14 17.64 L410.64 17.64 L413.64 20.64 L413.64 51.37 L412.68 53.57 L385.64 78.68 L385.64 114.64 L382.64 117.64 L368.64 117.64 L365.64 114.64 L365.64 78.68ZM423.64 114.64 L423.64 20.64 L426.64 17.64 L476.64 17.64 L479.64 20.64 L479.64 34.64 L476.64 37.64 L443.64 37.64 L443.64 57.64 L464.64 57.64 L467.64 60.64 L467.64 74.64 L464.64 77.64 L443.64 77.64 L443.64 97.64 L476.64 97.64 L479.64 100.64 L479.64 114.64 L476.64 117.64 L426.64 117.64ZM494.64 17.64 L535.40 17.64 L537.52 18.52 L560.76 41.76 L561.64 43.88 L561.64 109.40 L560.76 111.52 L555.52 116.76 L553.40 117.64 L494.64 117.64 L491.64 114.64 L491.64 20.64ZM541.64 97.64 L541.64 37.64 L511.64 37.64 L511.64 97.64Z"/><path class="fill-[#06b6d4] dark:fill-[#22d3ee]" fill-rule="evenodd" d="M308.14 87.64 L308.14 70.64 L273.14 70.64 L273.14 87.64Z"/><path class="fill-[#0b1324] dark:fill-slate-400" fill-rule="evenodd" d="M18.39 139.64 L29.16 139.64 L29.69 139.86 L34.92 145.09 L35.14 145.62 L35.14 158.66 L34.92 159.19 L29.69 164.42 L29.16 164.64 L18.39 164.64 L17.64 163.89 L17.64 140.39ZM31.14 146.97 L27.81 143.64 L21.64 143.64 L21.64 160.64 L27.81 160.64 L31.14 157.31ZM63.99 140.39 L64.74 139.64 L67.24 139.64 L67.99 140.39 L67.99 163.89 L67.24 164.64 L64.74 164.64 L63.99 163.89ZM96.85 140.39 L97.60 139.64 L113.10 139.64 L113.85 140.39 L113.85 142.89 L113.10 143.64 L100.85 143.64 L100.85 160.64 L111.85 160.64 L111.85 154.64 L107.10 154.64 L106.35 153.89 L106.35 151.39 L107.10 150.64 L115.10 150.64 L115.85 151.39 L115.85 163.89 L115.10 164.64 L97.60 164.64 L96.85 163.89ZM144.70 163.89 L144.70 140.39 L145.45 139.64 L147.95 139.64 L148.70 140.39 L148.70 163.89 L147.95 164.64 L145.45 164.64ZM183.31 143.64 L178.31 143.64 L177.56 142.89 L177.56 140.39 L178.31 139.64 L192.31 139.64 L193.06 140.39 L193.06 142.89 L192.31 143.64 L187.31 143.64 L187.31 163.89 L186.56 164.64 L184.06 164.64 L183.31 163.89ZM236.41 156.64 L225.91 156.64 L225.91 163.89 L225.16 164.64 L222.66 164.64 L221.91 163.89 L221.91 147.62 L222.13 147.09 L229.36 139.86 L229.89 139.64 L232.43 139.64 L232.96 139.86 L240.19 147.09 L240.41 147.62 L240.41 163.89 L239.66 164.64 L237.16 164.64 L236.41 163.89ZM225.91 152.64 L236.41 152.64 L236.41 148.97 L231.16 143.72 L225.91 148.97ZM282.52 164.64 L270.02 164.64 L269.27 163.89 L269.27 140.39 L270.02 139.64 L272.52 139.64 L273.27 140.39 L273.27 160.64 L282.52 160.64 L283.27 161.39 L283.27 163.89ZM341.74 151.33 L342.37 152.07 L342.37 160.66 L342.15 161.19 L338.92 164.42 L338.39 164.64 L326.62 164.64 L325.87 163.89 L325.87 159.39 L326.62 158.64 L329.12 158.64 L329.87 159.39 L329.87 160.64 L337.04 160.64 L338.37 159.31 L338.37 154.85 L326.50 152.95 L325.87 152.21 L325.87 143.62 L326.09 143.09 L329.32 139.86 L329.85 139.64 L341.62 139.64 L342.37 140.39 L342.37 144.89 L341.62 145.64 L339.12 145.64 L338.37 144.89 L338.37 143.64 L331.20 143.64 L329.87 144.97 L329.87 149.43ZM376.97 143.64 L371.97 143.64 L371.22 142.89 L371.22 140.39 L371.97 139.64 L385.97 139.64 L386.72 140.39 L386.72 142.89 L385.97 143.64 L380.97 143.64 L380.97 163.89 L380.22 164.64 L377.72 164.64 L376.97 163.89ZM431.83 139.64 L432.58 140.39 L432.58 163.89 L431.83 164.64 L416.33 164.64 L415.58 163.89 L415.58 140.39 L416.33 139.64 L418.83 139.64 L419.58 140.39 L419.58 160.64 L428.58 160.64 L428.58 140.39 L429.33 139.64ZM472.95 139.64 L473.48 139.86 L478.71 145.09 L478.93 145.62 L478.93 158.66 L478.71 159.19 L473.48 164.42 L472.95 164.64 L462.18 164.64 L461.43 163.89 L461.43 140.39 L462.18 139.64ZM471.60 143.64 L465.43 143.64 L465.43 160.64 L471.60 160.64 L474.93 157.31 L474.93 146.97ZM507.79 140.39 L508.54 139.64 L511.04 139.64 L511.79 140.39 L511.79 163.89 L511.04 164.64 L508.54 164.64 L507.79 163.89ZM560.89 139.64 L561.64 140.39 L561.64 163.89 L560.89 164.64 L541.39 164.64 L540.64 163.89 L540.64 140.39 L541.39 139.64ZM544.64 160.64 L557.64 160.64 L557.64 143.64 L544.64 143.64Z"/></svg>
+                </span>
+                <!-- /LOGO-NAV -->
             </a>
 
-            <!-- Desktop Menu -->
-            <div class="hidden md:flex items-center space-x-8 text-sm font-semibold text-gray-600 dark:text-gray-300">
-                <a href="#about" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition">About</a>
-                <a href="#why" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition">Why Me</a>
-                <a href="#portfolio" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition">Work</a>
-                <a href="#pricing" class="hover:text-brand-cyan dark:hover:text-brand-cyan transition">Pricing</a>
-                
-                <!-- Dark/Light Toggle -->
-                <button onclick="toggleTheme()" class="w-10 h-10 rounded-[1px] bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-brand-cyan hover:scale-110 transition border border-gray-200 dark:border-gray-700">
-                    <i class="fas fa-moon dark:hidden"></i>
-                    <i class="fas fa-sun hidden dark:inline-block"></i>
-                </button>
+            <nav aria-label="Main" class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600 dark:text-slate-300">
+                <a href="#services" class="nav-u hover:text-brand-cyan transition">Services</a>
+                <a href="#work" class="nav-u hover:text-brand-cyan transition">Work</a>
+                <a href="#process" class="nav-u hover:text-brand-cyan transition">Process</a>
+                <a href="#pricing" class="nav-u hover:text-brand-cyan transition">Pricing</a>
+                <a href="#faq" class="nav-u hover:text-brand-cyan transition">FAQ</a>
+            </nav>
 
-                <!-- Button Radius 1px -->
-                <a href="#pricing" class="px-6 py-2.5 bg-gray-900 dark:bg-white dark:text-gray-900 text-white text-sm font-bold rounded-[1px] hover:bg-brand-cyan dark:hover:bg-brand-cyan dark:hover:text-white transition duration-300 shadow-lg">
-                    Start Project
-                </a>
-            </div>
-
-            <!-- Mobile Actions -->
-            <div class="flex items-center gap-4 md:hidden">
-                <button onclick="toggleTheme()" class="text-xl text-brand-cyan">
-                    <i class="fas fa-moon dark:hidden"></i>
-                    <i class="fas fa-sun hidden dark:inline-block"></i>
+            <div class="flex items-center gap-2 md:gap-3">
+                <button type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" class="w-10 h-10 rounded-full grid place-items-center border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 hover:text-brand-cyan hover:border-brand-cyan transition">
+                    <i class="fas fa-moon dark:hidden"></i><i class="fas fa-sun hidden dark:inline"></i>
                 </button>
-                <button id="menu-toggle" class="text-2xl text-gray-900 dark:text-white">
+                <a href="#contact" class="magnetic hidden sm:inline-flex items-center gap-2 px-5 h-10 rounded-full bg-ink-900 text-white dark:bg-white dark:text-ink-900 text-sm font-bold hover:bg-brand-cyan hover:text-ink-950 dark:hover:bg-brand-cyan transition">Start a project <i class="fas fa-arrow-right text-xs"></i></a>
+                <button type="button" id="menu-toggle" aria-label="Open menu" aria-expanded="false" class="lg:hidden w-10 h-10 rounded-full grid place-items-center border border-slate-200 dark:border-white/10">
                     <i class="fas fa-bars"></i>
                 </button>
             </div>
         </div>
-    </nav>
+        <!-- mobile menu -->
+        <div id="mobile-menu" class="lg:hidden hidden border-t border-slate-200 dark:border-white/5 bg-white dark:bg-ink-900">
+            <nav aria-label="Mobile" class="px-5 py-4 flex flex-col text-base font-semibold">
+                <a href="#services" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Services</a>
+                <a href="#work" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Work</a>
+                <a href="#process" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Process</a>
+                <a href="#pricing" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Pricing</a>
+                <a href="#faq" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">FAQ</a>
+                <a href="#contact" class="mobile-link mt-4 h-12 rounded-full bg-brand-cyan text-ink-950 font-bold grid place-items-center">Start a project</a>
+            </nav>
+        </div>
+    </header>
 
-    <!-- Mobile Menu Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 z-40 bg-white dark:bg-brand-dark transform translate-x-full transition-transform duration-300 pt-24 px-6 md:hidden">
-        <button id="menu-close" class="absolute top-6 right-6 text-2xl text-gray-800 dark:text-white"><i class="fas fa-times"></i></button>
-        <div class="flex flex-col space-y-6 text-2xl font-bold text-gray-900 dark:text-white">
-            <a href="#about" class="mobile-link hover:text-brand-cyan">About</a>
-            <a href="#why" class="mobile-link hover:text-brand-cyan">Why Me</a>
-            <a href="#portfolio" class="mobile-link hover:text-brand-cyan">Work</a>
-            <a href="#pricing" class="mobile-link hover:text-brand-cyan">Pricing</a>
+    <main>
+    <!-- ================= HERO ================= -->
+    <section class="relative pt-28 md:pt-36 pb-16 md:pb-24 overflow-hidden">
+        <div class="absolute inset-0 grid-bg -z-10" aria-hidden="true"></div>
+        <div class="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-brand-cyan/20 dark:bg-brand-cyan/15 blur-[120px] -z-10" aria-hidden="true"></div>
+        <div class="absolute top-40 -left-40 w-[420px] h-[420px] rounded-full bg-sky-500/10 blur-[120px] -z-10" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            <div class="lg:col-span-6 xl:col-span-7">
+                <p class="hero-fade inline-flex items-center gap-2 text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-6" style="--d:0ms">
+                    <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
+                    Available for new projects
+                </p>
+                <h1 id="hero-title" class="font-display font-bold text-[2.6rem] leading-[1.05] sm:text-6xl xl:text-7xl tracking-tight text-ink-900 dark:text-white">
+                    Design that makes small brands <span class="grad-sweep">look big.</span>
+                </h1>
+                <p style="--d:550ms" class="hero-fade mt-6 text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+                    I'm <strong class="text-ink-900 dark:text-white font-bold">Junayed Ahmed</strong>, a graphic &amp; web designer from Sylhet, Bangladesh, designing since 2019. Logos, packaging, social media, thumbnails, ads and websites, built to get noticed and to sell.
+                </p>
+                <div class="hero-fade mt-9 flex flex-col sm:flex-row gap-3" style="--d:700ms">
+                    <a href="#work" class="magnetic inline-flex items-center justify-center gap-2 h-14 px-8 rounded-full bg-brand-cyan text-ink-950 font-bold shadow-[0_10px_40px_-10px_rgba(6,182,212,.7)] hover:bg-white hover:text-ink-900 transition">View my work <i class="fas fa-arrow-down text-sm"></i></a>
+                    <a href="https://wa.me/8801643510460" target="_blank" rel="noopener" class="magnetic inline-flex items-center justify-center gap-2 h-14 px-8 rounded-full border border-slate-300 dark:border-white/15 font-bold text-ink-900 dark:text-white hover:border-brand-cyan hover:text-brand-cyan transition"><i class="fab fa-whatsapp text-lg"></i> Chat on WhatsApp</a>
+                </div>
+                <dl style="--d:850ms" class="hero-fade mt-12 grid grid-cols-3 gap-3 sm:gap-4 max-w-lg">
+                    <div class="border-l-2 border-brand-cyan pl-3 sm:pl-4"><dt class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500">Designing</dt><dd class="font-display text-lg sm:text-2xl md:text-3xl font-bold text-ink-900 dark:text-white"><span data-count="6" data-suffix="+">6+</span> yrs</dd></div>
+                    <div class="border-l-2 border-brand-blue pl-3 sm:pl-4"><dt class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500">Services</dt><dd class="font-display text-lg sm:text-2xl md:text-3xl font-bold text-ink-900 dark:text-white whitespace-nowrap">Print+Web</dd></div>
+                    <div class="border-l-2 border-sky-400 pl-3 sm:pl-4"><dt class="text-[10px] sm:text-xs uppercase tracking-wider text-slate-500">Languages</dt><dd class="font-display text-lg sm:text-2xl md:text-3xl font-bold text-ink-900 dark:text-white">EN / বাং</dd></div>
+                </dl>
+            </div>
+
+            <!-- hero collage built from real portfolio pieces -->
+            <div class="lg:col-span-6 xl:col-span-5 relative h-[330px] sm:h-[480px]" aria-hidden="true">
+                <div id="hero-collage" class="absolute inset-0"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MARQUEE ================= -->
+    <div class="marquee-wrap border-y border-slate-200 dark:border-white/5 bg-white/60 dark:bg-ink-900/60 py-5 overflow-hidden" aria-label="Design services">
+        <div class="flex w-max marquee font-display text-xl md:text-2xl font-semibold text-slate-400 dark:text-slate-500 whitespace-nowrap">
+            <div class="flex items-center gap-10 pr-10" id="marquee-a"></div>
+            <div class="flex items-center gap-10 pr-10" aria-hidden="true" id="marquee-b"></div>
         </div>
     </div>
 
-    <!-- UPDATED: Hero Section (Restored to Center Layout) -->
-    <section id="about" class="pt-40 pb-20 px-4 md:px-8 relative overflow-hidden">
-        <!-- Abstract Glow -->
-        <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-brand-cyan/10 rounded-full blur-[120px] -z-10"></div>
-        <div class="absolute bottom-0 left-0 w-[300px] h-[300px] bg-purple-500/10 rounded-full blur-[100px] -z-10"></div>
-
-        <div class="max-w-5xl mx-auto text-center">
-            <span class="inline-block py-1.5 px-4 rounded-[1px] bg-cyan-50 dark:bg-cyan-900/20 text-brand-teal dark:text-cyan-300 text-xs font-bold tracking-widest uppercase mb-6 border border-cyan-200 dark:border-cyan-800/50">
-                <i class="fas fa-circle text-[8px] mr-2 animate-pulse"></i> Available for Hire
-            </span>
-            <h1 class="text-4xl md:text-7xl font-extrabold text-gray-900 dark:text-white tracking-tight mb-8 leading-[1.1]">
-                Designing Digital <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-blue-600">Masterpieces</span>
-            </h1>
-            <p class="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-10 leading-relaxed font-medium">
-                I am <span class="text-brand-cyan font-bold">Junayed Ahmed</span>. a graphic &amp; web designer since 2019. I specialize in crafting eye-catching visuals, premium branding, and high-conversion designs that make your business stand out in the crowded digital space.
-            </p>
-            <div class="flex flex-col sm:flex-row justify-center gap-4">
-                <a href="#portfolio" class="px-8 py-4 bg-brand-cyan text-white font-bold rounded-[1px] hover:bg-brand-teal transition shadow-glow">Explore Portfolio</a>
-                <a href="https://wa.me/8801643510460" class="px-8 py-4 bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 font-bold rounded-[1px] hover:border-brand-cyan transition shadow-sm">Contact Me</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- Why Work With Me -->
-    <section id="why" class="py-16 border-y border-gray-100 dark:border-gray-800 bg-gray-50/50 dark:bg-gray-900/30">
-        <div class="max-w-[1400px] mx-auto px-4 md:px-8">
-            <h3 class="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-3 mb-10 justify-center md:justify-start">
-                <i class="fas fa-check-circle text-brand-cyan"></i> Why Work With Me
-            </h3>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-[1px] shadow-sm border border-gray-100 dark:border-gray-700">
-                    <i class="fas fa-pen-nib text-brand-cyan text-xl mb-4"></i>
-                    <h5 class="font-bold text-gray-900 dark:text-white mb-2">Designing since 2019</h5>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">6+ years of freelance graphic design: branding, social media, thumbnails, packaging and ads.</p>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-[1px] shadow-sm border border-gray-100 dark:border-gray-700">
-                    <i class="fas fa-graduation-cap text-brand-cyan text-xl mb-4"></i>
-                    <h5 class="font-bold text-gray-900 dark:text-white mb-2">Professionally trained</h5>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Master Graphic Designer course at Times IT, now also building responsive websites with a UI/UX focus.</p>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-[1px] shadow-sm border border-gray-100 dark:border-gray-700">
-                    <i class="fas fa-layer-group text-brand-cyan text-xl mb-4"></i>
-                    <h5 class="font-bold text-gray-900 dark:text-white mb-2">Print &amp; web ready files</h5>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Made in Photoshop, Illustrator and InDesign. You get source files plus PNG, JPG, PDF and SVG where needed.</p>
-                </div>
-                <div class="bg-white dark:bg-gray-800 p-6 rounded-[1px] shadow-sm border border-gray-100 dark:border-gray-700">
-                    <i class="fas fa-comments text-brand-cyan text-xl mb-4"></i>
-                    <h5 class="font-bold text-gray-900 dark:text-white mb-2">Easy to work with</h5>
-                    <p class="text-sm text-gray-600 dark:text-gray-300">Clear communication in English or Bangla, quick replies on WhatsApp and email, and revisions until it feels right.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-20">
-        <div class="max-w-[1400px] mx-auto px-4 md:px-8">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl md:text-5xl font-bold mb-4 text-gray-900 dark:text-white">Selected Works</h2>
-                <p class="text-gray-500 dark:text-gray-400">Click on any project to see the full view.</p>
-                <p class="text-xs text-gray-400 dark:text-gray-500 mt-2">Includes client work and personal concept pieces. Brand names in concept pieces belong to their owners.</p>
-            </div>
-
-            <!-- Container for All Portfolio Categories (Populated via JS) -->
-            <div id="portfolio-main-container"></div>
-        </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section id="pricing" class="py-24 bg-white/50 dark:bg-gray-900/50 border-t border-gray-200 dark:border-gray-800">
-        <div class="max-w-7xl mx-auto px-4 md:px-8">
-            <div class="text-center mb-16">
-                <span class="text-brand-cyan font-bold tracking-widest text-xs uppercase block mb-2">Services</span>
-                <h2 class="text-3xl md:text-5xl font-bold text-gray-900 dark:text-white">Transparent Pricing</h2>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                <!-- Bronze Plan -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-[1px] p-8 border border-gray-200 dark:border-gray-700 shadow-xl hover:-translate-y-2 transition duration-300 flex flex-col">
-                    <h3 class="text-xl font-bold text-gray-500 dark:text-gray-400 mb-4">Bronze Pack</h3>
-                    <div class="mb-2"><span class="text-4xl font-extrabold text-gray-900 dark:text-white">$29.99</span></div>
-                    <p class="text-sm text-gray-500 font-mono mb-8">Approx. 3000 BDT</p>
-                    <ul class="space-y-4 text-sm text-gray-600 dark:text-gray-300 flex-1 mb-8">
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> Logo Design + Color Palette</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 2 Social Media Designs</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 2 YouTube Assets</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 1 Product Label</li>
-                    </ul>
-                    <button onclick="openOrderModal('Bronze Pack', '$29.99')" class="w-full py-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-white font-bold rounded-[1px] border border-gray-200 dark:border-gray-600 hover:border-brand-cyan transition">Select Plan</button>
-                </div>
-
-                <!-- Silver Plan -->
-                <div class="bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-[1px] p-8 shadow-2xl transform md:-translate-y-4 relative flex flex-col border border-gray-900">
-                    <div class="absolute top-0 right-0 bg-brand-cyan text-white text-[10px] font-bold px-3 py-1 rounded-bl-[1px] rounded-tr-[1px]">MOST POPULAR</div>
-                    <h3 class="text-xl font-bold text-brand-cyan dark:text-brand-teal mb-4">Silver Pack</h3>
-                    <div class="mb-2"><span class="text-4xl font-extrabold">$49.99</span></div>
-                    <p class="text-sm text-gray-400 dark:text-gray-500 font-mono mb-8">Approx. 5000 BDT</p>
-                    <ul class="space-y-4 text-sm text-gray-300 dark:text-gray-600 flex-1 mb-8">
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> <strong>Complete Branding Kit</strong></li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 3 Social Media Designs</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 3 YouTube Assets</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 2 Packaging Designs</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 6 Revisions</li>
-                    </ul>
-                    <button onclick="openOrderModal('Silver Pack', '$49.99')" class="w-full py-3 bg-brand-cyan text-white font-bold rounded-[1px] hover:bg-brand-teal transition shadow-lg shadow-cyan-500/30">Select Plan</button>
-                </div>
-
-                <!-- Gold Plan -->
-                <div class="bg-gray-50 dark:bg-gray-800 rounded-[1px] p-8 border border-gray-200 dark:border-gray-700 shadow-xl hover:-translate-y-2 transition duration-300 flex flex-col">
-                    <h3 class="text-xl font-bold text-gray-500 dark:text-gray-400 mb-4">Gold Pack</h3>
-                    <div class="mb-2"><span class="text-4xl font-extrabold text-gray-900 dark:text-white">$79.99</span></div>
-                    <p class="text-sm text-gray-500 font-mono mb-8">Approx. 7500 BDT</p>
-                    <ul class="space-y-4 text-sm text-gray-600 dark:text-gray-300 flex-1 mb-8">
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> <strong>Premium Branding Suite</strong></li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 5 Social Media Designs</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 5 YouTube Assets</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> 3 Packaging Designs</li>
-                        <li class="flex items-start"><i class="fas fa-check text-brand-cyan mt-1 mr-3"></i> Unlimited Revisions</li>
-                    </ul>
-                    <button onclick="openOrderModal('Gold Pack', '$79.99')" class="w-full py-3 bg-white dark:bg-gray-700 text-gray-900 dark:text-white font-bold rounded-[1px] border border-gray-200 dark:border-gray-600 hover:border-brand-cyan transition">Select Plan</button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CUSTOMIZED FOOTER -->
-    <footer class="bg-white dark:bg-gray-900 pt-20 pb-10 border-t border-gray-200 dark:border-gray-800 relative z-10">
-        <div class="max-w-[1400px] mx-auto px-4 md:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
-                <!-- Brand Column -->
-                <div class="md:col-span-2">
-                     <a href="#" class="inline-block mb-6">
-                        <img src="https://raw.githubusercontent.com/junayed-digital-studio/portfolio-images/ca45ebd5110be01667630fb92d6a71e354fe656d/Website%20Logo/Website%20Logo-01.svg" alt="Logo" class="h-8">
-                     </a>
-                     <p class="text-gray-500 dark:text-gray-400 text-sm leading-relaxed max-w-sm">
-                         Elevating brands through strategic design. Based in Sylhet, Bangladesh, creating digital experiences for clients globally. Let's create something extraordinary together.
-                     </p>
-                </div>
-
-                <!-- Quick Links -->
+    <!-- ================= SERVICES ================= -->
+    <section id="services" class="py-20 md:py-28 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
                 <div>
-                    <h4 class="text-gray-900 dark:text-white font-bold mb-6">Explore</h4>
-                    <ul class="space-y-4 text-sm font-medium text-gray-600 dark:text-gray-400">
-                        <li><a href="#about" class="hover:text-brand-cyan transition block">About Me</a></li>
-                        <li><a href="#portfolio" class="hover:text-brand-cyan transition block">My Portfolio</a></li>
-                        <li><a href="#pricing" class="hover:text-brand-cyan transition block">Pricing Plans</a></li>
-                        <li><a href="https://wa.me/8801643510460" class="hover:text-brand-cyan transition block">Contact</a></li>
-                    </ul>
+                    <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">What I do</p>
+                    <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">Everything your brand<br class="hidden md:block"> needs to show up well.</h2>
                 </div>
+                <p class="text-slate-600 dark:text-slate-400 max-w-md">One designer for your logo, your product, your feed and your website, so everything looks like it belongs to the same brand.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article class="reveal svc-card group rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 hover:border-brand-cyan/60 transition">
+                    <div class="svc-icon w-12 h-12 rounded-2xl grid place-items-center bg-cyan-50 dark:bg-brand-cyan/10 text-brand-teal dark:text-brand-cyan text-xl mb-6"><i class="fas fa-pen-nib"></i></div>
+                    <h3 class="font-display text-xl font-bold text-ink-900 dark:text-white mb-2">Logo &amp; brand identity</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Logos, colour palettes, typography and brand kits that stay consistent everywhere.</p>
+                </article>
+                <article class="reveal svc-card group rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 hover:border-brand-cyan/60 transition">
+                    <div class="svc-icon w-12 h-12 rounded-2xl grid place-items-center bg-cyan-50 dark:bg-brand-cyan/10 text-brand-teal dark:text-brand-cyan text-xl mb-6"><i class="fas fa-box-open"></i></div>
+                    <h3 class="font-display text-xl font-bold text-ink-900 dark:text-white mb-2">Packaging &amp; labels</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Pouches, cans, boxes and bottle labels, prepared as print-ready files.</p>
+                </article>
+                <article class="reveal svc-card group rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 hover:border-brand-cyan/60 transition">
+                    <div class="svc-icon w-12 h-12 rounded-2xl grid place-items-center bg-cyan-50 dark:bg-brand-cyan/10 text-brand-teal dark:text-brand-cyan text-xl mb-6"><i class="fas fa-hashtag"></i></div>
+                    <h3 class="font-display text-xl font-bold text-ink-900 dark:text-white mb-2">Social media design</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Post and story templates for Instagram and Facebook that stop the scroll.</p>
+                </article>
+                <article class="reveal svc-card group rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 hover:border-brand-cyan/60 transition">
+                    <div class="svc-icon w-12 h-12 rounded-2xl grid place-items-center bg-cyan-50 dark:bg-brand-cyan/10 text-brand-teal dark:text-brand-cyan text-xl mb-6"><i class="fab fa-youtube"></i></div>
+                    <h3 class="font-display text-xl font-bold text-ink-900 dark:text-white mb-2">YouTube thumbnails</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Bold, readable thumbnails and channel art made to earn the click.</p>
+                </article>
+                <article class="reveal svc-card group rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 hover:border-brand-cyan/60 transition">
+                    <div class="svc-icon w-12 h-12 rounded-2xl grid place-items-center bg-cyan-50 dark:bg-brand-cyan/10 text-brand-teal dark:text-brand-cyan text-xl mb-6"><i class="fas fa-bullhorn"></i></div>
+                    <h3 class="font-display text-xl font-bold text-ink-900 dark:text-white mb-2">Ads, banners &amp; flyers</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Ad creatives, posters, menus and flyers for online and print.</p>
+                </article>
+                <article class="reveal svc-card group rounded-3xl p-7 bg-gradient-to-br from-ink-900 to-ink-800 text-white border border-white/5 grad-border">
+                    <div class="svc-icon w-12 h-12 rounded-2xl grid place-items-center bg-brand-cyan/15 text-brand-cyan text-xl mb-6"><i class="fas fa-laptop-code"></i></div>
+                    <h3 class="font-display text-xl font-bold mb-2">Website design</h3>
+                    <p class="text-slate-300 text-sm leading-relaxed">Clean, mobile-friendly websites and redesigns for small businesses. Building sites for local clients since 2025.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 
-                <!-- Connect -->
-                <div>
-                    <h4 class="text-gray-900 dark:text-white font-bold mb-6">Connect</h4>
-                    <div class="flex gap-3 mb-6">
-                        <a href="https://wa.me/8801643510460" target="_blank" rel="noopener" aria-label="WhatsApp" class="w-10 h-10 rounded-[1px] bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-brand-cyan hover:text-white hover:border-brand-cyan transition"><i class="fab fa-whatsapp"></i></a>
-                        <a href="mailto:junayed.digital9@gmail.com" aria-label="Email" class="w-10 h-10 rounded-[1px] bg-gray-100 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:bg-brand-cyan hover:text-white hover:border-brand-cyan transition"><i class="fas fa-envelope"></i></a>
+    <!-- ================= WORK ================= -->
+    <section id="work" class="py-20 md:py-28 bg-white dark:bg-ink-900/50 border-y border-slate-200 dark:border-white/5 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Selected work</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">Recent projects</h2>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">Tap any piece to see it full size.</p>
+            </div>
+            <div id="filters" role="tablist" aria-label="Filter projects" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-10 md:justify-center -mx-5 px-5"></div>
+            <div id="work-grid" class="masonry"></div>
+            <p class="mt-8 text-center text-xs text-slate-500">Includes client work and personal concept pieces. Brand names in concept pieces belong to their owners.</p>
+        </div>
+    </section>
+
+    <!-- ================= WHY ME ================= -->
+    <section id="why" class="py-20 md:py-28 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12">
+            <div class="lg:col-span-5 reveal">
+                <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Why work with me</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">Trained designer.<br>Easy to work with.</h2>
+                <p class="mt-5 text-slate-600 dark:text-slate-400 leading-relaxed">You talk directly to the person doing the design. No agency layers, no hand-offs, just clear communication and files that are ready to use.</p>
+                <div class="mt-8 flex flex-wrap gap-2">
+                    <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Photoshop</span>
+                    <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Illustrator</span>
+                    <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">InDesign</span>
+                    <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">Premiere Pro</span>
+                    <span class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300">HTML / CSS</span>
+                </div>
+            </div>
+            <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+                <div class="reveal rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5">
+                    <i class="fas fa-calendar-check text-brand-teal dark:text-brand-cyan text-2xl mb-5"></i>
+                    <h3 class="font-display text-lg font-bold text-ink-900 dark:text-white mb-2">Designing since 2019</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">6+ years of freelance graphic design: branding, social media, thumbnails, packaging and ads.</p>
+                </div>
+                <div class="reveal rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5">
+                    <i class="fas fa-graduation-cap text-brand-teal dark:text-brand-cyan text-2xl mb-5"></i>
+                    <h3 class="font-display text-lg font-bold text-ink-900 dark:text-white mb-2">Professionally trained</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Master Graphic Designer course at Times IT, now also building responsive websites with a UI/UX focus.</p>
+                </div>
+                <div class="reveal rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5">
+                    <i class="fas fa-layer-group text-brand-teal dark:text-brand-cyan text-2xl mb-5"></i>
+                    <h3 class="font-display text-lg font-bold text-ink-900 dark:text-white mb-2">Print &amp; web ready files</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">You get source files plus PNG, JPG, PDF and SVG where needed, sized correctly for print and screens.</p>
+                </div>
+                <div class="reveal rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5">
+                    <i class="fas fa-comments text-brand-teal dark:text-brand-cyan text-2xl mb-5"></i>
+                    <h3 class="font-display text-lg font-bold text-ink-900 dark:text-white mb-2">Clear communication</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">English or Bangla, quick replies on WhatsApp and email, and revisions until it feels right.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= PROCESS ================= -->
+    <section id="process" class="py-20 md:py-28 bg-ink-900 text-white relative overflow-hidden scroll-mt-16">
+        <div class="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-brand-cyan/10 blur-[120px]" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto px-5 md:px-8 relative">
+            <div class="max-w-2xl mb-14 reveal">
+                <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-cyan mb-3">How it works</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight">Simple process, no surprises.</h2>
+            </div>
+            <div class="proc-track reveal" aria-hidden="true"><div class="proc-fill"></div><span class="proc-dot" style="left:0%"></span><span class="proc-dot" style="left:33.33%"></span><span class="proc-dot" style="left:66.66%"></span><span class="proc-dot" style="left:100%"></span></div>
+            <ol class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <li class="reveal proc-step rounded-3xl p-7 bg-white/[.04] border border-white/10">
+                    <span class="font-display text-5xl font-bold grad-text">01</span>
+                    <h3 class="font-display text-xl font-bold mt-4 mb-2">Brief</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Tell me about your business, your audience and what you need. A few short questions are enough.</p>
+                </li>
+                <li class="reveal proc-step rounded-3xl p-7 bg-white/[.04] border border-white/10">
+                    <span class="font-display text-5xl font-bold grad-text">02</span>
+                    <h3 class="font-display text-xl font-bold mt-4 mb-2">Concept</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">I research your market and send a first design direction to review.</p>
+                </li>
+                <li class="reveal proc-step rounded-3xl p-7 bg-white/[.04] border border-white/10">
+                    <span class="font-display text-5xl font-bold grad-text">03</span>
+                    <h3 class="font-display text-xl font-bold mt-4 mb-2">Revisions</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">We refine it together based on your feedback until it is right.</p>
+                </li>
+                <li class="reveal proc-step rounded-3xl p-7 bg-white/[.04] border border-white/10">
+                    <span class="font-display text-5xl font-bold grad-text">04</span>
+                    <h3 class="font-display text-xl font-bold mt-4 mb-2">Final files</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">You receive print and web ready files plus the source files, ready to use.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- ================= PRICING ================= -->
+    <section id="pricing" class="py-20 md:py-28 scroll-mt-16">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Pricing</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">Clear packages</h2>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">Fixed prices for the most common needs. Need something else, such as a website? Ask for a custom quote.</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto items-stretch">
+                <div class="reveal price-card rounded-3xl p-8 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 flex flex-col">
+                    <h3 class="font-display text-lg font-bold text-slate-500 dark:text-slate-400">Bronze Pack</h3>
+                    <p class="mt-4"><span class="font-display text-5xl font-bold text-ink-900 dark:text-white">$29.99</span></p>
+                    <p class="text-sm text-slate-500 mt-1">Approx. 3000 BDT</p>
+                    <ul class="mt-8 space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> Logo Design + Color Palette</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> 2 Social Media Designs</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> 2 YouTube Assets</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> 1 Product Label</li>
+                    </ul>
+                    <button type="button" onclick="openOrderModal('Bronze Pack', '$29.99')" class="mt-8 h-12 rounded-full border border-slate-300 dark:border-white/15 font-bold text-ink-900 dark:text-white hover:border-brand-cyan hover:text-brand-cyan transition">Choose Bronze</button>
+                </div>
+                <div class="reveal price-card rounded-3xl p-8 bg-ink-900 text-white flex flex-col relative grad-border md:-my-4 shadow-[0_30px_80px_-30px_rgba(6,182,212,.45)]">
+                    <span class="glow-ring" aria-hidden="true"></span>
+                    <span class="absolute top-6 right-6 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-brand-cyan text-ink-950">Most popular</span>
+                    <h3 class="font-display text-lg font-bold text-brand-cyan">Silver Pack</h3>
+                    <p class="mt-4"><span class="font-display text-5xl font-bold">$49.99</span></p>
+                    <p class="text-sm text-slate-400 mt-1">Approx. 5000 BDT</p>
+                    <ul class="mt-8 space-y-3 text-sm text-slate-300 flex-1">
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> <strong class="text-white">Complete Branding Kit</strong></li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 3 Social Media Designs</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 3 YouTube Assets</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 2 Packaging Designs</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 6 Revisions</li>
+                    </ul>
+                    <button type="button" onclick="openOrderModal('Silver Pack', '$49.99')" class="mt-8 h-12 rounded-full bg-brand-cyan text-ink-950 font-bold hover:bg-white transition">Choose Silver</button>
+                </div>
+                <div class="reveal price-card rounded-3xl p-8 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 flex flex-col">
+                    <h3 class="font-display text-lg font-bold text-brand-amber">Gold Pack</h3>
+                    <p class="mt-4"><span class="font-display text-5xl font-bold text-ink-900 dark:text-white">$79.99</span></p>
+                    <p class="text-sm text-slate-500 mt-1">Approx. 7500 BDT</p>
+                    <ul class="mt-8 space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> <strong class="text-ink-900 dark:text-white">Premium Branding Suite</strong></li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> 5 Social Media Designs</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> 5 YouTube Assets</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> 3 Packaging Designs</li>
+                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> Unlimited Revisions</li>
+                    </ul>
+                    <button type="button" onclick="openOrderModal('Gold Pack', '$79.99')" class="mt-8 h-12 rounded-full border border-slate-300 dark:border-white/15 font-bold text-ink-900 dark:text-white hover:border-brand-amber hover:text-brand-amber transition">Choose Gold</button>
+                </div>
+            </div>
+            <p class="text-center text-sm text-slate-500 mt-10">Website design or redesign? <a href="#contact" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">Ask for a custom quote</a>.</p>
+            <!-- ================= PAYMENT ================= -->
+            <div id="payment" class="reveal mt-16 max-w-5xl mx-auto rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 overflow-hidden scroll-mt-24">
+                <div class="grid md:grid-cols-5">
+                    <div class="md:col-span-3 p-7 md:p-10">
+                        <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Payment</p>
+                        <h3 class="font-display text-2xl md:text-3xl font-bold text-ink-900 dark:text-white">Simple, safe payment</h3>
+                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">New clients pay 50% upfront to start and the rest on delivery.</p>
+                        <div class="mt-7 space-y-4">
+                            <div class="flex gap-4 items-start rounded-2xl p-4 bg-[#e2136e]/[.06] border border-[#e2136e]/25">
+                                <div class="shrink-0 w-11 h-11 rounded-xl bg-[#e2136e] text-white grid place-items-center font-display font-bold text-sm">bK</div>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold uppercase tracking-wider text-[#e2136e]">Bangladesh · bKash</p>
+                                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">bKash <strong class="text-ink-900 dark:text-white">Send Money</strong> to</p>
+                                    <div class="mt-2 flex flex-wrap items-center gap-2">
+                                        <span class="font-display text-2xl font-bold tracking-wide text-ink-900 dark:text-white">01643510460</span>
+                                        <button type="button" id="copy-bkash" data-num="01643510460" class="h-9 px-4 rounded-full text-xs font-bold border border-slate-300 dark:border-white/15 text-ink-900 dark:text-white hover:border-[#e2136e] hover:text-[#e2136e] transition"><i class="far fa-copy mr-1"></i> <span>Copy number</span></button>
+                                    </div>
+                                    <p class="mt-2 text-xs text-slate-500">Or scan the QR with your bKash app.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 items-start rounded-2xl p-4 bg-slate-50 dark:bg-white/[.03] border border-slate-200 dark:border-white/10">
+                                <div class="shrink-0 w-11 h-11 rounded-xl bg-ink-900 dark:bg-white/10 text-white grid place-items-center"><i class="fas fa-globe"></i></div>
+                                <div>
+                                    <p class="text-xs font-bold uppercase tracking-wider text-brand-teal dark:text-brand-cyan">International</p>
+                                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300"><strong class="text-ink-900 dark:text-white">Payoneer</strong> or <strong class="text-ink-900 dark:text-white">Wise</strong>. Payment details are shared with your invoice.</p>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                    <a href="mailto:junayed.digital9@gmail.com" class="text-sm text-gray-600 dark:text-gray-400 hover:text-brand-cyan block mb-2">junayed.digital9@gmail.com</a>
-                    <p class="text-xs text-gray-500">Sylhet, Bangladesh</p>
+                    <div class="md:col-span-2 p-7 md:p-10 bg-slate-50 dark:bg-white/[.02] border-t md:border-t-0 md:border-l border-slate-200 dark:border-white/10 flex flex-col items-center justify-center text-center">
+                        <button type="button" id="qr-open" class="no-motion block rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e2136e]" aria-label="Enlarge bKash QR code">
+                            <img src="assets/bkash-qr-card.jpg" alt="bKash QR code for 01643510460" width="504" height="555" class="block w-48 md:w-52 h-auto" style="image-rendering:auto">
+                        </button>
+                        <p class="mt-4 text-xs text-slate-500"><i class="fas fa-expand mr-1"></i> Tap to enlarge · bKash Send Money</p>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <!-- Copyright Line -->
-            <div class="border-t border-gray-100 dark:border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-400 dark:text-gray-600 text-xs font-medium tracking-wide">&copy; 2026 Junayed Digital Studio. All rights reserved.</p>
-                <p class="text-gray-400 dark:text-gray-600 text-xs">Crafted with <i class="fas fa-heart text-red-400 mx-1"></i> in Bangladesh.</p>
+    <!-- ================= FAQ ================= -->
+    <section id="faq" class="py-20 md:py-28 bg-white dark:bg-ink-900/50 border-y border-slate-200 dark:border-white/5 scroll-mt-16">
+        <div class="max-w-3xl mx-auto px-5 md:px-8">
+            <div class="text-center mb-12 reveal">
+                <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">FAQ</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">Good questions</h2>
+            </div>
+            <div class="space-y-3" id="faq-list">
+                <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">How long does a project take?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Small pieces such as a social post or thumbnail usually take 1–2 days. Logos and branding kits usually take 3–7 days, depending on revisions. You'll get a clear timeline before we start.</p>
+                </details>
+                <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">How many revisions do I get?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It depends on the package: Silver includes 6 revisions and Gold includes unlimited revisions. For custom work, the number of revisions is agreed upfront.</p>
+                </details>
+                <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">Which files will I receive?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">High-resolution PNG and JPG, print-ready PDF, and SVG or AI/PSD source files where they apply, such as for logos.</p>
+                </details>
+                <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">How do I pay?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">International clients can pay via Payoneer or Wise. Clients in Bangladesh can pay by bKash (Send Money to 01643510460, or scan the QR in the <a href="#payment" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">payment section</a>). New clients pay 50% upfront and the rest on delivery.</p>
+                </details>
+                <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">Do you work with clients outside Bangladesh?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. Everything is done online over email or WhatsApp, in English or Bangla, and I adjust to your time zone for calls.</p>
+                </details>
+                <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
+                    <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">Can you design a website too?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Yes. I design and build clean, mobile-friendly websites and redesigns for small businesses. Send me your current site or idea and I'll send you a custom quote.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" class="py-20 md:py-28 scroll-mt-16">
+        <div class="max-w-5xl mx-auto px-5 md:px-8">
+            <div class="reveal relative overflow-hidden rounded-[2rem] bg-ink-900 text-white px-6 py-14 md:p-16 text-center grad-border">
+                <div class="absolute inset-0 grid-bg opacity-40" aria-hidden="true"></div>
+                <div class="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-brand-cyan/25 blur-[90px]" aria-hidden="true"></div>
+                <div class="relative">
+                    <h2 class="font-display text-4xl md:text-6xl font-bold tracking-tight">Have a project in mind?</h2>
+                    <p class="mt-5 text-slate-300 text-lg max-w-xl mx-auto">Tell me what you need, and I'll get back to you with ideas and a clear quote.</p>
+                    <div class="mt-10 flex flex-col sm:flex-row gap-3 justify-center">
+                        <a href="https://wa.me/8801643510460?text=Hi%20Junayed%2C%20I%20saw%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="magnetic inline-flex items-center justify-center gap-3 h-14 px-8 rounded-full bg-[#25D366] text-ink-950 font-bold hover:bg-white transition"><i class="fab fa-whatsapp text-xl"></i> WhatsApp +880 1643-510460</a>
+                        <a href="mailto:junayed.digital9@gmail.com?subject=Design%20project%20enquiry" class="magnetic inline-flex items-center justify-center gap-3 h-14 px-8 rounded-full bg-white text-ink-900 font-bold hover:bg-brand-cyan transition"><i class="fas fa-envelope"></i> junayed.digital9@gmail.com</a>
+                    </div>
+                    <p class="mt-8 text-sm text-slate-400"><i class="fas fa-location-dot mr-1"></i> Sylhet, Bangladesh · Working with clients worldwide</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="border-t border-slate-200 dark:border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-5 md:px-8">
+            <div class="flex flex-col md:flex-row justify-between gap-10">
+                <div class="max-w-sm">
+                    <a href="#top" aria-label="Back to top" class="inline-flex">
+                        <!-- LOGO-FOOTER: Concept 3 logo -->
+                        <span class="logo-slot block h-14 text-ink-900 dark:text-white">
+                            <svg viewBox="0 0 579.3 182.3" role="img" aria-label="Junayed Digital Studio" xmlns="http://www.w3.org/2000/svg"><path class="fill-[#0b1324] dark:fill-white" fill-rule="evenodd" d="M18.52 97.52 L17.64 95.40 L17.64 70.64 L20.64 67.64 L34.64 67.64 L37.64 70.64 L37.64 97.64 L59.64 97.64 L59.64 20.64 L62.64 17.64 L76.64 17.64 L79.64 20.64 L79.64 109.40 L78.76 111.52 L73.52 116.76 L71.40 117.64 L39.88 117.64 L37.76 116.76ZM91.64 101.40 L91.64 20.64 L94.64 17.64 L108.64 17.64 L111.64 20.64 L111.64 97.64 L139.64 97.64 L139.64 20.64 L142.64 17.64 L156.64 17.64 L159.64 20.64 L159.64 101.40 L158.76 103.52 L145.52 116.76 L143.40 117.64 L107.88 117.64 L105.76 116.76 L92.52 103.52ZM171.64 114.64 L171.64 20.64 L174.64 17.64 L195.68 17.64 L198.43 19.43 L221.64 72.19 L221.64 20.64 L224.64 17.64 L238.64 17.64 L241.64 20.64 L241.64 114.64 L238.64 117.64 L217.60 117.64 L214.85 115.85 L191.64 63.09 L191.64 114.64 L188.64 117.64 L174.64 117.64ZM298.52 18.52 L326.76 46.76 L327.64 48.88 L327.64 114.64 L324.64 117.64 L310.64 117.64 L307.64 114.64 L307.64 55.92 L290.64 38.92 L273.64 55.92 L273.64 114.64 L270.64 117.64 L256.64 117.64 L253.64 114.64 L253.64 48.88 L254.52 46.76 L282.76 18.52 L284.88 17.64 L296.40 17.64ZM338.60 53.57 L337.64 51.37 L337.64 20.64 L340.64 17.64 L355.14 17.64 L358.14 20.64 L358.14 43.06 L375.64 59.31 L393.14 43.06 L393.14 20.64 L396.14 17.64 L410.64 17.64 L413.64 20.64 L413.64 51.37 L412.68 53.57 L385.64 78.68 L385.64 114.64 L382.64 117.64 L368.64 117.64 L365.64 114.64 L365.64 78.68ZM423.64 114.64 L423.64 20.64 L426.64 17.64 L476.64 17.64 L479.64 20.64 L479.64 34.64 L476.64 37.64 L443.64 37.64 L443.64 57.64 L464.64 57.64 L467.64 60.64 L467.64 74.64 L464.64 77.64 L443.64 77.64 L443.64 97.64 L476.64 97.64 L479.64 100.64 L479.64 114.64 L476.64 117.64 L426.64 117.64ZM494.64 17.64 L535.40 17.64 L537.52 18.52 L560.76 41.76 L561.64 43.88 L561.64 109.40 L560.76 111.52 L555.52 116.76 L553.40 117.64 L494.64 117.64 L491.64 114.64 L491.64 20.64ZM541.64 97.64 L541.64 37.64 L511.64 37.64 L511.64 97.64Z"/><path class="fill-[#06b6d4] dark:fill-[#22d3ee]" fill-rule="evenodd" d="M308.14 87.64 L308.14 70.64 L273.14 70.64 L273.14 87.64Z"/><path class="fill-[#0b1324] dark:fill-slate-400" fill-rule="evenodd" d="M18.39 139.64 L29.16 139.64 L29.69 139.86 L34.92 145.09 L35.14 145.62 L35.14 158.66 L34.92 159.19 L29.69 164.42 L29.16 164.64 L18.39 164.64 L17.64 163.89 L17.64 140.39ZM31.14 146.97 L27.81 143.64 L21.64 143.64 L21.64 160.64 L27.81 160.64 L31.14 157.31ZM63.99 140.39 L64.74 139.64 L67.24 139.64 L67.99 140.39 L67.99 163.89 L67.24 164.64 L64.74 164.64 L63.99 163.89ZM96.85 140.39 L97.60 139.64 L113.10 139.64 L113.85 140.39 L113.85 142.89 L113.10 143.64 L100.85 143.64 L100.85 160.64 L111.85 160.64 L111.85 154.64 L107.10 154.64 L106.35 153.89 L106.35 151.39 L107.10 150.64 L115.10 150.64 L115.85 151.39 L115.85 163.89 L115.10 164.64 L97.60 164.64 L96.85 163.89ZM144.70 163.89 L144.70 140.39 L145.45 139.64 L147.95 139.64 L148.70 140.39 L148.70 163.89 L147.95 164.64 L145.45 164.64ZM183.31 143.64 L178.31 143.64 L177.56 142.89 L177.56 140.39 L178.31 139.64 L192.31 139.64 L193.06 140.39 L193.06 142.89 L192.31 143.64 L187.31 143.64 L187.31 163.89 L186.56 164.64 L184.06 164.64 L183.31 163.89ZM236.41 156.64 L225.91 156.64 L225.91 163.89 L225.16 164.64 L222.66 164.64 L221.91 163.89 L221.91 147.62 L222.13 147.09 L229.36 139.86 L229.89 139.64 L232.43 139.64 L232.96 139.86 L240.19 147.09 L240.41 147.62 L240.41 163.89 L239.66 164.64 L237.16 164.64 L236.41 163.89ZM225.91 152.64 L236.41 152.64 L236.41 148.97 L231.16 143.72 L225.91 148.97ZM282.52 164.64 L270.02 164.64 L269.27 163.89 L269.27 140.39 L270.02 139.64 L272.52 139.64 L273.27 140.39 L273.27 160.64 L282.52 160.64 L283.27 161.39 L283.27 163.89ZM341.74 151.33 L342.37 152.07 L342.37 160.66 L342.15 161.19 L338.92 164.42 L338.39 164.64 L326.62 164.64 L325.87 163.89 L325.87 159.39 L326.62 158.64 L329.12 158.64 L329.87 159.39 L329.87 160.64 L337.04 160.64 L338.37 159.31 L338.37 154.85 L326.50 152.95 L325.87 152.21 L325.87 143.62 L326.09 143.09 L329.32 139.86 L329.85 139.64 L341.62 139.64 L342.37 140.39 L342.37 144.89 L341.62 145.64 L339.12 145.64 L338.37 144.89 L338.37 143.64 L331.20 143.64 L329.87 144.97 L329.87 149.43ZM376.97 143.64 L371.97 143.64 L371.22 142.89 L371.22 140.39 L371.97 139.64 L385.97 139.64 L386.72 140.39 L386.72 142.89 L385.97 143.64 L380.97 143.64 L380.97 163.89 L380.22 164.64 L377.72 164.64 L376.97 163.89ZM431.83 139.64 L432.58 140.39 L432.58 163.89 L431.83 164.64 L416.33 164.64 L415.58 163.89 L415.58 140.39 L416.33 139.64 L418.83 139.64 L419.58 140.39 L419.58 160.64 L428.58 160.64 L428.58 140.39 L429.33 139.64ZM472.95 139.64 L473.48 139.86 L478.71 145.09 L478.93 145.62 L478.93 158.66 L478.71 159.19 L473.48 164.42 L472.95 164.64 L462.18 164.64 L461.43 163.89 L461.43 140.39 L462.18 139.64ZM471.60 143.64 L465.43 143.64 L465.43 160.64 L471.60 160.64 L474.93 157.31 L474.93 146.97ZM507.79 140.39 L508.54 139.64 L511.04 139.64 L511.79 140.39 L511.79 163.89 L511.04 164.64 L508.54 164.64 L507.79 163.89ZM560.89 139.64 L561.64 140.39 L561.64 163.89 L560.89 164.64 L541.39 164.64 L540.64 163.89 L540.64 140.39 L541.39 139.64ZM544.64 160.64 L557.64 160.64 L557.64 143.64 L544.64 143.64Z"/></svg>
+                        </span>
+                        <!-- /LOGO-FOOTER -->
+                    </a>
+                    <p class="mt-4 text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Junayed Digital Studio: graphic &amp; web design by Junayed Ahmed. Based in Sylhet, Bangladesh, designing for clients worldwide.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-10 text-sm">
+                    <div>
+                        <h3 class="font-bold text-ink-900 dark:text-white mb-4">Explore</h3>
+                        <ul class="space-y-3 text-slate-500 dark:text-slate-400">
+                            <li><a href="#services" class="hover:text-brand-cyan">Services</a></li>
+                            <li><a href="#work" class="hover:text-brand-cyan">Work</a></li>
+                            <li><a href="#pricing" class="hover:text-brand-cyan">Pricing</a></li>
+                            <li><a href="#faq" class="hover:text-brand-cyan">FAQ</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-ink-900 dark:text-white mb-4">Contact</h3>
+                        <ul class="space-y-3 text-slate-500 dark:text-slate-400">
+                            <li><a href="https://wa.me/8801643510460" target="_blank" rel="noopener" class="hover:text-brand-cyan"><i class="fab fa-whatsapp mr-1"></i> WhatsApp</a></li>
+                            <li><a href="mailto:junayed.digital9@gmail.com" class="hover:text-brand-cyan break-all"><i class="fas fa-envelope mr-1"></i> junayed.digital9@gmail.com</a></li>
+                            <li><i class="fas fa-location-dot mr-1"></i> Sylhet, Bangladesh</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-12 pt-6 border-t border-slate-200 dark:border-white/5 flex flex-col sm:flex-row justify-between gap-3 text-xs text-slate-400 dark:text-slate-500">
+                <p>&copy; <span id="year">2026</span> Junayed Digital Studio. All rights reserved.</p>
+                <a href="#top" class="hover:text-brand-cyan">Back to top <i class="fas fa-arrow-up ml-1"></i></a>
             </div>
         </div>
     </footer>
 
-    <!-- IMAGE MODAL (LIGHTBOX) -->
-    <div id="imageModal" class="fixed inset-0 z-[110] flex items-center justify-center bg-black/95 backdrop-blur-md hidden p-4" onclick="closeImageModal()">
-        <button class="absolute top-6 right-6 text-white/70 hover:text-white text-4xl focus:outline-none z-50">
-            <i class="fas fa-times"></i>
-        </button>
-        <div class="relative w-full max-w-5xl max-h-[90vh] flex items-center justify-center" onclick="event.stopPropagation()">
-            <!-- Radius 3px -->
-            <img id="modalImage" src="" alt="Full Project" class="max-w-full max-h-[80vh] object-contain rounded-[3px] shadow-2xl border border-white/10">
-            <p id="modalCaption" class="absolute -bottom-10 left-0 right-0 text-center text-white/90 text-sm font-semibold"></p>
+    <!-- floating WhatsApp (mobile) -->
+    <a href="https://wa.me/8801643510460" target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="wa-pulse sm:hidden fixed bottom-5 right-5 z-40 w-14 h-14 rounded-full bg-[#25D366] text-ink-950 grid place-items-center text-2xl shadow-xl"><i class="fab fa-whatsapp"></i></a>
+
+    <!-- back to top with scroll ring -->
+    <button type="button" id="to-top" aria-label="Back to top"><svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="24"/></svg><i class="fas fa-arrow-up relative"></i></button>
+
+    <!-- ================= bKash QR MODAL ================= -->
+    <div id="qrModal" class="modal hidden-modal fixed inset-0 z-[115] bg-black/85 backdrop-blur-sm flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-label="bKash QR code">
+        <div class="panel w-full max-w-sm rounded-3xl bg-white p-5 text-center relative">
+            <button type="button" onclick="closeQrModal()" aria-label="Close" class="absolute -top-3 -right-3 w-11 h-11 rounded-full bg-ink-900 text-white shadow-lg"><i class="fas fa-times"></i></button>
+            <img src="assets/bkash-qr.jpg" alt="bKash QR code, Send Money to 01643510460" width="700" height="1110" class="block w-full h-auto max-h-[78vh] object-contain mx-auto rounded-xl">
+            <p class="mt-3 text-sm font-bold text-ink-900">bKash Send Money · 01643510460</p>
         </div>
     </div>
 
-    <!-- ORDER MODAL (POPUP) -->
-    <div id="orderModal" class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-4">
-        <div class="modal-content bg-white dark:bg-gray-800 w-full max-w-md rounded-[1px] shadow-2xl p-8 relative border border-gray-100 dark:border-gray-700">
-            <button onclick="closeOrderModal()" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 dark:hover:text-white transition">
-                <i class="fas fa-times text-xl"></i>
-            </button>
-            
+    <!-- ================= LIGHTBOX ================= -->
+    <div id="imageModal" class="modal hidden-modal fixed inset-0 z-[110] bg-black/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Project preview">
+        <button type="button" onclick="closeImageModal()" aria-label="Close" class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 text-white text-xl hover:bg-white/20 z-10"><i class="fas fa-times"></i></button>
+        <button type="button" onclick="stepImage(-1)" aria-label="Previous" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 z-10"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" onclick="stepImage(1)" aria-label="Next" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 z-10"><i class="fas fa-chevron-right"></i></button>
+        <figure class="panel max-w-5xl w-full flex flex-col items-center">
+            <img id="modalImage" alt="" class="max-w-full max-h-[78vh] object-contain rounded-xl shadow-2xl">
+            <figcaption class="mt-4 text-center">
+                <span id="modalCaption" class="block text-white font-bold"></span>
+                <span id="modalCategory" class="block text-xs uppercase tracking-widest text-brand-cyan mt-1"></span>
+            </figcaption>
+        </figure>
+    </div>
+
+    <!-- ================= ORDER MODAL ================= -->
+    <div id="orderModal" class="modal hidden-modal fixed inset-0 z-[100] bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="orderTitle">
+        <div class="panel bg-white dark:bg-ink-900 w-full max-w-md rounded-3xl p-8 relative border border-slate-200 dark:border-white/10 shadow-2xl">
+            <button type="button" onclick="closeOrderModal()" aria-label="Close" class="absolute top-4 right-4 w-10 h-10 rounded-full text-slate-400 hover:text-ink-900 dark:hover:text-white"><i class="fas fa-times text-lg"></i></button>
             <div class="text-center mb-8">
-                <div class="w-12 h-12 bg-cyan-100 text-brand-cyan rounded-full flex items-center justify-center mx-auto mb-4 text-xl">
-                    <i class="fas fa-check"></i>
-                </div>
-                <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Great Choice!</h3>
-                <p class="text-gray-500 dark:text-gray-400">You selected the <span id="modalPlanName" class="font-bold text-brand-cyan">Gold Pack</span></p>
-                <p class="text-xs text-gray-400 mt-1">Price: <span id="modalPlanPrice"></span></p>
+                <div class="w-14 h-14 rounded-2xl bg-cyan-50 dark:bg-brand-cyan/10 text-brand-teal dark:text-brand-cyan grid place-items-center mx-auto mb-4 text-xl"><i class="fas fa-check"></i></div>
+                <h3 id="orderTitle" class="font-display text-2xl font-bold text-ink-900 dark:text-white mb-2">Great choice!</h3>
+                <p class="text-slate-500 dark:text-slate-400">You selected the <span id="modalPlanName" class="font-bold text-brand-teal dark:text-brand-cyan"></span></p>
+                <p class="text-sm text-slate-400 mt-1">Price: <span id="modalPlanPrice"></span></p>
             </div>
-
-            <div class="space-y-4">
-                <button onclick="orderViaWhatsapp()" class="w-full py-4 bg-[#25D366] text-white font-bold rounded-[1px] hover:bg-[#128C7E] transition flex items-center justify-center gap-3 shadow-lg shadow-green-900/20">
-                    <i class="fab fa-whatsapp text-2xl"></i>
-                    Order via WhatsApp
-                </button>
-                
-                <div class="relative flex py-2 items-center">
-                    <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
-                    <span class="flex-shrink-0 mx-4 text-gray-400 text-xs font-bold uppercase">Or</span>
-                    <div class="flex-grow border-t border-gray-200 dark:border-gray-700"></div>
-                </div>
-
-                <button onclick="orderViaEmail()" class="w-full py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 font-bold rounded-[1px] hover:bg-black dark:hover:bg-gray-200 transition flex items-center justify-center gap-3 shadow-lg">
-                    <i class="fas fa-envelope text-xl"></i>
-                    Order via Email
-                </button>
+            <div class="space-y-3">
+                <button type="button" onclick="orderViaWhatsapp()" class="w-full h-14 rounded-full bg-[#25D366] text-ink-950 font-bold flex items-center justify-center gap-3 hover:brightness-95"><i class="fab fa-whatsapp text-2xl"></i> Order via WhatsApp</button>
+                <button type="button" onclick="orderViaEmail()" class="w-full h-14 rounded-full bg-ink-900 dark:bg-white text-white dark:text-ink-900 font-bold flex items-center justify-center gap-3 hover:bg-brand-cyan hover:text-ink-950"><i class="fas fa-envelope text-lg"></i> Order via Email</button>
             </div>
+            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">Payment: <strong>bKash</strong> Send Money 01643510460 (Bangladesh) · <strong>Payoneer / Wise</strong> (international). <a href="#payment" onclick="closeOrderModal()" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">See QR</a></p>
         </div>
     </div>
 
     <script>
-        // --- 1. CONFIGURATION: PASTE YOUR IMAGE LINKS HERE ---
+        // --- PORTFOLIO DATA (image links unchanged from the previous site) ---
         const portfolioConfig = {
             // CATEGORY 1: BRAND LOGOS (Square Images)
             brandIdentity: [
@@ -499,148 +824,514 @@
             ],
         };
 
-        // --- 3. RENDER PORTFOLIO FUNCTION ---
-        function renderPortfolio() {
-            const container = document.getElementById('portfolio-main-container');
-            let html = '';
+        const categories = [
+            { key: 'youtube', label: 'YouTube Thumbnails', tag: 'YouTube' },
+            { key: 'packaging', label: 'Packaging', tag: 'Packaging' },
+            { key: 'ads', label: 'Ad Creatives', tag: 'Advertising' },
+            { key: 'brandIdentity', label: 'Brand Identity', tag: 'Logo & Identity' },
+            { key: 'socialMedia', label: 'Social Media', tag: 'Social Media' },
+            { key: 'posters', label: 'Banners & Posters', tag: 'Print' },
+        ];
 
-            const createSection = (title, items, aspectRatioClass, subTitle) => {
-                let cardsHtml = items.map(item => `
-                    <div class="portfolio-card rounded-[3px] overflow-hidden cursor-pointer shadow-bottom-card bg-white dark:bg-gray-800" onclick="openImageModal('${item.full}', '${item.title}')">
-                        <div class="portfolio-img-wrapper ${aspectRatioClass}">
-                            <img src="${item.thumb}" alt="${item.title}" class="w-full h-full object-cover">
-                        </div>
-                        <div class="p-4 border-t border-gray-100 dark:border-gray-700">
-                            <h4 class="font-bold text-sm text-gray-900 dark:text-white truncate">${item.title}</h4>
-                            <p class="text-xs text-brand-cyan font-bold uppercase mt-1">${subTitle}</p>
-                        </div>
-                    </div>
-                `).join('');
+        const allItems = [];
+        categories.forEach(c => (portfolioConfig[c.key] || []).forEach(it => allItems.push(Object.assign({}, it, { cat: c.key, tag: c.tag }))));
 
-                return `
-                    <div class="mb-24">
-                        <div class="flex items-center gap-4 mb-8">
-                            <h3 class="text-2xl font-bold text-gray-800 dark:text-white">${title}</h3>
-                            <div class="h-px bg-gray-300 dark:bg-gray-700 flex-1"></div>
-                        </div>
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-                            ${cardsHtml}
-                        </div>
-                    </div>
-                `;
-            };
-
-            html += createSection('Brand Identity', portfolioConfig.brandIdentity, 'aspect-square', 'Identity');
-            html += createSection('Social Media Design', portfolioConfig.socialMedia, 'aspect-square', 'Instagram');
-            html += createSection('YouTube Thumbnails', portfolioConfig.youtube, 'aspect-video', 'YouTube');
-            html += createSection('Banner & Poster Design', portfolioConfig.posters, 'aspect-[2/3]', 'Print Ready');
-            html += createSection('Packaging Design', portfolioConfig.packaging, 'aspect-[4/5]', 'Packaging');
-            html += createSection('Advertisement Design', portfolioConfig.ads, 'aspect-video', 'Marketing');
-
-            container.innerHTML = html;
+        // "All" view interleaves categories so the first screen shows variety
+        function interleaved() {
+            const lists = categories.map(c => allItems.filter(i => i.cat === c.key));
+            const out = [];
+            const max = Math.max.apply(null, lists.map(l => l.length));
+            for (let i = 0; i < max; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
+            return out;
         }
 
-        // Run render on load
-        document.addEventListener('DOMContentLoaded', () => {
-            renderPortfolio();
+        let currentList = [];
+        let currentIndex = 0;
+
+        function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+
+        function renderFilters() {
+            const wrap = document.getElementById('filters');
+            const btns = [{ key: 'all', label: 'All work', n: allItems.length }].concat(categories.map(c => ({ key: c.key, label: c.label, n: (portfolioConfig[c.key] || []).length })));
+            wrap.innerHTML = btns.map((b, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-filter="${b.key}" class="filter-btn ${i === 0 ? 'active' : ''} shrink-0 h-10 px-5 rounded-full border border-slate-300 dark:border-white/15 text-sm font-bold text-slate-600 dark:text-slate-300 hover:border-brand-cyan transition">${esc(b.label)} <span class="opacity-60 font-semibold">${b.n}</span></button>`).join('');
+            wrap.addEventListener('click', e => {
+                const b = e.target.closest('[data-filter]');
+                if (!b) return;
+                wrap.querySelectorAll('.filter-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
+                b.classList.add('active'); b.setAttribute('aria-selected', 'true');
+                renderGrid(b.dataset.filter);
+            });
+        }
+
+        function renderGrid(filter) {
+            currentList = filter === 'all' ? interleaved() : allItems.filter(i => i.cat === filter);
+            const grid = document.getElementById('work-grid');
+            grid.innerHTML = currentList.map((it, idx) => `
+                <button type="button" data-idx="${idx}" class="work-card group relative block w-full overflow-hidden rounded-2xl bg-white dark:bg-ink-800 border border-slate-200 dark:border-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan" aria-label="View ${esc(it.title)}">
+                    <img src="${esc(it.thumb)}" alt="${esc(it.title)}, ${esc(it.tag)} design by Junayed Ahmed" loading="lazy" decoding="async" class="w-full h-auto block">
+                    <span class="overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent hidden md:flex flex-col justify-end p-4">
+                        <span class="text-white font-bold text-sm leading-snug">${esc(it.title)}</span>
+                        <span class="text-[11px] uppercase tracking-widest text-brand-cyan font-bold mt-1">${esc(it.tag)}</span>
+                    </span>
+                    <span class="md:hidden block px-3 py-2.5">
+                        <span class="block text-[13px] font-bold leading-snug text-ink-900 dark:text-white">${esc(it.title)}</span>
+                        <span class="block text-[10px] uppercase tracking-widest text-brand-teal dark:text-brand-cyan font-bold mt-0.5">${esc(it.tag)}</span>
+                    </span>
+                </button>`).join('');
+        }
+
+        document.getElementById('work-grid').addEventListener('click', e => {
+            const card = e.target.closest('[data-idx]');
+            if (card) openImageModal(parseInt(card.dataset.idx, 10));
         });
 
-
-        // --- Dark Mode Logic ---
-        const html = document.documentElement;
-        // Default to Dark Mode unless user explicitly chose light
-        if (localStorage.theme === 'light') {
-            html.classList.remove('dark');
-        } else {
-            html.classList.add('dark');
+        function renderHero() {
+            const pick = [
+                portfolioConfig.youtube[4], portfolioConfig.packaging[4], portfolioConfig.ads[7], portfolioConfig.socialMedia[4]
+            ].filter(Boolean);
+            const pos = [
+                'left-0 top-8 w-[62%] z-20',
+                'right-0 top-0 w-[42%] z-10',
+                'right-2 bottom-2 w-[58%] z-30',
+                'left-4 bottom-0 w-[38%] z-10'
+            ];
+            document.getElementById('hero-collage').innerHTML = pick.map((it, i) => `
+                <div class="collage-card absolute ${pos[i]}"><div class="parallax-layer"><div class="floaty rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5 dark:ring-white/10 bg-white dark:bg-ink-800" style="--r:${[-3, 5, 2, -5][i]}deg;transform:rotate(var(--r));animation-delay:${i * -1.6}s"><img src="${esc(it.thumb)}" alt="" class="w-full h-auto block" fetchpriority="${i < 2 ? 'high' : 'auto'}"></div></div></div>`).join('');
         }
 
-        function toggleTheme() {
-            html.classList.toggle('dark');
-            if (html.classList.contains('dark')) {
-                localStorage.theme = 'dark';
-            } else {
-                localStorage.theme = 'light';
-            }
+        function renderMarquee() {
+            const words = ['Logo Design', 'Brand Identity', 'Packaging', 'Product Labels', 'Social Media', 'YouTube Thumbnails', 'Ad Creatives', 'Posters & Flyers', 'Menus', 'Website Design'];
+            const html = words.map(w => `<span>${w}</span><span class="text-brand-cyan">✦</span>`).join('');
+            document.getElementById('marquee-a').innerHTML = html;
+            document.getElementById('marquee-b').innerHTML = html;
         }
 
-        // --- Mobile Menu ---
-        const menuBtn = document.getElementById('menu-toggle');
-        const closeMenuBtn = document.getElementById('menu-close');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-link');
-
-        function toggleMenu() {
-            if(mobileMenu.classList.contains('translate-x-full')) {
-                mobileMenu.classList.remove('translate-x-full');
-                document.body.style.overflow = 'hidden';
-            } else {
-                mobileMenu.classList.add('translate-x-full');
-                document.body.style.overflow = 'auto';
-            }
-        }
-
-        menuBtn.addEventListener('click', toggleMenu);
-        closeMenuBtn.addEventListener('click', toggleMenu);
-        mobileLinks.forEach(link => link.addEventListener('click', toggleMenu));
-
-        // --- IMAGE LIGHTBOX LOGIC ---
-        function openImageModal(fullImageUrl, title) {
-            document.getElementById('modalCaption').textContent = title || '';
-            const modal = document.getElementById('imageModal');
-            const modalImg = document.getElementById('modalImage');
-            
-            modalImg.src = fullImageUrl;
-            modal.classList.remove('hidden');
+        // --- LIGHTBOX ---
+        function openImageModal(idx) {
+            currentIndex = idx;
+            showImage();
+            document.getElementById('imageModal').classList.remove('hidden-modal');
             document.body.style.overflow = 'hidden';
         }
-
+        function showImage() {
+            const it = currentList[currentIndex];
+            if (!it) return;
+            const img = document.getElementById('modalImage');
+            img.src = it.full;
+            img.alt = it.title;
+            document.getElementById('modalCaption').textContent = it.title;
+            document.getElementById('modalCategory').textContent = it.tag + '  ·  ' + (currentIndex + 1) + ' / ' + currentList.length;
+        }
+        function stepImage(d) {
+            if (!currentList.length) return;
+            currentIndex = (currentIndex + d + currentList.length) % currentList.length;
+            showImage();
+        }
         function closeImageModal() {
-            document.getElementById('imageModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
+            document.getElementById('imageModal').classList.add('hidden-modal');
+            document.body.style.overflow = '';
         }
-
-        // --- ORDER MODAL LOGIC ---
-        let selectedPlan = "";
-        let selectedPrice = "";
-
-        function openOrderModal(plan, price) {
-            selectedPlan = plan;
-            selectedPrice = price;
-            
-            document.getElementById('modalPlanName').innerText = plan;
-            document.getElementById('modalPlanPrice').innerText = price;
-            
-            document.getElementById('orderModal').classList.remove('hidden');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeOrderModal() {
-            document.getElementById('orderModal').classList.add('hidden');
-            document.body.style.overflow = 'auto';
-        }
-
-        document.getElementById('orderModal').addEventListener('click', function(e) {
-            if (e.target === this) closeOrderModal();
+        document.getElementById('imageModal').addEventListener('click', function (e) { if (e.target === this) closeImageModal(); });
+        let touchX = null;
+        document.getElementById('imageModal').addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+        document.getElementById('imageModal').addEventListener('touchend', e => {
+            if (touchX === null) return;
+            const dx = e.changedTouches[0].clientX - touchX;
+            if (Math.abs(dx) > 50) stepImage(dx < 0 ? 1 : -1);
+            touchX = null;
         });
 
+        // --- ORDER MODAL ---
+        let selectedPlan = '';
+        let selectedPrice = '';
+        function openOrderModal(plan, price) {
+            selectedPlan = plan; selectedPrice = price;
+            document.getElementById('modalPlanName').textContent = plan;
+            document.getElementById('modalPlanPrice').textContent = price;
+            document.getElementById('orderModal').classList.remove('hidden-modal');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.add('hidden-modal');
+            document.body.style.overflow = '';
+        }
+        document.getElementById('orderModal').addEventListener('click', function (e) { if (e.target === this) closeOrderModal(); });
         function orderViaWhatsapp() {
-            const phoneNumber = "8801643510460";
+            const phoneNumber = '8801643510460';
             const message = `Hello Junayed, I would like to order the *${selectedPlan}* (${selectedPrice}). Please let me know the next steps.`;
-            const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-            window.open(url, '_blank');
+            window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
             closeOrderModal();
         }
-
         function orderViaEmail() {
-            const recipient = "business.junaydahmed@gmail.com";
+            const recipient = 'junayed.digital9@gmail.com';
             const subject = `New Order Request: ${selectedPlan}`;
             const body = `Hi Junayed,\n\nI am interested in purchasing the ${selectedPlan} (${selectedPrice}).\n\nPlease send me the details.\n\nThanks.`;
-            const url = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-            window.location.href = url;
+            window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             closeOrderModal();
         }
+
+        document.addEventListener('keydown', e => {
+            const lbOpen = !document.getElementById('imageModal').classList.contains('hidden-modal');
+            if (e.key === 'Escape') { closeImageModal(); closeOrderModal(); }
+            if (lbOpen && e.key === 'ArrowRight') stepImage(1);
+            if (lbOpen && e.key === 'ArrowLeft') stepImage(-1);
+        });
+
+        // --- THEME ---
+        function toggleTheme() {
+            const dark = document.documentElement.classList.toggle('dark');
+            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        }
+
+        // --- MOBILE MENU ---
+        const menuBtn = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            const open = mobileMenu.classList.toggle('hidden') === false;
+            menuBtn.setAttribute('aria-expanded', String(open));
+            menuBtn.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+            menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        }));
+
+        // --- REVEAL ON SCROLL ---
+        function initReveal() {
+            const els = document.querySelectorAll('.reveal');
+            if (!('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('in')); return; }
+            const io = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+            els.forEach(el => io.observe(el));
+        }
+
+        document.getElementById('year').textContent = new Date().getFullYear();
+        renderHero();
+        renderMarquee();
+        renderFilters();
+        renderGrid('all');
+        initReveal();
+
+        // ================= MOTION LAYER =================
+        (function () {
+            const root = document.documentElement;
+            const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+            const MOBILE = window.innerWidth < 768;
+            const $ = (s, c) => (c || document).querySelector(s);
+            const $$ = (s, c) => Array.from((c || document).querySelectorAll(s));
+
+            // ---------- hero prep: split headline words ----------
+            const h1 = $('#hero-title');
+            if (h1) {
+                let w = 0;
+                const walk = node => {
+                    Array.from(node.childNodes).forEach(n => {
+                        if (n.nodeType === 3) {
+                            const frag = document.createDocumentFragment();
+                            n.textContent.split(/(\s+)/).forEach(part => {
+                                if (!part) return;
+                                if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+                                const o = document.createElement('span'); o.className = 'split-word';
+                                const i = document.createElement('span'); i.textContent = part; i.style.setProperty('--w', w++);
+                                if (n.parentElement && n.parentElement.classList.contains('grad-sweep')) i.className = 'grad-sweep';
+                                o.appendChild(i); frag.appendChild(o);
+                            });
+                            n.replaceWith(frag);
+                        } else if (n.nodeType === 1) walk(n);
+                    });
+                };
+                walk(h1);
+                $$('.grad-sweep', h1).forEach(g => { if (g.querySelector('.split-word')) g.classList.remove('grad-sweep'); });
+            }
+            $$('.collage-card').forEach((c, i) => c.style.setProperty('--c', i));
+
+            function heroGo() {
+                root.classList.remove('intro-wait');
+                requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('hero-go')));
+                setTimeout(countUp, 700);
+            }
+            function countUp() {
+                $$('[data-count]').forEach(el => {
+                    const to = parseFloat(el.dataset.count), suf = el.dataset.suffix || '';
+                    if (RM) { el.textContent = to + suf; return; }
+                    const t0 = performance.now(), dur = 1400;
+                    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e) + suf; if (p < 1) requestAnimationFrame(step); };
+                    requestAnimationFrame(step);
+                });
+            }
+
+            // ---------- PRELOADER ----------
+            const pl = $('#preloader');
+            const plActive = root.classList.contains('pl-active');
+            function plFinishInstant() {
+                root.classList.remove('pl-active');
+                if (pl) pl.remove();
+                heroGo();
+            }
+            if (!plActive || !pl) { heroGo(); }
+            else runPreloader();
+
+            function runPreloader() {
+                try { sessionStorage.setItem('jds_intro', '1'); } catch (e) {}
+                const svg = $('#pl-logo'), pen = $('#pl-pen'), stage = $('.pl-stage');
+                const letters = $$('.pl-letter', svg), anchors = $$('.pl-anchor', svg);
+                const bar = $('.pl-bar', svg), caret = $('.pl-caret', svg), tagRect = $('#pl-tagrect'), sel = $('.pl-sel', svg), guides = $$('.pl-guide', svg);
+                const fill = $('#pl-fill'), pct = $('#pl-pct'), label = $('#pl-label');
+                const starts = (svg.dataset.starts || '').split(';').map(s => s.split(',').map(Number));
+                const vb = svg.viewBox.baseVal;
+                let done = false; const timers = []; const T = (fn, ms) => timers.push(setTimeout(fn, ms));
+                const anim = (el, kf, o) => el.animate(kf, Object.assign({ fill: 'forwards', easing: 'cubic-bezier(.65,0,.35,1)' }, o));
+                const TOTAL = 3300;
+                const t0 = performance.now();
+                (function prog() { if (done) return; const p = Math.min(1, (performance.now() - t0) / TOTAL); fill.style.transform = `scaleX(${p})`; pct.textContent = Math.round(p * 100) + '%'; if (p < 1) requestAnimationFrame(prog); })();
+                const toStage = (x, y) => { const r = svg.getBoundingClientRect(), s = r.width / vb.width; return [(x - vb.x) * s + (r.left - stage.getBoundingClientRect().left), (y - vb.y) * s + (r.top - stage.getBoundingClientRect().top)]; };
+                const movePen = (x, y, dur) => { const [px, py] = toStage(x, y); pen.animate([{}, { transform: `translate(${px}px, ${py}px)` }], { duration: dur, fill: 'forwards', easing: 'cubic-bezier(.45,0,.2,1)' }); };
+                // pen in
+                const [sx, sy] = toStage(starts[0][0], starts[0][1]);
+                pen.style.transform = `translate(${sx + 140}px, ${sy + 110}px)`;
+                T(() => { pen.style.opacity = 1; movePen(starts[0][0], starts[0][1], 380); }, 250);
+                $('#pl-ly-1') && T(() => $('#pl-ly-1').classList.add('on'), 300);
+                guides.forEach((g, i) => T(() => anim(g, [{ opacity: 0 }, { opacity: .9 }, { opacity: .25 }], { duration: 900 }), 380 + i * 90));
+                // letters
+                const LD = 560, ST = 170, L0 = 560;
+                letters.forEach((l, i) => {
+                    T(() => {
+                        movePen(starts[i][0], starts[i][1], 160);
+                        anim(l, [{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: LD });
+                        $$(`.pl-anchor[data-i="${i}"]`, svg).forEach((a, k) => anim(a, [{ opacity: 0, transform: 'scale(0)' }, { opacity: 1, transform: 'scale(1.4)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 260, delay: k * 35, easing: 'ease-out' }));
+                    }, L0 + i * ST);
+                    T(() => anim(l, [{ fillOpacity: 0, strokeOpacity: 1 }, { fillOpacity: 1, strokeOpacity: 0 }], { duration: 420, easing: 'ease-out' }), L0 + i * ST + LD - 60);
+                });
+                const LE = L0 + (letters.length - 1) * ST + LD; // ~2140
+                T(() => { label.textContent = 'Adding the pixel'; anchors.forEach(a => anim(a, [{ opacity: 1 }, { opacity: 0 }], { duration: 300 })); guides.forEach(g => anim(g, [{ opacity: .25 }, { opacity: 0 }], { duration: 300 })); $('#pl-tool-pen') && $('#pl-tool-pen').classList.remove('on'); $('#pl-tool-shape') && $('#pl-tool-shape').classList.add('on'); $('#pl-ly-2') && $('#pl-ly-2').classList.add('on'); $$('.pl-swatches span').forEach((s, k) => T(() => s.classList.add('on'), k * 60)); }, LE - 300);
+                T(() => {
+                    const bb = bar.getBBox(); movePen(bb.x + bb.width / 2, bb.y + bb.height / 2, 200);
+                    anim(bar, [{ opacity: 0, transform: 'translateY(-46px) scale(.6)' }, { opacity: 1, transform: 'translateY(4px) scale(1.08)', offset: .7 }, { opacity: 1, transform: 'translateY(0) scale(1)' }], { duration: 420, easing: 'cubic-bezier(.3,1.4,.5,1)' });
+                    bar.animate([{ filter: 'drop-shadow(0 0 0 rgba(34,211,238,0))' }, { filter: 'drop-shadow(0 0 10px rgba(34,211,238,1))' }, { filter: 'drop-shadow(0 0 3px rgba(34,211,238,.6))' }], { duration: 900, delay: 300, fill: 'forwards' });
+                }, LE - 220);
+                T(() => {
+                    label.textContent = 'Setting the tagline';
+                    $('#pl-tool-shape') && $('#pl-tool-shape').classList.remove('on'); $('#pl-tool-type') && $('#pl-tool-type').classList.add('on'); $('#pl-ly-3') && $('#pl-ly-3').classList.add('on');
+                    pen.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+                    caret.style.opacity = 1;
+                    const W = 566, dur = 520;
+                    anim(tagRect, [{ width: '0px' }, { width: W + 'px' }], { duration: dur, easing: 'steps(14, end)' });
+                    anim(caret, [{ transform: 'translateX(0)' }, { transform: `translateX(${W - 16}px)` }], { duration: dur, easing: 'steps(14, end)' });
+                    T(() => anim(caret, [{ opacity: 1 }, { opacity: 0 }], { duration: 200 }), dur + 80);
+                    // fallback for browsers that can't animate SVG attrs
+                    T(() => tagRect.setAttribute('width', W), dur + 10);
+                }, LE + 160);
+                T(() => { label.textContent = 'Saved'; anim(sel, [{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }, { opacity: 0 }], { duration: 650 }); $('#pl-toast').classList.add('on'); }, LE + 720);
+                T(finish, TOTAL);
+                T(finish, 4200); // hard cap
+                $('#pl-skip').addEventListener('click', () => finish(true));
+                pl.addEventListener('click', e => { if (e.target === pl) finish(true); });
+
+                function finish(skip) {
+                    if (done) return; done = true; timers.forEach(clearTimeout);
+                    const nav = $('header .logo-slot svg');
+                    if (skip === true || !nav) { pl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' }).onfinish = plFinishInstant; return; }
+                    // make the final state complete
+                    letters.forEach(l => { l.getAnimations().forEach(a => a.cancel()); l.style.fillOpacity = 1; l.style.strokeOpacity = 0; l.style.strokeDashoffset = 0; });
+                    bar.getAnimations().forEach(a => a.finish()); bar.style.opacity = 1; tagRect.setAttribute('width', 566);
+                    // fly: clone the drawn svg to fixed layer and FLIP it into the nav logo position
+                    const from = svg.getBoundingClientRect(), to = nav.getBoundingClientRect();
+                    const fly = svg.cloneNode(true); fly.removeAttribute('id'); fly.classList.add('pl-fly');
+                    $$('.pl-anchors,.pl-guides,.pl-sel,.pl-caret,defs', fly).forEach(n => n.remove()); $$('.pl-tag', fly).forEach(n => n.removeAttribute('clip-path'));
+                    fly.style.left = from.left + 'px'; fly.style.top = from.top + 'px'; fly.style.width = from.width + 'px'; fly.style.height = from.height + 'px';
+                    document.body.appendChild(fly);
+                    svg.style.visibility = 'hidden'; pen.style.display = 'none';
+                    const light = !root.classList.contains('dark');
+                    if (light) { $$('.pl-letter', fly).forEach(p => p.animate([{ fill: '#ffffff' }, { fill: '#0b1324' }], { duration: 700, delay: 250, fill: 'forwards' })); $$('.pl-tag', fly).forEach(p => p.animate([{ fill: '#94a3b8' }, { fill: '#0b1324' }], { duration: 700, delay: 250, fill: 'forwards' })); }
+                    const s = to.width / from.width;
+                    navLogoHide(true);
+                    fly.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${s})` }], { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
+                        .onfinish = () => { navLogoHide(false); fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).onfinish = () => fly.remove(); };
+                    pl.animate([{ clipPath: 'inset(0 0 0% 0)' }, { clipPath: 'inset(0 0 100% 0)' }], { duration: 900, delay: 250, easing: 'cubic-bezier(.76,0,.24,1)', fill: 'forwards' })
+                        .onfinish = () => { root.classList.remove('pl-active'); pl.remove(); };
+                    setTimeout(() => { root.classList.remove('pl-active'); heroGo(); }, 650);
+                }
+                function navLogoHide(h) { const n = $('header .logo-slot'); if (n) n.style.opacity = h ? 0 : 1; }
+            }
+
+            // ---------- BACKGROUND CANVAS (aurora + node field) ----------
+            const cv = $('#bg-canvas');
+            if (cv && !RM && cv.getContext) {
+                const ctx = cv.getContext('2d');
+                const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
+                let W = 0, H = 0, running = true, mx = -9999, my = -9999, gx = 0, gy = 0;
+                const N = MOBILE ? 26 : 64;
+                const nodes = [];
+                function size() { W = window.innerWidth; H = window.innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+                size(); window.addEventListener('resize', size);
+                for (let i = 0; i < N; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.4 + .6 });
+                const orbs = [
+                    { x: .78, y: .18, r: .55, c: [6, 182, 212], a: .16, sx: .00011, sy: .00017, p: 0 },
+                    { x: .12, y: .55, r: .45, c: [14, 165, 233], a: .12, sx: .00014, sy: .0001, p: 2 },
+                    { x: .55, y: .95, r: .5, c: [34, 211, 238], a: .08, sx: .00009, sy: .00013, p: 4 },
+                ];
+                if (FINE) window.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+                document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) requestAnimationFrame(loop); });
+                let scrollY = window.scrollY; window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+                function loop(t) {
+                    if (!running) return;
+                    const dark = root.classList.contains('dark');
+                    ctx.clearRect(0, 0, W, H);
+                    const m = Math.max(W, H);
+                    orbs.forEach(o => {
+                        const x = (o.x + Math.sin(t * o.sx + o.p) * .12) * W, y = (o.y + Math.cos(t * o.sy + o.p) * .1) * H - (scrollY * .05 % H);
+                        const g = ctx.createRadialGradient(x, y, 0, x, y, o.r * m);
+                        const a = dark ? o.a : o.a * .55;
+                        g.addColorStop(0, `rgba(${o.c},${a})`); g.addColorStop(1, `rgba(${o.c},0)`);
+                        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+                    });
+                    if (FINE && mx > -999) {
+                        gx += (mx - gx) * .08; gy += (my - gy) * .08;
+                        const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 280);
+                        g.addColorStop(0, dark ? 'rgba(34,211,238,.10)' : 'rgba(6,182,212,.08)'); g.addColorStop(1, 'rgba(34,211,238,0)');
+                        ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+                    }
+                    const nc = dark ? '148,197,230' : '14,116,144';
+                    for (let i = 0; i < N; i++) {
+                        const n = nodes[i]; n.x += n.vx; n.y += n.vy;
+                        if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
+                        if (FINE) { const dx = n.x - gx, dy = n.y - gy, d = dx * dx + dy * dy; if (d < 16000) { n.x += dx * .004; n.y += dy * .004; } }
+                        for (let j = i + 1; j < N; j++) {
+                            const o = nodes[j], dx = n.x - o.x, dy = n.y - o.y, d = dx * dx + dy * dy;
+                            if (d < 17000) { ctx.strokeStyle = `rgba(${nc},${(1 - d / 17000) * (dark ? .16 : .14)})`; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(o.x, o.y); ctx.stroke(); }
+                        }
+                        ctx.fillStyle = `rgba(${nc},${dark ? .5 : .4})`; ctx.beginPath(); ctx.arc(n.x, n.y, n.r, 0, 6.283); ctx.fill();
+                    }
+                    requestAnimationFrame(loop);
+                }
+                requestAnimationFrame(loop);
+                setTimeout(() => cv.classList.add('on'), plActive ? 2600 : 100);
+            }
+
+            // ---------- REVEAL with stagger + title lines ----------
+            $$('section h2').forEach(h => {
+                if (h.closest('#contact')) return;
+                const line = document.createElement('span'); line.className = 'title-line';
+                const al = getComputedStyle(h.parentElement).textAlign;
+                if (al === 'center') line.classList.add('center');
+                h.insertAdjacentElement('afterend', line);
+            });
+            const groups = new Map();
+            $$('.reveal').forEach(el => { const p = el.parentElement; if (!groups.has(p)) groups.set(p, []); groups.get(p).push(el); });
+            groups.forEach(list => list.forEach((el, i) => el.style.setProperty('--rd', Math.min(i, 6) * 90 + 'ms')));
+
+            // ---------- WORK GRID card reveal + animated filter ----------
+            let wio = null;
+            function wireCards() {
+                const cards = $$('#work-grid .work-card');
+                cards.forEach((c, i) => { c.classList.add('wc'); c.style.setProperty('--wd', (i % 4) * 80 + 'ms'); });
+                if (RM || !('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('in')); return; }
+                if (wio) wio.disconnect();
+                wio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); wio.unobserve(e.target); } }), { rootMargin: '0px 0px -5% 0px' });
+                cards.forEach(c => wio.observe(c));
+            }
+            if (typeof renderGrid === 'function') {
+                const orig = renderGrid;
+                window.renderGrid = renderGrid = function (f) {
+                    const grid = $('#work-grid');
+                    if (!grid.children.length || RM) { orig(f); wireCards(); return; }
+                    grid.classList.add('swap');
+                    setTimeout(() => { orig(f); wireCards(); grid.classList.remove('swap'); }, 260);
+                };
+                wireCards();
+            }
+
+            // ---------- PROCESS progress line ----------
+            const proc = $('#process'), pfill = $('.proc-fill'), dots = $$('.proc-dot'), steps = $$('.proc-step');
+            // ---------- scroll-driven stuff ----------
+            const sp = $('#scroll-progress'), toTop = $('#to-top'), ring = $('#to-top circle');
+            const collage = $('#hero-collage');
+            let ticking = false;
+            function onScroll() {
+                ticking = false;
+                const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight, p = max > 0 ? y / max : 0;
+                if (sp) sp.style.transform = `scaleX(${p})`;
+                if (toTop) { toTop.classList.toggle('show', y > 700); if (ring) ring.style.strokeDashoffset = 150.8 * (1 - p); }
+                if (proc && pfill) {
+                    const r = proc.getBoundingClientRect(), vh = window.innerHeight;
+                    const q = Math.max(0, Math.min(1, (vh * .75 - r.top) / (r.height * .7)));
+                    pfill.style.transform = `scaleX(${q})`;
+                    dots.forEach((d, i) => { const on = q >= i / (dots.length - 1) - .001 && q > 0.02; d.classList.toggle('on', on); if (steps[i]) steps[i].classList.toggle('on', on); });
+                }
+                if (collage && !RM && y < 1200) collage.style.transform = `translateY(${y * .12}px)`;
+            }
+            window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+            onScroll();
+            if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
+
+            // ---------- hero collage mouse parallax ----------
+            if (FINE && !RM && collage) {
+                const hero = collage.closest('section');
+                hero.addEventListener('mousemove', e => {
+                    const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+                    $$('.parallax-layer', collage).forEach((l, i) => { const d = [18, 30, 24, 12][i] || 16; l.style.transform = `translate(${x * d}px, ${y * d}px)`; });
+                });
+                hero.addEventListener('mouseleave', () => $$('.parallax-layer', collage).forEach(l => l.style.transform = ''));
+            }
+
+            // ---------- service cards: spotlight + tilt ----------
+            $$('.svc-card').forEach((c, i) => {
+                const ic = $('.svc-icon i', c); if (ic) ic.style.setProperty('--ib', (i * .4) + 's');
+                if (!FINE || RM) return;
+                c.addEventListener('mousemove', e => {
+                    const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+                    c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
+                    c.style.transform = `perspective(900px) rotateX(${(.5 - y) * 6}deg) rotateY(${(x - .5) * 8}deg) translateY(-4px)`;
+                });
+                c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+            });
+
+            // ---------- magnetic buttons ----------
+            if (FINE && !RM) $$('.magnetic').forEach(b => {
+                b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
+                b.addEventListener('mouseleave', () => { b.style.transform = ''; });
+            });
+
+            // ---------- custom cursor ----------
+            if (FINE && !RM) {
+                const dot = $('#cur-dot'), rg = $('#cur-ring');
+                let x = -100, y = -100, rx = -100, ry = -100;
+                root.classList.add('has-cursor');
+                window.addEventListener('mousemove', e => { x = e.clientX; y = e.clientY; root.classList.add('cur-on'); }, { passive: true });
+                document.addEventListener('mouseleave', () => root.classList.remove('cur-on'));
+                (function tick() { rx += (x - rx) * .18; ry += (y - ry) * .18; dot.style.transform = `translate(${x}px,${y}px)`; rg.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(tick); })();
+                document.addEventListener('mouseover', e => {
+                    const v = e.target.closest('.work-card');
+                    const h = e.target.closest('a,button,summary,[role=tab]');
+                    rg.classList.toggle('view', !!v); rg.classList.toggle('hover', !v && !!h);
+                });
+            } else { const d = $('#cur-dot'), r = $('#cur-ring'); d && d.remove(); r && r.remove(); }
+
+            // ---------- theme toggle: circular view transition ----------
+            if (typeof toggleTheme === 'function' && document.startViewTransition && !RM) {
+                const origT = toggleTheme;
+                window.toggleTheme = toggleTheme = function (ev) {
+                    const e = ev || window.event, x = e && e.clientX || window.innerWidth - 60, y = e && e.clientY || 36;
+                    const r = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+                    const vt = document.startViewTransition(() => origT());
+                    vt.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${r}px at ${x}px ${y}px)`] }, { duration: 650, easing: 'cubic-bezier(.7,0,.3,1)', pseudoElement: '::view-transition-new(root)' }));
+                };
+            }
+
+            // ---------- bKash copy + QR modal ----------
+            const cb = $('#copy-bkash');
+            if (cb) cb.addEventListener('click', () => {
+                const num = cb.dataset.num, lab = $('span', cb);
+                const ok = () => { lab.textContent = 'Copied!'; cb.classList.add('text-[#e2136e]'); setTimeout(() => { lab.textContent = 'Copy number'; cb.classList.remove('text-[#e2136e]'); }, 1800); };
+                if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(ok, ok);
+                else { const t = document.createElement('textarea'); t.value = num; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); ok(); }
+            });
+            const qm = $('#qrModal');
+            const qrOpen = () => { qm.classList.remove('hidden-modal'); document.body.style.overflow = 'hidden'; };
+            window.closeQrModal = () => { qm.classList.add('hidden-modal'); document.body.style.overflow = ''; };
+            if (qm) { $('#qr-open').addEventListener('click', qrOpen); qm.addEventListener('click', e => { if (e.target === qm) closeQrModal(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQrModal(); }); }
+        })();
     </script>
 </body>
-
 </html>

@@ -1,0 +1,11 @@
+{
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "vesperine",
+  "title": "Vesperine — Wood-fire Tasting Kitchen",
+  "brand": "Vesperine",
+  "description": "A cinematic, candlelit website for a fictional 28-seat fine-dining restaurant that cooks only over embers. Dark luxury palette with warm gold, an oversized editorial serif with a custom star-and-V wordmark, slow Ken Burns hero, and a tasting-menu reveal (Tasting / À la carte / Wine) where each dish swaps the plated photo beside it. A pinned horizontal-scroll gallery, bento 'hearth ritual' section, private-dining rooms and a working glass reservation widget (date, time, guests — demo only) complete the guest journey.",
+  "cover": "demos/food/vesperine/cover.jpg",
+  "url": "demos/food/vesperine/index.html",
+  "featured": true
+}

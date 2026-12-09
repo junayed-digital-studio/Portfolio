@@ -1,0 +1,11 @@
+{
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "solenne-villas",
+  "title": "Solenne — Luxury Cliffside Villas",
+  "brand": "Solenne Estates",
+  "description": "A cinematic, dark-luxury launch site for a collection of five cliffside villas: a full-bleed Ken Burns hero with an oversized Bodoni wordmark, an editorial manifesto that lights up word by word as you scroll, and a parallax gallery. Villa tabs with live specs, an interactive SVG floor plan, an illustrated coastline map and a refined enquiry form complete the high-end sales experience.",
+  "cover": "demos/realestate/solenne-villas/cover.jpg",
+  "url": "demos/realestate/solenne-villas/index.html",
+  "featured": false
+}

@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth dark"><!-- v5 -->
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=1280">
     <title>Junayed Ahmed | Graphic &amp; Web Designer: Branding, Packaging, Thumbnails, Websites</title>
     <meta name="description" content="Junayed Ahmed is a graphic and web designer from Sylhet, Bangladesh, designing since 2019. Logos, brand kits, packaging, social media posts, YouTube thumbnails, ads and websites for small businesses and creators.">
     <meta name="author" content="Junayed Ahmed">
@@ -12,8 +12,19 @@
     <meta property="og:title" content="Junayed Ahmed | Graphic &amp; Web Designer">
     <meta property="og:description" content="Branding, packaging, social media, thumbnails, ads and websites. Designing since 2019.">
     <meta property="og:url" content="https://junayed-digital-studio.github.io/Portfolio/">
-    <meta property="og:image" content="https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/5.jpeg?raw=true">
+    <meta property="og:site_name" content="Junayed Digital Studio">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://junayed-digital-studio.github.io/Portfolio/assets/og-image.jpg">
+    <meta property="og:image:secure_url" content="https://junayed-digital-studio.github.io/Portfolio/assets/og-image.jpg">
+    <meta property="og:image:type" content="image/jpeg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Junayed Ahmed, Graphic &amp; Web Designer. Design that makes small brands look big.">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Junayed Ahmed | Graphic &amp; Web Designer">
+    <meta name="twitter:description" content="Branding, packaging, social media, thumbnails, ads and websites. Designing since 2019.">
+    <meta name="twitter:image" content="https://junayed-digital-studio.github.io/Portfolio/assets/og-image.jpg">
+    <meta name="twitter:image:alt" content="Junayed Ahmed, Graphic &amp; Web Designer. Design that makes small brands look big.">
     <!-- FAVICON: Concept 3 icon_J -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Crect x=%220%22 y=%220%22 width=%22512%22 height=%22512%22 rx=%22112.64%22 fill=%22%230b1324%22/%3E%3Cpath fill=%22%23ffffff%22 fill-rule=%22evenodd%22 d=%22M230.89 399.36 L224.81 396.84 L169.64 341.67 L167.12 335.59 L167.12 264.60 L175.72 256.00 L215.86 256.00 L224.46 264.60 L224.46 342.02 L287.54 342.02 L287.54 121.24 L296.14 112.64 L336.28 112.64 L344.88 121.24 L344.88 375.73 L342.36 381.81 L327.33 396.84 L321.25 399.36Z%22/%3E%3C/svg%3E">
     <!-- /FAVICON -->
@@ -23,13 +34,12 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        // apply saved theme before paint (default: dark)
+        // apply saved theme before paint (default: DARK)
         (function () {
             try {
-                var t = localStorage.getItem('theme');
-                if (t === 'light') document.documentElement.classList.remove('dark');
+                if (localStorage.getItem('jds_theme') === 'light') document.documentElement.classList.remove('dark');
                 else document.documentElement.classList.add('dark');
-            } catch (e) { document.documentElement.classList.add('dark'); }
+            } catch (e) {}
         })();
         tailwind.config = {
             darkMode: 'class',
@@ -79,8 +89,23 @@
         details > summary::-webkit-details-marker { display: none; }
         details[open] .faq-icon { transform: rotate(45deg); }
         .filter-btn.active { background: #06b6d4; color: #06121f; border-color: #06b6d4; }
-        @media (prefers-reduced-motion: reduce) { .marquee, .floaty { animation: none; } .reveal { opacity: 1; transform: none; transition: none; } }
         .logo-slot svg { height: 100%; width: auto; display: block; }
+        /* v3 hero: plain background, standing portrait grounded on the section edge */
+        html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+        .hero-clean { position: relative; z-index: 1; background: #f8fafc; }
+        .dark .hero-clean { background: #070b14; }
+        .hero-photo { position: relative; display: flex; justify-content: center; align-items: center; align-self: center; }
+        .hero-photo picture { display: block; width: 100%; max-width: 580px; margin: 0 auto; }
+        .hero-photo img { display: block; width: 100%; height: auto; }
+        /* payment chooser */
+        .pay-opt { transition: border-color .3s, background .3s, box-shadow .3s, transform .2s; }
+        .pay-opt:active { transform: scale(.98); }
+        .pay-opt[aria-expanded="true"] { box-shadow: 0 18px 40px -22px rgba(6,182,212,.6); }
+        .pay-opt[aria-expanded="true"] .pay-chev { transform: rotate(180deg); }
+        .pay-chev { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+        .pay-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .5s cubic-bezier(.2,.8,.2,1), opacity .4s ease; }
+        .pay-panel > div { overflow: hidden; min-height: 0; }
+        .pay-panel.open { grid-template-rows: 1fr; opacity: 1; }
         /* ================= MOTION LAYER ================= */
         @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
         main, footer { position: relative; z-index: 1; }
@@ -214,27 +239,270 @@
         .wa-pulse { animation: waPulse 2.6s ease-out infinite; }
         @keyframes waPulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 70%,100% { box-shadow: 0 0 0 16px rgba(37,211,102,0); } }
         ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
-        @media (prefers-reduced-motion: reduce) {
-            .reveal, .split-word > span, .hero-fade, .collage-card, .work-card.wc { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
-            .grad-sweep, .glow-ring, .svc-icon i, .wa-pulse { animation: none !important; }
-            .title-line { transform: scaleX(1); transition: none; }
-            #bg-canvas { display: none; }
+        /* ===== light preloader (light is the primary theme) ===== */
+        html:not(.dark) #preloader { background: #f8fafc; color: #64748b; }
+        html:not(.dark) #preloader .pl-grid { background-image: linear-gradient(rgba(15,23,42,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(15,23,42,.06) 1px, transparent 1px); }
+        html:not(.dark) #preloader .pl-ruler-x, html:not(.dark) #preloader .pl-ruler-y, html:not(.dark) #preloader .pl-corner { background-color: #eef2f7; border-color: rgba(15,23,42,.1); }
+        html:not(.dark) #preloader .pl-ruler-x { background-image: repeating-linear-gradient(90deg, rgba(15,23,42,.25) 0 1px, transparent 1px 10px); }
+        html:not(.dark) #preloader .pl-ruler-y { background-image: repeating-linear-gradient(180deg, rgba(15,23,42,.25) 0 1px, transparent 1px 10px); }
+        html:not(.dark) #preloader .pl-ruler-x::after { background: repeating-linear-gradient(90deg, rgba(15,23,42,.35) 0 1px, transparent 1px 50px); }
+        html:not(.dark) #preloader .pl-tab { background: #fff; color: #334155; border-color: rgba(15,23,42,.12); box-shadow: 0 4px 14px -6px rgba(15,23,42,.2); }
+        html:not(.dark) #preloader .pl-tab b { color: #0891b2; }
+        html:not(.dark) #preloader .pl-tools, html:not(.dark) #preloader .pl-panel { background: #fff; border-color: rgba(15,23,42,.1); box-shadow: 0 10px 30px -14px rgba(15,23,42,.25); }
+        html:not(.dark) #preloader .pl-tools span.on { background: rgba(6,182,212,.14); color: #0891b2; }
+        html:not(.dark) #preloader .pl-layer.on { background: rgba(6,182,212,.12); color: #0b1324; }
+        html:not(.dark) #preloader .pl-swatches span { border-color: rgba(15,23,42,.15); }
+        html:not(.dark) .pl-letter { fill: #0b1324; stroke: #0891b2; }
+        html:not(.dark) .pl-anchor, html:not(.dark) .pl-handle { fill: #fff; stroke: #0891b2; }
+        html:not(.dark) .pl-tag { fill: #64748b; }
+        html:not(.dark) .pl-selbox { stroke: #0891b2; }
+        html:not(.dark) .pl-bar { fill: #06b6d4; }
+        html:not(.dark) #pl-pen { color: #0b1324; filter: drop-shadow(0 2px 5px rgba(15,23,42,.25)); }
+        html:not(.dark) #pl-pen i { text-shadow: none; }
+        html:not(.dark) #preloader .pl-pct { color: #0b1324; }
+        html:not(.dark) #preloader .pl-track { background: rgba(15,23,42,.1); }
+        html:not(.dark) #preloader .pl-toast { color: #047857; background: rgba(16,185,129,.1); }
+        html:not(.dark) #preloader .pl-skip { color: #475569; border-color: rgba(15,23,42,.2); }
+        /* mobile intro: same artboard UI as desktop, compacted */
+        @media (max-width: 767px) {
+            #preloader .pl-tools { display: flex; left: 30px; top: auto; bottom: calc(9vh + 70px); transform: none; flex-direction: row; padding: 6px; }
+            #preloader .pl-panel { display: block; right: 14px; top: 76px; transform: none; width: 138px; padding: 9px; font-size: 10px; }
+            #preloader .pl-panel .pl-layer { padding: 4px 6px; }
+            #preloader .pl-stage { width: 84vw; top: 42%; }
         }
+
+        /* ===== v4: featured rows + See more + category page ===== */
+        .see-more { display: inline-flex; align-items: center; gap: .6rem; height: 46px; padding: 0 1.3rem; border-radius: 999px; border: 1.5px solid #0b1324; font-weight: 800; font-size: .875rem; color: #0b1324; position: relative; overflow: hidden; white-space: nowrap; isolation: isolate; transition: color .35s ease, border-color .35s ease, box-shadow .35s ease; }
+        .see-more::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#22d3ee,#06b6d4); transform: translateX(-101%); transition: transform .5s cubic-bezier(.7,0,.3,1); z-index: -1; }
+        .see-more:hover::before, .see-more:focus-visible::before { transform: none; }
+        .see-more:hover, .see-more:focus-visible { color: #06121f; border-color: #06b6d4; box-shadow: 0 14px 30px -14px rgba(6,182,212,.7); }
+        .see-more i { transition: transform .35s cubic-bezier(.2,.8,.2,1); }
+        .see-more:hover i { transform: translateX(5px); }
+        .see-more .n { font-size: .7rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(11,19,36,.08); }
+        .dark .see-more { border-color: rgba(255,255,255,.28); color: #fff; }
+        .dark .see-more .n { background: rgba(255,255,255,.12); }
+        .dark .see-more:hover { color: #06121f; }
+        .work-row + .work-row { margin-top: 4.5rem; padding-top: 4.5rem; border-top: 1px dashed rgba(100,116,139,.25); }
+        .work-card.ratio img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+        .jump-chip { display: inline-flex; align-items: center; gap: .4rem; height: 38px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(100,116,139,.35); font-size: .8rem; font-weight: 700; transition: border-color .25s, color .25s, background .25s, transform .2s; }
+        .jump-chip:hover { border-color: #06b6d4; color: #0891b2; transform: translateY(-2px); }
+        .dark .jump-chip:hover { color: #22d3ee; }
+        .cat-tab.active { background: #06b6d4; color: #06121f; border-color: #06b6d4; }
+        .back-btn { display: inline-flex; align-items: center; gap: .55rem; height: 42px; padding: 0 1.1rem; border-radius: 999px; border: 1px solid rgba(100,116,139,.35); font-weight: 700; font-size: .85rem; transition: border-color .25s, color .25s, transform .25s; }
+        .back-btn i { transition: transform .3s; }
+        .back-btn:hover { border-color: #06b6d4; color: #0891b2; }
+        .dark .back-btn:hover { color: #22d3ee; }
+        .back-btn:hover i { transform: translateX(-4px); }
+        #modalDesc:empty, #modalClient:empty { display: none; }
+
+        /* ===== v4: Our story timeline ===== */
+        .tl { position: relative; }
+        .tl-track { position: absolute; left: 50%; top: 8px; bottom: 8px; width: 2px; margin-left: -1px; background: rgba(100,116,139,.22); border-radius: 2px; overflow: hidden; }
+        .tl-fill { position: absolute; inset: 0; background: linear-gradient(180deg,#22d3ee,#06b6d4 60%,#0e7490); transform-origin: 50% 0; transform: scaleY(0); }
+        .tl-item { display: grid; grid-template-columns: 1fr 88px 1fr; align-items: center; }
+        .tl-item + .tl-item { margin-top: 3.25rem; }
+        .tl-dot { position: relative; z-index: 1; width: 20px; height: 20px; margin: 0 auto; border-radius: 50%; background: #f8fafc; border: 2px solid rgba(100,116,139,.45); transition: background .5s, border-color .5s, box-shadow .6s, transform .6s cubic-bezier(.2,.8,.2,1); }
+        .dark .tl-dot { background: #0b1324; }
+        .tl-item.on .tl-dot { background: #06b6d4; border-color: #06b6d4; transform: scale(1.15); box-shadow: 0 0 0 7px rgba(6,182,212,.16), 0 0 28px rgba(34,211,238,.55); }
+        .tl-year { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 4.5rem; line-height: 1; letter-spacing: -.03em; color: transparent; -webkit-text-stroke: 1.5px rgba(100,116,139,.45); transition: color .8s ease, -webkit-text-stroke-color .8s ease, transform .9s cubic-bezier(.2,.8,.2,1), opacity .8s; }
+        .tl-item.on .tl-year { color: #06b6d4; -webkit-text-stroke-color: transparent; }
+        .tl-card { transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1), box-shadow .4s; }
+        .js-motion .tl-item .tl-card { opacity: 0; transform: translateX(var(--tx, 40px)); }
+        .js-motion .tl-item .tl-year { opacity: 0; transform: translateX(calc(var(--tx, 40px) * -1)); }
+        .js-motion .tl-item.on .tl-card, .js-motion .tl-item.on .tl-year { opacity: 1; transform: none; }
+        .tl-card:hover { box-shadow: 0 24px 50px -24px rgba(6,182,212,.45); }
+        .story-quote .qmark { font-family: Georgia, serif; font-size: 7rem; line-height: .6; color: #22d3ee; opacity: .9; }
+        .goal-card { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, border-color .3s; }
+        .goal-card:hover { border-color: rgba(6,182,212,.6); box-shadow: 0 26px 50px -26px rgba(6,182,212,.55); }
+        .goal-card .gi { transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+        .goal-card:hover .gi { transform: rotate(-8deg) scale(1.08); }
+
+        /* ===== v3e: photo frame options — switch with data-photo-frame="a" | "b" | "none" on .hero-photo ===== */
+        @property --pf-ang { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+        .hero-photo picture { position: relative; z-index: 2; }
+        .pf { position: absolute; z-index: 1; pointer-events: none; display: none; }
+        .hero-photo[data-photo-frame="a"] .pf-a, .hero-photo[data-photo-frame="b"] .pf-b { display: block; }
+        /* A: thin arch frame, rotating cyan->blue glow border, head breaks out of the top */
+        .pf-a { left: 50%; width: min(80%, 470px); transform: translateX(-50%); top: 15%; bottom: 0; border-radius: 999px 999px 0 0;
+                background: linear-gradient(180deg, rgba(34,211,238,.10), rgba(6,182,212,.04) 60%, transparent);
+                -webkit-mask: linear-gradient(180deg,#000 72%,transparent 97%); mask: linear-gradient(180deg,#000 72%,transparent 97%); }
+        .pf-a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+                background: conic-gradient(from var(--pf-ang), rgba(34,211,238,0) 0deg, #22d3ee 60deg, #2563eb 130deg, rgba(37,99,235,0) 200deg, rgba(34,211,238,0) 360deg);
+                -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+                animation: pf-spin 7s linear infinite; }
+        .pf-a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 1px solid rgba(100,116,139,.22); }
+        .dark .pf-a::after { border-color: rgba(148,163,184,.16); }
+        .pf-a .pf-glow { position: absolute; inset: -12px; border-radius: inherit; filter: blur(18px); opacity: .45;
+                background: conic-gradient(from var(--pf-ang), transparent 0deg, rgba(34,211,238,.55) 70deg, rgba(37,99,235,.45) 130deg, transparent 200deg);
+                -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; padding: 14px;
+                animation: pf-spin 7s linear infinite; }
+        @keyframes pf-spin { to { --pf-ang: 360deg; } }
+        /* B: soft brand-gradient disc with a slow light sweep and an orbiting dot */
+        .pf-b { left: 50%; top: 3%; width: min(84%, 490px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; }
+        .pf-b > span { -webkit-mask: linear-gradient(180deg,#000 55%,transparent 92%); mask: linear-gradient(180deg,#000 55%,transparent 92%); }
+        .pf-b .pf-disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden;
+                background: radial-gradient(circle at 30% 25%, #67e8f9 0%, #06b6d4 38%, #0e7490 75%, #164e63 100%); }
+        .dark .pf-b .pf-disc { background: radial-gradient(circle at 30% 25%, #22d3ee 0%, #0891b2 38%, #155e75 75%, #0c2a3a 100%); }
+        .pf-b .pf-disc::after { content: ""; position: absolute; inset: -20%; background: conic-gradient(from var(--pf-ang), transparent 0deg, rgba(255,255,255,.38) 30deg, transparent 75deg, transparent 360deg); animation: pf-spin 6s linear infinite; }
+        .pf-b .pf-ring { position: absolute; inset: -16px; border-radius: 50%; border: 1px dashed rgba(6,182,212,.45); animation: pf-rot 40s linear infinite; }
+        .pf-b .pf-orbit { position: absolute; inset: -16px; border-radius: 50%; animation: pf-rot 9s linear infinite; }
+        .pf-b .pf-orbit::before { content: ""; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 0 5px rgba(34,211,238,.2), 0 0 22px #22d3ee; }
+        @keyframes pf-rot { to { transform: rotate(360deg); } }
+
+        /* ===== v3f-frames: premium frame options C (aurora) | D (monogram) | E (glass) ===== */
+        .hero-photo[data-photo-frame="c"] .pf-c, .hero-photo[data-photo-frame="d"] .pf-d, .hero-photo[data-photo-frame="e"] .pf-e { display: block; }
+        /* C: living aurora / mesh-gradient glow, no hard shapes */
+        .pf-c { left: 50%; top: -6%; width: min(112%, 660px); aspect-ratio: 1; transform: translateX(-50%);
+                -webkit-mask: radial-gradient(closest-side at 50% 48%, #000 45%, transparent 100%); mask: radial-gradient(closest-side at 50% 48%, #000 45%, transparent 100%); }
+        .pf-c .au { position: absolute; border-radius: 50%; filter: blur(46px); will-change: transform; opacity: .85; }
+        .dark .pf-c .au { mix-blend-mode: screen; opacity: .62; }
+        .pf-c .au1 { width: 58%; height: 58%; left: 10%; top: 12%; background: radial-gradient(circle, #22d3ee 0%, rgba(34,211,238,0) 70%); animation: au1 13s ease-in-out infinite alternate; }
+        .pf-c .au2 { width: 54%; height: 54%; right: 6%; top: 20%; background: radial-gradient(circle, #3b82f6 0%, rgba(59,130,246,0) 70%); animation: au2 16s ease-in-out infinite alternate; }
+        .pf-c .au3 { width: 46%; height: 46%; left: 28%; top: 40%; background: radial-gradient(circle, #a5f3fc 0%, rgba(165,243,252,0) 70%); animation: au3 11s ease-in-out infinite alternate; }
+        .pf-c .au4 { width: 40%; height: 40%; left: 4%; top: 44%; background: radial-gradient(circle, #6366f1 0%, rgba(99,102,241,0) 70%); opacity: .45; animation: au4 18s ease-in-out infinite alternate; }
+        .dark .pf-c .au3 { background: radial-gradient(circle, #0ea5e9 0%, rgba(14,165,233,0) 70%); }
+        .pf-c .grain { position: absolute; inset: 0; opacity: .10; mix-blend-mode: overlay;
+                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+        @keyframes au1 { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(14%, 8%) scale(1.18); } 100% { transform: translate(-6%, 14%) scale(.92); } }
+        @keyframes au2 { 0% { transform: translate(0,0) scale(1.05); } 50% { transform: translate(-16%, 10%) scale(.9); } 100% { transform: translate(-4%, -10%) scale(1.2); } }
+        @keyframes au3 { 0% { transform: translate(0,0) scale(.9); } 100% { transform: translate(10%, -16%) scale(1.25); } }
+        @keyframes au4 { 0% { transform: translate(0,0); } 100% { transform: translate(30%, -12%) scale(1.15); } }
+
+        /* D: oversized outlined studio wordmark behind the portrait, draws itself, then a slow shimmer + parallax drift */
+        .pf-d { left: 50%; top: 8%; width: 132%; max-width: 820px; transform: translateX(-50%); }
+        .pf-d svg { display: block; width: 100%; height: auto; overflow: visible; animation: pfd-drift 14s ease-in-out infinite alternate; }
+        .pf-d .pfd-l { fill: none; stroke: url(#pfd-grad); stroke-width: 1.3; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+                animation: pfd-draw 2.4s cubic-bezier(.65,0,.35,1) forwards; animation-delay: calc(1.1s + var(--i) * .14s); }
+        .pf-d .pfd-bar { fill: #22d3ee; opacity: 0; animation: pfd-in .8s ease forwards 3.4s, pfd-pulse 3.6s ease-in-out infinite 4.2s; }
+        .pf-d .pfd-fill { fill: url(#pfd-fillgrad); opacity: 0; animation: pfd-in 1.4s ease forwards 3.2s; }
+        .pf-d .pfd-sub { font: 600 10.5px/1 'Space Grotesk', 'Poppins', sans-serif; letter-spacing: 9.6px; fill: #0891b2; opacity: 0; animation: pfd-in 1s ease forwards 3.6s; }
+        .dark .pf-d .pfd-sub { fill: #67e8f9; }
+        #pfd-grad stop { transition: stop-color .3s; }
+        .pfd-shine { animation: pfd-shine 6s ease-in-out infinite 3.6s; }
+        @keyframes pfd-draw { to { stroke-dashoffset: 0; } }
+        @keyframes pfd-in { to { opacity: 1; } }
+        @keyframes pfd-pulse { 0%,100% { opacity: 1; } 50% { opacity: .45; } }
+        @keyframes pfd-drift { from { transform: translate3d(-1.5%, 0, 0); } to { transform: translate3d(1.5%, -2%, 0); } }
+        @keyframes pfd-shine { 0% { transform: translateX(-120%); } 55%,100% { transform: translateX(120%); } }
+
+        /* E: frosted glass card with a travelling gradient border and drifting skill chips */
+        .pf-e { left: 50%; top: 17%; bottom: 3%; width: min(86%, 500px); transform: translateX(-50%); }
+        .pf-e .pfe-blob { position: absolute; border-radius: 50%; filter: blur(40px); opacity: .55; animation: au2 15s ease-in-out infinite alternate; }
+        .pf-e .pfe-b1 { width: 62%; height: 52%; left: -8%; top: 6%; background: #22d3ee; }
+        .pf-e .pfe-b2 { width: 56%; height: 48%; right: -10%; top: 30%; background: #3b82f6; animation-name: au1; animation-duration: 18s; }
+        .dark .pf-e .pfe-blob { opacity: .38; }
+        .pf-e .pfe-card { position: absolute; inset: 0; border-radius: 40px; overflow: hidden;
+                background: linear-gradient(160deg, rgba(255,255,255,.62), rgba(255,255,255,.18));
+                -webkit-backdrop-filter: blur(22px) saturate(140%); backdrop-filter: blur(22px) saturate(140%);
+                box-shadow: 0 40px 80px -40px rgba(15,23,42,.35), inset 0 1px 0 rgba(255,255,255,.8);
+                -webkit-mask: linear-gradient(180deg, #000 70%, transparent 98%); mask: linear-gradient(180deg, #000 70%, transparent 98%); }
+        .dark .pf-e .pfe-card { background: linear-gradient(160deg, rgba(30,41,59,.62), rgba(15,23,42,.22)); box-shadow: 0 40px 80px -40px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08); }
+        .pf-e .pfe-card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px;
+                background: conic-gradient(from var(--pf-ang), rgba(148,163,184,.35) 0deg, #22d3ee 50deg, #3b82f6 100deg, rgba(148,163,184,.35) 160deg, rgba(148,163,184,.35) 360deg);
+                -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; animation: pf-spin 8s linear infinite; }
+        .pf-e .pfe-card::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: 0;
+                background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: translateX(-150%) skewX(-12deg); animation: pfe-sweep 7s ease-in-out infinite 2s; }
+        .dark .pf-e .pfe-card::after { background: linear-gradient(100deg, transparent, rgba(255,255,255,.08), transparent); }
+        .pf-e .pfe-dots { position: absolute; inset: 0; opacity: .35; background-image: radial-gradient(rgba(100,116,139,.55) 1px, transparent 1.2px); background-size: 18px 18px;
+                -webkit-mask: radial-gradient(70% 60% at 50% 30%, #000, transparent); mask: radial-gradient(70% 60% at 50% 30%, #000, transparent); }
+        .pfe-chip { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px 11px 11px; border-radius: 999px;
+                font: 600 15px/1 'Space Grotesk', 'Poppins', sans-serif; color: #0f172a; white-space: nowrap;
+                background: rgba(255,255,255,.78); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+                border: 1px solid rgba(255,255,255,.9); box-shadow: 0 14px 30px -14px rgba(15,23,42,.35); }
+        .dark .pfe-chip { color: #e2e8f0; background: rgba(15,23,42,.62); border-color: rgba(255,255,255,.1); box-shadow: 0 14px 30px -14px rgba(0,0,0,.8); }
+        .pfe-chip i { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; color: #fff; background: linear-gradient(135deg, #22d3ee, #2563eb); font-style: normal; }
+        .pfe-c1 { left: -13%; top: 63%; animation: pfe-float 6s ease-in-out infinite; }
+        .pfe-c2 { right: -13%; top: 20%; animation: pfe-float 7s ease-in-out infinite -2.5s; }
+        .pfe-c3 { right: 4%; top: 12%; animation: pfe-float 6.5s ease-in-out infinite -4s; }
+        @keyframes pfe-float { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-12px,0); } }
+        @keyframes pfe-sweep { 0% { transform: translateX(-150%) skewX(-12deg); } 45%,100% { transform: translateX(350%) skewX(-12deg); } }
+        html.intro-wait .pf-d svg, html.intro-wait .pf-d svg *, html.intro-wait .pf-e * { animation-play-state: paused; }
+        .pf.pf-e-chips { z-index: 3; }
+        /* /v3f-frames */
+
+
+
+
+
+
+        /* v5 */
+        .soon-card { position: relative; overflow: hidden; border-radius: 1rem; border: 1.5px dashed rgba(100,116,139,.35);
+                background: linear-gradient(135deg, rgba(34,211,238,.06), rgba(59,130,246,.05)); display: flex; flex-direction: column;
+                align-items: center; justify-content: center; gap: .6rem; text-align: center; color: #64748b; }
+        .dark .soon-card { border-color: rgba(255,255,255,.14); background: linear-gradient(135deg, rgba(34,211,238,.07), rgba(59,130,246,.04)); color: #94a3b8; }
+        .soon-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.18) 50%, transparent 70%);
+                transform: translateX(-100%); animation: soon-sweep 3.2s ease-in-out infinite; pointer-events: none; }
+        .dark .soon-card::after { background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.06) 50%, transparent 70%); }
+        .soon-card .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+                background: linear-gradient(135deg, #22d3ee, #2563eb); box-shadow: 0 10px 24px -10px rgba(34,211,238,.7); }
+        .soon-card b { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: inherit; }
+        .soon-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .35rem .8rem; border-radius: 999px; font-size: 11px; font-weight: 700;
+                letter-spacing: .16em; text-transform: uppercase; color: #0e7490; background: rgba(34,211,238,.12); }
+        .dark .soon-pill { color: #67e8f9; }
+        @keyframes soon-sweep { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
+
+        /* website demo cards (browser-frame mockup) */
+        .demo-card { display: flex; flex-direction: column; border-radius: 1.1rem; overflow: hidden; background: #fff; border: 1px solid rgba(15,23,42,.1);
+                box-shadow: 0 24px 50px -30px rgba(15,23,42,.45); transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s, border-color .45s; }
+        .dark .demo-card { background: #0f1a2e; border-color: rgba(255,255,255,.08); box-shadow: 0 24px 50px -30px rgba(0,0,0,.8); }
+        a.demo-card:hover { transform: translateY(-6px); border-color: rgba(34,211,238,.6); box-shadow: 0 30px 60px -30px rgba(34,211,238,.45); }
+        .demo-bar { display: flex; align-items: center; gap: 6px; padding: 9px 12px; background: #eef2f7; border-bottom: 1px solid rgba(15,23,42,.08); }
+        .dark .demo-bar { background: #16233b; border-color: rgba(255,255,255,.06); }
+        .demo-bar i { width: 9px; height: 9px; border-radius: 50%; background: #f87171; }
+        .demo-bar i:nth-child(2) { background: #fbbf24; } .demo-bar i:nth-child(3) { background: #34d399; }
+        .demo-bar span { flex: 1; margin-left: 8px; height: 20px; border-radius: 6px; background: rgba(255,255,255,.85); font: 600 10.5px/20px 'Space Grotesk', sans-serif;
+                color: #64748b; padding: 0 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .dark .demo-bar span { background: rgba(255,255,255,.06); color: #94a3b8; }
+        .demo-shot { position: relative; aspect-ratio: 16/10; overflow: hidden; background: linear-gradient(135deg, #0b1324, #12305a); }
+        .demo-shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: object-position 3.5s ease, transform .6s; }
+        a.demo-card:hover .demo-shot img { object-position: bottom; }
+        .demo-shot .ph { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; color: #cbd5e1;
+                background: radial-gradient(60% 70% at 30% 20%, rgba(34,211,238,.35), transparent), radial-gradient(60% 70% at 80% 90%, rgba(59,130,246,.35), transparent), #0b1324; }
+        .demo-shot .ph b { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+        .demo-desc { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+        .demo-meta { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 4px; }
+        .demo-live { margin-top: 8px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: #0891b2; }
+        .dark .demo-live { color: #22d3ee; }
+        a.demo-card:hover .demo-live i { transform: translateX(4px); } .demo-live i { transition: transform .3s; }
+        .sub-chip { display: inline-flex; align-items: center; gap: .45rem; height: 34px; padding: 0 14px; border-radius: 999px; font-size: 13px; font-weight: 700;
+                border: 1px solid rgba(100,116,139,.35); color: #475569; transition: all .25s; }
+        .dark .sub-chip { color: #cbd5e1; border-color: rgba(255,255,255,.15); }
+        .sub-chip.active, .sub-chip:hover { border-color: #22d3ee; color: #0891b2; background: rgba(34,211,238,.08); }
+        .dark .sub-chip.active, .dark .sub-chip:hover { color: #22d3ee; }
+
+        /* pricing switch */
+        .price-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 6px; border-radius: 999px;
+                background: #e9eef5; border: 1px solid rgba(15,23,42,.08); }
+        .dark .price-switch { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.1); }
+        .price-switch button { position: relative; z-index: 1; height: 46px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 15px;
+                color: #475569; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; transition: color .35s; white-space: nowrap; }
+        .dark .price-switch button { color: #94a3b8; }
+        .price-switch button[aria-selected="true"] { color: #06121f; }
+        .price-switch .knob { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 6px; width: calc(50% - 6px); border-radius: 999px;
+                background: linear-gradient(135deg, #22d3ee, #3b82f6); box-shadow: 0 10px 30px -10px rgba(34,211,238,.8);
+                transition: transform .55s cubic-bezier(.7,0,.2,1); }
+        .price-switch[data-active="web"] .knob { transform: translateX(100%); }
+        .price-panel { display: none; }
+        .price-panel.on { display: grid; }
+        .price-panel.on > .price-card { animation: price-in .7s cubic-bezier(.2,.8,.2,1) both; }
+        .price-panel.on > .price-card:nth-child(2) { animation-delay: .08s; } .price-panel.on > .price-card:nth-child(3) { animation-delay: .16s; }
+        .price-panel .price-card.reveal { opacity: 1 !important; transform: none !important; }
+        @keyframes price-in { from { opacity: 0; transform: translateY(26px) scale(.97); } to { opacity: 1; transform: none; } }
+        .cur-switch { display: inline-flex; padding: 4px; border-radius: 999px; border: 1px solid rgba(100,116,139,.3); }
+        .dark .cur-switch { border-color: rgba(255,255,255,.12); }
+        .cur-switch button { height: 32px; padding: 0 14px; border-radius: 999px; font-size: 12.5px; font-weight: 700; color: #64748b; transition: all .3s; }
+        .dark .cur-switch button { color: #94a3b8; }
+        .cur-switch button[aria-checked="true"] { background: #0b1324; color: #fff; }
+        .dark .cur-switch button[aria-checked="true"] { background: rgba(255,255,255,.12); color: #fff; }
+        /* /v5 */
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-ink-950 dark:text-slate-200 antialiased transition-colors duration-300">
 
     <!-- ================= PRELOADER: logo built live ================= -->
     <script>
-        (function () {
-            try {
-                var rm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                var seen = sessionStorage.getItem('jds_intro') === '1';
-                var force = /[?&]intro=1/.test(location.search);
-                if (!rm) document.documentElement.classList.add('js-motion');
-                if ((!seen || force) && !rm) document.documentElement.classList.add('pl-active', 'intro-wait');
-            } catch (e) {}
-        })();
+        // v2: intro plays on every fresh page load (skip button + ~3.5 s cap); no reduced-motion / once-per-session bypass
+        (function () { try { document.documentElement.classList.add('js-motion', 'pl-active', 'intro-wait'); } catch (e) {} })();
     </script>
     <div id="preloader" aria-hidden="true">
         <div class="pl-grid"></div>
@@ -253,7 +521,7 @@
             <div class="pl-layer" id="pl-ly-2"><i></i>Pixel crossbar</div>
             <div class="pl-layer" id="pl-ly-3"><i></i>Tagline</div>
             <h6 style="margin-top:14px">Swatches</h6>
-            <div class="pl-swatches"><span style="background:#0b1324"></span><span style="background:#ffffff"></span><span style="background:#22d3ee"></span><span style="background:#94a3b8"></span></div>
+            <div class="pl-swatches"><span style="background:#0b1324"></span><span style="background:#f8fafc"></span><span style="background:#22d3ee"></span><span style="background:#94a3b8"></span></div>
         </div>
         <div class="pl-stage">
             <!-- PRELOADER-LOGO --><svg id="pl-logo" viewBox="0 0 579.3 182.3" xmlns="http://www.w3.org/2000/svg" data-starts="18.5,97.5;91.6,101.4;171.6,114.6;298.5,18.5;338.6,53.6;423.6,114.6;494.6,17.6" aria-hidden="true"><g class="pl-guides"><line class="pl-guide" x1="-40" x2="620" y1="17.6" y2="17.6"/><line class="pl-guide" x1="-40" x2="620" y1="117.6" y2="117.6"/><line class="pl-guide v" y1="-30" y2="200" x1="17.6" x2="17.6"/><line class="pl-guide v" y1="-30" y2="200" x1="562" x2="562"/></g><path class="pl-letter" style="--i:0" fill-rule="evenodd" pathLength="1" d="M18.52 97.52 L17.64 95.40 L17.64 70.64 L20.64 67.64 L34.64 67.64 L37.64 70.64 L37.64 97.64 L59.64 97.64 L59.64 20.64 L62.64 17.64 L76.64 17.64 L79.64 20.64 L79.64 109.40 L78.76 111.52 L73.52 116.76 L71.40 117.64 L39.88 117.64 L37.76 116.76Z"/><path class="pl-letter" style="--i:1" fill-rule="evenodd" pathLength="1" d="M91.64 101.40 L91.64 20.64 L94.64 17.64 L108.64 17.64 L111.64 20.64 L111.64 97.64 L139.64 97.64 L139.64 20.64 L142.64 17.64 L156.64 17.64 L159.64 20.64 L159.64 101.40 L158.76 103.52 L145.52 116.76 L143.40 117.64 L107.88 117.64 L105.76 116.76 L92.52 103.52Z"/><path class="pl-letter" style="--i:2" fill-rule="evenodd" pathLength="1" d="M171.64 114.64 L171.64 20.64 L174.64 17.64 L195.68 17.64 L198.43 19.43 L221.64 72.19 L221.64 20.64 L224.64 17.64 L238.64 17.64 L241.64 20.64 L241.64 114.64 L238.64 117.64 L217.60 117.64 L214.85 115.85 L191.64 63.09 L191.64 114.64 L188.64 117.64 L174.64 117.64Z"/><path class="pl-letter" style="--i:3" fill-rule="evenodd" pathLength="1" d="M298.52 18.52 L326.76 46.76 L327.64 48.88 L327.64 114.64 L324.64 117.64 L310.64 117.64 L307.64 114.64 L307.64 55.92 L290.64 38.92 L273.64 55.92 L273.64 114.64 L270.64 117.64 L256.64 117.64 L253.64 114.64 L253.64 48.88 L254.52 46.76 L282.76 18.52 L284.88 17.64 L296.40 17.64Z"/><path class="pl-letter" style="--i:4" fill-rule="evenodd" pathLength="1" d="M338.60 53.57 L337.64 51.37 L337.64 20.64 L340.64 17.64 L355.14 17.64 L358.14 20.64 L358.14 43.06 L375.64 59.31 L393.14 43.06 L393.14 20.64 L396.14 17.64 L410.64 17.64 L413.64 20.64 L413.64 51.37 L412.68 53.57 L385.64 78.68 L385.64 114.64 L382.64 117.64 L368.64 117.64 L365.64 114.64 L365.64 78.68Z"/><path class="pl-letter" style="--i:5" fill-rule="evenodd" pathLength="1" d="M423.64 114.64 L423.64 20.64 L426.64 17.64 L476.64 17.64 L479.64 20.64 L479.64 34.64 L476.64 37.64 L443.64 37.64 L443.64 57.64 L464.64 57.64 L467.64 60.64 L467.64 74.64 L464.64 77.64 L443.64 77.64 L443.64 97.64 L476.64 97.64 L479.64 100.64 L479.64 114.64 L476.64 117.64 L426.64 117.64Z"/><path class="pl-letter" style="--i:6" fill-rule="evenodd" pathLength="1" d="M494.64 17.64 L535.40 17.64 L537.52 18.52 L560.76 41.76 L561.64 43.88 L561.64 109.40 L560.76 111.52 L555.52 116.76 L553.40 117.64 L494.64 117.64 L491.64 114.64 L491.64 20.64Z M541.64 97.64 L541.64 37.64 L511.64 37.64 L511.64 97.64Z"/><g class="pl-anchors"><rect class="pl-anchor" data-i="0" x="15.9" y="94.9" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="15.0" y="68.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="32.0" y="65.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="35.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="57.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="57.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="74.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="77.0" y="106.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="70.9" y="114.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="0" x="37.3" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="89.0" y="98.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="89.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="106.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="109.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="137.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="137.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="154.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="157.0" y="98.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="142.9" y="114.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="1" x="105.3" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="169.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="169.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="193.1" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="219.0" y="69.6" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="219.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="236.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="239.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="215.0" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="189.0" y="60.5" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="2" x="189.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="295.9" y="15.9" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="324.2" y="44.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="325.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="308.0" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="305.0" y="53.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="288.0" y="36.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="271.0" y="53.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="271.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="254.0" y="115.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="3" x="251.0" y="46.3" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="336.0" y="51.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="335.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="352.5" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="355.5" y="40.5" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="373.0" y="56.7" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="390.5" y="40.5" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="390.5" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="408.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="411.0" y="48.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="4" x="383.0" y="76.1" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="421.0" y="112.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="421.0" y="18.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="474.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="477.0" y="32.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="35.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="55.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="462.0" y="55.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="465.0" y="72.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="75.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="5" x="441.0" y="95.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="492.0" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="532.8" y="15.0" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="558.2" y="39.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="559.0" y="106.8" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="552.9" y="114.2" width="5.2" height="5.2"/><rect class="pl-anchor" data-i="6" x="492.0" y="115.0" width="5.2" height="5.2"/></g><path class="pl-bar" d="M308.14 87.64 L308.14 70.64 L273.14 70.64 L273.14 87.64Z"/><defs><clipPath id="pl-tagclip"><rect id="pl-tagrect" x="0" y="130" width="0" height="45"/></clipPath></defs><path class="pl-tag" clip-path="url(#pl-tagclip)" d="M18.39 139.64 L29.16 139.64 L29.69 139.86 L34.92 145.09 L35.14 145.62 L35.14 158.66 L34.92 159.19 L29.69 164.42 L29.16 164.64 L18.39 164.64 L17.64 163.89 L17.64 140.39ZM31.14 146.97 L27.81 143.64 L21.64 143.64 L21.64 160.64 L27.81 160.64 L31.14 157.31ZM63.99 140.39 L64.74 139.64 L67.24 139.64 L67.99 140.39 L67.99 163.89 L67.24 164.64 L64.74 164.64 L63.99 163.89ZM96.85 140.39 L97.60 139.64 L113.10 139.64 L113.85 140.39 L113.85 142.89 L113.10 143.64 L100.85 143.64 L100.85 160.64 L111.85 160.64 L111.85 154.64 L107.10 154.64 L106.35 153.89 L106.35 151.39 L107.10 150.64 L115.10 150.64 L115.85 151.39 L115.85 163.89 L115.10 164.64 L97.60 164.64 L96.85 163.89ZM144.70 163.89 L144.70 140.39 L145.45 139.64 L147.95 139.64 L148.70 140.39 L148.70 163.89 L147.95 164.64 L145.45 164.64ZM183.31 143.64 L178.31 143.64 L177.56 142.89 L177.56 140.39 L178.31 139.64 L192.31 139.64 L193.06 140.39 L193.06 142.89 L192.31 143.64 L187.31 143.64 L187.31 163.89 L186.56 164.64 L184.06 164.64 L183.31 163.89ZM236.41 156.64 L225.91 156.64 L225.91 163.89 L225.16 164.64 L222.66 164.64 L221.91 163.89 L221.91 147.62 L222.13 147.09 L229.36 139.86 L229.89 139.64 L232.43 139.64 L232.96 139.86 L240.19 147.09 L240.41 147.62 L240.41 163.89 L239.66 164.64 L237.16 164.64 L236.41 163.89ZM225.91 152.64 L236.41 152.64 L236.41 148.97 L231.16 143.72 L225.91 148.97ZM282.52 164.64 L270.02 164.64 L269.27 163.89 L269.27 140.39 L270.02 139.64 L272.52 139.64 L273.27 140.39 L273.27 160.64 L282.52 160.64 L283.27 161.39 L283.27 163.89ZM341.74 151.33 L342.37 152.07 L342.37 160.66 L342.15 161.19 L338.92 164.42 L338.39 164.64 L326.62 164.64 L325.87 163.89 L325.87 159.39 L326.62 158.64 L329.12 158.64 L329.87 159.39 L329.87 160.64 L337.04 160.64 L338.37 159.31 L338.37 154.85 L326.50 152.95 L325.87 152.21 L325.87 143.62 L326.09 143.09 L329.32 139.86 L329.85 139.64 L341.62 139.64 L342.37 140.39 L342.37 144.89 L341.62 145.64 L339.12 145.64 L338.37 144.89 L338.37 143.64 L331.20 143.64 L329.87 144.97 L329.87 149.43ZM376.97 143.64 L371.97 143.64 L371.22 142.89 L371.22 140.39 L371.97 139.64 L385.97 139.64 L386.72 140.39 L386.72 142.89 L385.97 143.64 L380.97 143.64 L380.97 163.89 L380.22 164.64 L377.72 164.64 L376.97 163.89ZM431.83 139.64 L432.58 140.39 L432.58 163.89 L431.83 164.64 L416.33 164.64 L415.58 163.89 L415.58 140.39 L416.33 139.64 L418.83 139.64 L419.58 140.39 L419.58 160.64 L428.58 160.64 L428.58 140.39 L429.33 139.64ZM472.95 139.64 L473.48 139.86 L478.71 145.09 L478.93 145.62 L478.93 158.66 L478.71 159.19 L473.48 164.42 L472.95 164.64 L462.18 164.64 L461.43 163.89 L461.43 140.39 L462.18 139.64ZM471.60 143.64 L465.43 143.64 L465.43 160.64 L471.60 160.64 L474.93 157.31 L474.93 146.97ZM507.79 140.39 L508.54 139.64 L511.04 139.64 L511.79 140.39 L511.79 163.89 L511.04 164.64 L508.54 164.64 L507.79 163.89ZM560.89 139.64 L561.64 140.39 L561.64 163.89 L560.89 164.64 L541.39 164.64 L540.64 163.89 L540.64 140.39 L541.39 139.64ZM544.64 160.64 L557.64 160.64 L557.64 143.64 L544.64 143.64Z"/><rect class="pl-caret" x="16" y="138" width="2.2" height="30"/><g class="pl-sel"><rect class="pl-selbox" x="8" y="8" width="563" height="166"/><rect class="pl-handle" x="4" y="4" width="8" height="8"/><rect class="pl-handle" x="285.5" y="4" width="8" height="8"/><rect class="pl-handle" x="567" y="4" width="8" height="8"/><rect class="pl-handle" x="4" y="87" width="8" height="8"/><rect class="pl-handle" x="567" y="87" width="8" height="8"/><rect class="pl-handle" x="4" y="170" width="8" height="8"/><rect class="pl-handle" x="285.5" y="170" width="8" height="8"/><rect class="pl-handle" x="567" y="170" width="8" height="8"/></g></svg><!-- /PRELOADER-LOGO -->
@@ -283,6 +551,7 @@
             <nav aria-label="Main" class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-600 dark:text-slate-300">
                 <a href="#services" class="nav-u hover:text-brand-cyan transition">Services</a>
                 <a href="#work" class="nav-u hover:text-brand-cyan transition">Work</a>
+                <a href="#story" class="nav-u hover:text-brand-cyan transition">Story</a>
                 <a href="#process" class="nav-u hover:text-brand-cyan transition">Process</a>
                 <a href="#pricing" class="nav-u hover:text-brand-cyan transition">Pricing</a>
                 <a href="#faq" class="nav-u hover:text-brand-cyan transition">FAQ</a>
@@ -303,6 +572,7 @@
             <nav aria-label="Mobile" class="px-5 py-4 flex flex-col text-base font-semibold">
                 <a href="#services" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Services</a>
                 <a href="#work" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Work</a>
+                <a href="#story" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Story</a>
                 <a href="#process" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Process</a>
                 <a href="#pricing" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">Pricing</a>
                 <a href="#faq" class="mobile-link py-3 border-b border-slate-100 dark:border-white/5">FAQ</a>
@@ -313,13 +583,10 @@
 
     <main>
     <!-- ================= HERO ================= -->
-    <section class="relative pt-28 md:pt-36 pb-16 md:pb-24 overflow-hidden">
-        <div class="absolute inset-0 grid-bg -z-10" aria-hidden="true"></div>
-        <div class="absolute -top-40 -right-32 w-[520px] h-[520px] rounded-full bg-brand-cyan/20 dark:bg-brand-cyan/15 blur-[120px] -z-10" aria-hidden="true"></div>
-        <div class="absolute top-40 -left-40 w-[420px] h-[420px] rounded-full bg-sky-500/10 blur-[120px] -z-10" aria-hidden="true"></div>
+    <section class="hero-clean relative pt-24 md:pt-32 pb-16 md:pb-24 overflow-hidden">
 
-        <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            <div class="lg:col-span-6 xl:col-span-7">
+        <div class="max-w-7xl mx-auto px-5 md:px-8 grid lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+            <div class="lg:col-span-6 xl:col-span-7 self-center">
                 <p class="hero-fade inline-flex items-center gap-2 text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-6" style="--d:0ms">
                     <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span></span>
                     Available for new projects
@@ -341,9 +608,18 @@
                 </dl>
             </div>
 
-            <!-- hero collage built from real portfolio pieces -->
-            <div class="lg:col-span-6 xl:col-span-5 relative h-[330px] sm:h-[480px]" aria-hidden="true">
-                <div id="hero-collage" class="absolute inset-0"></div>
+            <!-- hero: standing portrait only -->
+            <div class="hero-photo hero-fade lg:col-span-6 xl:col-span-5" data-photo-frame="e" style="--d:300ms">
+                <div class="pf pf-a" aria-hidden="true"><span class="pf-glow"></span></div>
+                <div class="pf pf-b" aria-hidden="true"><span class="pf-disc"></span><span class="pf-ring"></span><span class="pf-orbit"></span></div>
+                <!-- v3f-frames --><div class="pf pf-c" aria-hidden="true"><span class="au au1"></span><span class="au au2"></span><span class="au au3"></span><span class="au au4"></span><span class="grain"></span></div>
+                <div class="pf pf-d" aria-hidden="true"><svg viewBox="8 8 564 172" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="pfd-grad" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset=".55" stop-color="#3b82f6"/><stop offset="1" stop-color="#22d3ee"/></linearGradient><linearGradient id="pfd-fillgrad" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".22"/><stop offset="1" stop-color="#3b82f6" stop-opacity=".02"/></linearGradient><linearGradient id="pfd-shinegrad" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="pfd-clip"><path d="M18.52 97.52 L17.64 95.40 L17.64 70.64 L20.64 67.64 L34.64 67.64 L37.64 70.64 L37.64 97.64 L59.64 97.64 L59.64 20.64 L62.64 17.64 L76.64 17.64 L79.64 20.64 L79.64 109.40 L78.76 111.52 L73.52 116.76 L71.40 117.64 L39.88 117.64 L37.76 116.76Z"/><path d="M91.64 101.40 L91.64 20.64 L94.64 17.64 L108.64 17.64 L111.64 20.64 L111.64 97.64 L139.64 97.64 L139.64 20.64 L142.64 17.64 L156.64 17.64 L159.64 20.64 L159.64 101.40 L158.76 103.52 L145.52 116.76 L143.40 117.64 L107.88 117.64 L105.76 116.76 L92.52 103.52Z"/><path d="M171.64 114.64 L171.64 20.64 L174.64 17.64 L195.68 17.64 L198.43 19.43 L221.64 72.19 L221.64 20.64 L224.64 17.64 L238.64 17.64 L241.64 20.64 L241.64 114.64 L238.64 117.64 L217.60 117.64 L214.85 115.85 L191.64 63.09 L191.64 114.64 L188.64 117.64 L174.64 117.64Z"/><path d="M298.52 18.52 L326.76 46.76 L327.64 48.88 L327.64 114.64 L324.64 117.64 L310.64 117.64 L307.64 114.64 L307.64 55.92 L290.64 38.92 L273.64 55.92 L273.64 114.64 L270.64 117.64 L256.64 117.64 L253.64 114.64 L253.64 48.88 L254.52 46.76 L282.76 18.52 L284.88 17.64 L296.40 17.64Z"/><path d="M338.60 53.57 L337.64 51.37 L337.64 20.64 L340.64 17.64 L355.14 17.64 L358.14 20.64 L358.14 43.06 L375.64 59.31 L393.14 43.06 L393.14 20.64 L396.14 17.64 L410.64 17.64 L413.64 20.64 L413.64 51.37 L412.68 53.57 L385.64 78.68 L385.64 114.64 L382.64 117.64 L368.64 117.64 L365.64 114.64 L365.64 78.68Z"/><path d="M423.64 114.64 L423.64 20.64 L426.64 17.64 L476.64 17.64 L479.64 20.64 L479.64 34.64 L476.64 37.64 L443.64 37.64 L443.64 57.64 L464.64 57.64 L467.64 60.64 L467.64 74.64 L464.64 77.64 L443.64 77.64 L443.64 97.64 L476.64 97.64 L479.64 100.64 L479.64 114.64 L476.64 117.64 L426.64 117.64Z"/><path d="M494.64 17.64 L535.40 17.64 L537.52 18.52 L560.76 41.76 L561.64 43.88 L561.64 109.40 L560.76 111.52 L555.52 116.76 L553.40 117.64 L494.64 117.64 L491.64 114.64 L491.64 20.64Z M541.64 97.64 L541.64 37.64 L511.64 37.64 L511.64 97.64Z"/></clipPath></defs><path class="pfd-fill" d="M18.52 97.52 L17.64 95.40 L17.64 70.64 L20.64 67.64 L34.64 67.64 L37.64 70.64 L37.64 97.64 L59.64 97.64 L59.64 20.64 L62.64 17.64 L76.64 17.64 L79.64 20.64 L79.64 109.40 L78.76 111.52 L73.52 116.76 L71.40 117.64 L39.88 117.64 L37.76 116.76Z"/><path class="pfd-fill" d="M91.64 101.40 L91.64 20.64 L94.64 17.64 L108.64 17.64 L111.64 20.64 L111.64 97.64 L139.64 97.64 L139.64 20.64 L142.64 17.64 L156.64 17.64 L159.64 20.64 L159.64 101.40 L158.76 103.52 L145.52 116.76 L143.40 117.64 L107.88 117.64 L105.76 116.76 L92.52 103.52Z"/><path class="pfd-fill" d="M171.64 114.64 L171.64 20.64 L174.64 17.64 L195.68 17.64 L198.43 19.43 L221.64 72.19 L221.64 20.64 L224.64 17.64 L238.64 17.64 L241.64 20.64 L241.64 114.64 L238.64 117.64 L217.60 117.64 L214.85 115.85 L191.64 63.09 L191.64 114.64 L188.64 117.64 L174.64 117.64Z"/><path class="pfd-fill" d="M298.52 18.52 L326.76 46.76 L327.64 48.88 L327.64 114.64 L324.64 117.64 L310.64 117.64 L307.64 114.64 L307.64 55.92 L290.64 38.92 L273.64 55.92 L273.64 114.64 L270.64 117.64 L256.64 117.64 L253.64 114.64 L253.64 48.88 L254.52 46.76 L282.76 18.52 L284.88 17.64 L296.40 17.64Z"/><path class="pfd-fill" d="M338.60 53.57 L337.64 51.37 L337.64 20.64 L340.64 17.64 L355.14 17.64 L358.14 20.64 L358.14 43.06 L375.64 59.31 L393.14 43.06 L393.14 20.64 L396.14 17.64 L410.64 17.64 L413.64 20.64 L413.64 51.37 L412.68 53.57 L385.64 78.68 L385.64 114.64 L382.64 117.64 L368.64 117.64 L365.64 114.64 L365.64 78.68Z"/><path class="pfd-fill" d="M423.64 114.64 L423.64 20.64 L426.64 17.64 L476.64 17.64 L479.64 20.64 L479.64 34.64 L476.64 37.64 L443.64 37.64 L443.64 57.64 L464.64 57.64 L467.64 60.64 L467.64 74.64 L464.64 77.64 L443.64 77.64 L443.64 97.64 L476.64 97.64 L479.64 100.64 L479.64 114.64 L476.64 117.64 L426.64 117.64Z"/><path class="pfd-fill" d="M494.64 17.64 L535.40 17.64 L537.52 18.52 L560.76 41.76 L561.64 43.88 L561.64 109.40 L560.76 111.52 L555.52 116.76 L553.40 117.64 L494.64 117.64 L491.64 114.64 L491.64 20.64Z M541.64 97.64 L541.64 37.64 L511.64 37.64 L511.64 97.64Z"/><path class="pfd-l" style="--i:0" pathLength="1" d="M18.52 97.52 L17.64 95.40 L17.64 70.64 L20.64 67.64 L34.64 67.64 L37.64 70.64 L37.64 97.64 L59.64 97.64 L59.64 20.64 L62.64 17.64 L76.64 17.64 L79.64 20.64 L79.64 109.40 L78.76 111.52 L73.52 116.76 L71.40 117.64 L39.88 117.64 L37.76 116.76Z"/><path class="pfd-l" style="--i:1" pathLength="1" d="M91.64 101.40 L91.64 20.64 L94.64 17.64 L108.64 17.64 L111.64 20.64 L111.64 97.64 L139.64 97.64 L139.64 20.64 L142.64 17.64 L156.64 17.64 L159.64 20.64 L159.64 101.40 L158.76 103.52 L145.52 116.76 L143.40 117.64 L107.88 117.64 L105.76 116.76 L92.52 103.52Z"/><path class="pfd-l" style="--i:2" pathLength="1" d="M171.64 114.64 L171.64 20.64 L174.64 17.64 L195.68 17.64 L198.43 19.43 L221.64 72.19 L221.64 20.64 L224.64 17.64 L238.64 17.64 L241.64 20.64 L241.64 114.64 L238.64 117.64 L217.60 117.64 L214.85 115.85 L191.64 63.09 L191.64 114.64 L188.64 117.64 L174.64 117.64Z"/><path class="pfd-l" style="--i:3" pathLength="1" d="M298.52 18.52 L326.76 46.76 L327.64 48.88 L327.64 114.64 L324.64 117.64 L310.64 117.64 L307.64 114.64 L307.64 55.92 L290.64 38.92 L273.64 55.92 L273.64 114.64 L270.64 117.64 L256.64 117.64 L253.64 114.64 L253.64 48.88 L254.52 46.76 L282.76 18.52 L284.88 17.64 L296.40 17.64Z"/><path class="pfd-l" style="--i:4" pathLength="1" d="M338.60 53.57 L337.64 51.37 L337.64 20.64 L340.64 17.64 L355.14 17.64 L358.14 20.64 L358.14 43.06 L375.64 59.31 L393.14 43.06 L393.14 20.64 L396.14 17.64 L410.64 17.64 L413.64 20.64 L413.64 51.37 L412.68 53.57 L385.64 78.68 L385.64 114.64 L382.64 117.64 L368.64 117.64 L365.64 114.64 L365.64 78.68Z"/><path class="pfd-l" style="--i:5" pathLength="1" d="M423.64 114.64 L423.64 20.64 L426.64 17.64 L476.64 17.64 L479.64 20.64 L479.64 34.64 L476.64 37.64 L443.64 37.64 L443.64 57.64 L464.64 57.64 L467.64 60.64 L467.64 74.64 L464.64 77.64 L443.64 77.64 L443.64 97.64 L476.64 97.64 L479.64 100.64 L479.64 114.64 L476.64 117.64 L426.64 117.64Z"/><path class="pfd-l" style="--i:6" pathLength="1" d="M494.64 17.64 L535.40 17.64 L537.52 18.52 L560.76 41.76 L561.64 43.88 L561.64 109.40 L560.76 111.52 L555.52 116.76 L553.40 117.64 L494.64 117.64 L491.64 114.64 L491.64 20.64Z M541.64 97.64 L541.64 37.64 L511.64 37.64 L511.64 97.64Z"/><path class="pfd-bar" d="M308.14 87.64 L308.14 70.64 L273.14 70.64 L273.14 87.64Z"/><g clip-path="url(#pfd-clip)"><rect class="pfd-shine" x="0" y="0" width="160" height="140" fill="url(#pfd-shinegrad)" opacity=".55"/></g></svg></div>
+                <div class="pf pf-e" aria-hidden="true"><span class="pfe-blob pfe-b1"></span><span class="pfe-blob pfe-b2"></span><span class="pfe-card"><span class="pfe-dots"></span></span></div><div class="pf pf-e pf-e-chips" aria-hidden="true"><span class="pfe-chip pfe-c1"><i>&#9998;</i>Graphic Designer</span><span class="pfe-chip pfe-c2"><i>&lt;/&gt;</i>Web Designer</span></div>
+                <!-- /v3f-frames -->
+                <picture>
+                    <source srcset="assets/junayed-portrait.webp" type="image/webp">
+                    <img src="assets/junayed-portrait.png" alt="Junayed Ahmed, graphic and web designer" width="1162" height="1099" fetchpriority="high" decoding="async">
+                </picture>
             </div>
         </div>
     </section>
@@ -404,13 +680,13 @@
     <!-- ================= WORK ================= -->
     <section id="work" class="py-20 md:py-28 bg-white dark:bg-ink-900/50 border-y border-slate-200 dark:border-white/5 scroll-mt-16">
         <div class="max-w-7xl mx-auto px-5 md:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+            <div class="text-center max-w-2xl mx-auto mb-8 reveal">
                 <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Selected work</p>
                 <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">Recent projects</h2>
-                <p class="mt-4 text-slate-600 dark:text-slate-400">Tap any piece to see it full size.</p>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">A few favourites from each category. Tap a piece to see it full size with the idea behind it, or hit <strong class="text-ink-900 dark:text-white">See more</strong> to open the whole category.</p>
             </div>
-            <div id="filters" role="tablist" aria-label="Filter projects" class="flex gap-2 overflow-x-auto no-scrollbar pb-2 mb-10 md:justify-center -mx-5 px-5"></div>
-            <div id="work-grid" class="masonry"></div>
+            <div id="work-jump" class="flex flex-wrap justify-center gap-2 mb-14 reveal"></div>
+            <div id="work-grid"></div>
             <p class="mt-8 text-center text-xs text-slate-500">Includes client work and personal concept pieces. Brand names in concept pieces belong to their owners.</p>
         </div>
     </section>
@@ -455,6 +731,19 @@
         </div>
     </section>
 
+    <!-- ================= OUR STORY (text lives in assets/story-data.js) ================= -->
+    <section id="story" class="py-20 md:py-28 relative overflow-hidden scroll-mt-16">
+        <div class="max-w-6xl mx-auto px-5 md:px-8">
+            <div id="story-head" class="text-center max-w-3xl mx-auto reveal"></div>
+            <div id="story-tl" class="tl mt-20">
+                <div class="tl-track" aria-hidden="true"><div class="tl-fill"></div></div>
+                <div id="story-items"></div>
+            </div>
+            <figure id="story-quote" class="story-quote reveal mt-24 rounded-[2rem] bg-ink-900 text-white px-10 md:px-20 py-14 text-center relative overflow-hidden"></figure>
+            <div id="story-goals" class="mt-24"></div>
+        </div>
+    </section>
+
     <!-- ================= PROCESS ================= -->
     <section id="process" class="py-20 md:py-28 bg-ink-900 text-white relative overflow-hidden scroll-mt-16">
         <div class="absolute -bottom-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full bg-brand-cyan/10 blur-[120px]" aria-hidden="true"></div>
@@ -495,85 +784,80 @@
             <div class="text-center max-w-2xl mx-auto mb-14 reveal">
                 <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Pricing</p>
                 <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">Clear packages</h2>
-                <p class="mt-4 text-slate-600 dark:text-slate-400">Fixed prices for the most common needs. Need something else, such as a website? Ask for a custom quote.</p>
+                <p class="mt-4 text-slate-600 dark:text-slate-400">Fixed prices for the most common needs. Pick a service and your currency below; for anything else, ask for a custom quote.</p>
             </div>
-            <div class="grid md:grid-cols-3 gap-5 max-w-6xl mx-auto items-stretch">
-                <div class="reveal price-card rounded-3xl p-8 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 flex flex-col">
-                    <h3 class="font-display text-lg font-bold text-slate-500 dark:text-slate-400">Bronze Pack</h3>
-                    <p class="mt-4"><span class="font-display text-5xl font-bold text-ink-900 dark:text-white">$29.99</span></p>
-                    <p class="text-sm text-slate-500 mt-1">Approx. 3000 BDT</p>
-                    <ul class="mt-8 space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> Logo Design + Color Palette</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> 2 Social Media Designs</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> 2 YouTube Assets</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-teal dark:text-brand-cyan mt-1"></i> 1 Product Label</li>
-                    </ul>
-                    <button type="button" onclick="openOrderModal('Bronze Pack', '$29.99')" class="mt-8 h-12 rounded-full border border-slate-300 dark:border-white/15 font-bold text-ink-900 dark:text-white hover:border-brand-cyan hover:text-brand-cyan transition">Choose Bronze</button>
+            <div class="reveal flex flex-col items-center gap-4 mb-12">
+                <div class="price-switch" role="tablist" aria-label="Service" data-active="graphic">
+                    <span class="knob" aria-hidden="true"></span>
+                    <button type="button" role="tab" aria-selected="true" aria-controls="price-graphic" data-price-tab="graphic"><i class="fas fa-pen-nib text-sm"></i> Graphic Design</button>
+                    <button type="button" role="tab" aria-selected="false" aria-controls="price-web" data-price-tab="web"><i class="fas fa-code text-sm"></i> Web Design</button>
                 </div>
-                <div class="reveal price-card rounded-3xl p-8 bg-ink-900 text-white flex flex-col relative grad-border md:-my-4 shadow-[0_30px_80px_-30px_rgba(6,182,212,.45)]">
-                    <span class="glow-ring" aria-hidden="true"></span>
-                    <span class="absolute top-6 right-6 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-brand-cyan text-ink-950">Most popular</span>
-                    <h3 class="font-display text-lg font-bold text-brand-cyan">Silver Pack</h3>
-                    <p class="mt-4"><span class="font-display text-5xl font-bold">$49.99</span></p>
-                    <p class="text-sm text-slate-400 mt-1">Approx. 5000 BDT</p>
-                    <ul class="mt-8 space-y-3 text-sm text-slate-300 flex-1">
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> <strong class="text-white">Complete Branding Kit</strong></li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 3 Social Media Designs</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 3 YouTube Assets</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 2 Packaging Designs</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-cyan mt-1"></i> 6 Revisions</li>
-                    </ul>
-                    <button type="button" onclick="openOrderModal('Silver Pack', '$49.99')" class="mt-8 h-12 rounded-full bg-brand-cyan text-ink-950 font-bold hover:bg-white transition">Choose Silver</button>
-                </div>
-                <div class="reveal price-card rounded-3xl p-8 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 flex flex-col">
-                    <h3 class="font-display text-lg font-bold text-brand-amber">Gold Pack</h3>
-                    <p class="mt-4"><span class="font-display text-5xl font-bold text-ink-900 dark:text-white">$79.99</span></p>
-                    <p class="text-sm text-slate-500 mt-1">Approx. 7500 BDT</p>
-                    <ul class="mt-8 space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> <strong class="text-ink-900 dark:text-white">Premium Branding Suite</strong></li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> 5 Social Media Designs</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> 5 YouTube Assets</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> 3 Packaging Designs</li>
-                        <li class="flex gap-3"><i class="fas fa-check text-brand-amber mt-1"></i> Unlimited Revisions</li>
-                    </ul>
-                    <button type="button" onclick="openOrderModal('Gold Pack', '$79.99')" class="mt-8 h-12 rounded-full border border-slate-300 dark:border-white/15 font-bold text-ink-900 dark:text-white hover:border-brand-amber hover:text-brand-amber transition">Choose Gold</button>
+                <div class="cur-switch" role="radiogroup" aria-label="Currency" data-cur="usd">
+                    <button type="button" role="radio" aria-checked="true" data-cur-btn="usd">International ($)</button>
+                    <button type="button" role="radio" aria-checked="false" data-cur-btn="bdt">Bangladesh (৳)</button>
                 </div>
             </div>
-            <p class="text-center text-sm text-slate-500 mt-10">Website design or redesign? <a href="#contact" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">Ask for a custom quote</a>.</p>
-            <!-- ================= PAYMENT ================= -->
-            <div id="payment" class="reveal mt-16 max-w-5xl mx-auto rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 overflow-hidden scroll-mt-24">
-                <div class="grid md:grid-cols-5">
-                    <div class="md:col-span-3 p-7 md:p-10">
-                        <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Payment</p>
-                        <h3 class="font-display text-2xl md:text-3xl font-bold text-ink-900 dark:text-white">Simple, safe payment</h3>
-                        <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">New clients pay 50% upfront to start and the rest on delivery.</p>
-                        <div class="mt-7 space-y-4">
-                            <div class="flex gap-4 items-start rounded-2xl p-4 bg-[#e2136e]/[.06] border border-[#e2136e]/25">
+            <div id="price-graphic" role="tabpanel" aria-label="Graphic design packages" class="price-panel on md:grid-cols-3 gap-5 max-w-6xl mx-auto items-stretch"></div>
+            <div id="price-web" role="tabpanel" aria-label="Web design packages" class="price-panel md:grid-cols-3 gap-5 max-w-6xl mx-auto items-stretch"></div>
+            <p class="text-center text-sm text-slate-500 mt-10">Need something different? <a href="#contact" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">Ask for a custom quote</a>.</p>
+            <!-- ================= PAYMENT (methods hidden until chosen) ================= -->
+            <div id="payment" class="reveal mt-16 max-w-4xl mx-auto rounded-3xl border border-slate-200 dark:border-white/10 bg-white dark:bg-ink-900 p-6 md:p-10 scroll-mt-24 shadow-[0_30px_60px_-40px_rgba(11,19,36,.35)]">
+                <div class="text-center">
+                    <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">Payment</p>
+                    <h3 class="font-display text-2xl md:text-3xl font-bold text-ink-900 dark:text-white">Simple, safe payment</h3>
+                    <p class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">New clients pay 50% upfront to start and the rest on delivery. Choose your payment method to see the details.</p>
+                </div>
+                <div class="mt-8 grid sm:grid-cols-2 gap-4">
+                    <button type="button" class="pay-opt no-motion text-left flex items-center gap-4 rounded-2xl p-5 border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[.03] hover:border-brand-cyan aria-expanded:border-brand-cyan aria-expanded:bg-cyan-50 dark:aria-expanded:bg-brand-cyan/10" aria-expanded="false" aria-controls="pay-intl" data-pay="pay-intl">
+                        <span class="shrink-0 w-12 h-12 rounded-xl bg-ink-900 dark:bg-white/10 text-white grid place-items-center"><i class="fas fa-globe"></i></span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block font-display font-bold text-ink-900 dark:text-white">International payment method</span>
+                            <span class="block text-xs text-slate-500 mt-0.5">Clients outside Bangladesh</span>
+                        </span>
+                        <i class="pay-chev fas fa-chevron-down text-slate-400"></i>
+                    </button>
+                    <button type="button" class="pay-opt no-motion text-left flex items-center gap-4 rounded-2xl p-5 border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[.03] hover:border-[#e2136e] aria-expanded:border-[#e2136e] aria-expanded:bg-pink-50 dark:aria-expanded:bg-[#e2136e]/10" aria-expanded="false" aria-controls="pay-bd" data-pay="pay-bd">
+                        <span class="shrink-0 w-12 h-12 rounded-xl bg-[#e2136e] text-white grid place-items-center"><i class="fas fa-mobile-screen-button"></i></span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block font-display font-bold text-ink-900 dark:text-white">Bangladesh payment method</span>
+                            <span class="block text-xs text-slate-500 mt-0.5">Clients in Bangladesh</span>
+                        </span>
+                        <i class="pay-chev fas fa-chevron-down text-slate-400"></i>
+                    </button>
+                </div>
+                <div id="pay-intl" class="pay-panel" role="region" aria-label="International payment details">
+                    <div>
+                        <div class="mt-5 flex gap-4 items-start rounded-2xl p-5 bg-slate-50 dark:bg-white/[.03] border border-slate-200 dark:border-white/10">
+                            <div class="shrink-0 w-11 h-11 rounded-xl bg-ink-900 dark:bg-white/10 text-white grid place-items-center"><i class="fas fa-globe"></i></div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-brand-teal dark:text-brand-cyan">International</p>
+                                <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">Pay by <strong class="text-ink-900 dark:text-white">Payoneer</strong> or <strong class="text-ink-900 dark:text-white">Wise</strong>. Payment details are shared with your invoice.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="pay-bd" class="pay-panel" role="region" aria-label="Bangladesh payment details">
+                    <div>
+                        <div class="mt-5 grid md:grid-cols-5 gap-5 items-center rounded-2xl p-5 md:p-6 bg-pink-50/60 dark:bg-[#e2136e]/[.06] border border-[#e2136e]/25">
+                            <div class="md:col-span-3 flex gap-4 items-start">
                                 <div class="shrink-0 w-11 h-11 rounded-xl bg-[#e2136e] text-white grid place-items-center font-display font-bold text-sm">bK</div>
                                 <div class="min-w-0">
                                     <p class="text-xs font-bold uppercase tracking-wider text-[#e2136e]">Bangladesh · bKash</p>
                                     <p class="mt-1 text-sm text-slate-600 dark:text-slate-300">bKash <strong class="text-ink-900 dark:text-white">Send Money</strong> to</p>
                                     <div class="mt-2 flex flex-wrap items-center gap-2">
-                                        <span class="font-display text-2xl font-bold tracking-wide text-ink-900 dark:text-white">01643510460</span>
-                                        <button type="button" id="copy-bkash" data-num="01643510460" class="h-9 px-4 rounded-full text-xs font-bold border border-slate-300 dark:border-white/15 text-ink-900 dark:text-white hover:border-[#e2136e] hover:text-[#e2136e] transition"><i class="far fa-copy mr-1"></i> <span>Copy number</span></button>
+                                        <span class="font-display text-2xl font-bold tracking-wide text-ink-900 dark:text-white" data-bk></span>
+                                        <button type="button" id="copy-bkash" class="h-9 px-4 rounded-full text-xs font-bold border border-slate-300 dark:border-white/15 text-ink-900 dark:text-white hover:border-[#e2136e] hover:text-[#e2136e] transition"><i class="far fa-copy mr-1"></i> <span>Copy number</span></button>
                                     </div>
                                     <p class="mt-2 text-xs text-slate-500">Or scan the QR with your bKash app.</p>
                                 </div>
                             </div>
-                            <div class="flex gap-4 items-start rounded-2xl p-4 bg-slate-50 dark:bg-white/[.03] border border-slate-200 dark:border-white/10">
-                                <div class="shrink-0 w-11 h-11 rounded-xl bg-ink-900 dark:bg-white/10 text-white grid place-items-center"><i class="fas fa-globe"></i></div>
-                                <div>
-                                    <p class="text-xs font-bold uppercase tracking-wider text-brand-teal dark:text-brand-cyan">International</p>
-                                    <p class="mt-1 text-sm text-slate-600 dark:text-slate-300"><strong class="text-ink-900 dark:text-white">Payoneer</strong> or <strong class="text-ink-900 dark:text-white">Wise</strong>. Payment details are shared with your invoice.</p>
-                                </div>
+                            <div class="md:col-span-2 flex flex-col items-center text-center">
+                                <button type="button" id="qr-open" class="no-motion block rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e2136e]" aria-label="Enlarge bKash QR code">
+                                    <img data-src="assets/bkash-qr-card.jpg" alt="bKash QR code" width="504" height="555" class="block w-44 md:w-48 h-auto bg-slate-100">
+                                </button>
+                                <p class="mt-3 text-xs text-slate-500"><i class="fas fa-expand mr-1"></i> Tap to enlarge</p>
                             </div>
                         </div>
-                    </div>
-                    <div class="md:col-span-2 p-7 md:p-10 bg-slate-50 dark:bg-white/[.02] border-t md:border-t-0 md:border-l border-slate-200 dark:border-white/10 flex flex-col items-center justify-center text-center">
-                        <button type="button" id="qr-open" class="no-motion block rounded-2xl bg-white p-3 shadow-lg ring-1 ring-black/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#e2136e]" aria-label="Enlarge bKash QR code">
-                            <img src="assets/bkash-qr-card.jpg" alt="bKash QR code for 01643510460" width="504" height="555" class="block w-48 md:w-52 h-auto" style="image-rendering:auto">
-                        </button>
-                        <p class="mt-4 text-xs text-slate-500"><i class="fas fa-expand mr-1"></i> Tap to enlarge · bKash Send Money</p>
                     </div>
                 </div>
             </div>
@@ -594,7 +878,7 @@
                 </details>
                 <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
                     <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">How many revisions do I get?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
-                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It depends on the package: Silver includes 6 revisions and Gold includes unlimited revisions. For custom work, the number of revisions is agreed upfront.</p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">It depends on the package. Graphic Design: Business includes 6 revisions and Premium includes unlimited revisions. Web Design: Starter includes 2, Business 3, and Premium unlimited revisions within scope. For custom work, the number of revisions is agreed upfront.</p>
                 </details>
                 <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
                     <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">Which files will I receive?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
@@ -602,7 +886,7 @@
                 </details>
                 <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
                     <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">How do I pay?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
-                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">International clients can pay via Payoneer or Wise. Clients in Bangladesh can pay by bKash (Send Money to 01643510460, or scan the QR in the <a href="#payment" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">payment section</a>). New clients pay 50% upfront and the rest on delivery.</p>
+                    <p class="mt-4 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">International clients pay by Payoneer or Wise. Clients in Bangladesh pay by bKash. Open the <a href="#payment" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">payment section</a> and choose your method to see the details. New clients pay 50% upfront and the rest on delivery.</p>
                 </details>
                 <details class="reveal group rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-ink-900 px-6 py-5">
                     <summary class="flex justify-between items-center gap-4 cursor-pointer font-bold text-ink-900 dark:text-white">Do you work with clients outside Bangladesh?<i class="faq-icon fas fa-plus text-brand-teal dark:text-brand-cyan transition-transform"></i></summary>
@@ -656,6 +940,7 @@
                         <ul class="space-y-3 text-slate-500 dark:text-slate-400">
                             <li><a href="#services" class="hover:text-brand-cyan">Services</a></li>
                             <li><a href="#work" class="hover:text-brand-cyan">Work</a></li>
+                            <li><a href="#story" class="hover:text-brand-cyan">Our story</a></li>
                             <li><a href="#pricing" class="hover:text-brand-cyan">Pricing</a></li>
                             <li><a href="#faq" class="hover:text-brand-cyan">FAQ</a></li>
                         </ul>
@@ -687,21 +972,24 @@
     <div id="qrModal" class="modal hidden-modal fixed inset-0 z-[115] bg-black/85 backdrop-blur-sm flex items-center justify-center p-5" role="dialog" aria-modal="true" aria-label="bKash QR code">
         <div class="panel w-full max-w-sm rounded-3xl bg-white p-5 text-center relative">
             <button type="button" onclick="closeQrModal()" aria-label="Close" class="absolute -top-3 -right-3 w-11 h-11 rounded-full bg-ink-900 text-white shadow-lg"><i class="fas fa-times"></i></button>
-            <img src="assets/bkash-qr.jpg" alt="bKash QR code, Send Money to 01643510460" width="700" height="1110" class="block w-full h-auto max-h-[78vh] object-contain mx-auto rounded-xl">
-            <p class="mt-3 text-sm font-bold text-ink-900">bKash Send Money · 01643510460</p>
+            <img data-src="assets/bkash-qr.jpg" alt="bKash QR code" width="700" height="1110" class="block w-full h-auto max-h-[78vh] object-contain mx-auto rounded-xl bg-slate-100">
+            <p class="mt-3 text-sm font-bold text-ink-900">bKash Send Money · <span data-bk></span></p>
         </div>
     </div>
 
     <!-- ================= LIGHTBOX ================= -->
-    <div id="imageModal" class="modal hidden-modal fixed inset-0 z-[110] bg-black/95 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Project preview">
+    <div id="imageModal" class="modal hidden-modal fixed inset-0 z-[110] bg-black/95 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-label="Project preview">
         <button type="button" onclick="closeImageModal()" aria-label="Close" class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 text-white text-xl hover:bg-white/20 z-10"><i class="fas fa-times"></i></button>
         <button type="button" onclick="stepImage(-1)" aria-label="Previous" class="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 z-10"><i class="fas fa-chevron-left"></i></button>
         <button type="button" onclick="stepImage(1)" aria-label="Next" class="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 text-white hover:bg-white/20 z-10"><i class="fas fa-chevron-right"></i></button>
-        <figure class="panel max-w-5xl w-full flex flex-col items-center">
-            <img id="modalImage" alt="" class="max-w-full max-h-[78vh] object-contain rounded-xl shadow-2xl">
-            <figcaption class="mt-4 text-center">
-                <span id="modalCaption" class="block text-white font-bold"></span>
-                <span id="modalCategory" class="block text-xs uppercase tracking-widest text-brand-cyan mt-1"></span>
+        <figure class="panel max-w-5xl w-full flex flex-col items-center my-auto">
+            <img id="modalImage" alt="" class="max-w-full max-h-[64vh] object-contain rounded-xl shadow-2xl">
+            <figcaption class="mt-5 w-full max-w-2xl text-center">
+                <span id="modalCategory" class="block text-[11px] uppercase tracking-[.22em] text-brand-cyan font-bold"></span>
+                <span id="modalCaption" class="block text-white font-display text-2xl font-bold mt-1.5"></span>
+                <span id="modalClient" class="block text-xs text-slate-400 mt-1"></span>
+                <p id="modalDesc" class="mt-3 text-[15px] leading-relaxed text-slate-300"></p>
+                <a id="modalMore" href="#" class="inline-flex items-center mt-4 text-sm font-bold text-brand-cyan hover:underline"></a>
             </figcaption>
         </figure>
     </div>
@@ -720,184 +1008,234 @@
                 <button type="button" onclick="orderViaWhatsapp()" class="w-full h-14 rounded-full bg-[#25D366] text-ink-950 font-bold flex items-center justify-center gap-3 hover:brightness-95"><i class="fab fa-whatsapp text-2xl"></i> Order via WhatsApp</button>
                 <button type="button" onclick="orderViaEmail()" class="w-full h-14 rounded-full bg-ink-900 dark:bg-white text-white dark:text-ink-900 font-bold flex items-center justify-center gap-3 hover:bg-brand-cyan hover:text-ink-950"><i class="fas fa-envelope text-lg"></i> Order via Email</button>
             </div>
-            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">Payment: <strong>bKash</strong> Send Money 01643510460 (Bangladesh) · <strong>Payoneer / Wise</strong> (international). <a href="#payment" onclick="closeOrderModal()" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">See QR</a></p>
+            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">Payment: <strong>Bangladesh</strong> or <strong>International</strong> methods, 50% upfront. <a href="#payment" onclick="closeOrderModal()" class="font-bold text-brand-teal dark:text-brand-cyan hover:underline">See payment options</a></p>
         </div>
     </div>
 
+    <script src="assets/works-data.js"></script>
+    <script src="assets/demos-data.js"></script>
+    <script src="assets/story-data.js"></script>
+    <script src="assets/pricing-data.js"></script>
     <script>
-        // --- PORTFOLIO DATA (image links unchanged from the previous site) ---
-        const portfolioConfig = {
-            // CATEGORY 1: BRAND LOGOS (Square Images)
-            brandIdentity: [
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/1.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/1.jpg?raw=true", title: "Joytara Store Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/2.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/2.jpg?raw=true", title: "Optimum Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/3.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/3.jpg?raw=true", title: "Ajkeikino Store Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/4.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/4.jpg?raw=true", title: "Channel E Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/5.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/5.jpg?raw=true", title: "Doinik Shokal Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/6.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/6.jpg?raw=true", title: "Aura Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/7.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/7.jpg?raw=true", title: "Sutakoli Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/8.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/8.jpg?raw=true", title: "Rupbari Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/9.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/9.jpg?raw=true", title: "SOHO Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/10.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/10.jpg?raw=true", title: "Upside Logo" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/11.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/11.jpg?raw=true", title: "PAX Pharma" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/12.jpg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Brand%20Logos/12.jpg?raw=true", title: "Revive Logo" },
-            ],
-
-            // CATEGORY 2: SOCIAL MEDIA (Square Images)
-            socialMedia: [
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/1.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/1.jpeg?raw=true", title: "Real Estate Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/2.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/2.jpeg?raw=true", title: "Travel Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/3.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/3.jpeg?raw=true", title: "Marketing Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/4.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/4.jpeg?raw=true", title: "Marketing Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/5.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/5.jpeg?raw=true", title: "Restaurant Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/6.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/6.jpeg?raw=true", title: "E-commerce Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/7.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/7.jpeg?raw=true", title: "E-Learning Social Media (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/8.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/8.jpeg?raw=true", title: "Travel Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/9.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/9.jpeg?raw=true", title: "Agency Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/10.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/10.jpeg?raw=true", title: "E-Commerce Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/11.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/11.jpeg?raw=true", title: "Food Social Media" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/12.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Social%20Media%20Design/12.jpeg?raw=true", title: "Food Social Media" },
-            ],
-
-            // CATEGORY 3: YOUTUBE (16:9 Ratio)
-            youtube: [
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/1.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/1.jpeg?raw=true", title: "Real Estate “First $20,000” Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/2.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/2.jpeg?raw=true", title: "Live Stream Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/3.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/3.jpeg?raw=true", title: "Finance & Trading Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/4.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/4.jpeg?raw=true", title: "Cooking Channel Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/5.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/5.jpeg?raw=true", title: "Daily Profit Challenge Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/6.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/6.jpeg?raw=true", title: "Farming Sim Gaming Thumbnail (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/7.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/7.jpeg?raw=true", title: "Philosophy Channel Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/8.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/8.jpeg?raw=true", title: "Christmas Gaming Thumbnail (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/9.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/9.jpeg?raw=true", title: "Street Food Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/10.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/10.jpeg?raw=true", title: "Food Challenge Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/11.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/11.jpeg?raw=true", title: "Business & Finance Thumbnail" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/12.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Youtube%20Thumbnail/12.jpeg?raw=true", title: "Lifestyle Vlog Thumbnail" },
-            ],
-
-            // CATEGORY 4: POSTERS (2:3 Ratio)
-            posters: [
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/1.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/1.jpeg?raw=true", title: "Travel Agency Flyer" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/5.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/5.jpeg?raw=true", title: "Travel Flyer Design" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/6.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/6.jpeg?raw=true", title: "Restaurant Flyer Design" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/7.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/7.jpeg?raw=true", title: "Design Agency Flyer" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/8.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/8.jpeg?raw=true", title: "E-commerce Delivery Flyer" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/9.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/9.jpeg?raw=true", title: "Agency Flyer (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/10.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/10.jpeg?raw=true", title: "Travel Flyer Design" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/11.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/11.jpeg?raw=true", title: "Academy Flyer (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/12.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/12.jpeg?raw=true", title: "Business Launch Flyer (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/2.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/2.jpeg?raw=true", title: "Agency Flyer (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/3.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/3.jpeg?raw=true", title: "Travel & Tour Flyer (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/4.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Banner%20&%20Flyer/4.jpeg?raw=true", title: "Career Flyer (Concept)" },
-            ],
-
-            // CATEGORY 5: PACKAGING (4:5 Ratio)
-            packaging: [
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/1.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/1.jpeg?raw=true", title: "Cashew Pouch Packaging" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/2.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/2.jpeg?raw=true", title: "Tomato Paste Can Label" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/3.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/3.jpeg?raw=true", title: "Donut Drink Can Design" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/4.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/4.jpeg?raw=true", title: "Organic Masala Packaging" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/13.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/13.jpeg?raw=true", title: "Strawberry Drink Can Design" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/6.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/6.jpeg?raw=true", title: "Snack Pack Redesign (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/7.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/7.jpeg?raw=true", title: "Green Tea Pouch Packaging" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/8.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/8.jpeg?raw=true", title: "Chips Packet Design" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/9.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/9.jpeg?raw=true", title: "Premium Assam Tea Pouch" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/10.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/10.jpeg?raw=true", title: "Chilli Pepper Jar Label" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/11.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/11.jpeg?raw=true", title: "Snack Pack Redesign (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/12.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/Product%20Packeging/12.jpeg?raw=true", title: "Roasted Cashew Packaging" },
-            ],
-
-             // CATEGORY 6: ADS (16:9 Ratio)
-             ads: [
-                { thumb: "https://raw.githubusercontent.com/junayed-digital-studio/portfolio-images/refs/heads/main/AD%20Creative/1.jpeg", full: "https://raw.githubusercontent.com/junayed-digital-studio/portfolio-images/refs/heads/main/AD%20Creative/1.jpeg", title: "Mylife Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/2.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/2.jpeg?raw=true", title: "Online Shop Ad" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/3.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/3.jpeg?raw=true", title: "Fashion Ad (Concept)" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/4.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/4.jpeg?raw=true", title: "Pragati Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/5.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/5.jpeg?raw=true", title: "Drink Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/6.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/6.jpeg?raw=true", title: "Energy Bar Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/7.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/7.jpeg?raw=true", title: "Smart Watch Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/8.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/8.jpeg?raw=true", title: "Masala Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/9.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/9.jpeg?raw=true", title: "Chips Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/10.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/10.jpeg?raw=true", title: "Butter Milk Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/11.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/11.jpeg?raw=true", title: "Chips Ad Campaign" },
-                { thumb: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/12.jpeg?raw=true", full: "https://github.com/junayed-digital-studio/portfolio-images/blob/main/AD%20Creative/12.jpeg?raw=true", title: "Juice Ad Campaign" },
-            ],
-        };
-
-        const categories = [
-            { key: 'youtube', label: 'YouTube Thumbnails', tag: 'YouTube' },
-            { key: 'packaging', label: 'Packaging', tag: 'Packaging' },
-            { key: 'ads', label: 'Ad Creatives', tag: 'Advertising' },
-            { key: 'brandIdentity', label: 'Brand Identity', tag: 'Logo & Identity' },
-            { key: 'socialMedia', label: 'Social Media', tag: 'Social Media' },
-            { key: 'posters', label: 'Banners & Posters', tag: 'Print' },
-        ];
-
-        const allItems = [];
-        categories.forEach(c => (portfolioConfig[c.key] || []).forEach(it => allItems.push(Object.assign({}, it, { cat: c.key, tag: c.tag }))));
-
-        // "All" view interleaves categories so the first screen shows variety
-        function interleaved() {
-            const lists = categories.map(c => allItems.filter(i => i.cat === c.key));
-            const out = [];
-            const max = Math.max.apply(null, lists.map(l => l.length));
-            for (let i = 0; i < max; i++) lists.forEach(l => { if (l[i]) out.push(l[i]); });
-            return out;
+        // --- PORTFOLIO DATA: assets/works-data.js (shared by index.html and work.html) ---
+        const WD = window.WORKS_DATA || { categories: [], items: [] };
+        const categories = WD.categories;
+        const catByKey = {}; categories.forEach(c => { catByKey[c.key] = c; catByKey[c.slug] = c; });
+        const allItems = WD.items.filter(i => catByKey[i.cat]).map(i => Object.assign({}, i, { tag: catByKey[i.cat].tag }));
+        const byCat = k => allItems.filter(i => i.cat === k);
+        const SHOW_EMPTY = !!WD.showEmpty;
+        const DEMOS = (window.DEMOS_DATA || []).filter(d => !d.placeholder || SHOW_EMPTY);
+        const countOf = c => c.key === 'webDesign' ? DEMOS.filter(d => !d.placeholder).length : byCat(c.key).length;
+        const catVisible = c => c.key === 'webDesign' ? DEMOS.length > 0 : (byCat(c.key).length > 0 || SHOW_EMPTY);
+        function soonCards(c, n) {
+            return Array.from({ length: n }, () => `<div class="soon-card" style="aspect-ratio:${c.ratio}"><span class="ic"><i class="fas fa-pen-nib text-sm"></i></span><b>New work coming soon</b></div>`).join('');
+        }
+        function demoCard(d) {
+            const host = (d.brand || d.title || 'demo').toLowerCase().replace(/[^a-z0-9]+/g, '') + '.demo';
+            const shot = d.cover ? `<img src="${esc(d.cover)}" alt="${esc(d.title)} website demo by Junayed Ahmed" loading="lazy" decoding="async">`
+                                 : `<span class="ph"><i class="fas fa-globe text-2xl"></i><b>Demo website coming soon</b></span>`;
+            const inner = `<span class="demo-bar"><i></i><i></i><i></i><span>${esc(host)}</span></span>
+                    <span class="demo-shot">${shot}</span>
+                    <span class="demo-meta">
+                        <span class="text-[11px] font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan">${esc(d.subLabel || 'Website')}</span>
+                        <span class="font-display text-lg font-bold text-ink-900 dark:text-white leading-snug">${esc(d.title)}</span>
+                        <span class="demo-desc text-sm text-slate-500 dark:text-slate-400 leading-relaxed">${esc(d.description || d.brand || '')}</span>
+                        ${d.url ? '<span class="demo-live">Live preview <i class="fas fa-arrow-right text-xs"></i></span>' : ''}
+                    </span>`;
+            return d.url ? `<a class="demo-card" href="${esc(d.url)}" target="_blank" rel="noopener" aria-label="Open the ${esc(d.title)} demo website in a new tab">${inner}</a>`
+                         : `<div class="demo-card" aria-label="Demo website coming soon">${inner}</div>`;
         }
 
         let currentList = [];
         let currentIndex = 0;
+        let currentCat = null;
 
-        function esc(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+        function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 
-        function renderFilters() {
-            const wrap = document.getElementById('filters');
-            const btns = [{ key: 'all', label: 'All work', n: allItems.length }].concat(categories.map(c => ({ key: c.key, label: c.label, n: (portfolioConfig[c.key] || []).length })));
-            wrap.innerHTML = btns.map((b, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-filter="${b.key}" class="filter-btn ${i === 0 ? 'active' : ''} shrink-0 h-10 px-5 rounded-full border border-slate-300 dark:border-white/15 text-sm font-bold text-slate-600 dark:text-slate-300 hover:border-brand-cyan transition">${esc(b.label)} <span class="opacity-60 font-semibold">${b.n}</span></button>`).join('');
-            wrap.addEventListener('click', e => {
-                const b = e.target.closest('[data-filter]');
-                if (!b) return;
-                wrap.querySelectorAll('.filter-btn').forEach(x => { x.classList.remove('active'); x.setAttribute('aria-selected', 'false'); });
-                b.classList.add('active'); b.setAttribute('aria-selected', 'true');
-                renderGrid(b.dataset.filter);
-            });
-        }
-
-        function renderGrid(filter) {
-            currentList = filter === 'all' ? interleaved() : allItems.filter(i => i.cat === filter);
-            const grid = document.getElementById('work-grid');
-            grid.innerHTML = currentList.map((it, idx) => `
-                <button type="button" data-idx="${idx}" class="work-card group relative block w-full overflow-hidden rounded-2xl bg-white dark:bg-ink-800 border border-slate-200 dark:border-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan" aria-label="View ${esc(it.title)}">
-                    <img src="${esc(it.thumb)}" alt="${esc(it.title)}, ${esc(it.tag)} design by Junayed Ahmed" loading="lazy" decoding="async" class="w-full h-auto block">
-                    <span class="overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent hidden md:flex flex-col justify-end p-4">
+        function cardHTML(it, idx, c) {
+            return `
+                <button type="button" data-idx="${idx}" data-cat="${c.key}" class="work-card ratio group relative block w-full overflow-hidden rounded-2xl bg-slate-100 dark:bg-ink-800 border border-slate-200 dark:border-white/5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan" style="aspect-ratio:${c.ratio}" aria-label="View ${esc(it.title)}">
+                    <img src="${esc(it.thumb)}" alt="${esc(it.title)}, ${esc(c.label)} design by Junayed Ahmed" loading="lazy" decoding="async">
+                    <span class="overlay absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent flex flex-col justify-end p-4">
                         <span class="text-white font-bold text-sm leading-snug">${esc(it.title)}</span>
-                        <span class="text-[11px] uppercase tracking-widest text-brand-cyan font-bold mt-1">${esc(it.tag)}</span>
+                        <span class="text-[11px] uppercase tracking-widest text-brand-cyan font-bold mt-1">${esc(c.tag)}</span>
                     </span>
-                    <span class="md:hidden block px-3 py-2.5">
-                        <span class="block text-[13px] font-bold leading-snug text-ink-900 dark:text-white">${esc(it.title)}</span>
-                        <span class="block text-[10px] uppercase tracking-widest text-brand-teal dark:text-brand-cyan font-bold mt-0.5">${esc(it.tag)}</span>
-                    </span>
-                </button>`).join('');
+                </button>`;
         }
+        function gridStyle(c) { return `grid-template-columns:repeat(${c.cols || 4},minmax(0,1fr))`; }
+        function catUrl(c) { return 'work.html?cat=' + encodeURIComponent(c.slug); }
 
         document.getElementById('work-grid').addEventListener('click', e => {
             const card = e.target.closest('[data-idx]');
-            if (card) openImageModal(parseInt(card.dataset.idx, 10));
+            if (!card) return;
+            currentCat = catByKey[card.dataset.cat];
+            currentList = byCat(currentCat.key);
+            openImageModal(parseInt(card.dataset.idx, 10));
         });
 
-        function renderHero() {
-            const pick = [
-                portfolioConfig.youtube[4], portfolioConfig.packaging[4], portfolioConfig.ads[7], portfolioConfig.socialMedia[4]
-            ].filter(Boolean);
-            const pos = [
-                'left-0 top-8 w-[62%] z-20',
-                'right-0 top-0 w-[42%] z-10',
-                'right-2 bottom-2 w-[58%] z-30',
-                'left-4 bottom-0 w-[38%] z-10'
-            ];
-            document.getElementById('hero-collage').innerHTML = pick.map((it, i) => `
-                <div class="collage-card absolute ${pos[i]}"><div class="parallax-layer"><div class="floaty rounded-2xl overflow-hidden shadow-2xl ring-1 ring-black/5 dark:ring-white/10 bg-white dark:bg-ink-800" style="--r:${[-3, 5, 2, -5][i]}deg;transform:rotate(var(--r));animation-delay:${i * -1.6}s"><img src="${esc(it.thumb)}" alt="" class="w-full h-auto block" fetchpriority="${i < 2 ? 'high' : 'auto'}"></div></div></div>`).join('');
+        // HOME: a few featured designs per category + "See more" to the full category page
+        function renderGrid() {
+            const grid = document.getElementById('work-grid');
+            grid.innerHTML = categories.map((c, ci) => {
+                if (c.key === 'webDesign') {
+                    if (!DEMOS.length) return '';
+                    let feat = DEMOS.filter(d => d.featured); if (!feat.length) feat = DEMOS.slice();
+                    feat = feat.slice(0, c.featured || 4);
+                    const n = countOf(c);
+                    return `
+                <div id="cat-${c.slug}" class="work-row scroll-mt-28">
+                    <div class="reveal flex items-end justify-between gap-8 mb-7">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-bold tracking-[.22em] uppercase text-brand-teal dark:text-brand-cyan">${String(ci + 1).padStart(2, '0')} &nbsp;·&nbsp; ${esc(c.tag)}</p>
+                            <h3 class="font-display text-3xl font-bold tracking-tight text-ink-900 dark:text-white mt-2">${esc(c.label)}</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-xl">${esc(c.blurb || '')}</p>
+                        </div>
+                        <a href="${catUrl(c)}" class="see-more shrink-0" aria-label="See all website demos">See more <span class="n">${n || 'soon'}</span> <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                    <div class="grid gap-5" style="grid-template-columns:repeat(${Math.min(feat.length, 4)},minmax(0,1fr))">${feat.map(demoCard).join('')}</div>
+                </div>`;
+                }
+                const all = byCat(c.key);
+                if (!all.length) {
+                    if (!SHOW_EMPTY) return '';
+                    return `
+                <div id="cat-${c.slug}" class="work-row scroll-mt-28">
+                    <div class="reveal flex items-end justify-between gap-8 mb-7">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-bold tracking-[.22em] uppercase text-brand-teal dark:text-brand-cyan">${String(ci + 1).padStart(2, '0')} &nbsp;·&nbsp; ${esc(c.tag)}</p>
+                            <h3 class="font-display text-3xl font-bold tracking-tight text-ink-900 dark:text-white mt-2">${esc(c.label)}</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-xl">${esc(c.blurb || '')}</p>
+                        </div>
+                        <span class="soon-pill shrink-0"><i class="fas fa-clock"></i> Coming soon</span>
+                    </div>
+                    <div class="grid gap-5" style="${gridStyle(c)}">${soonCards(c, c.featured || 4)}</div>
+                </div>`;
+                }
+                let feat = all.map((it, idx) => ({ it, idx })).filter(x => x.it.featured);
+                if (!feat.length) feat = all.slice(0, c.featured).map((it, idx) => ({ it, idx }));
+                feat = feat.slice(0, c.featured || 4);
+                return `
+                <div id="cat-${c.slug}" class="work-row scroll-mt-28">
+                    <div class="reveal flex items-end justify-between gap-8 mb-7">
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-bold tracking-[.22em] uppercase text-brand-teal dark:text-brand-cyan">${String(ci + 1).padStart(2, '0')} &nbsp;·&nbsp; ${esc(c.tag)}</p>
+                            <h3 class="font-display text-3xl font-bold tracking-tight text-ink-900 dark:text-white mt-2">${esc(c.label)}</h3>
+                            <p class="text-sm text-slate-500 dark:text-slate-400 mt-2 max-w-xl">${esc(c.blurb || '')}</p>
+                        </div>
+                        <a href="${catUrl(c)}" class="see-more shrink-0" aria-label="See all ${all.length} ${esc(c.label)} designs">See more <span class="n">${all.length}</span> <i class="fas fa-arrow-right text-xs"></i></a>
+                    </div>
+                    <div class="grid gap-5" style="${gridStyle(c)}">${feat.map(x => cardHTML(x.it, x.idx, c)).join('')}</div>
+                </div>`;
+            }).join('');
+            const jump = document.getElementById('work-jump');
+            if (jump) jump.innerHTML = categories.filter(catVisible).map(c => `<a href="#cat-${c.slug}" class="jump-chip text-slate-600 dark:text-slate-300">${esc(c.label)} <span class="opacity-50">${countOf(c) || 'soon'}</span></a>`).join('');
         }
+
+
+        // PRICING: service switch (Graphic | Web) + currency switch (International $ | Bangladesh ৳). Prices: assets/pricing-data.js
+        (function () {
+            const PR = window.PRICING; const sw = document.querySelector('.price-switch'), cs = document.querySelector('.cur-switch');
+            if (!PR || !sw || !cs) return;
+            let cur = PR.defaultCurrency || 'usd';
+            try { const s = localStorage.getItem('jds_currency'); if (s === 'usd' || s === 'bdt') cur = s; } catch (e) {}
+            const curLabel = c => c === 'bdt' ? 'Bangladesh' : 'International';
+            function cards(key) {
+                const S = PR.services[key];
+                return S.packages.map((p, i) => {
+                    const hot = !!p.badge, price = p[cur];
+                    const li = (p.features || []).map(f => `<li class="flex gap-3"><i class="fas fa-check ${hot ? 'text-brand-cyan' : (i === 2 ? 'text-brand-amber' : 'text-brand-teal dark:text-brand-cyan')} mt-1"></i> ${esc(f)}</li>`).join('');
+                    const plan = (S.label + ' – ' + p.name).replace(/'/g, '');
+                    const btn = `onclick="openOrderModal('${esc(plan)}', '${esc(price)} (${curLabel(cur)})')"`;
+                    const sub = `<p class="text-xs font-bold tracking-[.18em] uppercase mt-2 ${hot ? 'text-slate-400' : 'text-slate-500'}">${esc(S.label)} · ${cur === 'bdt' ? 'BDT' : 'USD'}</p>`;
+                    return hot
+                        ? `<div class="price-card rounded-3xl p-8 bg-ink-900 text-white flex flex-col relative grad-border md:-my-4 shadow-[0_30px_80px_-30px_rgba(6,182,212,.45)]">
+                            <span class="glow-ring" aria-hidden="true"></span>
+                            <span class="absolute top-6 right-6 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full bg-brand-cyan text-ink-950">${esc(p.badge)}</span>
+                            <h3 class="font-display text-lg font-bold text-brand-cyan">${esc(p.name)}</h3>
+                            <p class="mt-4"><span class="price-num font-display text-5xl font-bold">${esc(price)}</span></p>${sub}
+                            <p class="mt-4 text-sm text-slate-300">${esc(p.tagline || '')}</p>
+                            <ul class="mt-6 space-y-3 text-sm text-slate-300 flex-1">${li}</ul>
+                            <button type="button" ${btn} class="mt-8 h-12 rounded-full bg-brand-cyan text-ink-950 font-bold hover:bg-white transition">${esc(p.cta || 'Choose')}</button>
+                        </div>`
+                        : `<div class="price-card rounded-3xl p-8 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 flex flex-col">
+                            <h3 class="font-display text-lg font-bold ${i === 2 ? 'text-brand-amber' : 'text-slate-500 dark:text-slate-400'}">${esc(p.name)}</h3>
+                            <p class="mt-4"><span class="price-num font-display text-5xl font-bold text-ink-900 dark:text-white">${esc(price)}</span></p>${sub}
+                            <p class="mt-4 text-sm text-slate-600 dark:text-slate-400">${esc(p.tagline || '')}</p>
+                            <ul class="mt-6 space-y-3 text-sm text-slate-600 dark:text-slate-300 flex-1">${li}</ul>
+                            <button type="button" ${btn} class="mt-8 h-12 rounded-full border border-slate-300 dark:border-white/15 font-bold text-ink-900 dark:text-white ${i === 2 ? 'hover:border-brand-amber hover:text-brand-amber' : 'hover:border-brand-cyan hover:text-brand-cyan'} transition">${esc(p.cta || 'Choose')}</button>
+                        </div>`;
+                }).join('');
+            }
+            const panels = { graphic: document.getElementById('price-graphic'), web: document.getElementById('price-web') };
+            function render() {
+                Object.keys(panels).forEach(k => { panels[k].innerHTML = cards(k); });
+                cs.dataset.cur = cur;
+                cs.querySelectorAll('[data-cur-btn]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.curBtn === cur)));
+            }
+            render();
+            sw.addEventListener('click', e => {
+                const b = e.target.closest('[data-price-tab]'); if (!b) return;
+                const k = b.dataset.priceTab; if (sw.dataset.active === k) return;
+                sw.dataset.active = k;
+                sw.querySelectorAll('[data-price-tab]').forEach(x => x.setAttribute('aria-selected', String(x === b)));
+                Object.entries(panels).forEach(([n, p]) => p.classList.toggle('on', n === k));
+            });
+            cs.addEventListener('click', e => {
+                const b = e.target.closest('[data-cur-btn]'); if (!b || b.dataset.curBtn === cur) return;
+                cur = b.dataset.curBtn; try { localStorage.setItem('jds_currency', cur); } catch (e) {}
+                render();
+            });
+        })();
+
+        // OUR STORY: rendered from assets/story-data.js (edit wording there)
+        function renderStory() {
+            const S = window.STORY_DATA; const sec = document.getElementById('story');
+            if (!S || !sec) { if (sec) sec.remove(); return; }
+            document.getElementById('story-head').innerHTML = `
+                <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">${esc(S.eyebrow)}</p>
+                <h2 class="font-display text-4xl md:text-5xl font-bold tracking-tight text-ink-900 dark:text-white">${esc(S.title)}</h2>
+                <p class="mt-5 text-lg text-slate-600 dark:text-slate-400 leading-relaxed">${esc(S.intro)}</p>`;
+            document.getElementById('story-items').innerHTML = (S.chapters || []).map((c, i) => {
+                const left = i % 2 === 0;
+                const card = `<div class="tl-card rounded-3xl p-8 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5 ${left ? 'text-right' : ''}" style="--tx:${left ? '-40px' : '40px'}">
+                        <p class="text-[11px] font-bold tracking-[.22em] uppercase text-brand-teal dark:text-brand-cyan">Chapter ${String(i + 1).padStart(2, '0')}</p>
+                        <h3 class="font-display text-2xl font-bold text-ink-900 dark:text-white mt-2">${esc(c.title)}</h3>
+                        <p class="mt-3 text-slate-600 dark:text-slate-400 leading-relaxed">${esc(c.text)}</p>
+                    </div>`;
+                const year = `<div class="tl-year ${left ? '' : 'text-right'}" style="--tx:${left ? '-40px' : '40px'}" aria-hidden="true">${esc(c.year)}</div>`;
+                return `<div class="tl-item"><span class="sr-only">${esc(c.year)}</span>${left ? card : year}<div class="tl-dot"></div>${left ? year : card}</div>`;
+            }).join('');
+            const q = document.getElementById('story-quote');
+            if (S.quote) q.innerHTML = `<div class="qmark" aria-hidden="true">&ldquo;</div>
+                <blockquote class="font-display text-3xl md:text-4xl font-bold tracking-tight leading-snug max-w-3xl mx-auto -mt-4">${esc(S.quote)}</blockquote>
+                <figcaption class="mt-6 text-sm font-bold tracking-widest uppercase text-brand-cyan">${esc(S.quoteBy || '')}</figcaption>`;
+            else q.remove();
+            document.getElementById('story-goals').innerHTML = `
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <p class="text-xs font-bold tracking-[.2em] uppercase text-brand-teal dark:text-brand-cyan mb-3">${esc(S.goalsEyebrow)}</p>
+                    <h2 class="font-display text-4xl font-bold tracking-tight text-ink-900 dark:text-white">${esc(S.goalsTitle)}</h2>
+                </div>
+                <div class="grid grid-cols-4 gap-5">${(S.goals || []).map(g => `
+                    <article class="reveal goal-card svc-card rounded-3xl p-7 bg-white dark:bg-ink-900 border border-slate-200 dark:border-white/5">
+                        <div class="gi w-12 h-12 rounded-2xl bg-cyan-50 dark:bg-brand-cyan/10 text-brand-teal dark:text-brand-cyan grid place-items-center text-xl mb-5"><i class="fas ${esc(g.icon || 'fa-star')}"></i></div>
+                        <h3 class="font-display text-lg font-bold text-ink-900 dark:text-white mb-2">${esc(g.title)}</h3>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">${esc(g.text)}</p>
+                    </article>`).join('')}</div>`;
+            // line drawing + milestones light up as you scroll
+            const tl = document.getElementById('story-tl'), fill = tl.querySelector('.tl-fill'), items = [...tl.querySelectorAll('.tl-item')];
+            let tk = false, best = 0;
+            const upd = () => {   // line only ever draws forward; milestones stay lit once reached
+                tk = false; const vh = innerHeight, r = tl.getBoundingClientRect();
+                best = Math.max(best, Math.max(0, Math.min(1, (vh * 0.62 - r.top) / r.height)));
+                fill.style.transform = `scaleY(${best})`;
+                items.forEach(it => { const d = it.querySelector('.tl-dot').getBoundingClientRect(); if (d.top < vh * 0.62) it.classList.add('on'); });
+            };
+            addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(upd); } }, { passive: true });
+            addEventListener('resize', upd); upd();
+        }
+
+        (function(){ const f = new URLSearchParams(location.search).get('frame'); const h = document.querySelector('.hero-photo'); if (f && h) h.dataset.photoFrame = f; })();
+        const IS_WORK_PAGE = false;
 
         function renderMarquee() {
             const words = ['Logo Design', 'Brand Identity', 'Packaging', 'Product Labels', 'Social Media', 'YouTube Thumbnails', 'Ad Creatives', 'Posters & Flyers', 'Menus', 'Website Design'];
@@ -916,11 +1254,19 @@
         function showImage() {
             const it = currentList[currentIndex];
             if (!it) return;
+            const c = catByKey[it.cat];
             const img = document.getElementById('modalImage');
             img.src = it.full;
-            img.alt = it.title;
+            img.alt = it.title + ', ' + c.label + ' design by Junayed Ahmed';
             document.getElementById('modalCaption').textContent = it.title;
-            document.getElementById('modalCategory').textContent = it.tag + '  ·  ' + (currentIndex + 1) + ' / ' + currentList.length;
+            document.getElementById('modalCategory').textContent = c.label + '  ·  ' + (currentIndex + 1) + ' / ' + currentList.length;
+            document.getElementById('modalClient').textContent = it.client ? 'Client: ' + it.client : '';
+            document.getElementById('modalDesc').textContent = it.description || '';
+            const more = document.getElementById('modalMore');
+            if (more) {
+                if (IS_WORK_PAGE) { more.classList.add('hidden'); }
+                else { more.classList.remove('hidden'); more.href = catUrl(c); more.innerHTML = 'See all ' + currentList.length + ' ' + esc(c.label) + ' designs <i class="fas fa-arrow-right text-xs ml-1"></i>'; }
+            }
         }
         function stepImage(d) {
             if (!currentList.length) return;
@@ -958,14 +1304,14 @@
         document.getElementById('orderModal').addEventListener('click', function (e) { if (e.target === this) closeOrderModal(); });
         function orderViaWhatsapp() {
             const phoneNumber = '8801643510460';
-            const message = `Hello Junayed, I would like to order the *${selectedPlan}* (${selectedPrice}). Please let me know the next steps.`;
+            const message = `Hello Junayed, I would like to order the *${selectedPlan}* package, ${selectedPrice}. Please let me know the next steps.`;
             window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
             closeOrderModal();
         }
         function orderViaEmail() {
             const recipient = 'junayed.digital9@gmail.com';
             const subject = `New Order Request: ${selectedPlan}`;
-            const body = `Hi Junayed,\n\nI am interested in purchasing the ${selectedPlan} (${selectedPrice}).\n\nPlease send me the details.\n\nThanks.`;
+            const body = `Hi Junayed,\n\nI am interested in the ${selectedPlan} package, ${selectedPrice}.\n\nPlease send me the details.\n\nThanks.`;
             window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
             closeOrderModal();
         }
@@ -980,7 +1326,8 @@
         // --- THEME ---
         function toggleTheme() {
             const dark = document.documentElement.classList.toggle('dark');
-            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+            try { localStorage.setItem('jds_theme', dark ? 'dark' : 'light'); } catch (e) {}
+            var tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.setAttribute('content', dark ? '#0b1324' : '#f8fafc');
         }
 
         // --- MOBILE MENU ---
@@ -1006,16 +1353,18 @@
         }
 
         document.getElementById('year').textContent = new Date().getFullYear();
-        renderHero();
         renderMarquee();
-        renderFilters();
-        renderGrid('all');
+        renderStory();
+        renderGrid();
         initReveal();
 
         // ================= MOTION LAYER =================
         (function () {
             const root = document.documentElement;
-            const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            // v2: the site always animates. Visitors with 'Reduce Motion' on (common on iPhones) used to get NO animation at all;
+            // now they get the full intro + reveals, only the heavy pointer/parallax effects are softened.
+            const SOFT = false; // reduced-motion setting deliberately ignored: same animation for everyone
+            const RM = false;
             const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
             const MOBILE = window.innerWidth < 768;
             const $ = (s, c) => (c || document).querySelector(s);
@@ -1073,7 +1422,7 @@
             else runPreloader();
 
             function runPreloader() {
-                try { sessionStorage.setItem('jds_intro', '1'); } catch (e) {}
+                
                 const svg = $('#pl-logo'), pen = $('#pl-pen'), stage = $('.pl-stage');
                 const letters = $$('.pl-letter', svg), anchors = $$('.pl-anchor', svg);
                 const bar = $('.pl-bar', svg), caret = $('.pl-caret', svg), tagRect = $('#pl-tagrect'), sel = $('.pl-sel', svg), guides = $$('.pl-guide', svg);
@@ -1124,7 +1473,7 @@
                 }, LE + 160);
                 T(() => { label.textContent = 'Saved'; anim(sel, [{ opacity: 0 }, { opacity: 1 }, { opacity: 1 }, { opacity: 0 }], { duration: 650 }); $('#pl-toast').classList.add('on'); }, LE + 720);
                 T(finish, TOTAL);
-                T(finish, 4200); // hard cap
+                T(finish, 3600); // hard cap
                 $('#pl-skip').addEventListener('click', () => finish(true));
                 pl.addEventListener('click', e => { if (e.target === pl) finish(true); });
 
@@ -1143,7 +1492,7 @@
                     document.body.appendChild(fly);
                     svg.style.visibility = 'hidden'; pen.style.display = 'none';
                     const light = !root.classList.contains('dark');
-                    if (light) { $$('.pl-letter', fly).forEach(p => p.animate([{ fill: '#ffffff' }, { fill: '#0b1324' }], { duration: 700, delay: 250, fill: 'forwards' })); $$('.pl-tag', fly).forEach(p => p.animate([{ fill: '#94a3b8' }, { fill: '#0b1324' }], { duration: 700, delay: 250, fill: 'forwards' })); }
+                    if (light) { $$('.pl-tag', fly).forEach(p => p.animate([{ fill: '#64748b' }, { fill: '#0b1324' }], { duration: 700, delay: 250, fill: 'forwards' })); }
                     const s = to.width / from.width;
                     navLogoHide(true);
                     fly.animate([{ transform: 'translate(0,0) scale(1)' }, { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${s})` }], { duration: 900, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'forwards' })
@@ -1161,11 +1510,11 @@
                 const ctx = cv.getContext('2d');
                 const DPR = Math.min(window.devicePixelRatio || 1, 1.5);
                 let W = 0, H = 0, running = true, mx = -9999, my = -9999, gx = 0, gy = 0;
-                const N = MOBILE ? 26 : 64;
+                const N = MOBILE ? 46 : 64; const SPD = SOFT ? .5 : 1;
                 const nodes = [];
                 function size() { W = window.innerWidth; H = window.innerHeight; cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
                 size(); window.addEventListener('resize', size);
-                for (let i = 0; i < N; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25, vy: (Math.random() - .5) * .25, r: Math.random() * 1.4 + .6 });
+                for (let i = 0; i < N; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .25 * SPD, vy: (Math.random() - .5) * .25 * SPD, r: Math.random() * 1.4 + .6 });
                 const orbs = [
                     { x: .78, y: .18, r: .55, c: [6, 182, 212], a: .16, sx: .00011, sy: .00017, p: 0 },
                     { x: .12, y: .55, r: .45, c: [14, 165, 233], a: .12, sx: .00014, sy: .0001, p: 2 },
@@ -1186,7 +1535,8 @@
                         g.addColorStop(0, `rgba(${o.c},${a})`); g.addColorStop(1, `rgba(${o.c},0)`);
                         ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
                     });
-                    if (FINE && mx > -999) {
+                    if (!FINE) { mx = W * (.5 + Math.sin(t * .00035) * .35); my = H * (.35 + Math.cos(t * .00027) * .25); if (gx === 0) { gx = mx; gy = my; } }
+                    if (mx > -999) {
                         gx += (mx - gx) * .08; gy += (my - gy) * .08;
                         const g = ctx.createRadialGradient(gx, gy, 0, gx, gy, 280);
                         g.addColorStop(0, dark ? 'rgba(34,211,238,.10)' : 'rgba(6,182,212,.08)'); g.addColorStop(1, 'rgba(34,211,238,0)');
@@ -1196,7 +1546,7 @@
                     for (let i = 0; i < N; i++) {
                         const n = nodes[i]; n.x += n.vx; n.y += n.vy;
                         if (n.x < -20) n.x = W + 20; if (n.x > W + 20) n.x = -20; if (n.y < -20) n.y = H + 20; if (n.y > H + 20) n.y = -20;
-                        if (FINE) { const dx = n.x - gx, dy = n.y - gy, d = dx * dx + dy * dy; if (d < 16000) { n.x += dx * .004; n.y += dy * .004; } }
+                        if (true) { const dx = n.x - gx, dy = n.y - gy, d = dx * dx + dy * dy; if (d < 16000) { n.x += dx * .004; n.y += dy * .004; } }
                         for (let j = i + 1; j < N; j++) {
                             const o = nodes[j], dx = n.x - o.x, dy = n.y - o.y, d = dx * dx + dy * dy;
                             if (d < 17000) { ctx.strokeStyle = `rgba(${nc},${(1 - d / 17000) * (dark ? .16 : .14)})`; ctx.lineWidth = .7; ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(o.x, o.y); ctx.stroke(); }
@@ -1246,7 +1596,7 @@
             const proc = $('#process'), pfill = $('.proc-fill'), dots = $$('.proc-dot'), steps = $$('.proc-step');
             // ---------- scroll-driven stuff ----------
             const sp = $('#scroll-progress'), toTop = $('#to-top'), ring = $('#to-top circle');
-            const collage = $('#hero-collage');
+            const collage = null; const pv = null;
             let ticking = false;
             function onScroll() {
                 ticking = false;
@@ -1259,14 +1609,15 @@
                     pfill.style.transform = `scaleX(${q})`;
                     dots.forEach((d, i) => { const on = q >= i / (dots.length - 1) - .001 && q > 0.02; d.classList.toggle('on', on); if (steps[i]) steps[i].classList.toggle('on', on); });
                 }
-                if (collage && !RM && y < 1200) collage.style.transform = `translateY(${y * .12}px)`;
+                if (collage && !SOFT && y < 1200) collage.style.transform = `translateY(${y * .12}px)`;
+                if (pv && y < 1400) pv.style.transform = `translate(-50%, ${y * (SOFT ? .03 : .06)}px)`;
             }
             window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
             onScroll();
             if (toTop) toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }));
 
             // ---------- hero collage mouse parallax ----------
-            if (FINE && !RM && collage) {
+            if (FINE && !SOFT && collage) {
                 const hero = collage.closest('section');
                 hero.addEventListener('mousemove', e => {
                     const r = hero.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
@@ -1278,7 +1629,7 @@
             // ---------- service cards: spotlight + tilt ----------
             $$('.svc-card').forEach((c, i) => {
                 const ic = $('.svc-icon i', c); if (ic) ic.style.setProperty('--ib', (i * .4) + 's');
-                if (!FINE || RM) return;
+                if (!FINE || SOFT) return;
                 c.addEventListener('mousemove', e => {
                     const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
                     c.style.setProperty('--mx', x * 100 + '%'); c.style.setProperty('--my', y * 100 + '%');
@@ -1288,13 +1639,13 @@
             });
 
             // ---------- magnetic buttons ----------
-            if (FINE && !RM) $$('.magnetic').forEach(b => {
+            if (FINE && !SOFT) $$('.magnetic').forEach(b => {
                 b.addEventListener('mousemove', e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px, ${(e.clientY - r.top - r.height / 2) * .35}px)`; });
                 b.addEventListener('mouseleave', () => { b.style.transform = ''; });
             });
 
             // ---------- custom cursor ----------
-            if (FINE && !RM) {
+            if (FINE && !SOFT) {
                 const dot = $('#cur-dot'), rg = $('#cur-ring');
                 let x = -100, y = -100, rx = -100, ry = -100;
                 root.classList.add('has-cursor');
@@ -1319,16 +1670,26 @@
                 };
             }
 
-            // ---------- bKash copy + QR modal ----------
+            // ---------- payment chooser (details hidden until a method is chosen) ----------
+            const BK = ['0164', '351', '0460'].join('');
+            const fillBk = () => { $$('[data-bk]').forEach(e => { if (!e.textContent) e.textContent = BK; }); $$('img[data-src]').forEach(i => { i.src = i.dataset.src; i.removeAttribute('data-src'); }); };
+            $$('.pay-opt').forEach(btn => btn.addEventListener('click', () => {
+                const id = btn.dataset.pay, open = btn.getAttribute('aria-expanded') !== 'true';
+                $$('.pay-opt').forEach(b => { b.setAttribute('aria-expanded', 'false'); $('#' + b.dataset.pay).classList.remove('open'); });
+                if (open) {
+                    if (id === 'pay-bd') fillBk();
+                    btn.setAttribute('aria-expanded', 'true'); $('#' + id).classList.add('open');
+                }
+            }));
             const cb = $('#copy-bkash');
             if (cb) cb.addEventListener('click', () => {
-                const num = cb.dataset.num, lab = $('span', cb);
+                const num = BK, lab = $('span', cb);
                 const ok = () => { lab.textContent = 'Copied!'; cb.classList.add('text-[#e2136e]'); setTimeout(() => { lab.textContent = 'Copy number'; cb.classList.remove('text-[#e2136e]'); }, 1800); };
                 if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(num).then(ok, ok);
                 else { const t = document.createElement('textarea'); t.value = num; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (e) {} t.remove(); ok(); }
             });
             const qm = $('#qrModal');
-            const qrOpen = () => { qm.classList.remove('hidden-modal'); document.body.style.overflow = 'hidden'; };
+            const qrOpen = () => { fillBk(); qm.classList.remove('hidden-modal'); document.body.style.overflow = 'hidden'; };
             window.closeQrModal = () => { qm.classList.add('hidden-modal'); document.body.style.overflow = ''; };
             if (qm) { $('#qr-open').addEventListener('click', qrOpen); qm.addEventListener('click', e => { if (e.target === qm) closeQrModal(); }); document.addEventListener('keydown', e => { if (e.key === 'Escape') closeQrModal(); }); }
         })();

@@ -1,0 +1,11 @@
+{
+  "sub": "agency",
+  "subLabel": "Creative Agency & Portfolio",
+  "slug": "elin-strand",
+  "title": "Elin Strand Arkitekter — Architecture of Quiet Places",
+  "brand": "Elin Strand Arkitekter",
+  "description": "An editorial-minimal portfolio for a Nordic architect: full-bleed imagery with a curtain-reveal hero, a manifesto that lights up word by word, and a sticky horizontal-scroll project gallery. Thin grotesque type paired with an italic serif, mask-reveal images, a hover-preview awards list and a calm dark contact section keep the focus on the buildings.",
+  "cover": "demos/agency/elin-strand/cover.jpg",
+  "url": "demos/agency/elin-strand/index.html",
+  "featured": false
+}

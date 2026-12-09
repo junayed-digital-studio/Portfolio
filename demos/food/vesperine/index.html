@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vesperine — Wood-fire tasting kitchen</title>
+<meta name="description" content="Vesperine is a twenty-eight-seat tasting kitchen cooking over embers. Eleven courses, one sitting, served by candlelight. (Concept design.)">
+<link rel="preload" href="assets/fonts/CormorantGaramond-normal-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0907'/%3E%3Cpath d='M14 16 L32 50 L50 16' fill='none' stroke='%23c9a26b' stroke-width='4'/%3E%3Ccircle cx='32' cy='12' r='3' fill='%23c9a26b'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300;font-display:swap;src:url(assets/fonts/CormorantGaramond-italic-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:400;font-display:swap;src:url(assets/fonts/CormorantGaramond-italic-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/CormorantGaramond-normal-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/CormorantGaramond-normal-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/CormorantGaramond-normal-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/Manrope-normal-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/Manrope-normal-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/Manrope-normal-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:'Manrope';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/Manrope-normal-300.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+:root{
+  --ink:#0b0907; --ink-2:#13100c; --ink-3:#1b1611;
+  --cream:#efe6d6; --cream-dim:#b9ad99; --muted:#7f7466;
+  --gold:#c9a26b; --gold-2:#e6c58f; --ember:#d0612e;
+  --line:rgba(239,230,214,.12);
+  --serif:"Cormorant Garamond", "Times New Roman", serif;
+  --sans:"Manrope", system-ui, sans-serif;
+  --vh:9px; --ease:cubic-bezier(.2,.7,.1,1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px;background:var(--ink)}
+body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:var(--ink)}
+.wrap{width:min(1320px,100% - 64px);margin-inline:auto}
+.eyebrow{font-family:var(--sans);font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:14px;font-weight:500}
+.eyebrow::before{content:"";width:36px;height:1px;background:currentColor;opacity:.7}
+.display{font-family:var(--serif);font-weight:300;line-height:.95;letter-spacing:-.02em}
+.display em{font-style:italic;color:var(--gold-2);font-weight:300}
+.gold-text{background:linear-gradient(100deg,#a87f45 0%,#f1d7a4 38%,#c9a26b 60%,#8a6634 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* grain */
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{background-position:0 0}20%{background-position:-37px 22px}40%{background-position:41px -53px}60%{background-position:-19px -11px}80%{background-position:63px 47px}100%{background-position:0 0}}
+
+/* intro curtain */
+.curtain{position:fixed;inset:0;z-index:200;background:var(--ink);display:grid;place-items:center;animation:curtainOut 1s var(--ease) 1.3s forwards}
+.curtain svg{width:84px;opacity:0;animation:fadeUp .9s var(--ease) .1s forwards}
+.curtain .bar{position:absolute;bottom:38%;left:50%;width:120px;height:1px;background:var(--line);transform:translateX(-50%);overflow:hidden}
+.curtain .bar::after{content:"";position:absolute;inset:0;background:var(--gold);transform-origin:left;animation:load 1.1s var(--ease) forwards;transform:scaleX(0)}
+@keyframes load{to{transform:scaleX(1)}}
+@keyframes curtainOut{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+.curtain{clip-path:inset(0 0 0 0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:80;transition:background .5s,border-color .5s,padding .5s;border-bottom:1px solid transparent;padding:22px 0}
+.nav.solid{background:rgba(11,9,7,.72);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);border-color:var(--line);padding:14px 0}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{height:30px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none}
+.nav ul a{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);position:relative;padding:6px 0;transition:color .3s}
+.nav ul a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.nav ul a:hover{color:var(--cream)}
+.nav ul a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;padding:15px 26px;border:1px solid var(--gold);color:var(--gold-2);position:relative;overflow:hidden;isolation:isolate;transition:color .5s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--gold);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1}
+.btn:hover{color:var(--ink)}
+.btn:hover::before{transform:none}
+.btn.fill{background:var(--gold);color:var(--ink)}
+.btn.fill::before{background:var(--cream)}
+.btn .arr{transition:transform .5s var(--ease)}
+.btn:hover .arr{transform:translateX(5px)}
+.burger{display:none;width:40px;height:40px;position:relative}
+.burger span{position:absolute;left:8px;right:8px;height:1px;background:var(--cream)}
+.burger span:nth-child(1){top:15px}.burger span:nth-child(2){top:24px;left:16px}
+
+/* hero */
+.hero{position:relative;height:calc(var(--vh)*100);min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
+.hero .bg{position:absolute;inset:0;background:url(assets/hero.webp) center/cover;animation:kenburns 26s ease-in-out infinite alternate;transform-origin:62% 50%}
+@keyframes kenburns{from{transform:scale(1.04) translate3d(0,0,0)}to{transform:scale(1.18) translate3d(-2%,-1.5%,0)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:
+  radial-gradient(ellipse 70% 60% at 70% 40%,transparent 0%,rgba(11,9,7,.35) 60%,rgba(11,9,7,.85) 100%),
+  linear-gradient(180deg,rgba(11,9,7,.55) 0%,rgba(11,9,7,0) 28%,rgba(11,9,7,.15) 55%,rgba(11,9,7,.96) 100%)}
+.hero .content{position:relative;z-index:2;padding-bottom:40px}
+.hero h1{font-size:clamp(64px,10.4vw,178px);max-width:12ch}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln > span{display:inline-block;transform:translateY(110%);animation:rise 1.4s var(--ease) forwards}
+.hero h1 .ln:nth-child(1)>span{animation-delay:1.55s}
+.hero h1 .ln:nth-child(2)>span{animation-delay:1.7s}
+.hero h1 .ln:nth-child(3)>span{animation-delay:1.85s}
+@keyframes rise{to{transform:none}}
+.hero .ln.indent{padding-left:1.4em}
+.hero-meta{display:grid;grid-template-columns:1fr auto;align-items:end;gap:40px;margin-top:36px;opacity:0;animation:fadeUp 1.2s var(--ease) 2.2s forwards}
+.hero-meta p{max-width:380px;color:var(--cream-dim);font-size:15px}
+.hero-meta .row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.hero-top{position:absolute;z-index:2;top:132px;right:max(32px,calc((100% - 1320px)/2));text-align:right;opacity:0;animation:fadeUp 1.2s var(--ease) 2.3s forwards}
+.hero-top .stamp{width:132px;height:132px;position:relative;display:grid;place-items:center;margin-left:auto}
+.hero-top .stamp svg{position:absolute;inset:0;animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-top .stamp b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;color:var(--gold-2);line-height:1}
+.hero-top .stamp small{display:block;font-size:9px;letter-spacing:.3em;color:var(--cream-dim);text-transform:uppercase;margin-top:4px}
+.scroll-cue{position:absolute;z-index:2;left:50%;bottom:22px;transform:translateX(-50%);width:1px;height:46px;background:var(--line);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold);animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{to{top:110%}}
+.hero-strip{position:relative;z-index:2;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px}
+.hero-strip div{padding:18px 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cream-dim)}
+.hero-strip div b{display:block;color:var(--cream);font-weight:500;letter-spacing:.14em;margin-top:4px;font-size:12px}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:26px 0;background:var(--ink-2)}
+.marquee .track{display:flex;width:max-content;animation:marq 38s linear infinite}
+.marquee span{font-family:var(--serif);font-size:clamp(40px,5vw,74px);font-weight:300;line-height:1;padding-right:48px;white-space:nowrap;display:flex;align-items:center;gap:48px}
+.marquee span i{font-style:italic;color:var(--gold-2)}
+.marquee span .o{color:transparent;-webkit-text-stroke:1px rgba(239,230,214,.45)}
+.marquee span svg{width:22px;height:22px;flex:none}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{position:relative}
+.pad{padding:150px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:72px}
+.head h2{font-size:clamp(48px,6.4vw,104px)}
+.head p{max-width:360px;color:var(--cream-dim)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
+.mask{clip-path:inset(12% 12% 12% 12%);transition:clip-path 1.6s var(--ease)}
+.mask.in{clip-path:inset(0 0 0 0)}
+.mask img{transform:scale(1.25);transition:transform 2.2s var(--ease)}
+.mask.in img{transform:scale(1.02)}
+
+/* philosophy */
+.philo{display:grid;grid-template-columns:5fr 6fr;gap:96px;align-items:center}
+.philo .img{position:relative;aspect-ratio:4/5;overflow:hidden}
+.philo .img img{width:100%;height:100%;object-fit:cover}
+.philo .img .tag{position:absolute;left:-1px;bottom:28px;background:var(--ink);padding:14px 20px 14px 22px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream-dim)}
+.philo .img .tag b{display:block;font-family:var(--serif);font-size:24px;letter-spacing:0;text-transform:none;font-style:italic;font-weight:400;color:var(--cream)}
+.philo .frame{position:relative}
+.philo .frame::before{content:"";position:absolute;inset:-22px 22px 22px -22px;border:1px solid rgba(201,162,107,.35);z-index:-1}
+.philo blockquote{font-family:var(--serif);font-weight:300;font-size:clamp(30px,3.2vw,50px);line-height:1.12;margin:28px 0 34px;letter-spacing:-.01em}
+.philo blockquote em{color:var(--gold-2)}
+.philo .body{color:var(--cream-dim);max-width:520px;columns:1}
+.philo .body p+p{margin-top:16px}
+.sig{margin-top:36px;display:flex;align-items:center;gap:20px}
+.sig svg{height:54px;width:auto}
+.sig small{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:110px;border-top:1px solid var(--line)}
+.stats div{padding:34px 28px 0 0;border-right:1px solid var(--line);margin-right:28px}
+.stats div:last-child{border:0;margin:0}
+.stats b{font-family:var(--serif);font-weight:300;font-size:clamp(56px,6vw,92px);line-height:1;display:block}
+.stats b sup{font-size:.36em;color:var(--gold);vertical-align:top;margin-left:4px;font-style:italic}
+.stats span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream-dim)}
+
+/* menu */
+.menu{background:var(--ink-2);border-block:1px solid var(--line);overflow:hidden}
+.menu .glow{position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(208,97,46,.16),transparent 62%);right:-300px;top:-200px;pointer-events:none;filter:blur(10px)}
+.tabs{display:inline-flex;border:1px solid var(--line);padding:5px;gap:4px;position:relative;margin-bottom:56px;border-radius:999px;background:rgba(255,255,255,.02)}
+.tabs button{position:relative;z-index:1;padding:12px 26px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim);transition:color .4s;border-radius:999px;font-weight:500}
+.tabs button.on{color:var(--ink)}
+.tabs .pill{position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;background:linear-gradient(120deg,#b38a52,#ecd09c,#c9a26b);transition:all .6s var(--ease)}
+.menu-grid{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:start}
+.panel{display:none}
+.panel.on{display:block;animation:panelIn .9s var(--ease)}
+@keyframes panelIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.course{display:grid;grid-template-columns:56px 1fr auto;gap:20px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);cursor:default;transition:padding .5s var(--ease)}
+.course:first-child{border-top:1px solid var(--line)}
+.course .no{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:18px}
+.course h3{font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.2vw,32px);line-height:1.1;transition:color .4s, transform .5s var(--ease)}
+.course p{font-size:14px;color:var(--muted);margin-top:4px;letter-spacing:.02em}
+.course .pr{font-size:12px;letter-spacing:.18em;color:var(--cream-dim);text-transform:uppercase;white-space:nowrap}
+.course .pr.pair{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:.01em;font-size:16px;color:var(--gold)}
+.course .pr.pair::before{content:"with ";color:var(--muted)}
+.course:hover h3{color:var(--gold-2);transform:translateX(8px)}
+.course .diet{display:inline-block;margin-left:10px;font-family:var(--sans);font-size:9px;letter-spacing:.14em;border:1px solid var(--line);border-radius:99px;padding:2px 7px;vertical-align:middle;color:var(--cream-dim)}
+.subhead{font-size:11px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);margin:40px 0 6px}
+.subhead:first-child{margin-top:0}
+.menu-aside{position:sticky;top:110px}
+.plate{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:999px 999px 0 0;border:1px solid rgba(201,162,107,.3)}
+.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s var(--ease),transform 1.4s var(--ease)}
+.plate img.on{opacity:1;transform:scale(1)}
+.price-card{margin-top:22px;border:1px solid var(--line);padding:26px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;background:rgba(255,255,255,.02)}
+.price-card b{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;display:block}
+.price-card span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--cream-dim)}
+.price-card p{grid-column:1/-1;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+/* ritual bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:18px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);background:var(--ink-2);padding:32px;display:flex;flex-direction:column;justify-content:flex-end}
+.card.img{padding:0}
+.card.img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease)}
+.card.img:hover img{transform:scale(1.06)}
+.card.img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,9,7,.88))}
+.card .cap{position:relative;z-index:1;padding:30px}
+.card .n{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:20px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1.05;margin:6px 0 10px}
+.card p{font-size:14px;color:var(--cream-dim);max-width:340px}
+.b1{grid-column:1/8;grid-row:span 4}
+.b2{grid-column:8/13;grid-row:span 2}
+.b3{grid-column:8/13;grid-row:span 2}
+.b4{grid-column:1/5;grid-row:span 2}
+.b5{grid-column:5/13;grid-row:span 2}
+.card.ember{background:radial-gradient(120% 140% at 100% 0%,rgba(208,97,46,.35),transparent 55%),var(--ink-2)}
+.card .big{font-family:var(--serif);font-weight:300;font-size:120px;line-height:.8;position:absolute;top:22px;right:28px;color:transparent;-webkit-text-stroke:1px rgba(201,162,107,.45)}
+.temp{display:flex;align-items:flex-end;gap:6px;height:60px;margin-bottom:18px}
+.temp i{flex:1;background:linear-gradient(0deg,var(--ember),var(--gold-2));opacity:.85;transform-origin:bottom;animation:flick 1.8s ease-in-out infinite alternate}
+@keyframes flick{from{transform:scaleY(.55)}to{transform:scaleY(1)}}
+
+/* horizontal gallery */
+.hgal{height:calc(var(--gal-len,3000px) + var(--vh)*100)}
+.hgal .stick{position:sticky;top:0;height:calc(var(--vh)*100);overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hgal .hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.hgal .hdr h2{font-size:clamp(44px,5.4vw,88px)}
+.hgal .prog{width:220px;height:1px;background:var(--line);position:relative}
+.hgal .prog i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:0}
+.hgal .count{font-family:var(--serif);font-style:italic;color:var(--cream-dim);font-size:18px;margin-bottom:10px;text-align:right}
+.htrack{display:flex;gap:28px;padding-left:max(32px,calc((100% - 1320px)/2));will-change:transform;align-items:center}
+.slide{flex:none;position:relative;overflow:hidden}
+.slide img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s var(--ease),filter .8s}
+.slide:hover img{transform:scale(1.05)}
+.slide figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 24px;background:linear-gradient(0deg,rgba(11,9,7,.9),transparent);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.slide figcaption b{font-family:var(--serif);font-weight:400;font-size:26px;font-style:italic}
+.slide figcaption span{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--cream-dim)}
+.s-tall{width:min(30vw,420px);height:min(calc(var(--vh)*62),560px)}
+.s-wide{width:min(46vw,680px);height:min(calc(var(--vh)*48),440px)}
+.s-sq{width:min(32vw,460px);height:min(32vw,460px);max-height:calc(var(--vh)*56)}
+.slide.text{width:420px;height:auto;padding:0 40px;overflow:visible}
+.slide.text p{font-family:var(--serif);font-size:38px;line-height:1.1;font-weight:300}
+.slide.text p em{color:var(--gold-2)}
+.slide.end{width:min(40vw,520px);padding:0 80px 0 20px}
+
+/* private dining */
+.pd{display:grid;grid-template-columns:7fr 5fr;gap:0;border:1px solid var(--line)}
+.pd .img{position:relative;min-height:640px;overflow:hidden}
+.pd .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pd .txt{padding:64px 56px;background:linear-gradient(180deg,var(--ink-2),var(--ink));display:flex;flex-direction:column}
+.pd h2{font-size:clamp(46px,4.8vw,76px);margin:22px 0 22px}
+.pd .txt>p{color:var(--cream-dim)}
+.rooms{margin:34px 0;display:grid;gap:0}
+.room{display:grid;grid-template-columns:1fr auto;padding:18px 0;border-top:1px solid var(--line);align-items:center}
+.room:last-child{border-bottom:1px solid var(--line)}
+.room b{font-family:var(--serif);font-weight:400;font-size:26px}
+.room small{display:block;font-size:12px;color:var(--muted);letter-spacing:.04em}
+.room span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-2);border:1px solid rgba(201,162,107,.4);padding:6px 12px;border-radius:99px}
+.pd .txt .btn{align-self:flex-start;margin-top:auto}
+
+/* reservation */
+.reserve{position:relative;overflow:hidden}
+.reserve .bg{position:absolute;inset:0;background:url(assets/hearth.webp) center/cover;transform:scale(1.1)}
+.reserve::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(11,9,7,.97) 0%,rgba(11,9,7,.85) 40%,rgba(11,9,7,.55) 100%)}
+.reserve .wrap{position:relative;z-index:2;display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:center}
+.reserve h2{font-size:clamp(54px,6.4vw,110px);margin:22px 0 26px}
+.reserve .lead{color:var(--cream-dim);max-width:400px}
+.reserve ul{list-style:none;margin-top:34px;display:grid;gap:12px}
+.reserve li{display:flex;gap:14px;font-size:14px;color:var(--cream-dim)}
+.reserve li::before{content:"";width:6px;height:6px;margin-top:9px;transform:rotate(45deg);border:1px solid var(--gold);flex:none}
+.widget{background:rgba(19,16,12,.55);backdrop-filter:blur(26px) saturate(1.4);-webkit-backdrop-filter:blur(26px) saturate(1.4);border:1px solid rgba(239,230,214,.14);padding:36px;box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);position:relative}
+.widget::before{content:"";position:absolute;inset:-1px;pointer-events:none;border:1px solid transparent;background:linear-gradient(140deg,rgba(230,197,143,.6),transparent 30%,transparent 70%,rgba(230,197,143,.35)) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.w-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.w-top h3{font-family:var(--serif);font-weight:400;font-size:30px}
+.w-top .demo{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:5px 10px;border-radius:99px;font-weight:600}
+.w-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:28px}
+.lbl{font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--cream-dim);margin-bottom:12px;display:flex;justify-content:space-between}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cal-head b{font-family:var(--serif);font-size:22px;font-weight:400}
+.cal-head button{width:30px;height:30px;border:1px solid var(--line);border-radius:50%;font-size:14px;transition:border-color .3s}
+.cal-head button:hover{border-color:var(--gold)}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .dw{font-size:10px;letter-spacing:.12em;color:var(--muted);padding:4px 0}
+.cal button{aspect-ratio:1;font-size:13px;border-radius:50%;transition:background .3s,color .3s;position:relative}
+.cal button:hover:not(:disabled){background:rgba(201,162,107,.14)}
+.cal button:disabled{color:rgba(239,230,214,.2);cursor:not-allowed;text-decoration:line-through}
+.cal button.sel{background:var(--gold);color:var(--ink);font-weight:600}
+.cal button.few::after{content:"";position:absolute;bottom:4px;left:50%;width:3px;height:3px;border-radius:50%;background:var(--ember);transform:translateX(-50%)}
+.cal button.sel.few::after{background:var(--ink)}
+.times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.times button{border:1px solid var(--line);padding:10px 0;font-size:13px;transition:all .3s;letter-spacing:.04em}
+.times button:hover:not(:disabled){border-color:var(--gold)}
+.times button.sel{background:var(--cream);color:var(--ink);border-color:var(--cream);font-weight:500}
+.times button:disabled{opacity:.28;cursor:not-allowed}
+.guests{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);padding:6px;margin-top:22px}
+.guests button{width:40px;height:40px;font-size:20px;transition:background .3s}
+.guests button:hover{background:rgba(201,162,107,.14)}
+.guests output{font-family:var(--serif);font-size:24px}
+.selrow{margin-top:22px}
+.selrow select{width:100%;appearance:none;-webkit-appearance:none;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23c9a26b'/%3E%3C/svg%3E") right 14px center no-repeat;border:1px solid var(--line);color:var(--cream);padding:13px 14px;font:inherit;font-size:14px}
+.selrow select option{background:var(--ink-2)}
+.summary{margin-top:28px;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.summary p{font-family:var(--serif);font-size:22px;line-height:1.2}
+.summary p small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.toast{position:fixed;left:50%;bottom:36px;transform:translate(-50%,30px);opacity:0;z-index:150;background:var(--cream);color:var(--ink);padding:16px 24px;font-size:14px;transition:all .6s var(--ease);pointer-events:none;max-width:calc(100% - 40px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.hours{width:100%;border-collapse:collapse;margin-top:28px}
+.hours td{padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hours td:last-child{text-align:right;color:var(--cream-dim)}
+.hours tr.closed td:last-child{color:var(--muted);font-style:italic;font-family:var(--serif);font-size:18px}
+.hours tr.today td:first-child::after{content:"Today";margin-left:12px;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:3px 7px;border-radius:99px;vertical-align:middle}
+.addr{font-family:var(--serif);font-size:clamp(34px,3.4vw,52px);line-height:1.08;font-weight:300;margin:24px 0}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.contact small{display:block;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.contact a{border-bottom:1px solid var(--line);transition:border-color .3s}
+.contact a:hover{border-color:var(--gold)}
+.map{margin-top:40px;position:relative;aspect-ratio:16/9;border:1px solid var(--line);overflow:hidden;background:var(--ink-2)}
+.map svg{width:100%;height:100%}
+.map .pin{position:absolute;left:58%;top:46%;transform:translate(-50%,-50%)}
+.map .pin i{display:block;width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(201,162,107,.6);animation:ping 2s infinite}
+@keyframes ping{to{box-shadow:0 0 0 26px rgba(201,162,107,0)}}
+.map .pin b{position:absolute;left:24px;top:-6px;white-space:nowrap;font-family:var(--serif);font-style:italic;font-weight:400;font-size:20px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-of-type{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:26px;font-weight:400;line-height:1.2;transition:color .3s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:hover{color:var(--gold-2)}
+.faq summary i{flex:none;width:28px;height:28px;border:1px solid var(--line);border-radius:50%;position:relative;margin-top:2px;transition:transform .5s var(--ease),border-color .3s}
+.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1px;background:var(--gold);transform:translate(-50%,-50%)}
+.faq summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s var(--ease)}
+.faq details[open] summary i{border-color:var(--gold);transform:rotate(180deg)}
+.faq details[open] summary i::after{transform:translate(-50%,-50%) rotate(0)}
+.faq details p{color:var(--cream-dim);padding:0 48px 26px 0;font-size:15px}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:110px 0 36px;background:var(--ink);position:relative;overflow:hidden}
+.f-top{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.4fr;gap:48px}
+.f-top h4{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:500}
+.f-top ul{list-style:none;display:grid;gap:10px;font-size:14px;color:var(--cream-dim)}
+.f-top ul a:hover{color:var(--cream)}
+.f-top .about{font-size:14px;color:var(--cream-dim);max-width:300px;margin-top:20px}
+.news{display:flex;border-bottom:1px solid var(--cream-dim);margin-top:8px}
+.news input{flex:1;min-width:0;background:transparent;border:0;color:var(--cream);font:inherit;font-size:15px;padding:14px 0;outline:none}
+.news input::placeholder{color:var(--muted)}
+.news button{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-2);padding-left:14px}
+.f-top .note{font-size:12px;color:var(--muted);margin-top:12px}
+.f-word{margin:100px 0 30px;width:100%}
+.f-word svg{width:100%;height:auto;display:block}
+.f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px;font-size:12px;color:var(--muted);letter-spacing:.06em}
+.f-bot a{color:var(--cream-dim)}
+.f-bot a:hover{color:var(--gold-2)}
+
+/* studio pill */
+.studio-pill{position:fixed;left:18px;bottom:18px;z-index:120;display:inline-flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border-radius:999px;font-size:11.5px;letter-spacing:.06em;color:var(--cream);background:rgba(19,16,12,.62);border:1px solid rgba(201,162,107,.35);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:all .4s var(--ease);font-weight:500}
+.studio-pill:hover{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid rgba(230,197,143,.7);border-radius:50%;pointer-events:none;z-index:300;transition:width .4s var(--ease),height .4s var(--ease),margin .4s var(--ease),background .4s,opacity .3s;opacity:0;mix-blend-mode:difference}
+.cursor.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(230,197,143,.15)}
+@media (hover:none){.cursor{display:none}}
+
+/* responsive */
+@media (max-width:1080px){
+  .nav ul{display:none}
+  .burger{display:block}
+  .philo,.menu-grid,.reserve .wrap,.visit,.pd{grid-template-columns:1fr}
+  .philo{gap:64px}
+  .menu-aside{position:relative;top:0;order:-1;max-width:460px}
+  .pd .img{min-height:420px}
+  .f-top{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .wrap{width:calc(100% - 40px)}
+  .pad{padding:96px 0}
+  .nav .btn{display:none}
+  .hero{min-height:600px}
+  .hero h1{font-size:clamp(56px,16vw,96px)}
+  .hero .ln.indent{padding-left:.7em}
+  .hero-top{display:none}
+  .hero-meta{grid-template-columns:1fr;gap:24px}
+  .hero-strip{grid-template-columns:1fr 1fr}
+  .hero-strip div:nth-child(n+3){display:none}
+  .head{flex-direction:column;align-items:flex-start;margin-bottom:48px}
+  .stats{grid-template-columns:1fr 1fr;margin-top:70px}
+  .stats div{margin:0;padding:26px 16px 20px 0;border-right:0;border-bottom:1px solid var(--line)}
+  .tabs button{padding:11px 16px;font-size:11px;letter-spacing:.14em}
+  .course{grid-template-columns:34px 1fr;gap:12px}
+  .course .pr{grid-column:2}
+  .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+  .bento>.card{grid-column:1 !important;min-height:260px}
+  .b1{min-height:440px !important}
+  .hgal{height:auto}
+  .hgal .stick{position:relative;height:auto;padding:96px 0}
+  .htrack{overflow-x:auto;scroll-snap-type:x mandatory;padding-right:20px;padding-left:20px;transform:none !important;scrollbar-width:none}
+  .htrack::-webkit-scrollbar{display:none}
+  .slide{scroll-snap-align:start}
+  .s-tall{width:72vw;height:90vw}.s-wide{width:84vw;height:60vw}.s-sq{width:76vw;height:76vw;max-height:none}
+  .slide.text{width:78vw;padding:0 8px}.slide.text p{font-size:30px}
+  .slide.end{width:70vw;padding:0 20px 0 0}
+  .hgal .hdr{flex-direction:column;align-items:flex-start;gap:20px}
+  .pd .txt{padding:40px 26px}
+  .widget{padding:24px 20px}
+  .w-grid{grid-template-columns:1fr}
+  .contact{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr}
+  .faq summary{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<div class="curtain" aria-hidden="true">
+  <svg viewBox="0 0 64 64"><path d="M12 14 L32 54 L52 14" fill="none" stroke="#c9a26b" stroke-width="2.4"/><path d="M32 2 l1.6 5.4 5.4 1.6 -5.4 1.6 -1.6 5.4 -1.6 -5.4 -5.4 -1.6 5.4 -1.6z" fill="#e6c58f"/></svg>
+  <div class="bar"></div>
+</div>
+<div class="cursor" aria-hidden="true"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Vesperine home">
+      <svg viewBox="0 0 250 40" aria-hidden="true">
+        <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#b38a52"/><stop offset=".5" stop-color="#f0d6a2"/><stop offset="1" stop-color="#b38a52"/></linearGradient></defs>
+        <path d="M2 9 L15 37 L28 9" fill="none" stroke="url(#lg)" stroke-width="1.8"/>
+        <path d="M15 0.5 l1.1 3.6 3.6 1.1 -3.6 1.1 -1.1 3.6 -1.1 -3.6 -3.6 -1.1 3.6 -1.1z" fill="#e6c58f"/>
+        <text x="36" y="34" font-family="Cormorant Garamond, serif" font-size="30" font-weight="500" letter-spacing="7.5" fill="#efe6d6">ESPERINE</text>
+      </svg>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        <li><a href="#philosophy">Philosophy</a></li>
+        <li><a href="#menus">Menus</a></li>
+        <li><a href="#ritual">The Hearth</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#private">Private Dining</a></li>
+        <li><a href="#visit">Visit</a></li>
+      </ul>
+    </nav>
+    <a href="#reserve" class="btn">Reserve <span class="arr">→</span></a>
+    <button class="burger" aria-label="Menu" onclick="location.hash='menus'"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="bg" role="img" aria-label="Candlelit dining room at Vesperine"></div>
+  <div class="hero-top">
+    <div class="stamp">
+      <svg viewBox="0 0 132 132" aria-hidden="true"><defs><path id="circ" d="M66 66 m-54 0 a54 54 0 1 1 108 0 a54 54 0 1 1 -108 0"/></defs><text font-family="Manrope" font-size="9.4" letter-spacing="2" fill="#c9a26b"><textPath href="#circ" textLength="336" lengthAdjust="spacing">ONE SITTING · EVERY EVENING · TWENTY-EIGHT SEATS ·</textPath></text></svg>
+      <div><b>xi</b><small>courses</small></div>
+    </div>
+  </div>
+  <div class="content wrap">
+    <span class="eyebrow reveal in">Wood-fire tasting kitchen &nbsp;·&nbsp; Est. 2019</span>
+    <h1 class="display" style="margin-top:26px">
+      <span class="ln"><span>Cooked over</span></span>
+      <span class="ln indent"><span><em class="gold-text">embers,</em></span></span>
+      <span class="ln"><span>served slowly.</span></span>
+    </h1>
+    <div class="hero-meta">
+      <p>Eleven courses drawn from three small farms and one open hearth. A single sitting each evening, lit almost entirely by candle.</p>
+      <div class="row">
+        <a href="#menus" class="btn">View the menus</a>
+        <a href="#reserve" class="btn fill">Reserve a table <span class="arr">→</span></a>
+      </div>
+    </div>
+    <div class="hero-strip">
+      <div>Seating<b>Tue – Sat, 19:00</b></div>
+      <div>Tasting menu<b>$195 per guest</b></div>
+      <div>Location<b>Lantern Wharf</b></div>
+      <div>Reservations<b>Open 60 days ahead</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Ember <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <i>Smoke</i> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <b class="o">Season</b> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> Patience <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <i>Candlelight</i> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <b class="o">Harvest</b> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg></span>
+    <span>Ember <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <i>Smoke</i> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <b class="o">Season</b> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> Patience <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <i>Candlelight</i> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg> <b class="o">Harvest</b> <svg viewBox="0 0 20 20"><path d="M10 0l2 8 8 2-8 2-2 8-2-8-8-2 8-2z" fill="#c9a26b"/></svg></span>
+  </div>
+</div>
+
+<!-- PHILOSOPHY -->
+<section class="pad" id="philosophy">
+  <div class="wrap">
+    <div class="philo">
+      <div class="frame reveal">
+        <div class="img mask">
+          <img src="assets/chef.webp" alt="The head chef plating a course at the pass" loading="lazy" width="900" height="1125">
+          <div class="tag">Head chef<b>Elias Marlowe</b></div>
+        </div>
+      </div>
+      <div>
+        <span class="eyebrow reveal">The philosophy</span>
+        <blockquote class="reveal d1">“We cook with <em>whatever the fire</em> and the season allow — and nothing that would need an apology to either.”</blockquote>
+        <div class="body reveal d2">
+          <p>Vesperine began as a supper club around a borrowed hearth. Today it is twenty-eight seats facing an open kitchen, where every course passes through flame, smoke or ash before it reaches the table.</p>
+          <p>The menu changes with the week’s harvest from three partner farms within ninety miles. Bread is baked at noon, butter is cultured in-house, and the cheese course is aged in our own cellar.</p>
+        </div>
+        <div class="sig reveal d3">
+          <svg viewBox="0 0 220 60" aria-hidden="true"><path d="M6 44 C 20 10, 34 8, 30 30 S 20 56, 44 40 S 70 12, 66 34 C 64 46, 78 46, 86 30 C 92 20, 98 22, 96 34 C 94 46, 108 42, 116 28 C 120 22, 126 24, 124 34 C 122 44, 140 40, 150 24 M 150 24 C 160 14, 166 30, 158 40 C 172 30, 186 26, 214 22" fill="none" stroke="#c9a26b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <small>Elias Marlowe<br>Chef &amp; co-founder</small>
+        </div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="reveal"><b data-count="11">11</b><span>Courses, one sitting</span></div>
+      <div class="reveal d1"><b data-count="28">28</b><span>Seats at the hearth</span></div>
+      <div class="reveal d2"><b data-count="140">140</b><span>Wines in the cellar</span></div>
+      <div class="reveal d3"><b data-count="90">90</b><span>Miles to our farthest farm</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENUS -->
+<section class="pad menu" id="menus">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal">Winter menus</span>
+        <h2 class="display reveal d1" style="margin-top:20px">This season, <em>at the table</em></h2>
+      </div>
+      <p class="reveal d2">Menus are written each Tuesday and may change with the harvest. Please tell us about allergies when you book — every course can be adapted.</p>
+    </div>
+
+    <div class="tabs reveal" role="tablist">
+      <span class="pill" aria-hidden="true"></span>
+      <button class="on" role="tab" data-tab="tasting">Tasting</button>
+      <button role="tab" data-tab="carte">À la carte</button>
+      <button role="tab" data-tab="wine">Wine</button>
+    </div>
+
+    <div class="menu-grid">
+      <div>
+        <div class="panel on" id="p-tasting">
+          <div class="course" data-img="bread"><span class="no">i.</span><div><h3>Sourdough &amp; cultured butter</h3><p>Baked at noon, smoked sea salt</p></div><span class="pr pair">Blanc de Blancs</span></div>
+          <div class="course" data-img="oyster"><span class="no">ii.</span><div><h3>Oyster, cucumber mignonette</h3><p>Dill oil, frozen apple</p></div><span class="pr pair">Muscadet sur lie</span></div>
+          <div class="course" data-img="scallop"><span class="no">iii.</span><div><h3>Hand-dived scallop</h3><p>Brown butter, charred leek, sea herbs</p></div><span class="pr pair">Chablis Premier Cru</span></div>
+          <div class="course" data-img="hearth"><span class="no">iv.</span><div><h3>Celeriac baked in ash<span class="diet">V</span></h3><p>Toasted hazelnut, black truffle, whey</p></div><span class="pr pair">Savagnin, Jura</span></div>
+          <div class="course" data-img="scallop"><span class="no">v.</span><div><h3>Turbot on the bone</h3><p>Champagne beurre blanc, caviar</p></div><span class="pr pair">Meursault</span></div>
+          <div class="course" data-img="duck"><span class="no">vi.</span><div><h3>Dry-aged duck, morello cherry</h3><p>Celeriac purée, glazed turnip, jus</p></div><span class="pr pair">Barolo</span></div>
+          <div class="course" data-img="bread"><span class="no">vii.</span><div><h3>Comté, twenty-four months</h3><p>Quince, walnut, rye crisp</p></div><span class="pr pair">Vin Jaune</span></div>
+          <div class="course" data-img="dessert"><span class="no">viii.</span><div><h3>Blood orange &amp; sheep’s yoghurt</h3><p>Olive oil, fennel pollen</p></div><span class="pr pair">Moscato d’Asti</span></div>
+          <div class="course" data-img="dessert"><span class="no">ix.</span><div><h3>Dark chocolate, smoked vanilla</h3><p>Cocoa nib, gold leaf</p></div><span class="pr pair">Tokaji Aszú</span></div>
+        </div>
+
+        <div class="panel" id="p-carte">
+          <div class="subhead">To begin</div>
+          <div class="course" data-img="oyster"><span class="no">01</span><div><h3>Oysters, half dozen</h3><p>Cucumber mignonette, lemon</p></div><span class="pr">$36</span></div>
+          <div class="course" data-img="scallop"><span class="no">02</span><div><h3>Scallop crudo</h3><p>Yuzu kosho, radish, brown butter</p></div><span class="pr">$28</span></div>
+          <div class="course" data-img="hearth"><span class="no">03</span><div><h3>Ember-roasted beetroot<span class="diet">VG</span></h3><p>Smoked almond, blackberry vinegar</p></div><span class="pr">$22</span></div>
+          <div class="subhead">From the hearth</div>
+          <div class="course" data-img="duck"><span class="no">04</span><div><h3>Dry-aged duck breast</h3><p>Morello cherry, celeriac, turnip</p></div><span class="pr">$54</span></div>
+          <div class="course" data-img="scallop"><span class="no">05</span><div><h3>Turbot for two</h3><p>Champagne beurre blanc, sea herbs</p></div><span class="pr">$128</span></div>
+          <div class="course" data-img="hearth"><span class="no">06</span><div><h3>Hispi cabbage, miso butter<span class="diet">V</span></h3><p>Crispy shallot, chive</p></div><span class="pr">$32</span></div>
+          <div class="subhead">To finish</div>
+          <div class="course" data-img="dessert"><span class="no">07</span><div><h3>Dark chocolate dome</h3><p>Smoked vanilla ice cream, cocoa nib</p></div><span class="pr">$19</span></div>
+          <div class="course" data-img="bread"><span class="no">08</span><div><h3>Cellar cheese selection</h3><p>Quince, walnut bread</p></div><span class="pr">$24</span></div>
+        </div>
+
+        <div class="panel" id="p-wine">
+          <div class="subhead">Pairings</div>
+          <div class="course" data-img="wine"><span class="no">i.</span><div><h3>The Classic pairing</h3><p>Seven wines from Burgundy, the Loire and Piedmont</p></div><span class="pr">$125</span></div>
+          <div class="course" data-img="wine"><span class="no">ii.</span><div><h3>The Prestige pairing</h3><p>Grand cru and older vintages from the cellar</p></div><span class="pr">$290</span></div>
+          <div class="course" data-img="wine"><span class="no">iii.</span><div><h3>The Hearth pairing<span class="diet">0%</span></h3><p>Ferments, teas and pressed juices made in-house</p></div><span class="pr">$75</span></div>
+          <div class="subhead">By the glass</div>
+          <div class="course" data-img="wine"><span class="no">01</span><div><h3>Blanc de Blancs, Champagne</h3><p>Côte des Blancs, non-vintage</p></div><span class="pr">$28</span></div>
+          <div class="course" data-img="wine"><span class="no">02</span><div><h3>Chablis Premier Cru</h3><p>Burgundy, 2021</p></div><span class="pr">$24</span></div>
+          <div class="course" data-img="wine"><span class="no">03</span><div><h3>Nebbiolo, Barolo</h3><p>Piedmont, 2018</p></div><span class="pr">$32</span></div>
+          <div class="course" data-img="wine"><span class="no">04</span><div><h3>Tokaji Aszú, 5 puttonyos</h3><p>Hungary, 2016 — with dessert</p></div><span class="pr">$22</span></div>
+        </div>
+      </div>
+
+      <aside class="menu-aside reveal d1">
+        <div class="plate">
+          <img src="assets/bread.webp" data-k="bread" class="on" alt="Sourdough with cultured butter" loading="lazy">
+          <img src="assets/oyster.webp" data-k="oyster" alt="Oyster with cucumber mignonette" loading="lazy">
+          <img src="assets/scallop.webp" data-k="scallop" alt="Seared scallop with charred leek" loading="lazy">
+          <img src="assets/hearth.webp" data-k="hearth" alt="Vegetables cooked in the hearth" loading="lazy">
+          <img src="assets/duck.webp" data-k="duck" alt="Dry-aged duck with cherry jus" loading="lazy">
+          <img src="assets/dessert.webp" data-k="dessert" alt="Dark chocolate dome with vanilla ice cream" loading="lazy">
+          <img src="assets/wine.webp" data-k="wine" alt="Red wine being poured" loading="lazy">
+        </div>
+        <div class="price-card">
+          <div><b>$195</b><span>Tasting, per guest</span></div>
+          <div><b>$125</b><span>Wine pairing</span></div>
+          <p>Vegetarian tasting available on request. A discretionary 12.5% service charge is shared by the whole team.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- RITUAL BENTO -->
+<section class="pad" id="ritual">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="eyebrow reveal">The hearth</span>
+        <h2 class="display reveal d1" style="margin-top:20px">A ritual in <em>five</em> movements</h2>
+      </div>
+      <p class="reveal d2">Our kitchen has no gas line. Oak, apple and vine cuttings set the pace of every service, from the first loaf to the last ember.</p>
+    </div>
+    <div class="bento">
+      <article class="card img b1 reveal">
+        <img src="assets/hearth.webp" alt="Charred vegetables in a cast-iron pan over embers" loading="lazy">
+        <div class="cap"><span class="n">01 — Fire</span><h3>The hearth is lit at dawn</h3><p>By service, the oak has burned down to a bed of embers that holds a steady, quiet heat for six hours.</p></div>
+      </article>
+      <article class="card b2 ember reveal d1">
+        <span class="big">02</span>
+        <div class="temp" aria-hidden="true"><i style="animation-delay:.0s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.15s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.75s"></i><i style="animation-delay:.2s"></i><i style="animation-delay:.5s"></i></div>
+        <span class="n">Smoke</span><h3>Low and patient</h3><p>Fish is cold-smoked over vine cuttings; duck rests above the embers for two days.</p>
+      </article>
+      <article class="card img b3 reveal d2">
+        <img src="assets/bread.webp" alt="Torn sourdough loaf with cultured butter" loading="lazy">
+        <div class="cap"><span class="n">03 — Bake</span><h3>Bread at noon</h3></div>
+      </article>
+      <article class="card b4 reveal">
+        <span class="big">04</span>
+        <span class="n">Harvest</span><h3>Three farms, one week</h3><p>Produce arrives every Monday; the menu is written the next morning.</p>
+      </article>
+      <article class="card img b5 reveal d1">
+        <img src="assets/private.webp" alt="The candlelit dining room laid for service" loading="lazy" style="object-position:center 60%">
+        <div class="cap"><span class="n">05 — Serve</span><h3>Every guest, the same moment</h3><p>One sitting at seven, so each course reaches all twenty-eight seats together.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="hgal" id="gallery">
+  <div class="stick">
+    <div class="wrap hdr">
+      <div>
+        <span class="eyebrow">Gallery</span>
+        <h2 class="display" style="margin-top:18px">An evening, <em>frame by frame</em></h2>
+      </div>
+      <div><div class="count"><span id="gcount">01</span> / 07</div><div class="prog"><i id="gprog"></i></div></div>
+    </div>
+    <div class="htrack" id="htrack">
+      <figure class="slide s-tall"><img src="assets/oyster.webp" alt="Oyster course" loading="lazy"><figcaption><b>The first bite</b><span>19:10</span></figcaption></figure>
+      <figure class="slide s-wide"><img src="assets/hero.webp" alt="Dining room by candlelight" loading="lazy"><figcaption><b>The room</b><span>19:00</span></figcaption></figure>
+      <div class="slide text"><p>“Dinner here is less a meal than <em>a slow, warm evening</em> you remember for years.”</p></div>
+      <figure class="slide s-sq"><img src="assets/scallop.webp" alt="Scallop course" loading="lazy"><figcaption><b>From the coast</b><span>19:40</span></figcaption></figure>
+      <figure class="slide s-tall"><img src="assets/chef.webp" alt="Chef at the pass" loading="lazy"><figcaption><b>At the pass</b><span>20:15</span></figcaption></figure>
+      <figure class="slide s-tall"><img src="assets/duck.webp" alt="Duck course" loading="lazy"><figcaption><b>From the embers</b><span>20:50</span></figcaption></figure>
+      <figure class="slide s-wide"><img src="assets/wine.webp" alt="Wine service" loading="lazy" style="object-position:center 40%"><figcaption><b>The cellar opens</b><span>21:20</span></figcaption></figure>
+      <figure class="slide s-tall"><img src="assets/dessert.webp" alt="Chocolate dessert" loading="lazy"><figcaption><b>The last course</b><span>22:05</span></figcaption></figure>
+      <div class="slide text end"><p>Until <em>tomorrow</em> evening.</p><a href="#reserve" class="btn" style="margin-top:28px">Reserve <span class="arr">→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVATE DINING -->
+<section class="pad" id="private" style="padding-top:60px">
+  <div class="wrap">
+    <div class="pd reveal">
+      <div class="img mask"><img src="assets/private.webp" alt="The Cellar Room set for a private dinner" loading="lazy"></div>
+      <div class="txt">
+        <span class="eyebrow">Private dining</span>
+        <h2 class="display">The <em>Cellar</em> Room</h2>
+        <p>Beneath the dining room, surrounded by our cellar, a single walnut table seats up to fourteen. Menus are written with you, and a sommelier stays with your party all evening.</p>
+        <div class="rooms">
+          <div class="room"><div><b>The Cellar Room</b><small>Seated dinner, bespoke menu</small></div><span>Up to 14</span></div>
+          <div class="room"><div><b>Chef’s Counter</b><small>Six stools facing the hearth</small></div><span>Up to 6</span></div>
+          <div class="room"><div><b>Full buyout</b><small>The whole restaurant, your evening</small></div><span>Up to 40</span></div>
+        </div>
+        <a href="#reserve" class="btn">Enquire about an event <span class="arr">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section class="pad reserve" id="reserve">
+  <div class="bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow reveal">Reservations</span>
+      <h2 class="display reveal d1">Keep an <em>evening</em> for us</h2>
+      <p class="lead reveal d2">Tables are released sixty days ahead at 10:00. For parties larger than six, please see private dining.</p>
+      <ul class="reveal d3">
+        <li>One sitting nightly, Tuesday to Saturday, at 19:00 or 19:30</li>
+        <li>Allow around three hours for the tasting menu</li>
+        <li>Cancel free of charge up to 48 hours before</li>
+      </ul>
+    </div>
+    <div class="widget reveal d1" aria-label="Reservation widget (demo)">
+      <div class="w-top"><h3>Find a table</h3><span class="demo">Demo</span></div>
+      <div class="w-grid">
+        <div>
+          <div class="lbl"><span>Date</span><span style="color:var(--ember)">● Few seats left</span></div>
+          <div class="cal-head"><button id="calPrev" aria-label="Previous month">‹</button><b id="calTitle">—</b><button id="calNext" aria-label="Next month">›</button></div>
+          <div class="cal" id="cal"></div>
+        </div>
+        <div>
+          <div class="lbl"><span>Time</span></div>
+          <div class="times" id="times">
+            <button>18:30</button><button class="sel">19:00</button><button>19:30</button>
+            <button disabled>20:00</button><button>20:30</button><button disabled>21:00</button>
+          </div>
+          <div class="lbl" style="margin-top:24px"><span>Guests</span></div>
+          <div class="guests" style="margin-top:0"><button id="gMinus" aria-label="Fewer guests">−</button><output id="gOut">2 guests</output><button id="gPlus" aria-label="More guests">+</button></div>
+          <div class="selrow">
+            <div class="lbl"><span>Occasion</span></div>
+            <select aria-label="Occasion"><option>No occasion</option><option>Birthday</option><option>Anniversary</option><option>Celebration</option><option>Business dinner</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="summary">
+        <p><small>Your table</small><span id="sumTxt">—</span></p>
+        <button class="btn fill" id="bookBtn">Request table <span class="arr">→</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT + FAQ -->
+<section class="pad" id="visit">
+  <div class="wrap visit">
+    <div>
+      <span class="eyebrow reveal">Find us</span>
+      <p class="addr reveal d1">7 Lantern Wharf,<br><em style="color:var(--gold-2)">Harbour Quarter</em></p>
+      <table class="hours reveal d2" id="hours">
+        <tr data-d="2"><td>Tuesday – Friday</td><td>18:30 – 23:00</td></tr>
+        <tr data-d="6"><td>Saturday</td><td>12:30 – 15:00 · 18:30 – 23:30</td></tr>
+        <tr data-d="0" class="closed"><td>Sunday &amp; Monday</td><td>Resting the fire</td></tr>
+      </table>
+      <div class="contact reveal d3">
+        <div><small>Reservations</small><a href="#reserve">+1 (555) 014-2290</a></div>
+        <div><small>Events &amp; press</small><a href="#private">hello@vesperine.example</a></div>
+      </div>
+      <div class="map reveal">
+        <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="640" height="360" fill="#13100c"/>
+          <path d="M0 250 C 120 230, 210 290, 330 268 S 520 210, 640 236 L640 360 L0 360Z" fill="#0e1214"/>
+          <path d="M0 250 C 120 230, 210 290, 330 268 S 520 210, 640 236" fill="none" stroke="rgba(201,162,107,.35)" stroke-width="1"/>
+          <g stroke="rgba(239,230,214,.09)" stroke-width="10" fill="none" stroke-linecap="round">
+            <path d="M-10 70 L 650 110"/><path d="M-10 170 L 650 160"/><path d="M90 -10 L 140 260"/><path d="M260 -10 L 300 270"/><path d="M460 -10 L 420 240"/><path d="M560 -10 L 600 230"/>
+          </g>
+          <g stroke="rgba(239,230,214,.05)" stroke-width="3" fill="none">
+            <path d="M-10 120 L 650 135"/><path d="M180 -10 L 210 260"/><path d="M370 -10 L 360 260"/><path d="M-10 30 L650 60"/><path d="M520 -10 L 500 240"/>
+          </g>
+          <g fill="rgba(239,230,214,.035)"><rect x="150" y="80" width="90" height="60"/><rect x="310" y="120" width="80" height="34"/><rect x="470" y="70" width="70" height="70"/><rect x="30" y="185" width="50" height="40"/></g>
+          <text x="40" y="318" font-family="Cormorant Garamond" font-style="italic" font-size="20" fill="rgba(239,230,214,.35)">The Harbour</text>
+        </svg>
+        <div class="pin"><i></i><b>Vesperine</b></div>
+      </div>
+    </div>
+    <div class="faq">
+      <span class="eyebrow reveal">Before you visit</span>
+      <h2 class="display reveal d1" style="font-size:clamp(44px,4.6vw,72px);margin:22px 0 40px">Good to <em>know</em></h2>
+      <details open class="reveal"><summary>Is there a dress code?<i></i></summary><p>No jackets required. Most guests dress for an evening out; we only ask that sportswear stays at home.</p></details>
+      <details class="reveal"><summary>Can you cater for allergies and diets?<i></i></summary><p>Yes. Tell us when you book and the kitchen will adapt every course. We offer a full vegetarian tasting menu; vegan menus need 72 hours’ notice.</p></details>
+      <details class="reveal"><summary>How long does the tasting menu take?<i></i></summary><p>Around three hours. We serve one sitting so the kitchen can pace the evening around your table rather than the next booking.</p></details>
+      <details class="reveal"><summary>Do you welcome children?<i></i></summary><p>Guests aged twelve and over are warmly welcome at dinner. Younger guests are welcome at Saturday lunch.</p></details>
+      <details class="reveal"><summary>What is your cancellation policy?<i></i></summary><p>Cancellations are free up to 48 hours before your reservation. After that, a charge of $75 per guest applies.</p></details>
+      <details class="reveal"><summary>Do you offer gift vouchers?<i></i></summary><p>Yes — for the tasting menu, wine pairings or any amount. They arrive in a hand-pressed card and are valid for twelve months.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div>
+        <svg viewBox="0 0 64 64" width="44" aria-hidden="true"><path d="M12 14 L32 54 L52 14" fill="none" stroke="#c9a26b" stroke-width="2.4"/><path d="M32 2 l1.6 5.4 5.4 1.6 -5.4 1.6 -1.6 5.4 -1.6 -5.4 -5.4 -1.6 5.4 -1.6z" fill="#e6c58f"/></svg>
+        <p class="about">A wood-fire tasting kitchen named after the evening star — the first light to appear as dinner begins.</p>
+      </div>
+      <div><h4>Explore</h4><ul><li><a href="#philosophy">Philosophy</a></li><li><a href="#menus">Menus</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#private">Private dining</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>7 Lantern Wharf</li><li>Harbour Quarter</li><li>Tue – Sat from 18:30</li><li><a href="#reserve">Reserve a table</a></li></ul></div>
+      <div>
+        <h4>The Vesper letter</h4>
+        <p style="margin:0 0 6px;color:var(--cream-dim);font-size:14px;max-width:320px">New menus, cellar releases and the occasional supper club — four times a year.</p>
+        <div class="news"><input type="email" placeholder="Your email address" aria-label="Email address"><button type="button" id="newsBtn">Subscribe</button></div>
+        <p class="note">Demo form — nothing is sent.</p>
+      </div>
+    </div>
+    <div class="f-word reveal" aria-hidden="true">
+      <svg viewBox="0 0 1320 210">
+        <defs><linearGradient id="fg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8a6634"/><stop offset=".45" stop-color="#f0d6a2"/><stop offset="1" stop-color="#6e5029"/></linearGradient></defs>
+        <path d="M8 34 L86 200 L164 34" fill="none" stroke="url(#fg)" stroke-width="5"/>
+        <path d="M86 0 l5 17 17 5 -17 5 -5 17 -5 -17 -17 -5 17 -5z" fill="#e6c58f"/>
+        <text x="180" y="196" font-family="Cormorant Garamond, serif" font-weight="300" font-size="232" letter-spacing="10" fill="none" stroke="url(#fg)" stroke-width="1.6" textLength="1130" lengthAdjust="spacingAndGlyphs">ESPERINE</text>
+      </svg>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 Vesperine. A fictional restaurant.</span>
+      <span>Concept design by <a href="../../../index.html#work">Junayed Digital Studio</a></span>
+      <span><a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="studio-pill" href="../../../index.html#work">← Junayed Digital Studio</a>
+<div class="toast" id="toast">Demo only — no reservation has been made.</div>
+
+<script>
+(function(){
+  // stable viewport height (ignore height-only resizes)
+  var lastW=0;
+  function setVH(force){ if(force||window.innerWidth!==lastW){ lastW=window.innerWidth; document.documentElement.style.setProperty('--vh',(window.innerHeight/100)+'px'); sizeGallery(); } }
+
+  // nav
+  var nav=document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('solid',window.scrollY>40); gallery(); }
+
+  // reveals
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} })},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal,.mask').forEach(function(el){io.observe(el)});
+
+  // counters
+  var cio=new IntersectionObserver(function(es){es.forEach(function(e){ if(!e.isIntersecting)return; cio.unobserve(e.target);
+    var el=e.target,end=+el.dataset.count,t0=performance.now();
+    (function step(t){var p=Math.min(1,(t-t0)/1600);p=1-Math.pow(1-p,3);el.innerHTML=Math.round(end*p)+(el.dataset.count==='90'?'<sup>mi</sup>':'');if(p<1)requestAnimationFrame(step)})(t0);
+  })},{threshold:.4});
+  document.querySelectorAll('[data-count]').forEach(function(el){cio.observe(el)});
+
+  // tabs
+  var tabs=document.querySelectorAll('.tabs button'),pill=document.querySelector('.tabs .pill');
+  function movePill(b){pill.style.left=b.offsetLeft+'px';pill.style.width=b.offsetWidth+'px'}
+  tabs.forEach(function(b){b.addEventListener('click',function(){
+    tabs.forEach(function(x){x.classList.remove('on')});b.classList.add('on');movePill(b);
+    document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+    var p=document.getElementById('p-'+b.dataset.tab);p.classList.add('on');
+    var f=p.querySelector('.course');if(f)showImg(f.dataset.img);
+  })});
+  window.addEventListener('load',function(){movePill(document.querySelector('.tabs button.on'))});
+  setTimeout(function(){movePill(document.querySelector('.tabs button.on'))},300);
+  var imgs=document.querySelectorAll('.plate img');
+  function showImg(k){imgs.forEach(function(i){i.classList.toggle('on',i.dataset.k===k)})}
+  document.querySelectorAll('.course').forEach(function(c){c.addEventListener('mouseenter',function(){showImg(c.dataset.img)})});
+
+  // horizontal gallery
+  var hg=document.getElementById('gallery'),tr=document.getElementById('htrack'),gp=document.getElementById('gprog'),gc=document.getElementById('gcount'),len=0;
+  function mobile(){return window.innerWidth<=760}
+  function sizeGallery(){ if(!tr)return; if(mobile()){hg.style.removeProperty('--gal-len');return;}
+    len=Math.max(0,tr.scrollWidth-window.innerWidth+80); hg.style.setProperty('--gal-len',len+'px'); gallery(); }
+  function gallery(){ if(!tr||mobile())return; var r=hg.getBoundingClientRect(); var total=hg.offsetHeight-lastVH(); var p=Math.min(1,Math.max(0,-r.top/Math.max(1,total)));
+    tr.style.transform='translate3d('+(-len*p)+'px,0,0)'; gp.style.width=(p*100)+'%'; gc.textContent=('0'+(1+Math.round(p*6))).slice(-2); }
+  function lastVH(){return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vh'))*100}
+  if(tr) tr.addEventListener('scroll',function(){ if(mobile()){var p=tr.scrollLeft/Math.max(1,tr.scrollWidth-tr.clientWidth);gp.style.width=(p*100)+'%';gc.textContent=('0'+(1+Math.round(p*6))).slice(-2);} },{passive:true});
+
+  // calendar (demo)
+  var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  var today=new Date();today.setHours(0,0,0,0);
+  var view=new Date(today.getFullYear(),today.getMonth(),1),sel=null,guests=2;
+  function isOpen(d){var w=d.getDay();return w>=2&&w<=6}
+  function firstOpen(){var d=new Date(today);d.setDate(d.getDate()+1);while(!isOpen(d))d.setDate(d.getDate()+1);return d}
+  sel=firstOpen();
+  function renderCal(){
+    var c=document.getElementById('cal');c.innerHTML='';
+    ['Mo','Tu','We','Th','Fr','Sa','Su'].forEach(function(x){var s=document.createElement('span');s.className='dw';s.textContent=x;c.appendChild(s)});
+    document.getElementById('calTitle').textContent=MONTHS[view.getMonth()]+' '+view.getFullYear();
+    var off=(view.getDay()+6)%7;for(var i=0;i<off;i++)c.appendChild(document.createElement('span'));
+    var dim=new Date(view.getFullYear(),view.getMonth()+1,0).getDate();
+    for(var d=1;d<=dim;d++){(function(d){var dt=new Date(view.getFullYear(),view.getMonth(),d);var b=document.createElement('button');b.textContent=d;
+      if(dt<=today||!isOpen(dt))b.disabled=true;
+      if(!b.disabled&&(d*7)%5===1)b.classList.add('few');
+      if(sel&&dt.getTime()===sel.getTime())b.classList.add('sel');
+      b.addEventListener('click',function(){sel=dt;renderCal();summ()});c.appendChild(b)})(d)}
+  }
+  document.getElementById('calPrev').onclick=function(){var m=new Date(view.getFullYear(),view.getMonth()-1,1);if(m>=new Date(today.getFullYear(),today.getMonth(),1)){view=m;renderCal()}};
+  document.getElementById('calNext').onclick=function(){var lim=new Date(today);lim.setDate(lim.getDate()+60);var m=new Date(view.getFullYear(),view.getMonth()+1,1);if(m<=lim){view=m;renderCal()}};
+  document.querySelectorAll('#times button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#times button').forEach(function(x){x.classList.remove('sel')});b.classList.add('sel');summ()})});
+  function setG(n){guests=Math.max(1,Math.min(6,n));document.getElementById('gOut').textContent=guests+(guests===1?' guest':' guests');summ()}
+  document.getElementById('gMinus').onclick=function(){setG(guests-1)};document.getElementById('gPlus').onclick=function(){setG(guests+1)};
+  var DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  function summ(){var t=document.querySelector('#times .sel');document.getElementById('sumTxt').textContent=DAYS[sel.getDay()]+' '+sel.getDate()+' '+MONTHS[sel.getMonth()].slice(0,3)+' · '+(t?t.textContent:'—')+' · '+guests+(guests===1?' guest':' guests')}
+  renderCal();summ();
+  var toast=document.getElementById('toast'),tt;
+  function showToast(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},3200)}
+  document.getElementById('bookBtn').onclick=function(){showToast('Demo only — no reservation has been made.')};
+  document.getElementById('newsBtn').onclick=function(){showToast('Demo only — no email has been sent.')};
+
+  // hours: highlight today
+  var wd=today.getDay(),row=wd>=2&&wd<=5?'2':wd===6?'6':'0';
+  var r=document.querySelector('#hours tr[data-d="'+row+'"]');if(r)r.classList.add('today');
+
+  // cursor
+  var cur=document.querySelector('.cursor');
+  if(matchMedia('(hover:hover)').matches){
+    var x=0,y=0,cx=0,cy=0;
+    addEventListener('mousemove',function(e){x=e.clientX;y=e.clientY;cur.style.opacity=1});
+    (function loop(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';requestAnimationFrame(loop)})();
+    document.querySelectorAll('a,button,.slide,.course').forEach(function(el){el.addEventListener('mouseenter',function(){cur.classList.add('big')});el.addEventListener('mouseleave',function(){cur.classList.remove('big')})});
+  }
+
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',function(){setVH(false)});
+  addEventListener('load',function(){setVH(true)});
+  setVH(true);onScroll();
+})();
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

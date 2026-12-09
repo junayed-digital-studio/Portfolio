@@ -1,0 +1,11 @@
+{
+  "sub": "agency",
+  "subLabel": "Creative Agency & Portfolio",
+  "slug": "okay-okay",
+  "title": "OKAY OKAY — Branding Studio for Loud Ideas",
+  "brand": "OKAY OKAY",
+  "description": "An elevated-neobrutalist site for an independent branding studio: giant kinetic letters that spring in and change weight on hover and scroll, thick outlines with offset shadows, stickers and tilted double marquees. A custom cursor follower, circular hover reveals on the project grid, an expanding services list and a bento process section keep every scroll playful.",
+  "cover": "demos/agency/okay-okay/cover.jpg",
+  "url": "demos/agency/okay-okay/index.html",
+  "featured": false
+}

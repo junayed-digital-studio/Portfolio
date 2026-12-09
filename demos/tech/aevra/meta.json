@@ -1,0 +1,11 @@
+{
+  "sub": "tech",
+  "subLabel": "Tech & Gadgets",
+  "slug": "aevra",
+  "title": "AEVRA Halo — Wireless Earbuds Launch",
+  "brand": "AEVRA",
+  "description": "A cinematic, Apple-style launch page for AEVRA Halo, a concept pair of premium noise-cancelling earbuds. The hero product scales, rotates and morphs into a single earbud as you scroll, then a sticky exploded-view story walks through each internal layer, followed by a glass bento spec grid with live micro-interactions, a colourway picker that swaps the product finish, and a three-tier comparison. Dark low-light palette, oversized kinetic type mixed with an editorial italic serif, and a custom-drawn SVG wordmark.",
+  "cover": "demos/tech/aevra/cover.jpg",
+  "url": "demos/tech/aevra/index.html",
+  "featured": true
+}

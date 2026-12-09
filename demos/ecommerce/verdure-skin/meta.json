@@ -1,0 +1,11 @@
+{
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "verdure-skin",
+  "title": "Verdure — Botanical Skincare Store",
+  "brand": "Verdure Skin Atelier",
+  "description": "A nature-distilled skincare store in clay, sand and moss tones, with a soft custom serif wordmark, arched hero imagery and grain texture. It pairs an ingredient bento grid and frosted-glass details with real shopping interactions: size and shade selectors, a step-by-step morning/evening routine builder and a sliding cart drawer with a free-shipping progress bar.",
+  "cover": "demos/ecommerce/verdure-skin/cover.jpg",
+  "url": "demos/ecommerce/verdure-skin/index.html",
+  "featured": false
+}

@@ -1,0 +1,11 @@
+{
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "noctere",
+  "title": "NOCTÈRE — Luxury Streetwear Store",
+  "brand": "NOCTÈRE",
+  "description": "An online flagship for a fictional luxury streetwear atelier, designed in the dark editorial style of 2026 fashion houses: an oversized custom serif wordmark over a full-bleed campaign hero, an asymmetric lookbook with slow zoom, and a parallax campaign-film section. It also works as a real shop, with hover second images, quick-add sizes, a live mini cart with a free-shipping progress bar, category bento tiles and an interactive size guide.",
+  "cover": "demos/ecommerce/noctere/cover.jpg",
+  "url": "demos/ecommerce/noctere/index.html",
+  "featured": true
+}

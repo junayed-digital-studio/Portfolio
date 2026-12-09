@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solenne — Five Cliffside Villas at Cap Lumière</title>
+<meta name="description" content="Solenne is a concept collection of five private cliffside villas carved into the limestone of Cap Lumière.">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--ink:#0D0C0A;--ink2:#171512;--stone:#ECE4D6;--stone2:#CFC4B1;--bronze:#B48C5C;--bronze2:#D7B485;--sea:#26403F;--mute:#8E8577;
+--disp:'Bodoni Moda',Didot,serif;--sans:'Jost',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--ink);color:var(--stone);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{width:min(1360px,100% - 64px);margin-inline:auto}
+.lab{font-size:11px;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:var(--bronze2)}
+.disp{font-family:var(--disp);font-weight:400;letter-spacing:-.01em}
+h2.h{font-family:var(--disp);font-weight:400;font-size:clamp(40px,5.4vw,84px);line-height:1;letter-spacing:-.02em}
+h2.h em{font-style:italic;color:var(--bronze2)}
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1.2s cubic-bezier(.16,.8,.2,1),transform 1.2s cubic-bezier(.16,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.12s!important}.d2{transition-delay:.24s!important}.d3{transition-delay:.36s!important}
+.mask{clip-path:inset(0 0 100% 0);transition:clip-path 1.6s cubic-bezier(.7,0,.2,1)}
+.mask.in{clip-path:inset(0 0 0 0)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .5s,padding .5s,border-color .5s;padding:26px 0;border-bottom:1px solid transparent}
+nav.solid{background:rgba(13,12,10,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 0;border-color:rgba(236,228,214,.08)}
+nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+nav .l,nav .r{display:flex;gap:34px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:400}
+nav .r{justify-content:flex-end;align-items:center}
+nav a.u{position:relative;padding:4px 0}
+nav a.u::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--bronze2);transform:scaleX(0);transition:transform .5s}
+nav a.u:hover::after{transform:scaleX(1)}
+.mono svg{height:44px;width:auto;display:block}
+.cta-s{border:1px solid rgba(236,228,214,.4);padding:11px 20px;border-radius:99px;transition:.4s}
+.cta-s:hover{background:var(--stone);color:var(--ink)}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:720px;overflow:hidden}
+.hero .bg{position:absolute;inset:-4%;background:url(assets/hero.jpg) center 60%/cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.12) translateX(-2%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(13,12,10,.55) 0%,rgba(13,12,10,0) 30%,rgba(13,12,10,.1) 55%,rgba(13,12,10,.92) 100%),linear-gradient(90deg,rgba(13,12,10,.55),rgba(13,12,10,0) 55%)}
+.hero-in{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:76px}
+.hero .tag{display:flex;flex-direction:column;align-items:flex-start;gap:14px;margin-bottom:22px}
+.hero .tag p{max-width:440px;font-size:17px;color:var(--stone2)}
+.hero .tag p em{font-family:var(--disp);font-style:italic;color:var(--stone);font-size:22px}
+.word{font-family:var(--disp);font-weight:400;font-size:clamp(64px,14.6vw,250px);line-height:.78;letter-spacing:-.035em;display:flex;justify-content:space-between;color:var(--stone)}
+.word span{display:inline-block;animation:rise 1.6s cubic-bezier(.16,.8,.2,1) both}
+.word span:nth-child(odd){font-style:italic;color:var(--bronze2)}
+@keyframes rise{from{transform:translateY(60%);opacity:0;filter:blur(10px)}to{transform:none;opacity:1;filter:none}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:34px;border-top:1px solid rgba(236,228,214,.2)}
+.facts div{padding:16px 0 0;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.facts b{display:block;font-family:var(--disp);font-weight:400;font-size:26px;letter-spacing:0;text-transform:none;color:var(--stone);margin-top:4px}
+.scroll-ind{position:absolute;right:32px;top:50%;z-index:3;writing-mode:vertical-rl;font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--stone2);display:flex;align-items:center;gap:16px}
+.scroll-ind i{width:1px;height:80px;background:rgba(236,228,214,.25);position:relative;overflow:hidden}
+.scroll-ind i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--bronze2);animation:drip 2.2s infinite}
+@keyframes drip{to{top:100%}}
+
+section{padding:120px 0;position:relative}
+/* manifesto */
+.mani{display:grid;grid-template-columns:.8fr 1.4fr;gap:90px;align-items:center}
+.mani .arch{border-radius:400px 400px 0 0;overflow:hidden;aspect-ratio:3/4.2}
+.mani .arch img{width:100%;height:115%;object-fit:cover}
+.mani p.big{font-family:var(--disp);font-size:clamp(28px,3.1vw,48px);line-height:1.22;letter-spacing:-.01em}
+.mani p.big .w{opacity:.18;transition:opacity .4s}
+.mani p.big .w.lit{opacity:1}
+.mani p.big em{color:var(--bronze2)}
+.sig{display:flex;gap:60px;margin-top:50px;flex-wrap:wrap}
+.sig div{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.sig b{display:block;font-family:var(--disp);font-weight:400;font-size:58px;letter-spacing:-.02em;color:var(--stone);text-transform:none;line-height:1.05}
+
+/* residences */
+.res{background:var(--stone);color:var(--ink)}
+.res .lab{color:#8A6639}
+.res h2.h em{color:#8A6639}
+.res-top{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:60px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{padding:12px 20px;border-radius:99px;border:1px solid rgba(13,12,10,.2);font-size:13px;letter-spacing:.14em;text-transform:uppercase;transition:.35s}
+.tabs button.on,.tabs button:hover{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+.res-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:60px;align-items:stretch}
+.res-img{position:relative;border-radius:6px;overflow:hidden;min-height:620px}
+.res-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .9s, transform 6s ease}
+.res-img:hover img{transform:scale(1.05)}
+.res-img .no{position:absolute;left:28px;top:20px;font-family:var(--disp);font-style:italic;font-size:120px;line-height:1;color:var(--stone);mix-blend-mode:difference}
+.status{position:absolute;right:20px;top:24px;padding:8px 14px;border-radius:99px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;background:rgba(236,228,214,.85);backdrop-filter:blur(8px)}
+.status.av::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#4E8A62;margin-right:8px;vertical-align:1px}
+.status.rs::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#B4643F;margin-right:8px;vertical-align:1px}
+.res-info{display:flex;flex-direction:column}
+.res-info h3{font-family:var(--disp);font-weight:400;font-size:64px;line-height:1;letter-spacing:-.02em}
+.res-info h3 em{color:#8A6639}
+.res-info .sub{margin:16px 0 34px;color:#4A443B;font-size:17px;max-width:460px}
+.spec{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid rgba(13,12,10,.15)}
+.spec div{padding:20px 0;border-bottom:1px solid rgba(13,12,10,.15);font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:#6E665A}
+.spec div:nth-child(odd){padding-right:20px}
+.spec b{display:block;font-family:var(--disp);font-weight:400;font-size:30px;letter-spacing:0;text-transform:none;color:var(--ink);line-height:1.15}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:34px;gap:20px;flex-wrap:wrap}
+.price-row .p{font-family:var(--disp);font-size:40px}
+.price-row .p small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#6E665A}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:17px 28px;border-radius:99px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:500;transition:.45s cubic-bezier(.16,.8,.2,1)}
+.btn-ink{background:var(--ink);color:var(--stone)}
+.btn-ink:hover{background:#8A6639}
+.btn-br{background:var(--bronze);color:var(--ink)}
+.btn-br:hover{background:var(--stone)}
+.btn .a{transition:transform .4s}
+.btn:hover .a{transform:translateX(6px)}
+.fade{animation:fd .8s ease both}
+@keyframes fd{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* gallery */
+.gal-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:110px;flex-wrap:wrap;position:relative;z-index:2}
+.gal-head p{max-width:360px;color:var(--stone2)}
+.gal{display:grid;grid-template-columns:1fr 1fr 1fr;gap:22px;align-items:start}
+.col{display:flex;flex-direction:column;gap:22px;will-change:transform}
+.col:nth-child(2){margin-top:140px}
+.ph{position:relative;overflow:hidden;border-radius:4px}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,.8,.2,1)}
+.ph:hover img{transform:scale(1.06)}
+.ph figcaption{position:absolute;left:18px;bottom:16px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--stone);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.tall{aspect-ratio:3/4}.wide{aspect-ratio:4/3}
+
+/* plan bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:120px;gap:18px}
+.b{border-radius:8px;border:1px solid rgba(236,228,214,.12);background:var(--ink2);padding:30px;position:relative;overflow:hidden;transition:border-color .5s,transform .5s}
+.b:hover{border-color:rgba(215,180,133,.5);transform:translateY(-4px)}
+.b h4{font-family:var(--disp);font-weight:400;font-size:28px;line-height:1.1}
+.b p{color:var(--mute);font-size:14.5px;margin-top:8px}
+.plan{grid-column:span 7;grid-row:span 5;padding:28px}
+.plan svg{width:100%;height:calc(100% - 50px);margin-top:14px}
+.plan .room{fill:rgba(215,180,133,.04);stroke:rgba(236,228,214,.55);stroke-width:1.2;transition:fill .4s}
+.plan .room:hover{fill:rgba(215,180,133,.22)}
+.plan text{font-family:Jost,sans-serif;font-size:10px;letter-spacing:2px;fill:var(--stone2);text-transform:uppercase;pointer-events:none}
+.plan .wall{stroke:var(--stone);stroke-width:3.5;fill:none}
+.plan .pool{fill:rgba(80,140,140,.35);stroke:rgba(140,200,200,.6)}
+.plan .hot{fill:var(--bronze2);animation:pulse 2.4s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.8);opacity:.4}}
+.plan-tabs{display:flex;gap:4px;position:absolute;right:24px;top:24px}
+.plan-tabs button{font-size:11px;letter-spacing:.2em;text-transform:uppercase;padding:8px 14px;border-radius:99px;border:1px solid rgba(236,228,214,.2)}
+.plan-tabs button.on{background:var(--stone);color:var(--ink)}
+.am1{grid-column:span 5;grid-row:span 2;background:url(assets/spa.jpg) center/cover}
+.am1::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,12,10,.9),rgba(13,12,10,.2))}
+.am1>*{position:relative}
+.am2{grid-column:span 2;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between}
+.am3{grid-column:span 3;grid-row:span 3;display:flex;flex-direction:column;justify-content:space-between;background:var(--sea);border-color:transparent}
+.am2 .n,.am3 .n{font-family:var(--disp);font-size:64px;line-height:1;letter-spacing:-.03em}
+.am2 .n i,.am3 .n i{font-size:24px;font-style:italic;color:var(--bronze2)}
+.am4{grid-column:span 12;grid-row:span 1;display:flex;align-items:center;padding:0 30px;overflow:hidden}
+.am4 .track{display:flex;gap:54px;white-space:nowrap;animation:mq 40s linear infinite;font-family:var(--disp);font-style:italic;font-size:30px;color:var(--stone2)}
+.am4 .track span::after{content:"◆";font-style:normal;font-size:12px;color:var(--bronze);margin-left:54px;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* location */
+.loc{display:grid;grid-template-columns:1.25fr 1fr;gap:70px;align-items:center}
+.map{position:relative;aspect-ratio:1.15;border-radius:8px;overflow:hidden;background:#13201F;border:1px solid rgba(236,228,214,.1)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .contour{fill:none;stroke:rgba(215,180,133,.16);stroke-width:1}
+.map .land{fill:#1E1C18;stroke:rgba(215,180,133,.55);stroke-width:1.4}
+.map .route{fill:none;stroke:var(--bronze2);stroke-width:1.4;stroke-dasharray:5 6;animation:dash 30s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-600}}
+.map text{font-family:Jost,sans-serif;font-size:11px;letter-spacing:2.5px;text-transform:uppercase;fill:var(--stone2)}
+.map .pin{fill:var(--bronze2)}
+.map .ring{fill:none;stroke:var(--bronze2);animation:ring 2.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ring{from{transform:scale(.4);opacity:1}to{transform:scale(2.6);opacity:0}}
+.dist{margin-top:40px}
+.dist div{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(236,228,214,.12);font-size:15px;transition:padding .4s,color .4s}
+.dist div:hover{padding-left:12px;color:var(--bronze2)}
+.dist b{font-family:var(--disp);font-weight:400;font-size:26px}
+
+/* journey */
+.journey{background:var(--ink2);border-top:1px solid rgba(236,228,214,.06)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:70px;border-top:1px solid rgba(236,228,214,.15)}
+.st{padding:34px 30px 10px 0;position:relative}
+.st::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--bronze2)}
+.st i{font-family:var(--disp);font-style:italic;font-size:15px;color:var(--bronze2)}
+.st h4{font-family:var(--disp);font-weight:400;font-size:28px;margin:10px 0 8px;line-height:1.1}
+.st p{color:var(--mute);font-size:14.5px}
+.st .pct{margin-top:18px;font-family:var(--disp);font-size:42px;color:var(--stone)}
+
+/* enquiry */
+.enq{display:grid;grid-template-columns:1fr 1.15fr;gap:80px}
+.enq .side{position:relative;border-radius:8px;overflow:hidden;min-height:560px;background:url(assets/aerial.jpg) center/cover;display:flex;flex-direction:column;justify-content:flex-end;padding:36px}
+.enq .side::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,12,10,.1),rgba(13,12,10,.85))}
+.enq .side>*{position:relative}
+.glass{background:rgba(236,228,214,.1);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(236,228,214,.2);border-radius:10px;padding:22px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:26px 24px;margin-top:40px}
+.fld{display:flex;flex-direction:column;gap:6px}
+.fld.full{grid-column:1/-1}
+.fld label{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute)}
+.fld input,.fld select,.fld textarea{background:transparent;border:0;border-bottom:1px solid rgba(236,228,214,.25);padding:12px 0;outline:none;font-size:17px;transition:border-color .3s;border-radius:0}
+.fld select option{background:var(--ink)}
+.fld input:focus,.fld select:focus,.fld textarea:focus{border-color:var(--bronze2)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{padding:10px 16px;border-radius:99px;border:1px solid rgba(236,228,214,.2);font-size:13px;transition:.3s}
+.chips button.on{background:var(--bronze);border-color:var(--bronze);color:var(--ink)}
+.range{display:flex;justify-content:space-between;font-family:var(--disp);font-size:22px;margin-top:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:rgba(236,228,214,.25);border:0;padding:0;margin-top:14px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--bronze2);cursor:pointer}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px}
+.sent{display:none;padding:18px 22px;border:1px solid var(--bronze);border-radius:8px;margin-top:20px;color:var(--bronze2)}
+
+footer{padding:100px 0 40px;border-top:1px solid rgba(236,228,214,.08)}
+.f-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h5{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--bronze2);margin-bottom:18px;font-weight:500}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;color:var(--stone2);font-size:15px}
+footer ul a:hover{color:var(--stone)}
+.f-big{font-family:var(--disp);font-size:clamp(70px,14vw,230px);line-height:.9;letter-spacing:-.04em;margin:80px 0 40px;text-align:center}
+.f-big em{color:var(--bronze2)}
+.f-bot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);border-top:1px solid rgba(236,228,214,.1);padding-top:26px}
+.studio{position:fixed;left:18px;bottom:18px;z-index:99;padding:10px 16px;border-radius:99px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;background:rgba(13,12,10,.7);border:1px solid rgba(215,180,133,.35);color:var(--bronze2);backdrop-filter:blur(10px);transition:.3s}
+.studio:hover{background:var(--bronze);color:var(--ink)}
+.cursor{position:fixed;width:80px;height:80px;border-radius:50%;border:1px solid var(--bronze2);pointer-events:none;z-index:98;transform:translate(-50%,-50%) scale(0);transition:transform .35s,opacity .35s;display:grid;place-items:center;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);background:rgba(13,12,10,.35);backdrop-filter:blur(4px)}
+.cursor.on{transform:translate(-50%,-50%) scale(1)}
+
+@media (max-width:980px){
+  .wrap{width:calc(100% - 36px)}
+  nav .l{display:none}
+  nav .wrap{grid-template-columns:auto 1fr}
+  nav .r a.u{display:none}
+  .mono{order:-1}
+  .hero .tag{flex-direction:column;align-items:flex-start}
+  .facts{grid-template-columns:1fr 1fr}
+  .scroll-ind{display:none}
+  section{padding:100px 0}
+  .mani,.res-grid,.loc,.enq{grid-template-columns:1fr;gap:50px}
+  .res-img{min-height:420px}
+  .res-info h3{font-size:48px}
+  .gal{grid-template-columns:1fr 1fr}
+  .col:nth-child(2){margin-top:60px}
+  .col:nth-child(3){display:none}
+  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:auto}
+  .plan{grid-column:span 2;min-height:440px}
+  .am1{grid-column:span 2;min-height:220px}
+  .am2,.am3{grid-column:span 1;min-height:240px}
+  .am4{grid-column:span 2;min-height:90px}
+  .steps{grid-template-columns:1fr 1fr;gap:20px}
+  .form{grid-template-columns:1fr}
+  .f-top{grid-template-columns:1fr 1fr}
+  .sig b{font-size:44px}
+  .plan-tabs{position:static;margin-top:12px}
+}
+@media (max-width:600px){.steps{grid-template-columns:1fr}.st{padding-right:0}.plan text{font-size:16px;letter-spacing:1px}.hero{height:92vh;min-height:640px}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="wrap">
+    <div class="l"><a class="u" href="#residences">Residences</a><a class="u" href="#gallery">Gallery</a><a class="u" href="#plans">Plans</a></div>
+    <a href="#top" class="mono" aria-label="Solenne home">
+      <svg viewBox="0 0 232 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M14 52 V24 a14 14 0 0 1 28 0 V52" fill="none" stroke="#D7B485" stroke-width="1.2"/>
+        <path d="M20 52 V26 a8 8 0 0 1 16 0 V52" fill="none" stroke="#D7B485" stroke-width=".8" opacity=".6"/>
+        <circle cx="28" cy="20" r="2.4" fill="#D7B485"/>
+        <text x="54" y="35" font-family="Bodoni Moda, Didot, serif" font-size="27" letter-spacing="4" fill="#ECE4D6">S<tspan font-style="italic" fill="#D7B485">o</tspan>LENNE</text>
+        <text x="55" y="50" font-family="Jost, sans-serif" font-size="7" letter-spacing="4.4" fill="#8E8577">CAP LUMIÈRE · VILLAS</text>
+      </svg>
+    </a>
+    <div class="r"><a class="u" href="#location">Location</a><a class="cta-s" href="#enquire">Private viewing</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="bg" id="heroBg"></div>
+  <div class="scroll-ind">Scroll to discover <i></i></div>
+  <div class="hero-in">
+    <div class="wrap">
+      <div class="tag">
+        <span class="lab">Five private villas · Completion summer 2028</span>
+        <p><em>Carved into the cliff,</em> open to the horizon. A limited collection of residences where limestone, light and sea are the only neighbours.</p>
+      </div>
+      <h1 class="word" aria-label="Solenne"><span style="animation-delay:.05s">S</span><span style="animation-delay:.12s">o</span><span style="animation-delay:.19s">l</span><span style="animation-delay:.26s">e</span><span style="animation-delay:.33s">n</span><span style="animation-delay:.4s">n</span><span style="animation-delay:.47s">e</span></h1>
+      <div class="facts"><div>Residences<b>05 villas</b></div><div>Interior<b>410–690 m²</b></div><div>Sea frontage<b>1.2 km</b></div><div>From<b>€4.2 million</b></div></div>
+    </div>
+  </div>
+</header>
+
+<section id="story">
+  <div class="wrap mani">
+    <div class="arch mask"><img src="assets/arch.jpg" alt="Curved limestone wall with an arched doorway" class="plx" data-s="0.08"></div>
+    <div>
+      <span class="lab rv">The vision</span>
+      <p class="big" id="mani" style="margin-top:26px">We didn’t build on the cliff; we built <em>with</em> it. Every villa follows the natural terraces of Cap Lumière, so the rock stays wild, the olive trees stay rooted, and each home receives the sunset as if it were the only one on the coast.</p>
+      <div class="sig rv"><div><b>92%</b>of the headland left untouched</div><div><b>11 ha</b>of private olive groves</div><div><b>A+</b>energy, geothermal cooling</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="res" id="residences">
+  <div class="wrap">
+    <div class="res-top">
+      <div><span class="lab rv">The residences</span><h2 class="h rv d1" style="margin-top:18px">Five homes.<br><em>No two alike.</em></h2></div>
+      <div class="tabs rv d2" id="tabs"></div>
+    </div>
+    <div class="res-grid">
+      <div class="res-img" id="resImg" data-cur="View"></div>
+      <div class="res-info" id="resInfo"></div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="gal-head"><div><span class="lab rv">Gallery</span><h2 class="h rv d1" style="margin-top:18px">Quiet luxury,<br><em>in natural light.</em></h2></div><p class="rv d2">Interiors by a studio known for restraint: travertine, smoked oak, bronze and linen — materials that age as beautifully as the view.</p></div>
+    <div class="gal">
+      <div class="col" data-speed="-0.06"><figure class="ph tall rv" data-cur="Living"><img src="assets/pool.jpg" alt="Stone pool terrace at sunset"><figcaption>Pool terrace</figcaption></figure><figure class="ph wide rv" data-cur="Kitchen"><img src="assets/kitchen.jpg" alt="Travertine kitchen island"><figcaption>Kitchen</figcaption></figure></div>
+      <div class="col" data-speed="0.05"><figure class="ph wide rv d1" data-cur="Living"><img src="assets/living.jpg" alt="Double-height living room facing the sea"><figcaption>Grand salon</figcaption></figure><figure class="ph tall rv d1" data-cur="Suite"><img src="assets/bedroom.jpg" alt="Master bedroom with sea view"><figcaption>Master suite</figcaption></figure></div>
+      <div class="col" data-speed="-0.1"><figure class="ph tall rv d2" data-cur="Spa"><img src="assets/spa.jpg" alt="Stone bathtub by candlelight"><figcaption>Private spa</figcaption></figure><figure class="ph wide rv d2" data-cur="Aerial"><img src="assets/aerial.jpg" alt="Aerial view of the villas on the cliffs"><figcaption>The headland</figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="plans" style="padding-top:60px">
+  <div class="wrap">
+    <div class="gal-head"><div><span class="lab rv">Plans &amp; amenities</span><h2 class="h rv d1" style="margin-top:18px">Designed around<br><em>the horizon line.</em></h2></div><p class="rv d2">Hover the rooms to explore Villa Aurore’s layout. Every principal room faces the sea.</p></div>
+    <div class="bento">
+      <div class="b plan rv">
+        <h4>Villa Aurore — <em style="font-style:italic;color:var(--bronze2)" id="lvl">Garden level</em></h4>
+        <div class="plan-tabs" id="ptabs"><button class="on" data-l="0">Garden</button><button data-l="1">Upper</button></div>
+        <svg viewBox="0 0 600 360" id="planSvg"></svg>
+      </div>
+      <div class="b am1 rv d1"><span class="lab">Wellness</span><h4 style="margin-top:12px">Private spa, hammam<br>&amp; cold plunge</h4></div>
+      <div class="b am2 rv d2"><span class="lab">Pool</span><div><div class="n">25<i>m</i></div><p>heated infinity pool</p></div></div>
+      <div class="b am3 rv d3"><span class="lab" style="color:#CFE0DA">Concierge</span><div><div class="n">24<i>/7</i></div><p style="color:#B9CCC6">estate team, chef &amp; yacht berth on request</p></div></div>
+      <div class="b am4 rv"><div class="track" id="amq"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="location">
+  <div class="wrap loc">
+    <div class="map rv">
+      <svg viewBox="0 0 600 520" xmlns="http://www.w3.org/2000/svg" id="mapSvg">
+        <g id="contours"></g>
+        <path class="land" d="M0 0 H600 V150 C560 160 540 200 500 205 C455 210 440 250 410 270 C380 292 395 330 360 350 C330 368 300 352 280 380 C262 405 230 410 200 400 C170 390 150 420 120 430 C80 444 40 420 0 430 Z"/>
+        <path class="route" d="M520 60 C470 100 430 140 420 200 C410 250 370 300 330 330"/>
+        <path class="route" d="M80 70 C140 140 200 200 250 260 C280 300 300 320 330 335"/>
+        <circle class="ring" cx="330" cy="340" r="10"/><circle class="pin" cx="330" cy="340" r="5"/>
+        <text x="345" y="366" fill="#ECE4D6" style="fill:#ECE4D6">Solenne</text>
+        <circle cx="520" cy="60" r="3" fill="#ECE4D6"/><text x="440" y="48">Airport · 35 min</text>
+        <circle cx="80" cy="70" r="3" fill="#ECE4D6"/><text x="92" y="64">Old town · 12 min</text>
+        <circle cx="190" cy="250" r="3" fill="#ECE4D6"/><text x="110" y="240">Golf club</text>
+        <text x="420" y="470" style="letter-spacing:6px;font-style:italic;font-family:'Bodoni Moda',serif;font-size:16px;fill:#5E7F7B">The open sea</text>
+      </svg>
+    </div>
+    <div>
+      <span class="lab rv">Location</span>
+      <h2 class="h rv d1" style="margin-top:18px">Secluded,<br><em>never remote.</em></h2>
+      <p class="rv d2" style="margin-top:24px;color:var(--stone2);max-width:460px">At the tip of the Cap Lumière headland, Solenne sits above a private cove — minutes from a medieval old town, a championship golf course and an international airport.</p>
+      <div class="dist rv d2"><div><span>International airport</span><b>35 min</b></div><div><span>Old town &amp; harbour</span><b>12 min</b></div><div><span>Private cove &amp; berth</span><b>4 min</b></div><div><span>Championship golf</span><b>18 min</b></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="journey" id="journey">
+  <div class="wrap">
+    <span class="lab rv">Ownership journey</span>
+    <h2 class="h rv d1" style="margin-top:18px">From first visit<br><em>to the keys.</em></h2>
+    <div class="steps">
+      <div class="st rv"><i>i.</i><h4>Private viewing</h4><p>Tour the show villa and headland with our sales director, by land or by sea.</p><div class="pct">—</div></div>
+      <div class="st rv d1"><i>ii.</i><h4>Reservation</h4><p>Secure your villa with a refundable deposit held in escrow for 30 days.</p><div class="pct">5%</div></div>
+      <div class="st rv d2"><i>iii.</i><h4>Bespoke design</h4><p>Choose stone, joinery and layout with the interior studio during construction.</p><div class="pct">45%</div></div>
+      <div class="st rv d3"><i>iv.</i><h4>Handover</h4><p>Keys, a fully furnished home and a year of complimentary estate management.</p><div class="pct">50%</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="enquire">
+  <div class="wrap enq">
+    <div class="side rv">
+      <div class="glass"><span class="lab">Show villa now open</span><p class="disp" style="font-size:30px;line-height:1.15;margin-top:10px">Viewings by appointment, seven days a week.</p><p style="color:var(--stone2);font-size:14px;margin-top:10px">Helicopter and boat transfers can be arranged from the airport.</p></div>
+    </div>
+    <div>
+      <span class="lab rv">Enquire</span>
+      <h2 class="h rv d1" style="margin-top:18px">Arrange a<br><em>private viewing.</em></h2>
+      <div class="form rv d2" id="form">
+        <div class="fld"><label for="n">Full name</label><input id="n" placeholder="Your name"></div>
+        <div class="fld"><label for="e">Email</label><input id="e" type="email" placeholder="you@example.com"></div>
+        <div class="fld"><label for="c">Country</label><select id="c"><option>United Kingdom</option><option>United Arab Emirates</option><option>United States</option><option>Germany</option><option>Bangladesh</option><option>Other</option></select></div>
+        <div class="fld"><label for="ph">Phone</label><input id="ph" placeholder="+00 000 000 000"></div>
+        <div class="fld full"><label>Interested in</label><div class="chips" id="chips"><button class="on">Villa Aurore</button><button>Villa Nacre</button><button>Villa Sel</button><button>Villa Ombre</button><button>Villa Ciel</button></div></div>
+        <div class="fld full"><label for="bud">Budget</label><input type="range" id="bud" min="4" max="12" step="0.1" value="6.5"><div class="range"><span>€4.0m</span><span id="budv" style="color:var(--bronze2)">€6.5m</span><span>€12m+</span></div></div>
+        <div class="fld full"><label for="m">Message</label><textarea id="m" rows="2" placeholder="Preferred dates, questions…"></textarea></div>
+        <div class="fld full"><button class="btn btn-br" id="send" style="align-self:flex-start">Request viewing <span class="a">→</span></button><p class="note">Demo form — no information is submitted or stored.</p><div class="sent" id="sent">Thank you. In a real build, our sales director would reply within 24 hours.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div><svg viewBox="0 0 232 60" style="height:52px"><path d="M14 52 V24 a14 14 0 0 1 28 0 V52" fill="none" stroke="#D7B485" stroke-width="1.2"/><circle cx="28" cy="20" r="2.4" fill="#D7B485"/><text x="54" y="35" font-family="Bodoni Moda, Didot, serif" font-size="27" letter-spacing="4" fill="#ECE4D6">S<tspan font-style="italic" fill="#D7B485">o</tspan>LENNE</text><text x="55" y="50" font-family="Jost, sans-serif" font-size="7" letter-spacing="4.4" fill="#8E8577">CAP LUMIÈRE · VILLAS</text></svg><p style="color:var(--mute);max-width:300px;margin-top:20px;font-size:14.5px">A fictional collection of five cliffside villas, created as a design concept.</p></div>
+      <div><h5>Explore</h5><ul><li><a href="#residences">Residences</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#plans">Plans</a></li><li><a href="#location">Location</a></li></ul></div>
+      <div><h5>Sales gallery</h5><ul><li>Harbour Quay 14</li><li>Cap Lumière</li><li>Daily, 10:00–19:00</li></ul></div>
+      <div><h5>Contact</h5><ul><li><a href="#enquire">sales@solenne.example</a></li><li><a href="#enquire">Book a viewing</a></li><li><a href="#journey">Ownership journey</a></li></ul></div>
+    </div>
+    <div class="f-big">Wake to <em>the sea.</em></div>
+    <div class="f-bot"><span>© 2026 Solenne Estates — fictional brand</span><span>Concept design by Junayed Digital Studio</span><span>Images are illustrative</span></div>
+  </div>
+</footer>
+
+<div class="cursor" id="cur">View</div>
+<a class="studio" href="../../../index.html#work">← Junayed Digital Studio</a>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+/* nav */
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+/* manifesto word-light */
+const mani=$('#mani');
+mani.innerHTML=mani.innerHTML.replace(/(<em>.*?<\/em>)|([^\s<]+)/g,(m)=>`<span class="w">${m}</span>`);
+const words=[...mani.querySelectorAll('.w')];
+/* residences */
+const V=[
+ {n:'Aurore',img:'assets/living.jpg',st:'av',s:'Available',sub:'The headland’s largest villa: a double-height salon opening onto a 25 m pool and the western sunset.',beds:'6 suites',baths:'7 baths',int:'690 m²',plot:'4,800 m²',price:'€7.9m'},
+ {n:'Nacre',img:'assets/pool.jpg',st:'rs',s:'Reserved',sub:'Terraced on three levels, with an olive-shaded pool deck carved directly into the rock.',beds:'5 suites',baths:'6 baths',int:'560 m²',plot:'3,900 m²',price:'€6.4m'},
+ {n:'Sel',img:'assets/bedroom.jpg',st:'av',s:'Available',sub:'Morning light and cove views; the quietest villa, closest to the private beach path.',beds:'4 suites',baths:'5 baths',int:'470 m²',plot:'3,100 m²',price:'€5.2m'},
+ {n:'Ombre',img:'assets/spa.jpg',st:'av',s:'Available',sub:'A sculptural, low-light retreat with a full stone spa level and a cinema cave.',beds:'4 suites',baths:'5 baths',int:'510 m²',plot:'3,400 m²',price:'€5.6m'},
+ {n:'Ciel',img:'assets/kitchen.jpg',st:'rs',s:'Reserved',sub:'Compact and panoramic, with a chef’s kitchen that opens entirely to the terrace.',beds:'3 suites',baths:'4 baths',int:'410 m²',plot:'2,600 m²',price:'€4.2m'}];
+let cur=0;
+$('#tabs').innerHTML=V.map((v,i)=>`<button data-v="${i}" class="${i?'':'on'}">${v.n}</button>`).join('');
+function drawV(){const v=V[cur];
+ $('#resImg').innerHTML=`<img src="${v.img}" alt="Villa ${v.n}" class="fade"><span class="no">0${cur+1}</span><span class="status ${v.st}">${v.s}</span>`;
+ $('#resInfo').innerHTML=`<div class="fade"><h3>Villa <em>${v.n}</em></h3><p class="sub">${v.sub}</p><div class="spec"><div>Bedrooms<b>${v.beds}</b></div><div>Bathrooms<b>${v.baths}</b></div><div>Interior<b>${v.int}</b></div><div>Plot<b>${v.plot}</b></div><div>Pool<b>Infinity, heated</b></div><div>Parking<b>4 cars, EV ready</b></div></div></div><div class="price-row"><div class="p"><small>Price from</small>${v.price}</div><a class="btn btn-ink" href="#enquire">Enquire <span class="a">→</span></a></div>`;
+ $$('#tabs button').forEach((b,i)=>b.classList.toggle('on',i==cur));}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur=+b.dataset.v;drawV()}});
+drawV();
+/* floor plans */
+const PL=[
+ `<rect class="wall" x="20" y="20" width="560" height="250"/>
+  <rect class="room" x="20" y="20" width="250" height="160"/><text x="40" y="50">Grand salon · 96 m²</text>
+  <rect class="room" x="270" y="20" width="150" height="160"/><text x="290" y="50">Dining</text>
+  <rect class="room" x="420" y="20" width="160" height="110"/><text x="436" y="50">Kitchen</text>
+  <rect class="room" x="420" y="130" width="160" height="140"/><text x="436" y="160">Guest suite</text>
+  <rect class="room" x="20" y="180" width="160" height="90"/><text x="36" y="210">Library</text>
+  <rect class="room" x="180" y="180" width="240" height="90"/><text x="196" y="210">Gallery hall</text>
+  <rect class="pool" x="60" y="292" width="420" height="44" rx="2"/><text x="76" y="320" style="fill:#CFE0DA">Infinity pool · 25 m</text>
+  <circle class="hot" cx="150" cy="110" r="5"/><circle class="hot" cx="500" cy="80" r="5"/>`,
+ `<rect class="wall" x="60" y="20" width="480" height="250"/>
+  <rect class="room" x="60" y="20" width="220" height="150"/><text x="80" y="50">Master suite · 84 m²</text>
+  <rect class="room" x="280" y="20" width="130" height="150"/><text x="296" y="50">Dressing</text>
+  <rect class="room" x="410" y="20" width="130" height="150"/><text x="426" y="50">Spa bath</text>
+  <rect class="room" x="60" y="170" width="160" height="100"/><text x="76" y="200">Suite II</text>
+  <rect class="room" x="220" y="170" width="160" height="100"/><text x="236" y="200">Suite III</text>
+  <rect class="room" x="380" y="170" width="160" height="100"/><text x="396" y="200">Suite IV</text>
+  <rect class="room" x="60" y="292" width="480" height="44" style="stroke-dasharray:4 4"/><text x="76" y="320">Sun terrace · 140 m²</text>
+  <circle class="hot" cx="170" cy="100" r="5"/><circle class="hot" cx="470" cy="100" r="5"/>`];
+function drawP(l){$('#planSvg').innerHTML=`<g class="fade">${PL[l]}</g>`;$('#lvl').textContent=l?'Upper level':'Garden level';$$('#ptabs button').forEach((b,i)=>b.classList.toggle('on',i==l))}
+$('#ptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)drawP(+b.dataset.l)});drawP(0);
+/* amenities marquee */
+const am=['Private cove','Helipad on request','Wine cellar','Olive grove','Hammam','Cinema cave','Yacht berth','Chef’s garden','Tennis pavilion'];
+$('#amq').innerHTML=[...am,...am].map(a=>`<span>${a}</span>`).join('');
+/* map contours */
+let c='';for(let i=0;i<14;i++){const o=i*22;c+=`<path class="contour" d="M0 ${440+o*.5} C80 ${430+o*.4} 150 ${440-o} 220 ${420-o*.6} S330 ${370-o*.4} 380 ${360-o} S470 ${230-o*.3} 520 ${220-o*.6} S580 ${170-o*.4} 600 ${165-o*.2}"/>`}
+$('#contours').innerHTML=c;
+/* chips/range/form */
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)b.classList.toggle('on')});
+$('#bud').oninput=e=>$('#budv').textContent='€'+(+e.target.value).toFixed(1)+'m';
+$('#send').onclick=()=>{$('#sent').style.display='block'};
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv,.mask').forEach(el=>io.observe(el));
+/* scroll effects */
+const cols=$$('.col'),plx=$$('.plx'),heroBg=$('#heroBg');const STATIC=location.search.includes('shot');
+function onScroll(){
+ const vh=innerHeight;
+ if(STATIC)return;
+ if(innerWidth>980)cols.forEach(col=>{const r=col.parentElement.getBoundingClientRect();const v=Math.max(-60,Math.min(60,(r.top+r.height/2-vh/2)*col.dataset.speed));col.style.transform=`translateY(${v}px)`});
+ plx.forEach(p=>{const r=p.parentElement.getBoundingClientRect();p.style.transform=`translateY(${(r.top-vh/2)*-+p.dataset.s}px)`});
+ const r=mani.getBoundingClientRect();const prog=Math.min(1,Math.max(0,(vh*.85-r.top)/(r.height+vh*.25)));
+ const lit=Math.round(prog*words.length);words.forEach((w,i)=>w.classList.toggle('lit',i<lit));
+ heroBg.style.translate=`0 ${scrollY*.25}px`;
+}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+/* cursor */
+const cu=$('#cur');
+addEventListener('mousemove',e=>{cu.style.left=e.clientX+'px';cu.style.top=e.clientY+'px';const t=e.target.closest('[data-cur]');cu.classList.toggle('on',!!t);if(t)cu.textContent=t.dataset.cur});
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyhaus — Verified homes to rent and buy</title>
+<meta name="description" content="Keyhaus is a concept property platform: verified apartments, honest prices and a live neighbourhood map.">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#F4F3EE;--card:#FFFFFF;--ink:#101114;--ink2:#4B4E57;--line:#E3E1D9;--blue:#2B44FF;--blue2:#E6E9FF;--lime:#D4FF3F;--coral:#FF6B4A;
+--disp:'Bricolage Grotesque',system-ui,sans-serif;--sans:'Geist',system-ui,sans-serif;--mono:'Geist Mono',ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+h2.h{font-family:var(--disp);font-weight:700;font-size:clamp(40px,5.2vw,76px);line-height:.95;letter-spacing:-.025em;font-variation-settings:"wdth" 86}
+h2.h .hl{background:var(--lime);padding:0 .12em;border-radius:.18em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+h2.h .bl{color:var(--blue)}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px var(--blue2)}
+.rv{opacity:0;transform:translateY(30px) scale(.985);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 24px;border-radius:14px;font-weight:600;font-size:15px;transition:.25s}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(43,68,255,.7)}
+.btn-blue:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(43,68,255,.8)}
+.btn-ink{background:var(--ink);color:#fff}.btn-ink:hover{background:var(--blue)}
+.btn-line{border:1px solid var(--line);background:var(--card)}.btn-line:hover{border-color:var(--ink)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:60;background:rgba(244,243,238,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.logo svg{height:30px;display:block}
+.nl{display:flex;gap:6px}
+.nl a{padding:9px 14px;border-radius:10px;font-size:14.5px;font-weight:500;color:var(--ink2);transition:.2s}
+.nl a:hover{background:var(--card);color:var(--ink)}
+.nr{display:flex;gap:10px;align-items:center}
+.saved{display:flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.saved b{min-width:22px;height:22px;border-radius:7px;background:var(--coral);color:#fff;font-size:12px;display:grid;place-items:center;transition:transform .3s}
+.saved b.pop{transform:scale(1.35) rotate(-8deg)}
+.nr .btn{height:42px;padding:0 16px;font-size:14px;border-radius:12px}
+
+/* hero */
+.hero{padding:56px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-family:var(--disp);font-weight:700;font-size:clamp(56px,7.6vw,118px);line-height:.9;letter-spacing:-.028em;font-variation-settings:"wdth" 86;margin:22px 0 22px}
+.hero h1 .y{position:relative;display:inline-block;color:var(--blue);font-weight:300;font-style:italic;font-variation-settings:"wdth" 100}
+.hero h1 .y svg{position:absolute;left:-4%;bottom:-.12em;width:108%;height:.32em}
+.hero h1 .y svg path{stroke:var(--lime);stroke-width:9;fill:none;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.4s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero p.lead{font-size:18.5px;color:var(--ink2);max-width:520px}
+.search{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:10px;box-shadow:0 30px 60px -36px rgba(16,17,20,.35)}
+.stabs{display:flex;gap:4px;padding:4px 4px 10px}
+.stabs button{padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;color:var(--ink2);transition:.2s}
+.stabs button.on{background:var(--ink);color:#fff}
+.sfields{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:6px}
+.sf{padding:10px 14px;border-radius:14px;background:var(--bg);display:flex;flex-direction:column;gap:2px;transition:.2s;border:1px solid transparent}
+.sf:hover{border-color:var(--line);background:#fff}
+.sf label{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.sf input,.sf select{border:0;outline:0;background:transparent;font-weight:600;font-size:15px;width:100%;appearance:none;-webkit-appearance:none}
+.sbtn{width:64px;height:auto;border-radius:14px;background:var(--blue);color:#fff;display:grid;place-items:center;transition:.25s}
+.sbtn:hover{background:var(--ink)}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center;font-size:13.5px;color:var(--ink2)}
+.sugg button{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;transition:.2s}
+.sugg button:hover{border-color:var(--blue);color:var(--blue)}
+.hero-art{position:relative;height:620px}
+.hero-art .main{position:absolute;inset:0 0 40px 40px;border-radius:32px;overflow:hidden}
+.hero-art .main img{width:100%;height:100%;object-fit:cover;transition:transform 8s}
+.hero-art:hover .main img{transform:scale(1.06)}
+.fl{position:absolute;background:rgba(255,255,255,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.9);border-radius:20px;box-shadow:0 24px 50px -24px rgba(16,17,20,.4);animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.fl.a{left:0;bottom:0;width:300px;padding:12px;display:flex;gap:12px;align-items:center}
+.fl.a img{width:76px;height:76px;border-radius:12px;object-fit:cover}
+.fl.a b{font-family:var(--disp);font-size:22px;letter-spacing:-.03em;display:block}
+.fl.a small{color:var(--ink2);font-size:13px}
+.fl.b{right:-16px;top:40px;padding:14px 16px;animation-delay:-2s}
+.fl.b .n{font-family:var(--disp);font-weight:700;font-size:34px;letter-spacing:-.025em;line-height:1}
+.live{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;text-transform:uppercase;color:#118A3E}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#1DB954;animation:bl 1.4s infinite}
+@keyframes bl{50%{opacity:.2}}
+.fl.c{right:30px;bottom:70px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-weight:600;font-size:14px;animation-delay:-4s}
+.fl.c span{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center}
+.ticker{margin-top:56px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--card)}
+.ticker .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
+.ticker .tr div{display:flex;gap:10px;align-items:center;padding:14px 28px;border-right:1px solid var(--line);font-size:14px;white-space:nowrap}
+.ticker .up{color:#118A3E;font-family:var(--mono);font-size:12px}.ticker .dn{color:var(--coral);font-family:var(--mono);font-size:12px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px;flex-wrap:wrap}
+.sh p{max-width:380px;color:var(--ink2)}
+
+/* listings */
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{height:40px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;transition:.2s}
+.chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sort{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink2)}
+.sort select{height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-weight:500;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.lc{background:var(--card);border-radius:24px;border:1px solid var(--line);overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:pointer}
+.lc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(16,17,20,.35)}
+.lc .im{position:relative;aspect-ratio:4/3;overflow:hidden;margin:8px;border-radius:18px}
+.lc .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.lc:hover .im img{transform:scale(1.07)}
+.tags{position:absolute;left:10px;top:10px;display:flex;gap:6px}
+.tags span{padding:5px 9px;border-radius:8px;font-family:var(--mono);font-size:10.5px;text-transform:uppercase;background:rgba(255,255,255,.9);font-weight:500}
+.tags span.new{background:var(--lime)}
+.tags span.tour{background:var(--blue);color:#fff}
+.heart{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.9);display:grid;place-items:center;transition:.25s}
+.heart svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;transition:.25s}
+.heart.on{background:var(--coral)}
+.heart.on svg{fill:#fff;stroke:#fff;animation:beat .45s}
+@keyframes beat{40%{transform:scale(1.35)}}
+.dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:5px}
+.dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.6)}.dots i:first-child{background:#fff;width:16px;border-radius:4px}
+.lc .bd{padding:6px 18px 18px}
+.lc .pr{display:flex;justify-content:space-between;align-items:baseline}
+.lc .pr b{font-family:var(--disp);font-weight:700;font-size:28px;letter-spacing:-.025em}
+.lc .pr b small{font-family:var(--sans);font-weight:500;font-size:14px;color:var(--ink2);letter-spacing:0}
+.lc .pr span{font-family:var(--mono);font-size:11px;color:var(--ink2)}
+.lc h4{font-weight:600;font-size:16px;margin:4px 0 2px}
+.lc .addr{font-size:14px;color:var(--ink2)}
+.feat{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.feat span{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:9px;background:var(--bg);font-size:13px;font-weight:500}
+.feat svg{width:15px;height:15px;stroke:var(--ink2);fill:none;stroke-width:1.8}
+.lc.hide{display:none}
+.more{display:flex;justify-content:center;margin-top:34px}
+
+/* map */
+.mapwrap{display:grid;grid-template-columns:380px 1fr;gap:20px;background:var(--ink);border-radius:32px;padding:20px;color:#fff}
+.side{padding:20px 12px;display:flex;flex-direction:column;gap:10px}
+.side h2.h{font-size:48px;color:#fff}
+.side p{color:#A9ACB6;font-size:15px;margin-bottom:10px}
+.mi{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px;border-radius:16px;border:1px solid rgba(255,255,255,.1);transition:.25s;cursor:pointer;text-align:left}
+.mi img{width:64px;height:52px;border-radius:10px;object-fit:cover}
+.mi b{display:block;font-size:14.5px}
+.mi small{color:#A9ACB6;font-size:12.5px}
+.mi span{font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.03em}
+.mi.on,.mi:hover{background:rgba(255,255,255,.07);border-color:var(--lime)}
+.map{position:relative;border-radius:22px;overflow:hidden;min-height:560px;background:#E9ECE4}
+.map svg.base{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);padding:7px 11px;border-radius:10px;background:#fff;color:var(--ink);font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:-.02em;box-shadow:0 8px 20px -8px rgba(0,0,0,.45);transition:.25s;white-space:nowrap;cursor:pointer}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;transform:translateX(-50%) rotate(45deg);width:10px;height:10px;background:inherit}
+.pin.on{background:var(--blue);color:#fff;transform:translate(-50%,-100%) scale(1.15);z-index:3}
+.pin.cl{background:var(--ink);color:var(--lime);border-radius:50%;width:44px;height:44px;padding:0;display:grid;place-items:center}
+.pin.cl::after{display:none}
+.mctrl{position:absolute;right:14px;top:14px;display:flex;flex-direction:column;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.mctrl button{width:40px;height:40px;color:var(--ink);font-size:20px;border-bottom:1px solid var(--line)}
+.mlegend{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;display:flex;gap:14px;color:var(--ink);font-size:12.5px;font-weight:500}
+.mlegend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.radar{position:absolute;width:220px;height:220px;border-radius:50%;border:2px dashed var(--blue);background:rgba(43,68,255,.08);transform:translate(-50%,-50%);transition:left .6s cubic-bezier(.2,.8,.2,1),top .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;grid-auto-rows:minmax(130px,auto)}
+.bx{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px;position:relative;overflow:hidden;transition:transform .35s}
+.bx:hover{transform:translateY(-4px)}
+.bx h3{font-family:var(--disp);font-weight:650;font-size:28px;letter-spacing:-.025em;line-height:1;font-variation-settings:"wdth" 85}
+.bx p{color:var(--ink2);font-size:14.5px;margin-top:8px}
+.b1{grid-column:span 5;grid-row:span 3;background:var(--blue);color:#fff;border-color:transparent}
+.b1 p{color:#CBD2FF}
+.calc{margin-top:22px;background:rgba(255,255,255,.1);border-radius:18px;padding:18px;border:1px solid rgba(255,255,255,.18)}
+.calc .r{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px}
+.calc input[type=range]{width:100%;accent-color:var(--lime);margin-bottom:14px}
+.calc .out{font-family:var(--disp);font-weight:700;font-size:56px;letter-spacing:-.03em;line-height:1}
+.calc .out small{font-size:16px;font-weight:500;letter-spacing:0;color:#CBD2FF}
+.b2{grid-column:span 4;grid-row:span 2}
+.b3{grid-column:span 3;grid-row:span 2;background:var(--lime);border-color:transparent}
+.b4{grid-column:span 3;grid-row:span 1;display:flex;align-items:center;gap:16px}
+.b5{grid-column:span 4;grid-row:span 1;display:flex;align-items:center;justify-content:space-between;gap:16px;background:var(--ink);color:#fff;border-color:transparent}
+.score{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.score div{display:grid;grid-template-columns:90px 1fr 34px;gap:10px;align-items:center;font-size:13.5px}
+.score .tk{height:8px;border-radius:9px;background:var(--bg);overflow:hidden}
+.score .tk i{display:block;height:100%;border-radius:9px;background:var(--blue);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.in .score .tk i{width:var(--w)}
+.score b{font-family:var(--mono);font-size:12px;text-align:right}
+.big3{font-family:var(--disp);font-weight:800;font-size:92px;letter-spacing:-.035em;line-height:.85}
+.vt{position:absolute;right:-30px;bottom:-30px;width:170px;height:170px;border-radius:50%;border:1px solid rgba(16,17,20,.2);display:grid;place-items:center;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ic{width:48px;height:48px;border-radius:14px;background:var(--blue2);display:grid;place-items:center;flex:none}
+.ic svg{width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:2}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ar{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:3/4;color:#fff}
+.ar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.ar:hover img{transform:scale(1.08)}
+.ar::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,10,14,.8));z-index:1}
+.ar .t{position:absolute;left:20px;right:20px;bottom:18px;z-index:2}
+.ar h4{font-family:var(--disp);font-weight:700;font-size:30px;letter-spacing:-.025em;line-height:1}
+.ar .st{display:flex;justify-content:space-between;margin-top:10px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;opacity:.9}
+.ar .go{position:absolute;right:16px;top:16px;z-index:2;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:.3s;font-size:18px}
+.ar:hover .go{background:var(--lime);transform:rotate(-45deg)}
+
+/* agent */
+.agent{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ag1{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:20px;display:grid;grid-template-columns:240px 1fr;gap:26px}
+.ag1 .ph{border-radius:22px;overflow:hidden;background:#E8E8EA}
+.ag1 .ph img{width:100%;height:100%;object-fit:cover}
+.chat{display:flex;flex-direction:column;gap:10px;padding:10px 6px 6px}
+.bub{max-width:88%;padding:12px 14px;border-radius:16px;font-size:14.5px;background:var(--bg)}
+.bub.me{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:4px}
+.bub.ag{border-bottom-left-radius:4px}
+.slots{display:flex;gap:6px;flex-wrap:wrap}
+.slots button{padding:8px 12px;border-radius:10px;border:1px solid var(--line);font-size:13.5px;font-weight:500;background:#fff;transition:.2s}
+.slots button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.typing{display:flex;gap:4px;padding:14px;background:var(--bg);border-radius:16px;width:62px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--ink2);animation:ty 1.2s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{30%{transform:translateY(-5px);opacity:.4}}
+.ag2{background:var(--ink);color:#fff;border-radius:32px;padding:40px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ag2::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(43,68,255,.7),transparent 65%);right:-140px;top:-160px}
+.ag2>*{position:relative;z-index:1}
+.ag2 h2.h{color:#fff;font-size:56px}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:auto;padding-top:30px}
+.tier{border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:18px;transition:.25s;cursor:pointer}
+.tier:hover,.tier.on{border-color:var(--lime);background:rgba(212,255,63,.06)}
+.tier b{font-family:var(--disp);font-size:34px;letter-spacing:-.025em;display:block;line-height:1;margin:8px 0}
+.tier small{color:#A9ACB6;font-size:12.5px}
+
+/* faq */
+.fq{display:grid;grid-template-columns:1fr 1.3fr;gap:60px}
+.fq>*,.agent>*,.hero-grid>*{min-width:0}
+.vt{opacity:.55}
+.acc{border-radius:18px;background:var(--card);border:1px solid var(--line);margin-bottom:10px;overflow:hidden}
+.acc button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 22px;font-weight:600;font-size:16.5px;text-align:left;gap:20px}
+.acc button i{width:30px;height:30px;border-radius:9px;background:var(--bg);display:grid;place-items:center;font-style:normal;transition:.3s;flex:none}
+.acc.open button i{transform:rotate(45deg);background:var(--lime)}
+.acc .a{max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1);color:var(--ink2);font-size:15px}
+.acc .a p{padding:0 22px 20px}
+.acc.open .a{max-height:200px}
+.app{margin-top:28px;background:var(--lime);border-radius:26px;padding:28px}
+.app h3{font-family:var(--disp);font-weight:700;font-size:32px;letter-spacing:-.025em;line-height:1}
+.nf{display:flex;gap:8px;margin-top:16px;background:#fff;border-radius:14px;padding:6px}
+.nf input{flex:1;border:0;outline:0;padding:0 12px;min-width:0;background:transparent}
+.nf button{height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:#fff;font-weight:600}
+
+footer{background:var(--ink);color:#C9CBD2;padding:80px 0 30px;margin-top:40px}
+.fg{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:30px}
+footer h5{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:#fff;margin-bottom:14px;font-weight:500}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;font-size:14.5px}
+footer ul a:hover{color:var(--lime)}
+.fbig{font-family:var(--disp);font-weight:800;font-size:clamp(80px,17vw,260px);letter-spacing:-.025em;line-height:.8;color:#fff;margin:70px 0 30px;font-variation-settings:"wdth" 80;display:flex;align-items:flex-end;gap:.04em}
+.fbig span{color:var(--lime)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px;font-size:13px}
+.studio{position:fixed;left:16px;bottom:16px;z-index:99;padding:9px 14px;border-radius:12px;font-family:var(--mono);font-size:11.5px;text-transform:uppercase;background:var(--ink);color:var(--lime);box-shadow:0 10px 24px -10px rgba(0,0,0,.5);transition:.25s}
+.studio:hover{background:var(--blue);color:#fff}
+.toast{position:fixed;top:86px;left:50%;transform:translate(-50%,-30px);opacity:0;background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:120;transition:.35s;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1080px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .mapwrap{grid-template-columns:1fr}
+ .agent,.fq{grid-template-columns:1fr}
+ .areas{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+ .wrap{width:calc(100% - 32px)}
+ .nl,.nr .btn-line,.nr .btn-ink{display:none}
+ .saved{white-space:nowrap}
+ .fl.c{display:none}
+ .hero{padding-top:30px}
+ .hero-grid{grid-template-columns:1fr}
+ .hero-art{height:440px}
+ .hero-art .main{inset:0 0 30px 20px}
+ .fl.b{right:0}
+ .fl.a{width:260px}
+ .sfields{grid-template-columns:1fr 1fr}
+ .sf:first-child{grid-column:1/-1}
+ .sbtn{grid-column:1/-1;height:52px;width:100%}
+ section{padding:80px 0}
+ .grid{grid-template-columns:1fr}
+ .map{min-height:420px}
+ .side h2.h{font-size:40px}
+ .bento{grid-template-columns:1fr 1fr}
+ .b1,.b2,.b5{grid-column:span 2}
+ .b3,.b4{grid-column:span 1}
+ .b4{flex-direction:column;align-items:flex-start}
+ .big3{font-size:64px}
+ .ag1{grid-template-columns:1fr}
+ .ag1 .ph{aspect-ratio:4/3}
+ .ag1 .ph img{object-position:50% 20%}
+ .ag2{padding:28px}
+ .ag2 h2.h{font-size:42px}
+ .tiers{grid-template-columns:1fr}
+ .fg{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo" aria-label="Keyhaus home">
+      <svg viewBox="0 0 168 36" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="2" width="32" height="32" rx="10" fill="#2B44FF"/>
+        <path d="M9 25 V12 L16 7 L23 12 V25" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/>
+        <circle cx="16" cy="17" r="3.2" fill="#D4FF3F"/>
+        <path d="M16 20 V25" stroke="#D4FF3F" stroke-width="2.6" stroke-linecap="round"/>
+        <text x="41" y="27" font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="27" letter-spacing="-0.4" textLength="109" lengthAdjust="spacingAndGlyphs" fill="#101114" style="font-variation-settings:'wdth' 85">keyhaus</text>
+        <circle cx="157" cy="24.5" r="3.4" fill="#2B44FF"/>
+      </svg>
+    </a>
+    <div class="nl"><a href="#listings">Rent</a><a href="#listings">Buy</a><a href="#map">Map</a><a href="#areas">Neighbourhoods</a><a href="#agents">For agents</a></div>
+    <div class="nr"><a class="saved" href="#listings">♥ Saved <b id="savedN">0</b></a><a class="btn btn-line" href="#agents">List a property</a><a class="btn btn-ink" href="#faq">Sign in</a></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker"><i></i>3,204 verified homes · updated hourly</span>
+      <h1>Find a place<br>that feels like <span class="y">yours.<svg viewBox="0 0 300 30" preserveAspectRatio="none"><path d="M5 20 C80 6 200 4 295 16"/></svg></span></h1>
+      <p class="lead">Every listing on Keyhaus is checked in person, priced honestly and shown with a real floor plan. No fake photos, no hidden fees, no ghost listings.</p>
+      <div class="search">
+        <div class="stabs" id="stabs"><button class="on">Rent</button><button>Buy</button><button>New builds</button></div>
+        <div class="sfields">
+          <div class="sf"><label for="loc">Location</label><input id="loc" value="Harbour District, any"></div>
+          <div class="sf"><label for="typ">Type</label><select id="typ"><option>Apartment</option><option>Loft</option><option>Studio</option><option>Penthouse</option></select></div>
+          <div class="sf"><label for="bgt">Budget / month</label><select id="bgt"><option>Up to $3,000</option><option>Up to $2,000</option><option>Up to $5,000</option><option>Any</option></select></div>
+          <button class="sbtn" aria-label="Search" id="sbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
+        </div>
+      </div>
+      <div class="sugg">Popular: <button>Pet-friendly</button><button>Balcony</button><button>Near metro</button><button>Furnished</button></div>
+    </div>
+    <div class="hero-art rv">
+      <div class="main"><img src="assets/building.jpg" alt="Modern apartment building with green balconies"></div>
+      <div class="fl b"><span class="live">Live now</span><div class="n">+128</div><small style="color:var(--ink2);font-size:13px">new homes this week</small></div>
+      <div class="fl c"><span>✓</span>Verified in person</div>
+      <div class="fl a"><img src="assets/l1.jpg" alt=""><div><b>$2,480<small style="font-size:13px;font-weight:500;color:var(--ink2)">/mo</small></b><small>2 bed · Linden Court, 7th floor</small></div></div>
+    </div>
+  </div>
+  <div class="ticker"><div class="tr" id="tick"></div></div>
+</header>
+
+<section id="listings">
+  <div class="wrap">
+    <div class="sh"><div><span class="kicker rv"><i></i>Fresh this week</span><h2 class="h rv d1" style="margin-top:16px">Homes worth<br><span class="hl">leaving</span> the sofa for.</h2></div><p class="rv d2">Tap the heart to save a home. Saved homes sync to the app and alert you when the price drops.</p></div>
+    <div class="bar rv">
+      <div class="chips" id="chips"><button class="on" data-f="all">All homes</button><button data-f="rent">For rent</button><button data-f="buy">For sale</button><button data-f="2">2+ beds</button><button data-f="tour">3D tour</button></div>
+      <div class="sort">Sort by <select aria-label="Sort"><option>Newest</option><option>Price: low to high</option><option>Price: high to low</option></select></div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="more"><button class="btn btn-line" id="moreBtn">Show 24 more homes</button></div>
+  </div>
+</section>
+
+<section id="map" style="padding-top:20px">
+  <div class="wrap">
+    <div class="mapwrap rv">
+      <div class="side">
+        <span class="mono" style="color:var(--lime)">Map view</span>
+        <h2 class="h">See it on<br>the map.</h2>
+        <p>Pick a home to see what’s within a 10-minute walk.</p>
+        <div id="mlist" style="display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+      <div class="map" id="mapEl">
+        <svg class="base" viewBox="0 0 800 560" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="560" fill="#ECEEE6"/>
+          <path d="M-20 420 C120 380 200 470 330 430 S560 330 640 380 S780 470 840 440 V600 H-20Z" fill="#BFD7F2"/>
+          <path d="M-20 420 C120 380 200 470 330 430 S560 330 640 380 S780 470 840 440" fill="none" stroke="#A3C4EA" stroke-width="3"/>
+          <rect x="470" y="60" width="190" height="130" rx="26" fill="#CFE5C1"/>
+          <circle cx="520" cy="110" r="12" fill="#B8D8A6"/><circle cx="600" cy="140" r="16" fill="#B8D8A6"/><circle cx="630" cy="90" r="10" fill="#B8D8A6"/>
+          <rect x="90" y="250" width="120" height="80" rx="18" fill="#CFE5C1"/>
+          <g fill="#FFFFFF" id="blocks"></g>
+          <g stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none">
+            <path d="M0 220 H800"/><path d="M260 0 V400"/><path d="M0 90 C200 110 300 60 800 30"/><path d="M700 0 C650 200 700 300 600 560"/>
+          </g>
+          <g stroke="#FFD86B" stroke-width="7" stroke-linecap="round" fill="none"><path d="M0 220 H800"/></g>
+          <g stroke="#101114" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none" opacity=".55"><path d="M60 40 C200 160 400 180 560 260 S760 300 800 320"/></g>
+          <g font-family="Geist Mono, monospace" font-size="11" fill="#6B6F78" letter-spacing="1.5"><text x="500" y="130">LINDEN PARK</text><text x="300" y="212">MERIDIAN AVENUE</text><text x="380" y="470" fill="#5C84B8">THE CANAL</text><text x="104" y="295">GREENS</text></g>
+          <g><circle cx="560" cy="260" r="9" fill="#101114"/><circle cx="560" cy="260" r="4" fill="#D4FF3F"/><text x="574" y="264" font-family="Geist Mono, monospace" font-size="11" fill="#101114">M2 · CENTRAL</text></g>
+        </svg>
+        <div class="radar" id="radar"></div>
+        <div id="pins"></div>
+        <div class="mctrl"><button aria-label="Zoom in">+</button><button aria-label="Zoom out">−</button></div>
+        <div class="mlegend"><span><i style="background:#CFE5C1"></i>Parks</span><span><i style="background:#BFD7F2"></i>Water</span><span><i style="background:#101114"></i>Metro</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sh"><div><span class="kicker rv"><i></i>Why Keyhaus</span><h2 class="h rv d1" style="margin-top:16px">Less scrolling.<br><span class="bl">More knowing.</span></h2></div><p class="rv d2">Tools that answer the questions listing photos never do — before you book a single viewing.</p></div>
+    <div class="bento">
+      <div class="bx b1 rv">
+        <span class="mono" style="color:var(--lime)">Affordability check</span>
+        <h3 style="margin-top:12px;font-size:36px">What can I<br>really afford?</h3>
+        <p>Slide your monthly income — we’ll show the rent range that keeps you under 30%.</p>
+        <div class="calc">
+          <div class="r"><span>Monthly income</span><b id="incV">$8,000</b></div>
+          <input type="range" id="inc" min="2000" max="20000" step="250" value="8000" aria-label="Monthly income">
+          <div class="r"><span>Comfortable rent</span><span>≤ 30% of income</span></div>
+          <div class="out" id="out">$2,400<small> / month</small></div>
+        </div>
+      </div>
+      <div class="bx b2 rv d1"><span class="mono" style="color:var(--ink2)">Neighbourhood score</span><h3 style="margin-top:10px">Know the street<br>before you sign.</h3>
+        <div class="score"><div>Transit<span class="tk"><i style="--w:92%"></i></span><b>92</b></div><div>Quiet<span class="tk"><i style="--w:74%"></i></span><b>74</b></div><div>Green space<span class="tk"><i style="--w:86%"></i></span><b>86</b></div><div>Cafés<span class="tk"><i style="--w:97%"></i></span><b>97</b></div></div></div>
+      <div class="bx b3 rv d2"><span class="mono">Verified listings</span><div class="big3" style="margin-top:20px">100<span style="font-size:.5em">%</span></div><p style="color:var(--ink)">checked in person by our team before going live.</p><div class="vt"><svg viewBox="0 0 100 100" width="150"><defs><path id="cc" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text font-family="Geist Mono" font-size="8.4" letter-spacing="2"><textPath href="#cc">NO GHOST LISTINGS · NO FAKE PHOTOS ·</textPath></text></svg></div></div>
+      <div class="bx b4 rv d1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 9l9-6 9 6v11H3z"/><path d="M9 20v-6h6v6"/></svg></span><div><h3 style="font-size:22px">3D tours</h3><p style="margin-top:2px">Walk through 1,900+ homes from your phone.</p></div></div>
+      <div class="bx b5 rv d2"><div><h3 style="font-size:24px">Price-drop alerts</h3><p style="color:#A9ACB6;margin-top:2px">Instant push when a saved home gets cheaper.</p></div><span class="mono" style="background:var(--lime);color:var(--ink);padding:8px 12px;border-radius:10px;white-space:nowrap">−$140 today</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="areas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sh"><div><span class="kicker rv"><i></i>Neighbourhoods</span><h2 class="h rv d1" style="margin-top:16px">Pick the vibe,<br>then the <span class="hl">view.</span></h2></div><p class="rv d2">Average asking rents for a two-bedroom, updated every Monday.</p></div>
+    <div class="areas">
+      <a class="ar rv" href="#listings"><img src="assets/l4.jpg" alt="Rooftop terrace at dusk"><span class="go">→</span><div class="t"><h4>Harbour District</h4><div class="st"><span>412 homes</span><span>avg $3,150</span></div></div></a>
+      <a class="ar rv d1" href="#listings"><img src="assets/l6.jpg" alt="Industrial loft with brick walls"><span class="go">→</span><div class="t"><h4>Old Mill Quarter</h4><div class="st"><span>286 homes</span><span>avg $2,640</span></div></div></a>
+      <a class="ar rv d2" href="#listings"><img src="assets/l2.jpg" alt="Studio with terracotta wall"><span class="go">→</span><div class="t"><h4>Linden Park</h4><div class="st"><span>530 homes</span><span>avg $2,180</span></div></div></a>
+      <a class="ar rv d3" href="#listings"><img src="assets/l3.jpg" alt="Sage green kitchen"><span class="go">→</span><div class="t"><h4>Canal Side</h4><div class="st"><span>347 homes</span><span>avg $2,390</span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="agents" style="padding-top:20px">
+  <div class="wrap agent">
+    <div class="ag1 rv">
+      <div class="ph"><img src="assets/agent.jpg" alt="Keyhaus local agent"></div>
+      <div class="chat">
+        <span class="mono" style="color:var(--ink2)">Talk to a local expert</span>
+        <div class="bub ag">Hi! I’m one of the Harbour District agents. Want to see the 2-bed on Linden Court this week?</div>
+        <div class="bub me">Yes please — evenings work best.</div>
+        <div class="bub ag">Great. Pick a slot and I’ll confirm in minutes:</div>
+        <div class="slots" id="slots"><button>Tue 18:30</button><button class="on">Wed 19:00</button><button>Thu 18:00</button><button>Sat 11:00</button></div>
+        <div class="typing" id="typing"><i></i><i></i><i></i></div>
+        <button class="btn btn-blue" id="book" style="margin-top:6px;align-self:flex-start">Book viewing</button>
+      </div>
+    </div>
+    <div class="ag2 rv d1">
+      <span class="mono" style="color:var(--lime)">For agents &amp; landlords</span>
+      <h2 class="h" style="margin-top:16px">List once.<br>Get seen by renters who are ready.</h2>
+      <p style="color:#A9ACB6;margin-top:16px;max-width:440px">Verified tenants, instant viewing bookings and a dashboard that shows exactly how your listing performs.</p>
+      <div class="tiers" id="tiers">
+        <div class="tier"><span class="mono" style="color:#A9ACB6">Owner</span><b>Free</b><small>1 listing · basic stats</small></div>
+        <div class="tier on"><span class="mono" style="color:var(--lime)">Pro agent</span><b>$49</b><small>/mo · 25 listings · 3D tours</small></div>
+        <div class="tier"><span class="mono" style="color:#A9ACB6">Agency</span><b>$199</b><small>/mo · unlimited · team seats</small></div>
+      </div>
+      <a class="btn" href="#faq" style="background:var(--lime);color:var(--ink);margin-top:16px;align-self:flex-start">Start listing →</a>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:20px">
+  <div class="wrap fq">
+    <div>
+      <span class="kicker rv"><i></i>FAQ</span>
+      <h2 class="h rv d1" style="margin-top:16px">Questions<br>before the keys.</h2>
+      <div class="app rv d2"><h3>Get price drops<br>before anyone else.</h3><p style="margin-top:8px;font-size:14.5px">A weekly shortlist of new verified homes in your areas.</p><div class="nf"><input type="email" placeholder="you@example.com" aria-label="Email"><button id="nfb">Notify me</button></div><small style="display:block;margin-top:10px;font-size:12px">Demo form — nothing is sent.</small></div>
+    </div>
+    <div id="accs" class="rv d1">
+      <div class="acc open"><button>How does Keyhaus verify a listing?<i>+</i></button><div class="a"><p>A team member visits every home, checks the photos and floor plan against reality and confirms the landlord or agent is authorised to let or sell it.</p></div></div>
+      <div class="acc"><button>Are there any fees for renters?<i>+</i></button><div class="a"><p>No. Searching, saving homes and booking viewings is always free for renters and buyers.</p></div></div>
+      <div class="acc"><button>Can I book a viewing instantly?<i>+</i></button><div class="a"><p>Most listings show live availability. Pick a slot and the agent confirms within minutes during working hours.</p></div></div>
+      <div class="acc"><button>What does a 3D tour include?<i>+</i></button><div class="a"><p>A walk-through of every room with measurements, natural-light simulation and a downloadable floor plan.</p></div></div>
+      <div class="acc"><button>How do price-drop alerts work?<i>+</i></button><div class="a"><p>Save a home and we’ll notify you by push or email the moment its price changes.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div><p style="font-size:15px;max-width:280px">Keyhaus is a fictional property platform designed as a concept — verified homes, honest prices.</p></div>
+      <div><h5>Explore</h5><ul><li><a href="#listings">Rent</a></li><li><a href="#listings">Buy</a></li><li><a href="#map">Map search</a></li></ul></div>
+      <div><h5>Areas</h5><ul><li><a href="#areas">Harbour District</a></li><li><a href="#areas">Old Mill Quarter</a></li><li><a href="#areas">Linden Park</a></li></ul></div>
+      <div><h5>Agents</h5><ul><li><a href="#agents">List a property</a></li><li><a href="#agents">Pricing</a></li><li><a href="#agents">Dashboard</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="#faq">FAQ</a></li><li><a href="#faq">Safety tips</a></li><li><a href="#faq">hello@keyhaus.example</a></li></ul></div>
+    </div>
+    <div class="fbig">keyhaus<span>.</span></div>
+    <div class="fb"><span>© 2026 Keyhaus — fictional brand, demo data</span><span>Concept design by Junayed Digital Studio</span></div>
+  </div>
+</footer>
+
+<a class="studio" href="../../../index.html#work">← Junayed Digital Studio</a>
+<div class="toast" id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const L=[
+ {id:0,img:'assets/l1.jpg',p:2480,t:'rent',name:'Bright corner 2-bed with city view',addr:'Linden Court, Harbour District',bd:2,ba:1,m:78,tags:['new','tour'],x:62,y:44},
+ {id:1,img:'assets/l6.jpg',p:3150,t:'rent',name:'Brick loft with double-height windows',addr:'Foundry Lane, Old Mill Quarter',bd:2,ba:2,m:104,tags:['tour'],x:30,y:28},
+ {id:2,img:'assets/l2.jpg',p:1390,t:'rent',name:'Smart studio with sleeping loft',addr:'Rowan Street, Linden Park',bd:1,ba:1,m:36,tags:['new'],x:44,y:62},
+ {id:3,img:'assets/l3.jpg',p:640000,t:'buy',name:'Garden flat with sage kitchen',addr:'Wharf Row, Canal Side',bd:3,ba:2,m:112,tags:['tour'],x:20,y:70},
+ {id:4,img:'assets/l4.jpg',p:1290000,t:'buy',name:'Penthouse with skyline terrace',addr:'Meridian Tower, Harbour District',bd:3,ba:3,m:168,tags:['new','tour'],x:78,y:30},
+ {id:5,img:'assets/l5.jpg',p:1980,t:'rent',name:'Calm Nordic one-bed near the park',addr:'Elm Walk, Linden Park',bd:1,ba:1,m:52,tags:[],x:70,y:16}];
+const ico={bd:'<svg viewBox="0 0 24 24"><path d="M3 18V8M21 18v-5H3M7 13V10h5v3"/></svg>',ba:'<svg viewBox="0 0 24 24"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg>',m:'<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h6v10"/></svg>'};
+const fmt=p=>p>=100000?'$'+(p/1000000>=1?(p/1000000).toFixed(2).replace(/0$/,'')+'M':Math.round(p/1000)+'K'):'$'+p.toLocaleString('en-US');
+const saved=new Set([1]);
+function card(l){return `<article class="lc rv in" data-t="${l.t}" data-bd="${l.bd}" data-tour="${l.tags.includes('tour')}"><div class="im"><img src="${l.img}" alt="${l.name}" loading="lazy"><div class="tags">${l.tags.includes('new')?'<span class="new">New</span>':''}${l.tags.includes('tour')?'<span class="tour">3D tour</span>':''}<span>${l.t=='rent'?'For rent':'For sale'}</span></div><button class="heart ${saved.has(l.id)?'on':''}" data-h="${l.id}" aria-label="Save home"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.6-9 9-9 9z"/></svg></button><div class="dots"><i></i><i></i><i></i><i></i></div></div>
+ <div class="bd"><div class="pr"><b>${fmt(l.p)}${l.t=='rent'?'<small> /mo</small>':''}</b><span>KH-${2400+l.id*37}</span></div><h4>${l.name}</h4><div class="addr">${l.addr}</div><div class="feat"><span>${ico.bd}${l.bd} bed</span><span>${ico.ba}${l.ba} bath</span><span>${ico.m}${l.m} m²</span></div></div></article>`}
+$('#grid').innerHTML=L.map(card).join('');
+function upd(){const n=$('#savedN');n.textContent=saved.size;n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),300)}
+upd();
+document.addEventListener('click',e=>{
+ const h=e.target.closest('[data-h]');if(h){e.stopPropagation();const id=+h.dataset.h;if(saved.has(id)){saved.delete(id);h.classList.remove('on');toast('Removed from saved')}else{saved.add(id);h.classList.add('on');toast('Saved — we’ll alert you on price drops')}upd();return}
+ const c=e.target.closest('#chips button');if(c){$$('#chips button').forEach(b=>b.classList.toggle('on',b==c));const f=c.dataset.f;$$('.lc').forEach(el=>{const ok=f=='all'||(f=='rent'&&el.dataset.t=='rent')||(f=='buy'&&el.dataset.t=='buy')||(f=='2'&&+el.dataset.bd>=2)||(f=='tour'&&el.dataset.tour=='true');el.classList.toggle('hide',!ok)})}
+ const st=e.target.closest('#stabs button');if(st)$$('#stabs button').forEach(b=>b.classList.toggle('on',b==st));
+ const sl=e.target.closest('#slots button');if(sl)$$('#slots button').forEach(b=>b.classList.toggle('on',b==sl));
+ const ti=e.target.closest('.tier');if(ti)$$('.tier').forEach(b=>b.classList.toggle('on',b==ti));
+ const ac=e.target.closest('.acc button');if(ac){const p=ac.parentElement;const o=p.classList.contains('open');$$('.acc').forEach(a=>a.classList.remove('open'));if(!o)p.classList.add('open')}
+ const sg=e.target.closest('.sugg button');if(sg)toast('Filter “'+sg.textContent+'” applied (demo)');
+});
+$('#sbtn').onclick=()=>{location.hash='#listings';toast('Showing 3,204 homes (demo)')};
+$('#moreBtn').onclick=()=>toast('Demo — more listings would load here');
+$('#book').onclick=()=>{toast('Viewing request sent (demo) — '+$('#slots .on').textContent)};
+$('#nfb').onclick=()=>toast('Thanks — demo form, nothing was sent');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1900)}
+/* ticker */
+const tk=[['Harbour District','2-bed','$3,150','up','+2.1%'],['Linden Park','Studio','$1,420','dn','−0.8%'],['Old Mill Quarter','Loft','$2,640','up','+1.4%'],['Canal Side','3-bed','$2,390','dn','−1.2%'],['Meridian','Penthouse','$6,900','up','+3.0%'],['Greens','1-bed','$1,760','up','+0.6%']];
+const tkh=tk.map(t=>`<div><b>${t[0]}</b><span style="color:var(--ink2)">${t[1]} avg</span><b>${t[2]}</b><span class="${t[3]}">${t[3]=='up'?'▲':'▼'} ${t[4]}</span></div>`).join('');
+$('#tick').innerHTML=tkh+tkh;
+/* map */
+let blocks='';const rnd=(s=>()=>(s=(s*9301+49297)%233280)/233280)(7);
+for(let i=0;i<46;i++){const x=Math.floor(rnd()*760),y=Math.floor(rnd()*400);if((x>460&&x<670&&y>50&&y<200)||(x>80&&x<220&&y>240&&y<340))continue;blocks+=`<rect x="${x}" y="${y}" width="${30+Math.floor(rnd()*50)}" height="${22+Math.floor(rnd()*36)}" rx="6"/>`}
+document.getElementById('blocks').innerHTML=blocks;
+$('#pins').innerHTML=L.map(l=>`<div class="pin" data-pin="${l.id}" style="left:${l.x}%;top:${l.y}%">${fmt(l.p)}</div>`).join('')+'<div class="pin cl" style="left:88%;top:58%">+12</div><div class="pin cl" style="left:12%;top:42%">+8</div>';
+$('#mlist').innerHTML=L.slice(0,4).map(l=>`<button class="mi" data-mi="${l.id}"><img src="${l.img}" alt=""><div><b>${l.name.split(' with ')[0].split(' near ')[0]}</b><small>${l.addr.split(', ')[1]} · ${l.bd} bed</small></div><span>${fmt(l.p)}</span></button>`).join('');
+function sel(id){$$('.pin').forEach(p=>p.classList.toggle('on',p.dataset.pin==id));$$('.mi').forEach(p=>p.classList.toggle('on',p.dataset.mi==id));const l=L[id];const r=$('#radar');r.style.left=l.x+'%';r.style.top=(l.y-4)+'%'}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pin],[data-mi]');if(p)sel(+(p.dataset.pin??p.dataset.mi))});
+sel(0);
+let auto=0;setInterval(()=>{const r=$('#mapEl').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){auto=(auto+1)%4;sel(auto)}},3500);
+/* calc */
+$('#inc').oninput=e=>{const v=+e.target.value;$('#incV').textContent='$'+v.toLocaleString('en-US');$('#out').innerHTML='$'+(Math.round(v*.3/10)*10).toLocaleString('en-US')+'<small> / month</small>'};
+/* typing dots loop */
+setInterval(()=>{const t=$('#typing');t.style.opacity=t.style.opacity=='0'?'1':'0'},2200);
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>io.observe(el));
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "sub": "travel",
+  "subLabel": "Travel & Hotel",
+  "slug": "ondara",
+  "title": "Ondara — Forest & Sea Retreat",
+  "brand": "Ondara",
+  "description": "A 'nature distilled' website for a twelve-villa eco retreat: a full-bleed cinematic hero with a slow Ken Burns drift, an elegant condensed serif and an earthy moss, sand and clay palette. A frosted-glass booking widget, arched room cards with swipeable galleries, an experiences bento and quiet scroll reveals keep the mood calm and the path to booking short.",
+  "cover": "demos/travel/ondara/cover.jpg",
+  "url": "demos/travel/ondara/index.html",
+  "featured": false
+}

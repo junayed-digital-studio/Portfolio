@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OHMI — Gadgets that spark joy</title>
+<meta name="description" content="OHMI is a playful gadget store: wearables, audio, gaming and home tech curated for joy. Concept design by Junayed Digital Studio.">
+
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#F2F0EA;--ink:#0E0E12;--ink2:#555460;--lime:#C8FF3A;--violet:#6A3DFF;--violet2:#8D6BFF;--coral:#FF6A4D;--lilac:#E6DEFF;--mint:#D9F7E6;--peach:#FFE3D6;--card:#FFFFFF;--line:rgba(14,14,18,.1);--r:28px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:hidden}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.mono{font-family:'DM Mono',monospace;letter-spacing:.02em}
+.disp{font-family:'Unbounded',sans-serif}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+/* grain */
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* promo */
+.promo{background:var(--ink);color:var(--lime);font-size:12px;overflow:hidden;white-space:nowrap;height:34px;display:flex;align-items:center}
+.promo .track{display:inline-flex;gap:48px;animation:mq 38s linear infinite;padding-left:48px}
+.promo span{display:inline-flex;gap:12px;align-items:center}
+.promo i{width:6px;height:6px;border-radius:50%;background:var(--coral);display:inline-block}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* nav */
+nav.top{position:sticky;top:0;z-index:90;padding:12px 0;transition:.3s}
+nav.top.scrolled{background:rgba(242,240,234,.78);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.navin{display:flex;align-items:center;gap:28px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo svg{height:30px;width:auto}
+.links{display:flex;gap:6px;margin-left:12px}
+.links a{padding:9px 14px;border-radius:99px;font-weight:600;font-size:14px;transition:.25s}
+.links a:hover{background:var(--ink);color:var(--lime)}
+.search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:10px 16px;width:300px;color:var(--ink2);font-size:14px}
+.search kbd{margin-left:auto;font-family:'DM Mono';font-size:11px;border:1px solid var(--line);border-radius:6px;padding:2px 6px}
+.cartbtn{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:99px;padding:10px 16px 10px 18px;font-weight:600;font-size:14px;transition:transform .2s}
+.cartbtn:hover{transform:translateY(-2px)}
+.cartbtn b{background:var(--lime);color:var(--ink);min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font-size:12px;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.cartbtn b.pop{transform:scale(1.5)}
+/* hero */
+.hero{padding:22px 0 30px}
+.hgrid{display:grid;grid-template-columns:1.05fr 1fr;grid-template-rows:auto auto;gap:16px}
+.hcopy{grid-row:1/3;background:var(--card);border-radius:var(--r);padding:48px 48px 40px;position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:600}
+.eyebrow .dot{width:9px;height:9px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 0 rgba(255,106,77,.6);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(255,106,77,0)}100%{box-shadow:0 0 0 0 rgba(255,106,77,0)}}
+h1.big{font-family:'Unbounded';font-weight:900;font-size:clamp(54px,6.3vw,96px);line-height:.9;letter-spacing:-.045em;margin:28px 0 26px}
+h1.big .ol{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+h1.big .hl{position:relative;display:inline-block;z-index:0}
+h1.big .hl:after{content:"";position:absolute;left:-4%;right:-4%;bottom:6%;height:42%;background:var(--lime);z-index:-1;border-radius:8px;transform:rotate(-2deg) scaleX(0);transform-origin:left;animation:hl 1s .6s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes hl{to{transform:rotate(-2deg) scaleX(1)}}
+.rot{display:inline-grid;height:.95em;overflow:hidden;vertical-align:bottom}
+.rot span{grid-area:1/1;animation:rot 9s infinite;opacity:0;transform:translateY(100%)}
+.rot span:nth-child(2){animation-delay:3s}.rot span:nth-child(3){animation-delay:6s}
+@keyframes rot{0%{opacity:0;transform:translateY(100%)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-100%)}}
+.hcopy p.lead{font-size:18px;line-height:1.55;color:var(--ink2);max-width:440px}
+.ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:99px;font-weight:700;font-size:15px;transition:.25s cubic-bezier(.3,1.4,.5,1)}
+.btn.dark{background:var(--ink);color:#fff}.btn.dark:hover{background:var(--violet);transform:translateY(-3px) rotate(-1deg)}
+.btn.ghost{border:1.5px solid var(--ink)}.btn.ghost:hover{background:var(--lime);border-color:var(--lime)}
+.btn .arr{display:inline-block;transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+.hstats{margin-top:auto;padding-top:34px;display:flex;gap:34px;border-top:1px dashed var(--line)}
+.hstats div b{font-family:'Unbounded';font-size:26px;font-weight:800;display:block;letter-spacing:-.03em}
+.hstats div small{font-size:12px;color:var(--ink2)}
+.sticker{position:absolute;right:30px;top:30px;width:100px;height:100px;z-index:2;animation:spin 16s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hvis{background:radial-gradient(120% 90% at 70% 20%,#9C7BFF 0%,var(--violet) 45%,#3B19C9 100%);border-radius:var(--r);min-height:470px;position:relative;overflow:hidden;perspective:1200px}
+.hvis:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%)}
+.hvis .glow{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;background:var(--lime);filter:blur(90px);opacity:.45;left:20%;top:22%}
+.hvis img{position:absolute;width:86%;left:7%;top:6%;filter:drop-shadow(0 40px 40px rgba(20,0,80,.5));animation:float 6s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes float{50%{translate:0 -14px}}
+.tag{position:absolute;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:18px;padding:12px 16px;font-size:13px}
+.tag b{display:block;font-family:'Unbounded';font-size:15px;margin-top:2px}
+.tag.t1{left:22px;bottom:22px}.tag.t2{right:22px;top:22px;text-align:right}
+.tag .new{display:inline-block;background:var(--lime);color:var(--ink);font-weight:700;font-size:10px;padding:3px 8px;border-radius:99px;letter-spacing:.1em}
+.hsm{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mini{border-radius:var(--r);padding:22px;position:relative;overflow:hidden;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.mini:hover{transform:translateY(-4px) rotate(-.6deg)}
+.mini.lime{background:var(--lime)}.mini.coral{background:var(--coral);color:#fff}
+.mini h3{font-family:'Unbounded';font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1.05;max-width:52%;position:relative;z-index:2}
+.mini img{position:absolute;right:4px;bottom:6px;width:auto;height:72%;max-width:44%;object-fit:contain;transition:transform .5s}
+.mini:hover img{transform:rotate(-8deg) scale(1.08)}
+.mini small{font-size:12px;font-weight:600}
+/* section heads */
+section{position:relative}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.sh h2{font-family:'Unbounded';font-weight:800;font-size:clamp(34px,4.4vw,64px);letter-spacing:-.045em;line-height:.95}
+.sh h2 em{font-family:'Inter Tight';font-style:italic;font-weight:500;letter-spacing:-.03em}
+.sh p{max-width:340px;color:var(--ink2);line-height:1.5}
+.kick{font-family:'DM Mono';font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--violet);margin-bottom:14px;display:block}
+/* categories */
+.cats{padding:60px 0 30px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.cat{flex:0 0 200px;scroll-snap-align:start;border-radius:24px;padding:18px;height:230px;position:relative;overflow:hidden;border:1px solid var(--line);background:#fff;transition:.35s cubic-bezier(.3,1.4,.5,1)}
+.cat:hover{transform:translateY(-6px);box-shadow:0 20px 40px -20px rgba(60,20,200,.35)}
+.cat b{font-family:'Unbounded';font-size:17px;font-weight:800;letter-spacing:-.02em}
+.cat small{display:block;font-family:'DM Mono';font-size:11px;color:var(--ink2);margin-top:4px}
+.cat img{position:absolute;width:150px;right:-10px;bottom:-6px;transition:transform .45s}
+.cat:hover img{transform:scale(1.1) rotate(-6deg)}
+.cat .go{position:absolute;left:18px;bottom:18px;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px}
+/* deals */
+.deals{background:var(--ink);color:#fff;border-radius:40px;margin:40px 16px;padding:80px 0;overflow:hidden}
+.deals:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(var(--violet),transparent 65%);right:-140px;top:-200px;opacity:.6}
+.deals .sh p{color:#A9A8B8}
+.deals .kick{color:var(--lime)}
+.timer{display:flex;gap:10px;align-items:center}
+.timer .u{background:#1D1C25;border:1px solid #2E2C3B;border-radius:18px;width:96px;padding:14px 0;text-align:center}
+.timer .u b{font-family:'Unbounded';font-size:40px;font-weight:800;display:block;letter-spacing:-.04em;color:var(--lime);font-variant-numeric:tabular-nums}
+.timer .u small{font-family:'DM Mono';font-size:10px;color:#8C8A9C;letter-spacing:.14em}
+.timer .c{font-family:'Unbounded';font-size:30px;color:#4A4858}
+.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.deal{background:#17161E;border:1px solid #2A2836;border-radius:28px;padding:22px;position:relative;overflow:hidden;transition:.35s}
+.deal:hover{border-color:var(--lime)}
+.deal .img{height:220px;display:grid;place-items:center;border-radius:20px;background:radial-gradient(circle at 50% 60%,#2C2A3B,#17161E 70%)}
+.deal .img img{max-height:190px;width:auto;transition:transform .5s}
+.deal:hover .img img{transform:scale(1.08) rotate(-4deg)}
+.off{position:absolute;top:18px;left:18px;background:var(--coral);color:#fff;font-family:'Unbounded';font-weight:800;font-size:14px;padding:8px 12px;border-radius:12px;transform:rotate(-6deg);z-index:2}
+.deal h4{font-family:'Unbounded';font-size:19px;font-weight:600;margin-top:18px;letter-spacing:-.02em}
+.price{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.price b{font-family:'Unbounded';font-size:22px}
+.price s{color:#7C7A8E;font-size:14px}
+.bar{height:8px;background:#2A2836;border-radius:99px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),#7CFFB2);border-radius:99px;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.deal .meta{display:flex;justify-content:space-between;font-family:'DM Mono';font-size:11px;color:#8C8A9C;margin-top:8px}
+.deal .add{position:absolute;right:20px;bottom:64px;width:46px;height:46px;border-radius:50%;background:var(--lime);color:var(--ink);font-size:22px;font-weight:700;display:grid;place-items:center;transition:.3s}
+.deal .add:hover{transform:rotate(90deg) scale(1.08)}
+/* shop grid */
+.shop{padding:60px 0 40px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{padding:10px 18px;border-radius:99px;border:1.5px solid var(--ink);font-weight:600;font-size:14px;transition:.2s}
+.filters button.on,.filters button:hover{background:var(--ink);color:var(--lime)}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:300px;gap:16px;grid-auto-flow:dense}
+.pc{border-radius:var(--r);position:relative;padding:20px;transform-style:preserve-3d;transition:transform .15s ease-out,opacity .4s,box-shadow .3s;will-change:transform;overflow:hidden}
+.pc.wide{grid-column:span 2}.pc.tall{grid-row:span 2}
+.pc.hide{display:none}
+.pc .pimg{position:absolute;inset:48px 24px 78px;display:flex;align-items:center;justify-content:center;transform:translateZ(60px);pointer-events:none}
+.pc .pimg img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 26px 22px rgba(30,10,90,.28));transition:transform .4s}
+.pc:hover .pimg img{transform:scale(1.06)}
+.pc .shine{position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.55),transparent 45%);opacity:0;transition:opacity .3s;pointer-events:none;mix-blend-mode:soft-light}
+.pc:hover .shine{opacity:1}
+.pc:hover{box-shadow:0 30px 60px -30px rgba(40,10,140,.45)}
+.pc .top{display:flex;justify-content:space-between;align-items:start;position:relative;transform:translateZ(30px)}
+.pc .badge{font-family:'DM Mono';font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;background:rgba(255,255,255,.7);padding:5px 9px;border-radius:99px}
+.pc .heart{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.7);display:grid;place-items:center;transition:.2s}
+.pc .heart.on{background:var(--coral);color:#fff}
+.pc .bot{position:absolute;left:20px;right:20px;bottom:18px;display:flex;justify-content:space-between;align-items:end;transform:translateZ(40px)}
+.pc h4{font-family:'Unbounded';font-weight:600;font-size:16px;letter-spacing:-.02em}
+.pc .pr{font-family:'DM Mono';font-size:13px;margin-top:4px;opacity:.75}
+.pc .addc{background:var(--ink);color:#fff;border-radius:99px;padding:10px 14px;font-size:13px;font-weight:700;display:flex;gap:6px;align-items:center;transition:.25s}
+.pc .addc:hover{background:var(--violet)}
+.pc.wide h4,.pc.tall h4{font-size:22px}
+.bg-lilac{background:var(--lilac)}.bg-mint{background:var(--mint)}.bg-peach{background:var(--peach)}.bg-white{background:#fff;border:1px solid var(--line)}.bg-lime{background:var(--lime)}.bg-violet{background:var(--violet);color:#fff}.bg-violet .badge,.bg-violet .heart{background:rgba(255,255,255,.18);color:#fff}.bg-violet .addc{background:var(--lime);color:var(--ink)}
+.bg-sky{background:#DCEBFF}.bg-cream{background:#FFF4C9}
+.pc.tall .pimg{inset:80px 24px 96px}.pc.wide .pimg{left:38%}
+.pc .spec{position:absolute;left:20px;top:64px;font-family:'DM Mono';font-size:11px;line-height:1.8;opacity:.8;transform:translateZ(30px)}
+/* bundle */
+.bundle{padding:60px 0}
+.bwrap{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.bleft{background:var(--coral);border-radius:var(--r);padding:44px;color:#fff;position:relative;overflow:hidden}
+.bleft h2{font-family:'Unbounded';font-weight:900;font-size:clamp(36px,4.6vw,66px);letter-spacing:-.05em;line-height:.92}
+.bleft h2 span{color:var(--ink)}
+.bleft p{margin-top:18px;max-width:380px;line-height:1.55;opacity:.95}
+.slots{display:flex;gap:12px;margin-top:34px}
+.slot{flex:1;aspect-ratio:1;border:2px dashed rgba(255,255,255,.6);border-radius:20px;display:grid;place-items:center;font-family:'Unbounded';font-size:24px;background:rgba(255,255,255,.08);transition:.3s;position:relative}
+.slot.full{border-style:solid;background:#fff}
+.slot img{max-width:80%;max-height:80%;animation:drop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes drop{from{transform:scale(.3) translateY(-30px);opacity:0}}
+.btotal{display:flex;justify-content:space-between;align-items:center;margin-top:26px;background:var(--ink);border-radius:20px;padding:18px 20px}
+.btotal b{font-family:'Unbounded';font-size:24px}
+.btotal s{opacity:.5;margin-right:8px;font-size:14px}
+.btotal .save{font-family:'DM Mono';font-size:11px;color:var(--lime);display:block}
+.bright{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pick{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px;text-align:left;transition:.25s;position:relative}
+.pick:hover{border-color:var(--ink);transform:translateY(-3px)}
+.pick.on{border-color:var(--violet);box-shadow:0 0 0 3px var(--lilac)}
+.pick.on:after{content:"✓";position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:var(--violet);color:#fff;font-size:12px;display:grid;place-items:center}
+.pick .i{height:110px;display:grid;place-items:center}
+.pick img{max-height:100px;width:auto}
+.pick b{display:block;font-weight:700;font-size:14px;margin-top:10px}
+.pick small{font-family:'DM Mono';font-size:12px;color:var(--ink2)}
+/* perks */
+.perks{padding:40px 0 60px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.perk{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:28px;min-height:250px;display:flex;flex-direction:column;transition:.3s}
+.perk:hover{background:var(--ink);color:#fff}
+.perk:hover p{color:#B9B8C6}
+.perk .ic{width:56px;height:56px;border-radius:18px;display:grid;place-items:center;margin-bottom:auto}
+.perk h3{font-family:'Unbounded';font-size:20px;font-weight:700;letter-spacing:-.03em;margin-top:30px}
+.perk p{color:var(--ink2);font-size:14.5px;line-height:1.5;margin-top:8px;transition:.3s}
+.perk .n{font-family:'Unbounded';font-weight:900;font-size:54px;letter-spacing:-.05em;line-height:1;margin-top:26px}
+/* big marquee */
+.mqwrap{overflow:hidden;padding:30px 0}.bigmq{overflow:hidden;padding:26px 0;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink);background:var(--lime);transform:rotate(-1.5deg);margin:0 -20px}
+.bigmq .track{display:inline-flex;white-space:nowrap;animation:mq 30s linear infinite;gap:40px;padding-left:40px}
+.bigmq span{font-family:'Unbounded';font-weight:900;font-size:58px;letter-spacing:-.04em;display:inline-flex;align-items:center;gap:40px}
+.bigmq span.o{color:transparent;-webkit-text-stroke:2px var(--ink)}
+.bigmq svg{width:44px;height:44px}
+/* faq + club */
+.fq{padding:70px 0}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.club{background:var(--violet);color:#fff;border-radius:var(--r);padding:44px;position:relative;overflow:hidden}
+.club h2{font-family:'Unbounded';font-weight:900;font-size:clamp(34px,3.8vw,54px);letter-spacing:-.05em;line-height:.95}
+.club h2 span{color:var(--lime)}
+.club p{margin-top:14px;opacity:.85;max-width:400px;line-height:1.55}
+.club form,.club .f{display:flex;gap:8px;margin-top:28px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:6px}
+.club input{flex:1;background:none;border:0;outline:0;color:#fff;font:inherit;padding:0 16px;min-width:0}
+.club input::placeholder{color:rgba(255,255,255,.7)}
+.club .f button{background:var(--lime);color:var(--ink);font-weight:700;border-radius:99px;padding:14px 20px;white-space:nowrap}
+.club img{position:absolute;right:-30px;bottom:-30px;width:250px;opacity:.95;transform:rotate(-12deg)}
+.club .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px;font-family:'DM Mono';font-size:11.5px}
+.club .chips span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 10px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px 30px}
+.qa{border-bottom:1px dashed var(--line)}
+.qa:last-child{border:0}
+.qa button{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 0;text-align:left;font-weight:700;font-size:16.5px;gap:20px}
+.qa button i{flex:0 0 30px;height:30px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-style:normal;transition:.3s}
+.qa.open button i{transform:rotate(45deg);background:var(--lime)}
+.qa .a{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--ink2);line-height:1.6;font-size:15px}
+.qa.open .a{max-height:200px}
+.qa .a p{padding-bottom:20px}
+/* footer */
+footer{background:var(--ink);color:#fff;border-radius:40px 40px 0 0;padding:70px 0 30px;margin-top:20px;overflow:hidden;position:relative}
+.fgrid2{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h5{font-family:'DM Mono';font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:#8C8A9C;margin-bottom:16px;font-weight:500}
+footer ul{list-style:none}footer li{margin:10px 0;font-size:15px;color:#D9D8E2}footer li a:hover{color:var(--lime)}
+.fword{font-family:'Unbounded';font-weight:900;font-size:clamp(120px,24vw,360px);letter-spacing:-.07em;line-height:.8;margin-top:50px;background:linear-gradient(180deg,#2A2836,#0E0E12 90%);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;user-select:none}
+.fbot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid #26252F;padding-top:22px;margin-top:10px;font-size:13px;color:#8C8A9C}
+.pay{display:flex;gap:8px}.pay span{border:1px solid #33313F;border-radius:8px;padding:4px 9px;font-family:'DM Mono';font-size:11px}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(14,14,18,.45);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:.35s;z-index:300}
+.drawer{position:fixed;top:10px;right:10px;bottom:10px;width:420px;max-width:calc(100% - 20px);background:var(--bg);border-radius:28px;z-index:301;transform:translateX(110%);transition:transform .5s cubic-bezier(.7,0,.2,1);display:flex;flex-direction:column;overflow:hidden}
+body.cart-open .scrim{opacity:1;pointer-events:auto}body.cart-open .drawer{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border-bottom:1px solid var(--line)}
+.dh b{font-family:'Unbounded';font-size:20px;letter-spacing:-.03em}
+.dh button{width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);font-size:18px}
+.ship{padding:16px 24px;font-size:13px}
+.ship .bar{background:#E3E0D7;margin-top:8px}
+.items{flex:1;overflow:auto;padding:6px 24px}
+.it{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line);animation:drop .4s}
+.it .th{width:72px;height:72px;border-radius:16px;background:#fff;display:grid;place-items:center;flex:0 0 72px}
+.it .th img{max-width:58px;max-height:58px}
+.it b{font-size:14.5px;display:block}
+.it small{font-family:'DM Mono';font-size:12px;color:var(--ink2)}
+.qty{display:flex;align-items:center;gap:10px;margin-left:auto;background:#fff;border-radius:99px;padding:4px;border:1px solid var(--line)}
+.qty button{width:26px;height:26px;border-radius:50%;background:var(--bg);font-weight:700}
+.empty{text-align:center;color:var(--ink2);padding:50px 0}
+.df{padding:20px 24px;border-top:1px solid var(--line);background:#fff}
+.df .row{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px;color:var(--ink2)}
+.df .row.t{color:var(--ink);font-weight:700;font-size:18px;margin:10px 0 16px}
+.df .btn{width:100%;justify-content:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,240%);background:var(--ink);color:#fff;padding:14px 20px;border-radius:99px;font-size:14px;z-index:400;transition:.45s cubic-bezier(.3,1.4,.5,1);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+.toast i{width:22px;height:22px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-style:normal;font-size:12px}
+.studio{position:fixed;left:16px;bottom:16px;z-index:250;background:rgba(14,14,18,.88);color:#fff;backdrop-filter:blur(10px);font-size:12px;font-weight:600;padding:9px 14px;border-radius:99px;border:1px solid rgba(200,255,58,.35);transition:.25s}
+.studio:hover{background:var(--lime);color:var(--ink)}
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+@media (max-width:1100px){.search{display:none}.bento{grid-template-columns:repeat(2,1fr)}.pgrid{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){
+.wrap{padding:0 16px}.links{display:none}.navin{justify-content:space-between}
+.hgrid{grid-template-columns:1fr}.hcopy{grid-row:auto;padding:30px 24px}
+.sticker{width:84px;height:84px;right:18px;top:118px;bottom:auto}.eyebrow{font-size:10.5px}.mini{min-height:150px;padding:16px}.mini h3{font-size:16px;max-width:62%}.mini img{height:58%}
+h1.big{font-size:52px;margin-top:22px}
+.hvis{min-height:360px}
+.hstats{gap:20px}.hstats div b{font-size:20px}
+.sh{flex-direction:column;align-items:start}
+.deals{margin:30px 8px;border-radius:30px;padding:56px 0}
+.timer .u{width:72px}.timer .u b{font-size:28px}
+.dgrid{grid-template-columns:1fr}
+.bento{grid-template-columns:1fr 1fr;grid-auto-rows:240px;gap:10px}
+.pc.wide{grid-column:span 2}.pc.tall{grid-row:span 1}
+.pc{padding:14px}.pc .bot{left:14px;right:14px;bottom:14px;flex-direction:column;align-items:start;gap:8px}.pc h4,.pc.wide h4,.pc.tall h4{font-size:13.5px}.pc .spec{display:none}.pc .pimg{inset:44px 12px 92px}.pc.tall .pimg{inset:44px 12px 92px}
+.bwrap,.fgrid{grid-template-columns:1fr}.bleft,.club{padding:30px 22px}
+.bright{grid-template-columns:repeat(3,1fr);gap:8px}.pick{padding:10px}.pick .i{height:70px}.pick img{max-height:64px}.pick b{font-size:12px}
+.pgrid{grid-template-columns:1fr}.perk{min-height:0}
+.bigmq span{font-size:36px}
+.fgrid2{grid-template-columns:1fr 1fr}
+.faq{padding:6px 20px}
+.club img{width:160px}
+}
+</style>
+</head>
+<body>
+<div class="promo mono" aria-label="Store perks"><div class="track" id="promoTrack">
+<span><i></i>Free 48-hour shipping over $79</span><span><i></i>30-day test drive on everything</span><span><i></i>2-year OHMI Care included</span><span><i></i>Trade in old tech for store credit</span><span><i></i>Drop 07 lands Friday</span>
+</div></div>
+
+<nav class="top" id="nav"><div class="wrap navin">
+ <a href="#top" class="logo" aria-label="OHMI home">
+  <svg viewBox="0 0 152 40" fill="none" aria-hidden="true">
+   <path d="M20 4a16 16 0 0 0-9.2 29.1H4V38h12.5v-7.6a10.6 10.6 0 1 1 7 0V38H36v-4.9h-6.8A16 16 0 0 0 20 4Z" fill="#0E0E12"/>
+   <circle cx="20" cy="20" r="4.2" fill="#C8FF3A"/>
+   <path d="M44 6h7.2v12.2h11.6V6H70v32h-7.2V24.6H51.2V38H44V6Zm33 0h8.4l7.8 18.6L101 6h8.4v32h-6.8V18.2L95.8 34h-5.2l-6.8-15.8V38H77V6Zm40 0h7.4v32H117V6Z" fill="#0E0E12"/>
+   <rect x="134" y="30" width="8" height="8" rx="4" fill="#6A3DFF"/>
+  </svg>
+ </a>
+ <div class="links"><a href="#shop">Shop</a><a href="#deals">Deals</a><a href="#bundle">Bundles</a><a href="#perks">Why OHMI</a><a href="#faq">Help</a></div>
+ <div class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search 1,240 gadgets<kbd>⌘K</kbd></div>
+ <button class="cartbtn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+</div></nav>
+
+<main id="top">
+<section class="hero"><div class="wrap hgrid">
+ <div class="hcopy rv">
+  <svg class="sticker" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="58" fill="#C8FF3A"/><text font-family="DM Mono" font-size="11.5" letter-spacing="3" fill="#0E0E12"><textPath href="#cp">NEW DROP • EVERY FRIDAY • NEW DROP • </textPath></text><path d="M60 40l5 15h15l-12 9 5 15-13-9-13 9 5-15-12-9h15z" fill="#6A3DFF"/></svg>
+  <span class="eyebrow"><span class="dot"></span>Drop 06 is live — 14 new gadgets</span>
+  <h1 class="big">Gadgets<br>that spark<br><span class="hl"><span class="rot"><span>joy.</span><span>flow.</span><span>chaos.</span></span></span></h1>
+  <p class="lead">A tiny, obsessive store for tech that makes you grin. Every gadget is tested on our own desks for 30 days before it earns a shelf.</p>
+  <div class="ctas"><a href="#shop" class="btn dark">Shop the drop <span class="arr">→</span></a><a href="#deals" class="btn ghost">Today's deals</a></div>
+  <div class="hstats"><div><b data-count="1240">0</b><small>gadgets in stock</small></div><div><b>4.9<span style="color:var(--violet)">★</span></b><small>from 38k orders</small></div><div><b>48h</b><small>doorstep delivery</small></div></div>
+ </div>
+ <div class="hvis rv d1" id="heroVis"><div class="glow"></div><img src="assets/hero.webp" alt="Translucent violet handheld console with matching earbuds and smartwatch" id="heroImg">
+  <div class="tag t2"><span class="new">NEW</span><b>Pixel Pocket X</b>from $159</div>
+  <div class="tag t1">Ships in<b>Ultra Violet &amp; Lime</b></div>
+ </div>
+ <div class="hsm">
+  <a href="#deals" class="mini lime rv d2"><small class="mono">UP TO −35%</small><h3>Flash deals end tonight</h3><img src="assets/p_speaker.webp" alt="" loading="lazy"></a>
+  <a href="#bundle" class="mini coral rv d3"><small class="mono">BUILD A BUNDLE</small><h3>Any 3, save 15%</h3><img src="assets/p_camera.webp" alt="" loading="lazy"></a>
+ </div>
+</div></section>
+
+<section class="cats" id="cats"><div class="wrap">
+ <div class="sh rv"><div><span class="kick">01 — Browse</span><h2>Shop by <em>vibe</em></h2></div><p>Eight shelves, zero filler. Drag the rail or tap a shelf to jump in.</p></div>
+ <div class="rail rv" id="rail"></div>
+</div></section>
+
+<section class="deals" id="deals"><div class="wrap">
+ <div class="sh rv"><div><span class="kick">02 — Flash deals</span><h2>Grab it before<br>the <em>clock</em> does.</h2></div>
+  <div class="timer" aria-label="Deal countdown"><div class="u"><b id="th">00</b><small>HRS</small></div><span class="c">:</span><div class="u"><b id="tm">00</b><small>MIN</small></div><span class="c">:</span><div class="u"><b id="ts">00</b><small>SEC</small></div></div></div>
+ <div class="dgrid" id="dgrid"></div>
+</div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+ <div class="sh rv"><div><span class="kick">03 — Bestsellers</span><h2>The shelf<br>everyone <em>raids.</em></h2></div>
+  <div class="filters" id="filters"><button class="on" data-f="all">All</button><button data-f="wear">Wear</button><button data-f="play">Play</button><button data-f="create">Create</button><button data-f="home">Home</button></div></div>
+ <div class="bento" id="bento"></div>
+</div></section>
+
+<div class="mqwrap"><div class="bigmq" aria-hidden="true"><div class="track">
+ <span>TESTED 30 DAYS<svg viewBox="0 0 40 40"><path d="M20 0l5 15h15l-12 9 5 16-13-10-13 10 5-16L0 15h15z" fill="#6A3DFF"/></svg></span><span class="o">NO BORING TECH</span><span>FREE RETURNS<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FF6A4D"/></svg></span><span class="o">NEW EVERY FRIDAY</span>
+ <span>TESTED 30 DAYS<svg viewBox="0 0 40 40"><path d="M20 0l5 15h15l-12 9 5 16-13-10-13 10 5-16L0 15h15z" fill="#6A3DFF"/></svg></span><span class="o">NO BORING TECH</span><span>FREE RETURNS<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#FF6A4D"/></svg></span><span class="o">NEW EVERY FRIDAY</span>
+</div></div></div>
+
+<section class="bundle" id="bundle"><div class="wrap bwrap">
+ <div class="bleft rv"><span class="kick" style="color:#fff">04 — Bundle builder</span><h2>Pick any three.<br><span>Save 15%.</span></h2><p>Build your own starter kit — desk, travel or game night. The discount applies the second your third pick lands.</p>
+  <div class="slots" id="slots"><div class="slot">1</div><div class="slot">2</div><div class="slot">3</div></div>
+  <div class="btotal"><div><span class="save" id="bsave">ADD 3 ITEMS TO UNLOCK</span><s id="bold"></s><b id="btot">$0</b></div><button class="btn" style="background:var(--lime);color:var(--ink);padding:13px 20px" id="baddall">Add bundle</button></div>
+ </div>
+ <div class="bright rv d1" id="picks"></div>
+</div></section>
+
+<section class="perks" id="perks"><div class="wrap">
+ <div class="sh rv"><div><span class="kick">05 — Why OHMI</span><h2>Small store.<br><em>Big</em> promises.</h2></div><p>We would rather stock 1,240 great things than 40,000 forgettable ones.</p></div>
+ <div class="pgrid">
+  <div class="perk rv"><div class="ic" style="background:var(--lime)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E0E12" stroke-width="2"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg></div><div class="n">30</div><h3>Day test drive</h3><p>Use it, abuse it, return it. No restocking fee, no awkward questions.</p></div>
+  <div class="perk rv d1"><div class="ic" style="background:var(--lilac)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6A3DFF" stroke-width="2"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><div class="n">2y</div><h3>OHMI Care</h3><p>Every order includes two years of repair or replace cover, on us.</p></div>
+  <div class="perk rv d2"><div class="ic" style="background:var(--peach)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FF6A4D" stroke-width="2"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div><div class="n">$40</div><h3>Avg. trade-in</h3><p>Send us your old gadgets and we turn them into instant store credit.</p></div>
+  <div class="perk rv d3"><div class="ic" style="background:var(--mint)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0E7A4B" stroke-width="2"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14Zm0 0 7-7"/></svg></div><div class="n">0g</div><h3>Net carbon shipping</h3><p>Plastic-free boxes and offset delivery on every single parcel.</p></div>
+ </div>
+</div></section>
+
+<section class="fq" id="faq"><div class="wrap fgrid">
+ <div class="club rv"><span class="kick" style="color:var(--lime)">06 — OHMI Club</span><h2>Get Friday drops<br><span>before anyone.</span></h2><p>One short email a week. Early access, members-only prices and the occasional very silly gadget review.</p>
+  <div class="f"><input type="email" placeholder="you@email.com" aria-label="Email"><button id="join">Join the club</button></div>
+  <div class="chips"><span>Early access</span><span>−10% first order</span><span>Unsubscribe anytime</span></div>
+  <img src="assets/p_robot.webp" alt="" loading="lazy">
+ </div>
+ <div class="faq rv d1" id="faqList"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fgrid2">
+  <div><svg viewBox="0 0 152 40" style="height:34px" fill="none"><path d="M20 4a16 16 0 0 0-9.2 29.1H4V38h12.5v-7.6a10.6 10.6 0 1 1 7 0V38H36v-4.9h-6.8A16 16 0 0 0 20 4Z" fill="#fff"/><circle cx="20" cy="20" r="4.2" fill="#C8FF3A"/><path d="M44 6h7.2v12.2h11.6V6H70v32h-7.2V24.6H51.2V38H44V6Zm33 0h8.4l7.8 18.6L101 6h8.4v32h-6.8V18.2L95.8 34h-5.2l-6.8-15.8V38H77V6Zm40 0h7.4v32H117V6Z" fill="#fff"/><rect x="134" y="30" width="8" height="8" rx="4" fill="#8D6BFF"/></svg>
+   <p style="color:#A9A8B8;margin-top:18px;max-width:300px;line-height:1.55;font-size:14.5px">Tech that makes you grin. Curated, tested and shipped from a very small, very loud warehouse.</p></div>
+  <div><h5>Shop</h5><ul><li><a href="#shop">Wearables</a></li><li><a href="#shop">Audio</a></li><li><a href="#shop">Gaming</a></li><li><a href="#shop">Home bots</a></li></ul></div>
+  <div><h5>Help</h5><ul><li><a href="#faq">Shipping</a></li><li><a href="#faq">Returns</a></li><li><a href="#perks">OHMI Care</a></li><li><a href="#faq">Track order</a></li></ul></div>
+  <div><h5>Studio</h5><ul><li><a href="#perks">About</a></li><li><a href="#faq">Careers</a></li><li><a href="#perks">Trade-in</a></li><li><a href="#faq">Contact</a></li></ul></div>
+ </div>
+ <div class="fword" aria-hidden="true">OHMI</div>
+ <div class="fbot"><span>© 2026 OHMI — a fictional store. Concept design by Junayed Digital Studio</span><div class="pay"><span>VISA</span><span>MC</span><span>AMEX</span><span>PAYPAL</span></div></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+ <div class="dh"><b>Your cart</b><button id="closeCart" aria-label="Close cart">×</button></div>
+ <div class="ship"><span id="shipTxt">You're $79 away from free shipping</span><div class="bar"><i id="shipBar"></i></div></div>
+ <div class="items" id="items"></div>
+ <div class="df"><div class="row"><span>Subtotal</span><span id="sub">$0</span></div><div class="row"><span>Shipping</span><span id="shp">—</span></div><div class="row t"><span>Total</span><span id="tot">$0</span></div><button class="btn dark" id="checkout">Checkout (demo) <span class="arr">→</span></button></div>
+</aside>
+<div class="toast" id="toast"><i>✓</i><span id="toastTxt">Added</span></div>
+<a class="studio" href="../../../index.html#work">← Junayed Digital Studio</a>
+
+<script>
+const P={
+watch:{n:"Pulse S2 Watch",p:189,c:"wear",bg:"bg-lilac",b:"Bestseller",s:"7-day battery<br>Dive-proof 50m"},
+keyboard:{n:"Clack 65 Keyboard",p:129,c:"create",bg:"bg-mint",b:"Hot-swap",s:"Gasket mount<br>Tri-mode wireless"},
+drone:{n:"Skylet Mini Drone",p:349,c:"create",bg:"bg-sky",b:"4K60",s:"249 g · 34 min flight<br>Follow-me mode"},
+console:{n:"Pixel Pocket",p:159,c:"play",bg:"bg-violet",b:"Drop 06",s:"3.5″ IPS<br>Translucent shell"},
+camera:{n:"Snapjoy Instant",p:99,c:"create",bg:"bg-peach",b:"Prints in 8s",s:""},
+speaker:{n:"Glowtube Speaker",p:79,c:"home",bg:"bg-white",b:"360° sound",s:""},
+headphones:{n:"Hush Max",p:229,c:"wear",bg:"bg-lime",b:"ANC",s:"60 h battery<br>Spatial audio"},
+headset:{n:"Portal MR Headset",p:499,c:"play",bg:"bg-lilac",b:"Mixed reality",s:""},
+ring:{n:"Loop Smart Ring",p:199,c:"wear",bg:"bg-cream",b:"Sleep tracking",s:""},
+powerbank:{n:"Juice Cube 20K",p:59,c:"home",bg:"bg-mint",b:"65W",s:""},
+reader:{n:"Folio Colour E-Ink",p:139,c:"create",bg:"bg-peach",b:"New",s:""},
+robot:{n:"Bip Home Bot",p:279,c:"home",bg:"bg-sky",b:"Pre-order",s:"Room mapping<br>Expressive eyes"}};
+const img=k=>`assets/p_${k}.webp`;
+// categories
+const cats=[["Wearables","watch","86 items","#E6DEFF"],["Audio","headphones","112 items","#C8FF3A"],["Gaming","console","74 items","#FFE3D6"],["Cameras","camera","41 items","#DCEBFF"],["Drones","drone","19 items","#D9F7E6"],["Home bots","robot","27 items","#FFF4C9"],["Keyboards","keyboard","58 items","#E6DEFF"],["Power","powerbank","63 items","#FFE3D6"],["XR","headset","22 items","#D9F7E6"]];
+rail.innerHTML=cats.map(c=>`<a href="#shop" class="cat" style="background:${c[3]}"><b>${c[0]}</b><small>${c[2]}</small><img src="${img(c[1])}" alt="${c[0]}" loading="lazy"><span class="go">→</span></a>`).join("");
+// deals
+const deals=[["drone",349,249,72],["headphones",229,159,58],["reader",139,99,41]];
+dgrid.innerHTML=deals.map((d,i)=>`<div class="deal rv d${i}"><span class="off">−${Math.round((1-d[2]/d[1])*100)}%</span><div class="img"><img src="${img(d[0])}" alt="${P[d[0]].n}" loading="lazy"></div><h4>${P[d[0]].n}</h4><div class="price"><b>$${d[2]}</b><s>$${d[1]}</s></div><div class="bar"><i data-w="${d[3]}"></i></div><div class="meta"><span>${d[3]}% claimed</span><span>${100-d[3]} left</span></div><button class="add" data-add="${d[0]}" data-price="${d[2]}" aria-label="Add">+</button></div>`).join("");
+// bento
+const layout=[["console","tall"],["watch","wide"],["keyboard",""],["drone",""],["headphones","wide"],["camera",""],["robot","tall"],["speaker",""],["ring",""],["headset",""],["powerbank",""],["reader",""]];
+bento.innerHTML=layout.map(([k,cls],i)=>{const p=P[k];return `<article class="pc ${cls} ${p.bg} rv" data-c="${p.c}"><div class="top"><span class="badge">${p.b}</span><button class="heart" aria-label="Save">♥</button></div>${p.s&&cls?`<div class="spec">${p.s}</div>`:""}<div class="pimg"><img src="${img(k)}" alt="${p.n}" loading="lazy"></div><div class="bot"><div><h4>${p.n}</h4><div class="pr">$${p.p}.00</div></div><button class="addc" data-add="${k}">+ Add</button></div><span class="shine"></span></article>`}).join("");
+// filters
+filters.onclick=e=>{const b=e.target.closest("button");if(!b)return;[...filters.children].forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".pc").forEach(c=>{c.classList.toggle("hide",b.dataset.f!=="all"&&c.dataset.c!==b.dataset.f)})};
+// tilt
+document.addEventListener("pointermove",e=>{const c=e.target.closest(".pc");document.querySelectorAll(".pc.tilting").forEach(x=>{if(x!==c){x.style.transform="";x.classList.remove("tilting")}});if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add("tilting");c.style.transform=`perspective(900px) rotateY(${(x-.5)*14}deg) rotateX(${(.5-y)*14}deg) translateY(-4px)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
+heroVis.addEventListener("pointermove",e=>{const r=heroVis.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;heroImg.style.transform=`rotateY(${x*18}deg) rotateX(${-y*18}deg)`});
+heroVis.addEventListener("pointerleave",()=>heroImg.style.transform="");
+document.addEventListener("click",e=>{const h=e.target.closest(".heart");if(h)h.classList.toggle("on")});
+// countdown to next midnight-ish (rolling 9h window)
+let end=Date.now()+ (8*3600+47*60+12)*1000;
+const pad=n=>String(n).padStart(2,"0");
+function tick(){let s=Math.max(0,Math.floor((end-Date.now())/1000));if(!s)end=Date.now()+86400000;th.textContent=pad(Math.floor(s/3600));tm.textContent=pad(Math.floor(s%3600/60));ts.textContent=pad(s%60)}tick();setInterval(tick,1000);
+// cart
+const cart={};
+function price(k,ov){return ov||P[k].p}
+function add(k,ov,silent){cart[k]=cart[k]||{q:0,p:price(k,ov)};cart[k].q++;render();if(!silent){toastMsg(P[k].n+" added to cart");count.classList.add("pop");setTimeout(()=>count.classList.remove("pop"),300)}}
+function render(){const ks=Object.keys(cart).filter(k=>cart[k].q>0);let sub=0,n=0;items.innerHTML=ks.length?ks.map(k=>{sub+=cart[k].q*cart[k].p;n+=cart[k].q;return `<div class="it"><div class="th"><img src="${img(k)}" alt=""></div><div><b>${P[k].n}</b><small>$${cart[k].p}.00</small></div><div class="qty"><button data-q="${k}" data-d="-1">−</button>${cart[k].q}<button data-q="${k}" data-d="1">+</button></div></div>`}).join(""):`<div class="empty">Your cart is empty.<br>Go on, treat yourself.</div>`;count.textContent=n;const free=sub>=79;sub_.textContent="$"+sub.toFixed(2);shp.textContent=sub?free?"Free":"$6.00":"—";tot.textContent="$"+(sub+(sub&&!free?6:0)).toFixed(2);shipTxt.textContent=free?"Nice — you've unlocked free shipping":`You're $${(79-sub).toFixed(2)} away from free shipping`;shipBar.style.width=Math.min(100,sub/79*100)+"%"}
+const sub_=document.getElementById("sub");
+items.onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;cart[b.dataset.q].q+=+b.dataset.d;render()};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b)add(b.dataset.add,+b.dataset.price||0)});
+const open=()=>document.body.classList.add("cart-open"),close=()=>document.body.classList.remove("cart-open");
+openCart.onclick=open;closeCart.onclick=close;scrim.onclick=close;
+checkout.onclick=()=>toastMsg("Demo store — checkout is disabled");
+join.onclick=()=>toastMsg("You're on the list (demo)");
+let tt;function toastMsg(t){toastTxt.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),2200)}
+render();
+// bundle
+const pickKeys=["watch","headphones","speaker","camera","powerbank","ring","keyboard","console","reader"];let chosen=[];
+picks.innerHTML=pickKeys.map(k=>`<button class="pick" data-pk="${k}"><div class="i"><img src="${img(k)}" alt="" loading="lazy"></div><b>${P[k].n}</b><small>$${P[k].p}</small></button>`).join("");
+picks.onclick=e=>{const b=e.target.closest(".pick");if(!b)return;const k=b.dataset.pk;if(chosen.includes(k))chosen=chosen.filter(x=>x!==k);else{if(chosen.length>=3)chosen.shift();chosen.push(k)}drawB()};
+function drawB(){document.querySelectorAll(".pick").forEach(p=>p.classList.toggle("on",chosen.includes(p.dataset.pk)));[...slots.children].forEach((s,i)=>{const k=chosen[i];s.className="slot"+(k?" full":"");s.innerHTML=k?`<img src="${img(k)}" alt="">`:i+1});const t=chosen.reduce((a,k)=>a+P[k].p,0);if(chosen.length===3){bold.textContent="$"+t;btot.textContent="$"+(t*.85).toFixed(0);bsave.textContent="YOU SAVE $"+(t*.15).toFixed(0)}else{bold.textContent="";btot.textContent="$"+t;bsave.textContent=`ADD ${3-chosen.length} MORE TO UNLOCK −15%`}}
+chosen=["watch","headphones","speaker"];drawB();
+baddall.onclick=()=>{if(chosen.length<3){toastMsg("Pick three items first");return}chosen.forEach(k=>add(k,Math.round(P[k].p*.85),true));toastMsg("Bundle added — 15% off applied");open()};
+// faq
+const faqs=[["How fast is delivery?","Orders placed before 4 pm ship the same day. Most cities get their parcel within 48 hours, and shipping is free over $79."],["What is the 30-day test drive?","Use your gadget for a full month. If it doesn't spark joy, send it back free and we refund you in full — no restocking fees."],["What does OHMI Care cover?","Two years of cover for faults and battery wear, with a free replacement if we can't repair it within five working days."],["Can I trade in old tech?","Yes. Get an instant quote at checkout, post it with our prepaid label and the credit lands in your account within 72 hours."],["Do you ship internationally?","We currently deliver to 38 countries. Duties are calculated at checkout, so there are no surprise fees at your door."]];
+faqList.innerHTML=faqs.map((f,i)=>`<div class="qa ${i?"":"open"}"><button>${f[0]}<i>+</i></button><div class="a"><p>${f[1]}</p></div></div>`).join("");
+faqList.onclick=e=>{const b=e.target.closest(".qa button");if(!b)return;const q=b.parentElement,o=q.classList.contains("open");faqList.querySelectorAll(".qa").forEach(x=>x.classList.remove("open"));if(!o)q.classList.add("open")};
+// promo duplicate
+promoTrack.innerHTML+=promoTrack.innerHTML;
+// nav
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>40),{passive:true});
+// reveal + bars + count
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add("in");e.target.querySelectorAll(".bar i[data-w]").forEach(b=>b.style.width=b.dataset.w+"%");io.unobserve(e.target)}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+document.querySelectorAll("[data-count]").forEach(el=>{const t=+el.dataset.count,s=performance.now();(function f(n){const k=Math.min(1,(n-s)/1600);el.textContent=Math.round(t*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(s)});
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "sub": "saas",
+  "subLabel": "SaaS & Startup",
+  "slug": "cinder-money",
+  "title": "Cinder — Fintech App Landing",
+  "brand": "Cinder",
+  "description": "A low-light landing page for a fictional money app: charcoal surfaces with a single ember-orange accent. Coded phone mockups with live app screens, a sticky scroll-story that swaps screens chapter by chapter, kinetic counting numbers, an interactive security section and a bold download CTA give it a calm, premium fintech feel.",
+  "cover": "demos/saas/cinder-money/cover.jpg",
+  "url": "demos/saas/cinder-money/index.html",
+  "featured": false
+}

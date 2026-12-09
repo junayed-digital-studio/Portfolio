@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kairo — The AI teammate for busywork</title>
+<meta name="description" content="Kairo is an AI workspace that turns calls, docs and threads into finished work. Concept design by Junayed Digital Studio.">
+
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+:root{--bg:#F6F6FA;--ink:#0B0B1A;--ink2:#5B5B73;--ink3:#9393A8;--acc:#4B32E8;--mint:#6EF0D2;--lav:#A68CFF;--peach:#FFB39E;--sky:#7FC6FF;--glass:rgba(255,255,255,.55);--gb:rgba(255,255,255,.8);--line:rgba(11,11,26,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{font-family:'Geist',system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow-x:clip;-webkit-font-smoothing:antialiased;font-size:16px}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+img{display:block;max-width:100%}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+.mono{font-family:'Geist Mono',monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+/* aurora */
+.aurora{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.aurora i{position:absolute;border-radius:50%;opacity:.8;background-image:radial-gradient(closest-side,var(--c),transparent)!important;animation:drift 18s ease-in-out infinite alternate}
+.aurora .a1{--c:var(--mint);width:620px;height:520px;left:-120px;top:-80px}
+.aurora .a2{--c:var(--lav);width:640px;height:560px;right:-160px;top:-40px;animation-delay:-6s}
+.aurora .a3{--c:var(--peach);width:520px;height:420px;left:36%;top:240px;animation-delay:-11s;opacity:.6}
+.aurora .a4{--c:var(--sky);width:420px;height:380px;left:12%;top:420px;animation-delay:-3s;opacity:.5}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(80px,40px) scale(1.12)}100%{transform:translate(-60px,70px) scale(.94)}}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:300;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass{background:var(--glass);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--gb);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 30px 60px -30px rgba(40,30,120,.25)}
+/* nav */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;width:min(1080px,calc(100% - 24px));border-radius:18px;padding:10px 10px 10px 20px;display:flex;align-items:center;gap:22px}
+.logo svg{height:26px}
+.nl{display:flex;gap:2px;margin-left:10px}
+.nl a{font-size:14px;color:var(--ink2);padding:8px 12px;border-radius:10px;transition:.2s}
+.nl a:hover{color:var(--ink);background:rgba(255,255,255,.7)}
+.nr{margin-left:auto;display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:11px 18px;font-weight:500;font-size:14.5px;transition:.25s}
+.btn.pri{background:var(--ink);color:#fff;box-shadow:0 8px 20px -8px rgba(11,11,26,.6),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn.pri:hover{background:var(--acc);transform:translateY(-1px)}
+.btn.sec{background:rgba(255,255,255,.7);border:1px solid var(--line)}
+.btn.sec:hover{background:#fff}
+.btn.lg{padding:15px 24px;font-size:15.5px;border-radius:14px}
+/* hero */
+.hero{position:relative;padding:150px 0 40px;overflow:hidden}
+.hero .wrap{position:relative;z-index:2;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;border-radius:99px;font-size:13.5px;color:var(--ink2)}
+.chip b{background:var(--ink);color:#fff;font-weight:500;font-size:12px;border-radius:99px;padding:4px 10px}
+h1{font-size:clamp(48px,7.6vw,108px);font-weight:500;letter-spacing:-.055em;line-height:.94;margin:26px auto 22px;max-width:1000px}
+h1 .serif{font-style:italic;letter-spacing:-.03em;font-size:1.08em;background:linear-gradient(100deg,#3B2BD9 0%,#9A5CFF 40%,#FF7A8A 75%,#FF9F6B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(3deg);filter:blur(8px);animation:wi 1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wi{to{opacity:1;transform:none;filter:none}}
+.sub{font-size:19px;line-height:1.55;color:var(--ink2);max-width:600px;margin:0 auto}
+.hctas{display:flex;gap:10px;justify-content:center;margin-top:32px}
+.trust{margin-top:18px;font-size:13px;color:var(--ink3)}
+.ribbon{position:absolute;width:560px;right:-120px;top:120px;z-index:1;opacity:.9;animation:bob 9s ease-in-out infinite}
+.ribbon.l{left:-200px;right:auto;top:520px;width:420px;transform:scaleX(-1) rotate(20deg);animation-delay:-4s;opacity:.7}
+@keyframes bob{50%{translate:0 -24px;rotate:4deg}}
+/* app mock */
+.appwrap{position:relative;z-index:2;margin:64px auto 0;max-width:1120px;perspective:2000px}
+.app{border-radius:22px;padding:8px;transform:rotateX(14deg) scale(.96);transform-origin:50% 0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.app.in{transform:none}
+.win{background:rgba(255,255,255,.82);border-radius:16px;border:1px solid var(--line);overflow:hidden;display:grid;grid-template-columns:210px 1fr 330px;height:560px;text-align:left}
+.side{background:rgba(246,246,250,.7);border-right:1px solid var(--line);padding:14px;font-size:13.5px}
+.tl{display:flex;gap:6px;margin-bottom:18px}.tl i{width:11px;height:11px;border-radius:50%;background:#E2E2EA}
+.ws{display:flex;align-items:center;gap:9px;padding:8px;border-radius:10px;background:#fff;border:1px solid var(--line);font-weight:600;margin-bottom:16px}
+.ws span{width:22px;height:22px;border-radius:7px;background:linear-gradient(135deg,var(--mint),var(--lav))}
+.side .it{display:flex;align-items:center;gap:10px;padding:8px 9px;border-radius:9px;color:var(--ink2)}
+.side .it.on{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.side .it em{margin-left:auto;font-style:normal;font-family:'Geist Mono';font-size:11px;background:#EEEAFE;color:var(--acc);border-radius:6px;padding:1px 6px}
+.side h6{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink3);margin:18px 9px 6px;font-weight:500}
+.side .dot{width:8px;height:8px;border-radius:3px}
+.main{padding:22px 26px;display:flex;flex-direction:column;min-width:0}
+.mh{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--ink3);margin-bottom:18px}
+.mh b{color:var(--ink);font-weight:600;font-size:15px}
+.avs{display:flex}.avs img{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-left:-8px}
+.msg{display:flex;gap:12px;margin-bottom:16px;font-size:14px;line-height:1.5}
+.msg .ph{width:30px;height:30px;border-radius:50%;flex:0 0 30px;object-fit:cover}
+.msg .k{width:30px;height:30px;border-radius:9px;flex:0 0 30px;background:var(--ink);display:grid;place-items:center}
+.bubble{background:#F3F2F8;border-radius:4px 14px 14px 14px;padding:11px 14px;max-width:440px}
+.steps{display:flex;flex-direction:column;gap:7px;margin-top:4px}
+.step{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink2);opacity:.35;transition:.4s}
+.step.done{opacity:1}
+.step i{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--ink3);display:grid;place-items:center;flex:0 0 18px;font-style:normal;font-size:10px}
+.step.done i{background:var(--acc);border-color:var(--acc);color:#fff}
+.step.run i{border-color:var(--acc);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.step .src{margin-left:auto;font-family:'Geist Mono';font-size:11px;color:var(--ink3)}
+.composer{margin-top:auto;border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:10px;background:#fff;font-size:14px;color:var(--ink3)}
+.composer .caret{display:inline-block;width:1.5px;height:16px;background:var(--acc);animation:blink 1s steps(1) infinite;vertical-align:middle}
+@keyframes blink{50%{opacity:0}}
+.composer .send{margin-left:auto;width:30px;height:30px;border-radius:9px;background:var(--ink);display:grid;place-items:center}
+.composer .pill{font-family:'Geist Mono';font-size:11px;border:1px solid var(--line);border-radius:7px;padding:3px 7px;color:var(--ink2)}
+.doc{border-left:1px solid var(--line);padding:22px;background:#fff;position:relative;font-size:13px;overflow:hidden}
+.doc .lab{font-family:'Geist Mono';font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--acc);display:flex;justify-content:space-between}
+.doc h5{font-family:'Instrument Serif';font-weight:400;font-size:28px;line-height:1.05;margin:10px 0 14px;letter-spacing:-.01em}
+.doc p{color:var(--ink2);line-height:1.6;margin-bottom:10px}
+.doc mark{background:linear-gradient(transparent 55%,rgba(110,240,210,.6) 55%);color:var(--ink)}
+.doc .ln{height:8px;border-radius:4px;background:#EFEFF5;margin:8px 0}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}
+.kpi div{border:1px solid var(--line);border-radius:10px;padding:10px}
+.kpi b{font-size:20px;font-weight:600;letter-spacing:-.03em;display:block}
+.kpi small{color:var(--ink3);font-size:11px}
+.kpi .up{color:#0E9F6E;font-size:11px;font-family:'Geist Mono'}
+.cursor{position:absolute;display:flex;align-items:start;gap:2px;transition:all 2.4s cubic-bezier(.5,0,.2,1);z-index:5;pointer-events:none}
+.cursor span{background:#FF6B8B;color:#fff;font-size:11px;font-weight:500;padding:3px 8px;border-radius:0 8px 8px 8px;margin-top:14px;white-space:nowrap}
+.cursor.c2 span{background:#11B886}
+.float{position:absolute;z-index:6;border-radius:16px;padding:12px 14px;font-size:13px;display:flex;gap:10px;align-items:center;animation:bob 7s ease-in-out infinite}
+.float b{display:block;font-weight:600}
+.float small{color:var(--ink2)}
+.float.f1{left:-56px;top:-26px}.float.f2{right:-30px;bottom:70px;animation-delay:-3s}
+.float .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center}
+/* logos */
+.logos{padding:70px 0 30px;text-align:center}
+.logos p{font-size:13.5px;color:var(--ink3);margin-bottom:26px}
+.lm{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.lt{display:inline-flex;gap:70px;align-items:center;white-space:nowrap;animation:mq 40s linear infinite;padding-left:70px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.lg{font-size:24px;color:#6E6E85;display:inline-flex;align-items:center;gap:8px;opacity:.8}
+.lg svg{width:24px;height:24px}
+/* sections */
+section{position:relative}
+.sect{padding:100px 0}
+.eyb{font-family:'Geist Mono';font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);display:inline-flex;gap:8px;align-items:center}
+.eyb:before{content:"";width:18px;height:1px;background:currentColor}
+h2{font-size:clamp(38px,5vw,68px);font-weight:500;letter-spacing:-.05em;line-height:1;margin-top:16px}
+h2 .serif{font-style:italic;letter-spacing:-.02em}
+.lead2{color:var(--ink2);font-size:18px;line-height:1.55;max-width:520px;margin-top:18px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:46px}
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(290px,auto);gap:14px}
+.tile{border-radius:24px;padding:28px;position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s}
+.tile:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(40,30,120,.3)}
+.tile h3{font-size:22px;font-weight:600;letter-spacing:-.03em}
+.tile p{color:var(--ink2);font-size:15px;line-height:1.5;margin-top:8px;max-width:360px}
+.s3{grid-column:span 3}.s2{grid-column:span 2}.s4{grid-column:span 4}
+.tile.dark{background:var(--ink);color:#fff}.tile.dark p{color:#A3A3BC}
+.tile.au{background:linear-gradient(135deg,#E4FBF5,#EEE8FF 50%,#FFEDE6)}
+/* flow viz */
+.flow{position:absolute;left:28px;right:28px;bottom:26px;height:150px}
+.node{position:absolute;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:9px 12px;font-size:12.5px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.node i{width:8px;height:8px;border-radius:50%}
+.flow svg{position:absolute;inset:0;width:100%;height:100%}
+.flow path{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-24}}
+/* orbit */
+.orbit{position:absolute;right:-70px;bottom:-80px;width:300px;height:300px}.tile h3,.tile p{position:relative;z-index:2}
+.orbit .ring{position:absolute;inset:0;border:1px dashed rgba(75,50,232,.25);border-radius:50%;animation:spin 30s linear infinite}
+.orbit .ring.r2{inset:60px;animation-direction:reverse;animation-duration:22s}
+.orbit .ring span{position:absolute;width:44px;height:44px;border-radius:13px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px -10px rgba(0,0,0,.2);display:grid;place-items:center}
+.orbit .core{position:absolute;inset:115px;border-radius:20px;background:var(--ink);display:grid;place-items:center}
+/* voice morph */
+.morph{margin-top:22px;font-family:'Instrument Serif';font-size:30px;line-height:1.15;letter-spacing:-.01em}
+.morph .tone{display:flex;gap:6px;margin-top:16px;flex-wrap:wrap}
+.morph .tone button{font-family:'Geist';font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:6px 12px;background:#fff;transition:.2s}
+.morph .tone button.on{background:var(--ink);color:#fff}
+#morphTxt{min-height:105px;transition:opacity .3s,filter .3s}
+/* wave */
+.wave{display:flex;gap:4px;align-items:center;height:70px;margin-top:28px}
+.wave i{flex:1;background:linear-gradient(var(--lav),var(--mint));border-radius:99px;animation:wv 1.2s ease-in-out infinite}
+@keyframes wv{0%,100%{height:14%}50%{height:100%}}
+.chipline{display:flex;gap:6px;flex-wrap:wrap;margin-top:18px}
+.chipline span{font-size:12px;border-radius:99px;padding:5px 10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2)}
+/* toggle */
+.tg{display:flex;align-items:center;gap:12px;margin-top:22px;font-size:14px}
+.sw{width:48px;height:28px;border-radius:99px;background:#E3E1F0;position:relative;transition:.3s}
+.sw:after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:#fff;left:3px;top:3px;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:.3s cubic-bezier(.3,1.4,.5,1)}
+.sw.on{background:var(--acc)}.sw.on:after{left:23px}
+.langs{font-family:'Instrument Serif';font-size:44px;line-height:1.1;margin-top:20px;color:var(--ink);height:50px;overflow:hidden}
+.langs div{animation:lang 12s infinite}
+@keyframes lang{0%,12%{transform:translateY(0)}16%,28%{transform:translateY(-50px)}32%,44%{transform:translateY(-100px)}48%,60%{transform:translateY(-150px)}64%,76%{transform:translateY(-200px)}80%,100%{transform:translateY(-250px)}}
+.langs span{display:block;height:50px}
+/* steps */
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;position:relative}
+.hw{border-radius:24px;padding:30px;position:relative;min-height:300px}
+.hw .n{font-family:'Instrument Serif';font-size:90px;line-height:.8;font-style:italic;background:linear-gradient(135deg,var(--acc),#FF7A8A);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hw h3{font-size:22px;font-weight:600;letter-spacing:-.03em;margin-top:30px}
+.hw p{color:var(--ink2);margin-top:8px;line-height:1.5;font-size:15px}
+.hw .mini{margin-top:20px;font-family:'Geist Mono';font-size:12px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink2)}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats div{padding:40px 26px;border-right:1px solid var(--line)}
+.stats div:last-child{border:0}
+.stats b{font-size:64px;font-weight:500;letter-spacing:-.06em;display:block;line-height:1}
+.stats b small{font-family:'Instrument Serif';font-style:italic;font-size:.6em;letter-spacing:0;color:var(--acc)}
+.stats div>span{color:var(--ink2);font-size:14.5px;margin-top:10px;display:block}
+/* reviews */
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column}
+.rev q{font-family:'Instrument Serif';font-size:24px;line-height:1.22;quotes:none}
+.rev .who{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:24px;font-size:14px}
+.rev .who img{width:40px;height:40px;border-radius:50%}
+.rev .who small{display:block;color:var(--ink3)}
+.demo-tag{font-family:'Geist Mono';font-size:11px;color:var(--ink3);border:1px dashed var(--ink3);border-radius:6px;padding:3px 8px;margin-left:10px;vertical-align:middle;letter-spacing:.04em}
+/* pricing */
+.billing{display:inline-flex;padding:5px;border-radius:14px;background:#ECEBF3;position:relative;margin-top:26px}
+.billing button{position:relative;z-index:2;padding:10px 20px;font-size:14px;font-weight:500;border-radius:10px;color:var(--ink2);transition:color .3s}
+.billing button.on{color:var(--ink)}
+.billing .knob{position:absolute;z-index:1;top:5px;bottom:5px;border-radius:10px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:.4s cubic-bezier(.3,1.3,.5,1)}
+.billing .save{font-family:'Geist Mono';font-size:11px;background:#DDF9EF;color:#0A8A5F;border-radius:6px;padding:2px 6px;margin-left:6px}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:44px;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;position:relative}
+.plan.hot{background:var(--ink);color:#fff;transform:translateY(-12px);box-shadow:0 40px 80px -40px rgba(75,50,232,.7)}
+.plan.hot:before{content:"";position:absolute;inset:-1px;border-radius:25px;padding:1px;background:linear-gradient(135deg,var(--mint),var(--lav),var(--peach));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.plan h4{font-size:16px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.plan h4 span{font-family:'Geist Mono';font-size:10.5px;font-weight:500;background:linear-gradient(90deg,var(--mint),var(--lav));color:var(--ink);padding:4px 8px;border-radius:6px;letter-spacing:.06em}
+.plan .d{color:var(--ink2);font-size:14px;margin-top:6px;min-height:42px;line-height:1.45}
+.plan.hot .d,.plan.hot li{color:#B4B4CC}
+.amt{display:flex;align-items:baseline;gap:4px;margin:22px 0 4px}
+.amt b{font-size:52px;font-weight:500;letter-spacing:-.06em;display:inline-block;transition:transform .35s,opacity .35s}
+.amt b.flip{transform:translateY(-14px);opacity:0}
+.amt small{color:var(--ink3);font-size:14px}
+.per{font-size:12.5px;color:var(--ink3);min-height:18px}
+.plan ul{list-style:none;margin:22px 0 26px;font-size:14px}
+.plan li{display:flex;gap:10px;padding:6px 0;color:var(--ink2)}
+.plan li:before{content:"";flex:0 0 16px;height:16px;margin-top:2px;border-radius:50%;background:#EEEAFE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4.5 8.2 2.2 2.2 4.8-4.8' fill='none' stroke='%234B32E8' stroke-width='1.8'/%3E%3C/svg%3E") center/16px}
+.plan .btn{margin-top:auto;justify-content:center}
+.plan.hot .btn.pri{background:#fff;color:var(--ink)}
+/* faq */
+.fgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.qa{border-bottom:1px solid var(--line)}
+.qa button{width:100%;text-align:left;padding:24px 0;font-size:18px;font-weight:500;display:flex;justify-content:space-between;gap:20px;letter-spacing:-.02em}
+.qa button span{flex:0 0 28px;height:28px;border-radius:8px;border:1px solid var(--line);position:relative;transition:.3s}
+.qa button span:before,.qa button span:after{content:"";position:absolute;left:8px;right:8px;top:13px;height:1.5px;background:var(--ink);transition:.3s}
+.qa button span:after{transform:rotate(90deg)}
+.qa.open button span{background:var(--ink)}.qa.open button span:before,.qa.open button span:after{background:#fff}.qa.open button span:after{transform:rotate(0)}
+.qa .a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s ease}
+.qa.open .a{grid-template-rows:1fr}
+.qa .a>div{overflow:hidden;color:var(--ink2);line-height:1.6;font-size:15.5px}
+.qa .a p{padding-bottom:24px;max-width:600px}
+/* cta */
+.cta{margin:40px 20px 0;border-radius:36px;padding:110px 30px;text-align:center;position:relative;overflow:hidden;background:var(--ink);color:#fff}
+.cta .aurora i{opacity:.5}
+.cta .wrap{position:relative;z-index:2}
+.cta h2{font-size:clamp(44px,6.6vw,96px)}
+.cta h2 .serif{background:linear-gradient(100deg,var(--mint),var(--lav),var(--peach));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cta p{color:#C4C4D8;margin-top:18px;font-size:18px}
+.cta .btn.pri{background:#fff;color:var(--ink)}
+.cta .btn.sec{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff}
+footer{padding:70px 0 34px}
+.fcols{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:30px}
+footer h6{font-size:13px;font-weight:600;margin-bottom:14px}
+footer ul{list-style:none}footer li{font-size:14px;color:var(--ink2);margin:9px 0}footer li a:hover{color:var(--acc)}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+.status{display:inline-flex;gap:8px;align-items:center}.status i{width:8px;height:8px;border-radius:50%;background:#11B886;box-shadow:0 0 0 4px rgba(17,184,134,.18)}
+.studio{position:fixed;left:16px;bottom:16px;z-index:250;font-size:12px;font-weight:500;padding:9px 14px;border-radius:12px;color:var(--ink);transition:.25s}
+.studio:hover{background:var(--ink);color:#fff}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.08s!important}.d2{transition-delay:.16s!important}.d3{transition-delay:.24s!important}
+@media(max-width:1060px){.win{grid-template-columns:180px 1fr}.doc{display:none}.plans{grid-template-columns:1fr 1fr}.plan.hot{transform:none}.float{display:none}}
+@media(max-width:780px){
+.wrap{padding:0 18px}.nl,.nr .sec{display:none}
+nav{padding:8px 8px 8px 16px}
+.hero{padding:120px 0 20px}h1{font-size:46px}.sub{font-size:16.5px}
+.hctas{flex-direction:column;align-items:stretch;padding:0 10px}
+.ribbon{width:320px;right:-140px;top:60px}.ribbon.l{display:none}
+.win{grid-template-columns:1fr;height:auto}.side{display:none}.main{padding:16px}
+.mh .avs{display:none}.bubble{font-size:13px}.step .src{display:none}
+.app{transform:none}
+.head{flex-direction:column;align-items:start}
+.sect{padding:70px 0}
+.bento{grid-template-columns:1fr}.s2,.s3,.s4{grid-column:auto}.tile{min-height:300px}
+.how,.revs,.plans{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr 1fr}.stats div{padding:26px 16px;border-bottom:1px solid var(--line)}.stats b{font-size:44px}
+.fgrid{grid-template-columns:1fr;gap:20px}
+.cta{margin:20px 10px 0;padding:70px 20px}
+.fcols{grid-template-columns:1fr 1fr}
+.flow{position:relative;left:auto;right:auto;bottom:auto;height:auto;display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}.flow svg{display:none}.flow .node{position:static;transform:none!important}.tile.dark.s4{min-height:0!important}.orbit{transform:scale(.8);transform-origin:right bottom;right:-50px;bottom:-60px}.morph{font-size:23px}#morphTxt{min-height:110px}.langs{font-size:32px;height:40px}.langs span{height:40px}@keyframes lang{0%,12%{transform:translateY(0)}16%,28%{transform:translateY(-40px)}32%,44%{transform:translateY(-80px)}48%,60%{transform:translateY(-120px)}64%,76%{transform:translateY(-160px)}80%,100%{transform:translateY(-200px)}}h1{font-size:50px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<nav class="glass" id="nav">
+ <a href="#top" class="logo" aria-label="Kairo home"><svg viewBox="0 0 120 32" fill="none"><defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6EF0D2"/><stop offset=".5" stop-color="#A68CFF"/><stop offset="1" stop-color="#FFB39E"/></linearGradient></defs><path d="M16 2c1.4 7.6 6.4 12.6 14 14-7.6 1.4-12.6 6.4-14 14-1.4-7.6-6.4-12.6-14-14C9.6 14.6 14.6 9.6 16 2Z" fill="url(#kg)"/><path d="M16 9.5c.7 3.4 3.1 5.8 6.5 6.5-3.4.7-5.8 3.1-6.5 6.5-.7-3.4-3.1-5.8-6.5-6.5 3.4-.7 5.8-3.1 6.5-6.5Z" fill="#0B0B1A"/><text x="40" y="23" font-family="Geist" font-size="22" font-weight="600" letter-spacing="-1.2" fill="#0B0B1A">kairo</text></svg></a>
+ <div class="nl"><a href="#product">Product</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+ <div class="nr"><a href="#pricing" class="btn sec">Sign in</a><a href="#pricing" class="btn pri">Start free</a></div>
+</nav>
+
+<main id="top">
+<section class="hero" id="product">
+ <div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="a4"></i></div>
+ <img class="ribbon" src="assets/ribbon.webp" alt="">
+ <img class="ribbon l" src="assets/ribbon.webp" alt="">
+ <div class="wrap">
+  <a href="#features" class="chip glass"><b>New</b>Kairo Agents 2.0 — now with approvals →</a>
+  <h1 id="h1"><span class="w">Your</span> <span class="w">busywork,</span><br><span class="w serif">quietly handled.</span></h1>
+  <p class="sub rv">Kairo is the AI teammate that reads your calls, docs and threads — then drafts the update, files the tickets and chases the follow-ups. You just approve.</p>
+  <div class="hctas rv d1"><a href="#pricing" class="btn pri lg">Start free — no card</a><a href="#how" class="btn sec lg">▶&nbsp; Watch the 90-sec tour</a></div>
+  <div class="trust rv d2">SOC 2 Type II · Your data never trains our models · Free for teams under 5</div>
+  <div class="appwrap">
+   <div class="float glass f1"><div class="ic" style="background:#DDF9EF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0A8A5F" stroke-width="2.2"><path d="m5 12 5 5 9-10"/></svg></div><div><b>14 tickets filed</b><small>from Tuesday's sync</small></div></div>
+   <div class="float glass f2"><div class="ic" style="background:#EEEAFE"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#4B32E8" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><b>6.2 hours saved</b><small>this week, by you</small></div></div>
+   <div class="app glass" id="app"><div class="win">
+    <aside class="side">
+     <div class="tl"><i></i><i></i><i></i></div>
+     <div class="ws"><span></span>Fernhill Studio</div>
+     <div class="it on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c.9 4.8 4.1 8 9 9-4.9 1-8.1 4.2-9 9-.9-4.8-4.1-8-9-9 4.9-1 8.1-4.2 9-9Z"/></svg>Ask Kairo</div>
+     <div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H5.2L4 17.5z"/></svg>Inbox<em>12</em></div>
+     <div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg>Agents<em>3</em></div>
+     <div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/></svg>Docs</div>
+     <div class="it"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 3 4 14h7l-1 7 9-11h-7z"/></svg>Automations</div>
+     <h6>Projects</h6>
+     <div class="it"><span class="dot" style="background:#6EF0D2"></span>Q1 roadmap</div>
+     <div class="it"><span class="dot" style="background:#A68CFF"></span>Onboarding v3</div>
+     <div class="it"><span class="dot" style="background:#FFB39E"></span>Pricing research</div>
+    </aside>
+    <div class="main">
+     <div class="mh"><div><b>Weekly product digest</b> · Agent run #218</div><div class="avs"><img src="assets/av1.webp" alt=""><img src="assets/av2.webp" alt=""><img src="assets/av4.webp" alt=""></div></div>
+     <div class="msg"><img class="ph" src="assets/av1.webp" alt=""><div class="bubble">Summarise this week's customer calls, pull the top three requests and draft the roadmap update for Friday.</div></div>
+     <div class="msg"><div class="k"><svg width="14" height="14" viewBox="0 0 32 32"><path d="M16 2c1.4 7.6 6.4 12.6 14 14-7.6 1.4-12.6 6.4-14 14-1.4-7.6-6.4-12.6-14-14C9.6 14.6 14.6 9.6 16 2Z" fill="url(#kg)"/></svg></div><div style="flex:1;min-width:0"><div style="font-weight:600;margin-bottom:8px">On it. Here's my plan —</div>
+      <div class="steps" id="steps">
+       <div class="step"><i></i>Read 9 call transcripts<span class="src">calls · 4h 12m</span></div>
+       <div class="step"><i></i>Cluster 61 feature requests<span class="src">notes · threads</span></div>
+       <div class="step"><i></i>Cross-check with the Q1 roadmap<span class="src">docs</span></div>
+       <div class="step"><i></i>Draft update in your team's voice<span class="src">writing style</span></div>
+       <div class="step"><i></i>Ask Maya for approval before posting<span class="src">guardrail</span></div>
+      </div></div></div>
+     <div class="composer"><span class="pill">@agents</span><span id="typed"></span><span class="caret"></span><span class="send"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+    <div class="doc">
+     <div class="cursor" id="cur1" style="left:60%;top:30%"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z" fill="#FF6B8B"/></svg><span>Maya</span></div>
+     <div class="cursor c2" id="cur2" style="left:20%;top:70%"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M1 1l5 14 2-6 6-2z" fill="#11B886"/></svg><span>Kairo</span></div>
+     <div class="lab"><span>Draft · auto-generated</span><span>2 min ago</span></div>
+     <h5>Roadmap update, week 49</h5>
+     <p>Customers asked most for <mark>bulk export</mark>, <mark>SSO for guests</mark> and faster search. Two of the three are already planned for Q1.</p>
+     <div class="kpi"><div><b>61</b><small>requests</small> <span class="up">+18%</span></div><div><b>9</b><small>calls read</small> <span class="up">4h 12m</span></div></div>
+     <p>Recommended: pull bulk export forward two sprints — it appears in 7 of 9 calls.</p>
+     <div class="ln" style="width:92%"></div><div class="ln" style="width:78%"></div><div class="ln" style="width:85%"></div><div class="ln" style="width:52%"></div>
+    </div>
+   </div></div>
+  </div>
+ </div>
+</section>
+
+<section class="logos"><p>Trusted by 4,000+ fast-moving teams (fictional, for this concept)</p>
+ <div class="lm"><div class="lt" id="logos">
+  <span class="lg" style="font-weight:700;letter-spacing:-.04em"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>lumenfold</span>
+  <span class="lg serif" style="font-size:30px;font-style:italic">Halden &amp; Pike</span>
+  <span class="lg mono" style="font-size:19px;letter-spacing:.08em">PARABOLA</span>
+  <span class="lg" style="font-weight:300;letter-spacing:.3em;font-size:19px">MOSSGROVE</span>
+  <span class="lg" style="font-weight:700"><svg viewBox="0 0 24 24"><path d="M3 20 12 4l9 16z" fill="currentColor"/></svg>Kestrel Bio</span>
+  <span class="lg" style="font-weight:600;letter-spacing:-.05em;font-size:26px">orbitly<span style="color:var(--lav)">.</span></span>
+  <span class="lg serif" style="font-size:30px">Tidewell</span>
+  <span class="lg" style="font-weight:800;font-size:20px;letter-spacing:-.02em"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2" fill="currentColor"/><rect x="13" y="13" width="8" height="8" rx="4" fill="currentColor"/></svg>QUARRYWORKS</span>
+ </div></div>
+</section>
+
+<section class="sect" id="features"><div class="wrap">
+ <div class="head"><div class="rv"><span class="eyb">Features</span><h2>One teammate.<br><span class="serif">Every tool you use.</span></h2></div><p class="lead2 rv d1">Kairo plugs into the places work actually happens and does the dull parts end to end — with you in the loop for anything that matters.</p></div>
+ <div class="bento">
+  <div class="tile dark s4 rv" style="min-height:360px"><h3>Agents that finish the job</h3><p>Describe the outcome, not the steps. Kairo plans, works across your tools and reports back when it's done.</p>
+   <div class="flow"><svg viewBox="0 0 700 150" preserveAspectRatio="none"><path d="M120 40 C220 40 220 100 320 100" stroke="#6EF0D2" stroke-width="1.6" fill="none"/><path d="M120 110 C220 110 220 100 320 100" stroke="#A68CFF" stroke-width="1.6" fill="none"/><path d="M430 100 C500 100 500 40 580 40" stroke="#FFB39E" stroke-width="1.6" fill="none"/><path d="M430 100 C500 100 500 120 580 120" stroke="#7FC6FF" stroke-width="1.6" fill="none"/></svg>
+    <div class="node" style="left:0;top:22px"><i style="background:#6EF0D2"></i>Call transcripts</div>
+    <div class="node" style="left:0;top:94px"><i style="background:#A68CFF"></i>Support threads</div>
+    <div class="node" style="left:45%;top:80px;transform:translateX(-50%);background:linear-gradient(90deg,#6EF0D2,#A68CFF);color:#0B0B1A;font-weight:600;border:0">✦ Kairo agent</div>
+    <div class="node" style="right:0;top:22px"><i style="background:#FFB39E"></i>Roadmap doc</div>
+    <div class="node" style="right:0;top:104px"><i style="background:#7FC6FF"></i>14 new tickets</div>
+   </div></div>
+  <div class="tile au s2 rv d1"><h3>Memory across tools</h3><p>Docs, calls, chat and tickets in one searchable brain.</p>
+   <div class="orbit"><div class="ring"><span style="left:-22px;top:128px">◐</span><span style="right:30px;top:20px">✉</span><span style="left:118px;bottom:-22px">☰</span></div><div class="ring r2"><span style="left:-22px;top:68px">⌘</span><span style="right:-22px;top:68px">◎</span></div><div class="core"><svg width="26" height="26" viewBox="0 0 32 32"><path d="M16 2c1.4 7.6 6.4 12.6 14 14-7.6 1.4-12.6 6.4-14 14-1.4-7.6-6.4-12.6-14-14C9.6 14.6 14.6 9.6 16 2Z" fill="url(#kg)"/></svg></div></div></div>
+  <div class="tile s3 rv"><h3>Writes in your voice</h3><p>Trained on your past docs, not the internet's.</p>
+   <div class="morph"><div id="morphTxt">“Quick heads-up: bulk export ships next sprint, two weeks earlier than planned.”</div>
+   <div class="tone" id="tone"><button class="on" data-t="0">Friendly</button><button data-t="1">Executive</button><button data-t="2">Customer-facing</button></div></div></div>
+  <div class="tile dark s3 rv d1"><h3>Meeting copilot</h3><p>Joins the call, takes notes, and leaves with the action items already assigned.</p>
+   <div class="wave" id="wave"></div>
+   <div class="chipline"><span>● Live transcript</span><span>3 action items</span><span>2 decisions</span><span>Auto-shared to #product</span></div></div>
+  <div class="tile s3 rv"><h3>Guardrails built in</h3><p>Choose what Kairo can do alone and what needs a human tap first.</p>
+   <div class="tg"><button class="sw on" aria-label="toggle"></button>Post updates to team channels</div>
+   <div class="tg"><button class="sw on" aria-label="toggle"></button>Create and assign tickets</div>
+   <div class="tg"><button class="sw" aria-label="toggle"></button>Email customers without approval</div></div>
+  <div class="tile au s3 rv d1"><h3>Fluent in 40+ languages</h3><p>Summaries for the whole team, whatever they speak.</p>
+   <div class="langs"><div><span>Ship it on Friday.</span><span>Lancez-le vendredi.</span><span>Am Freitag liefern.</span><span>Lánzalo el viernes.</span><span>金曜日にリリース。</span><span>Ship it on Friday.</span></div></div></div>
+ </div>
+</div></section>
+
+<section class="sect" id="how" style="padding-top:20px"><div class="wrap">
+ <div class="head"><div class="rv"><span class="eyb">How it works</span><h2>Set up in an afternoon.<br><span class="serif">Useful by dinner.</span></h2></div></div>
+ <div class="how">
+  <div class="hw glass rv"><div class="n">01</div><h3>Connect your stack</h3><p>One-click links to your docs, calendar, chat and ticketing tools. Read-only until you say otherwise.</p><div class="mini">✓ 6 sources connected · 2,418 docs indexed</div></div>
+  <div class="hw glass rv d1"><div class="n">02</div><h3>Hire your first agent</h3><p>Pick a template — weekly digest, support triage, release notes — or describe your own in plain English.</p><div class="mini">→ "Every Friday, summarise customer calls"</div></div>
+  <div class="hw glass rv d2"><div class="n">03</div><h3>Approve and relax</h3><p>Kairo drafts, you review in one tap. Over time it learns what you always approve and asks less.</p><div class="mini">● Awaiting approval · Roadmap update</div></div>
+ </div>
+ <div class="stats" style="margin-top:80px">
+  <div class="rv"><b><span data-n="11.4" data-d="1">0</span><small>hrs</small></b><span>saved per person, every week</span></div>
+  <div class="rv d1"><b><span data-n="92">0</span><small>%</small></b><span>of drafts approved without edits</span></div>
+  <div class="rv d2"><b><span data-n="4000">0</span><small>+</small></b><span>teams on the waitlist</span></div>
+  <div class="rv d3"><b><span data-n="3">0</span><small>min</small></b><span>median time to first agent</span></div>
+ </div>
+</div></section>
+
+<section class="sect" style="padding-top:20px"><div class="wrap">
+ <div class="head"><div class="rv"><span class="eyb">Voices</span><h2>Teams breathe <span class="serif">easier.</span><span class="demo-tag">SAMPLE REVIEWS (DEMO)</span></h2></div></div>
+ <div class="revs">
+  <div class="rev rv"><q>“Our Friday update used to eat half a day. Now it's waiting for me at 9 am, and it actually sounds like us.”</q><div class="who"><img src="assets/av1.webp" alt=""><div>Product lead<small>Design studio, 40 people</small></div></div></div>
+  <div class="rev rv d1"><q>“The approvals are the killer feature. I trust it with tickets, and it still checks before emailing a customer.”</q><div class="who"><img src="assets/av2.webp" alt=""><div>Head of support<small>B2B SaaS, 120 people</small></div></div></div>
+  <div class="rev rv d2"><q>“Every call ends with action items already assigned. Nobody misses a follow-up any more.”</q><div class="who"><img src="assets/av3.webp" alt=""><div>Engineering manager<small>Fintech, 85 people</small></div></div></div>
+ </div>
+</div></section>
+
+<section class="sect" id="pricing" style="padding-top:30px"><div class="wrap" style="text-align:center">
+ <span class="eyb rv">Pricing</span><h2 class="rv">Simple plans. <span class="serif">Fair at any size.</span></h2>
+ <div class="billing rv" id="billing"><span class="knob" id="knob"></span><button class="on" data-b="m">Monthly</button><button data-b="y">Yearly <span class="save">−20%</span></button></div>
+ <div class="plans" style="text-align:left">
+  <div class="plan rv"><h4>Starter</h4><div class="d">For individuals trying an AI teammate.</div><div class="amt"><b data-m="0" data-y="0">$0</b><small>/ user / mo</small></div><div class="per">Free forever</div><ul><li>1 agent, 50 runs / month</li><li>3 connected tools</li><li>7-day memory</li></ul><a href="#faq" class="btn sec">Start free</a></div>
+  <div class="plan hot rv d1"><h4>Pro <span>MOST POPULAR</span></h4><div class="d">For people who want their week back.</div><div class="amt"><b data-m="24" data-y="19">$24</b><small>/ user / mo</small></div><div class="per" data-pm="Billed monthly" data-py="$228 billed yearly">Billed monthly</div><ul><li>Unlimited agents and runs</li><li>All integrations</li><li>Meeting copilot</li><li>Writes in your voice</li></ul><a href="#faq" class="btn pri">Start 14-day trial</a></div>
+  <div class="plan rv d2"><h4>Team</h4><div class="d">Shared agents, approvals and admin.</div><div class="amt"><b data-m="49" data-y="39">$49</b><small>/ user / mo</small></div><div class="per" data-pm="Billed monthly" data-py="$468 billed yearly">Billed monthly</div><ul><li>Everything in Pro</li><li>Approval workflows</li><li>Shared team memory</li><li>Usage analytics</li></ul><a href="#faq" class="btn sec">Start 14-day trial</a></div>
+  <div class="plan rv d3"><h4>Enterprise</h4><div class="d">Security reviews, SSO and custom models.</div><div class="amt"><b style="font-size:40px">Let's talk</b></div><div class="per">Annual agreement</div><ul><li>SSO / SCIM</li><li>Private deployment</li><li>Dedicated success team</li></ul><a href="#faq" class="btn sec">Contact sales</a></div>
+ </div>
+</div></section>
+
+<section class="sect" id="faq" style="padding-top:30px"><div class="wrap fgrid">
+ <div class="rv"><span class="eyb">FAQ</span><h2>Questions,<br><span class="serif">answered.</span></h2><p class="lead2">Can't find it here? Our team replies within an hour on weekdays.</p></div>
+ <div id="faqs" class="rv d1"></div>
+</div></section>
+
+<section class="cta"><div class="aurora"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div><div class="wrap">
+ <h2 class="rv">Get your <span class="serif">Fridays</span> back.</h2>
+ <p class="rv d1">Free for teams under five. Set up in minutes.</p>
+ <div class="hctas rv d2"><a href="#pricing" class="btn pri lg">Start free</a><a href="#how" class="btn sec lg">Book a demo</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fcols">
+  <div><svg viewBox="0 0 120 32" style="height:28px" fill="none"><path d="M16 2c1.4 7.6 6.4 12.6 14 14-7.6 1.4-12.6 6.4-14 14-1.4-7.6-6.4-12.6-14-14C9.6 14.6 14.6 9.6 16 2Z" fill="url(#kg)"/><path d="M16 9.5c.7 3.4 3.1 5.8 6.5 6.5-3.4.7-5.8 3.1-6.5 6.5-.7-3.4-3.1-5.8-6.5-6.5 3.4-.7 5.8-3.1 6.5-6.5Z" fill="#0B0B1A"/><text x="40" y="23" font-family="Geist" font-size="22" font-weight="600" letter-spacing="-1.2" fill="#0B0B1A">kairo</text></svg><p style="color:var(--ink2);font-size:14px;margin-top:16px;max-width:280px;line-height:1.55">The AI teammate for busywork. Made for people who'd rather be doing the real work.</p></div>
+  <div><h6>Product</h6><ul><li><a href="#features">Agents</a></li><li><a href="#features">Meeting copilot</a></li><li><a href="#features">Integrations</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+  <div><h6>Company</h6><ul><li><a href="#how">About</a></li><li><a href="#how">Careers</a></li><li><a href="#how">Blog</a></li></ul></div>
+  <div><h6>Resources</h6><ul><li><a href="#faq">Docs</a></li><li><a href="#faq">Templates</a></li><li><a href="#faq">Help centre</a></li></ul></div>
+  <div><h6>Trust</h6><ul><li><a href="#faq">Security</a></li><li><a href="#faq">Privacy</a></li><li><a href="#faq">Terms</a></li></ul></div>
+ </div>
+ <div class="fb"><span>© 2026 Kairo Labs — a fictional product. Concept design by Junayed Digital Studio</span><span class="status"><i></i>All systems normal</span></div>
+</div></footer>
+<a class="studio glass" href="../../../index.html#work">← Junayed Digital Studio</a>
+
+<script>
+// headline words
+document.querySelectorAll('#h1 .w').forEach((w,i)=>w.style.animationDelay=(.15+i*.14)+'s');
+// logos duplicate
+logos.innerHTML+=logos.innerHTML;
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.querySelector('[data-n]'))countUp(e.target);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv,#app').forEach(el=>io.observe(el));
+function countUp(el){el.querySelectorAll('[data-n]').forEach(n=>{const t=+n.dataset.n,d=+(n.dataset.d||0),s=performance.now();(function f(now){const k=Math.min(1,(now-s)/1800),v=t*(1-Math.pow(1-k,4));n.textContent=d?v.toFixed(d):Math.round(v).toLocaleString();if(k<1)requestAnimationFrame(f)})(s)})}
+// agent steps loop
+const st=[...document.querySelectorAll('#steps .step')];let si=0;
+function runSteps(){st.forEach((s,i)=>{s.className='step'+(i<si?' done':i===si?' run':'');s.querySelector('i').textContent=i<si?'✓':''});si++;if(si>st.length+2){si=0}setTimeout(runSteps,si===0?600:1100)}
+si=3;runSteps();
+// typing
+const phrases=['Turn the Q1 notes into a launch checklist','Triage new support tickets by urgency','Draft release notes from merged changes'];let pi=0,ci=0,del=false;
+function type(){const p=phrases[pi];typed.textContent=p.slice(0,ci);if(!del&&ci<p.length)ci++;else if(!del){del=true;setTimeout(type,1600);return}else if(ci>0)ci--;else{del=false;pi=(pi+1)%phrases.length}setTimeout(type,del?28:55)}type();
+// cursors
+const spots=[[60,30],[18,48],[55,62],[30,22],[70,78]];let k=0;setInterval(()=>{k++;const a=spots[k%5],b=spots[(k+2)%5];cur1.style.left=a[0]+'%';cur1.style.top=a[1]+'%';cur2.style.left=b[0]+'%';cur2.style.top=b[1]+'%'},2600);
+// wave
+wave.innerHTML=Array.from({length:44},(_,i)=>`<i style="animation-delay:${(-Math.random()*1.2).toFixed(2)}s;animation-duration:${(0.8+Math.random()*.9).toFixed(2)}s"></i>`).join('');
+// tone morph
+const tones=['“Quick heads-up: bulk export ships next sprint, two weeks earlier than planned.”','“Decision: bulk export moves up two sprints. Impact — 7 of 9 key accounts unblocked.”','“Good news — bulk export is coming sooner than expected. Look out for it in two weeks!”'];let tI=0;
+function setTone(i){tI=i;[...tone.children].forEach((b,j)=>b.classList.toggle('on',j===i));morphTxt.style.opacity=0;morphTxt.style.filter='blur(6px)';setTimeout(()=>{morphTxt.textContent=tones[i];morphTxt.style.opacity=1;morphTxt.style.filter='none'},300)}
+tone.onclick=e=>{const b=e.target.closest('button');if(b){setTone(+b.dataset.t);clearInterval(tt)}};const tt=setInterval(()=>setTone((tI+1)%3),3800);
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+// billing
+function placeKnob(){const on=billing.querySelector('button.on');knob.style.left=on.offsetLeft+'px';knob.style.width=on.offsetWidth+'px'}
+billing.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...billing.querySelectorAll('button')].forEach(x=>x.classList.toggle('on',x===b));placeKnob();const y=b.dataset.b==='y';
+ document.querySelectorAll('.amt b[data-m]').forEach(a=>{a.classList.add('flip');setTimeout(()=>{a.textContent='$'+(y?a.dataset.y:a.dataset.m);a.classList.remove('flip')},250)});
+ document.querySelectorAll('.per[data-pm]').forEach(p=>p.textContent=y?p.dataset.py:p.dataset.pm)};
+addEventListener('load',placeKnob);addEventListener('resize',placeKnob);document.fonts&&document.fonts.ready.then(placeKnob);
+// faq
+const fq=[['Does Kairo train on my data?','No. Your workspace data is never used to train our models or anyone else\'s. It is encrypted in transit and at rest, and you can delete it at any time.'],['What can agents do without asking?','Exactly what you allow. Each agent has its own permissions, and anything outside them — like emailing a customer — waits for a human approval.'],['Which tools does Kairo connect to?','Over 60 integrations across docs, calendars, chat, email, CRM and ticketing, plus a webhook and API for anything custom.'],['Can I switch plans later?','Anytime. Upgrades apply instantly and downgrades take effect at the end of your billing period, with credit for unused time.'],['Is there a discount for nonprofits and students?','Yes — verified nonprofits and students get Pro at 50% off. Reach out to our team to set it up.']];
+faqs.innerHTML=fq.map((f,i)=>`<div class="qa ${i?'':'open'}"><button>${f[0]}<span></span></button><div class="a"><div><p>${f[1]}</p></div></div></div>`).join('');
+faqs.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.parentElement,o=q.classList.contains('open');faqs.querySelectorAll('.qa').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')};
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

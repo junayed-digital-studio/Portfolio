@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ondara — Forest &amp; Sea Retreat</title>
+<meta name="description" content="Ondara is a twelve-villa retreat where an old-growth forest meets a quiet cove. Treehouses, pool villas, a river spa and slow food from the shore.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--sand:#EEE7DA;--sand2:#E3D9C6;--moss:#2E3A2B;--ink:#1B2019;--clay:#B4673E;--stone:#8B8576;--leaf:#6F7F5A;
+  --serif:"Instrument Serif",Georgia,serif;--sans:"Hanken Grotesk",system-ui,sans-serif;--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--sand);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;font-weight:400;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.wrap{width:min(1320px,92vw);margin:0 auto}
+.mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:400;letter-spacing:-.015em;line-height:.95}
+.serif i{font-style:italic}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .5s,color .5s,padding .5s;color:#F4EFE6;padding:26px 0}
+nav.solid{background:rgba(238,231,218,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);padding:14px 0;box-shadow:0 1px 0 rgba(27,32,25,.1)}
+nav .row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+nav .links{display:flex;gap:34px}
+nav .links a{font-size:.92rem;position:relative}
+nav .links a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s}
+nav .links a:hover::after{transform:scaleX(1);transform-origin:left}
+.wm{height:30px;width:auto;display:block}
+.book-btn{border:1px solid currentColor;border-radius:999px;padding:10px 22px;font-size:.9rem;transition:background .3s,color .3s}
+.book-btn:hover{background:var(--clay);border-color:var(--clay);color:#fff}
+
+/* HERO */
+.hero{position:relative;height:calc(100vh - 70px);min-height:720px;color:#F4EFE6;overflow:hidden}
+.hero .bg{position:absolute;inset:0;background:url(assets/hero.jpg) center/cover;transform:scale(1.12);animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,26,18,.45) 0%,rgba(20,26,18,.05) 35%,rgba(20,26,18,.15) 60%,rgba(20,26,18,.78) 100%)}
+.hero .inner{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:120px}
+.hero h1{font-size:clamp(4rem,10.5vw,10.8rem);max-width:12ch}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;transform:translateY(105%);animation:up 1.4s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .ln:nth-child(2) span{animation-delay:.18s}
+@keyframes up{to{transform:none}}
+.hero .side{position:absolute;right:0;bottom:135px;width:300px;font-size:.98rem;opacity:.92}
+.hero .coords{position:absolute;right:0;top:130px;text-align:right}
+.scroll-cue{position:absolute;left:50%;bottom:84px;width:1px;height:46px;background:rgba(244,239,230,.4);overflow:hidden}
+.scroll-cue::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:#fff;animation:cue 2s infinite}
+@keyframes cue{to{top:110%}}
+
+/* BOOKING */
+.booking{position:relative;z-index:5;margin-top:-62px}
+.bw{display:grid;grid-template-columns:1.15fr 1.15fr 1fr 1.1fr auto;align-items:stretch;background:rgba(246,242,234,.82);backdrop-filter:blur(20px) saturate(1.2);-webkit-backdrop-filter:blur(20px) saturate(1.2);border:1px solid rgba(255,255,255,.6);border-radius:22px;box-shadow:0 30px 60px -20px rgba(27,32,25,.35);overflow:hidden}
+.field{padding:18px 24px;border-right:1px solid rgba(27,32,25,.12);display:flex;flex-direction:column;gap:4px;position:relative}
+.field label{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--stone)}
+.field input,.field select{border:0;background:transparent;font-family:var(--serif);font-size:1.65rem;color:var(--ink);outline:none;width:100%;appearance:none;-webkit-appearance:none;cursor:pointer}
+.field input::-webkit-calendar-picker-indicator{opacity:.4;cursor:pointer}
+.guests{display:flex;align-items:center;gap:14px;font-family:var(--serif);font-size:1.65rem}
+.guests button{width:30px;height:30px;border-radius:50%;border:1px solid rgba(27,32,25,.3);background:transparent;cursor:pointer;font-size:1rem;transition:all .25s}
+.guests button:hover{background:var(--moss);color:#fff;border-color:var(--moss)}
+.go{background:var(--moss);color:#F4EFE6;border:0;padding:0 34px;font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:12px;transition:background .3s}
+.go:hover{background:var(--clay)}
+.go svg{transition:transform .3s}.go:hover svg{transform:translateX(5px)}
+.avail{margin-top:14px;font-size:.92rem;color:var(--moss);min-height:24px;display:flex;gap:10px;align-items:center}
+.avail .dot{width:8px;height:8px;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(111,127,90,.2)}
+
+section{position:relative}
+/* INTRO */
+.intro{padding:140px 0 120px;display:grid;grid-template-columns:1fr 1.5fr;gap:80px}
+.intro h2{font-size:clamp(2.8rem,5.2vw,5.2rem)}
+.intro h2 i{color:var(--clay)}
+.intro .txt{font-size:1.18rem;max-width:620px;color:#3a4036}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:60px;border-top:1px solid rgba(27,32,25,.18)}
+.stats div{padding:26px 0 0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:4.2rem;line-height:1}
+.stats span{font-size:.9rem;color:var(--stone)}
+
+/* ROOMS */
+#stay{padding:40px 0 140px}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.shead h2{font-size:clamp(3rem,6.5vw,6.6rem)}
+.shead h2 i{color:var(--clay)}
+.shead p{max-width:380px;color:#4a5045}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.room:nth-child(2){margin-top:90px}
+.gal{position:relative;border-radius:200px 200px 18px 18px;overflow:hidden;aspect-ratio:4/5;background:var(--sand2)}
+.room:nth-child(2) .gal{border-radius:18px}
+.room:nth-child(3) .gal{border-radius:18px 18px 200px 18px}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.06);transition:opacity .9s,transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.gal img.on{opacity:1;transform:scale(1)}
+.room:hover .gal img.on{transform:scale(1.04)}
+.gal .ctrl{position:absolute;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+.dots{display:flex;gap:6px}
+.dots i{width:22px;height:3px;border-radius:3px;background:rgba(255,255,255,.45);transition:background .3s,width .3s}
+.dots i.on{background:#fff;width:34px}
+.arrows{display:flex;gap:8px}
+.arrows button{width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(27,32,25,.25);backdrop-filter:blur(8px);color:#fff;cursor:pointer;transition:background .3s}
+.arrows button:hover{background:var(--clay);border-color:var(--clay)}
+.room h3{font-family:var(--serif);font-weight:400;font-size:2.3rem;margin-top:22px;line-height:1}
+.room .meta{display:flex;gap:16px;margin:10px 0 12px;color:var(--stone)}
+.room .row{display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(27,32,25,.15);padding-top:14px;margin-top:16px}
+.room .row b{font-family:var(--serif);font-weight:400;font-size:1.7rem}
+.room .row a{font-size:.9rem;border-bottom:1px solid var(--ink);padding-bottom:2px}
+
+/* EXPERIENCES BENTO */
+#experiences{background:var(--moss);color:#EEE7DA;padding:130px 0;border-radius:40px 40px 0 0}
+#experiences .shead p{color:rgba(238,231,218,.72)}
+#experiences .shead h2 i{color:#D99A72}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:300px 300px auto;gap:18px}
+.tile{position:relative;border-radius:22px;overflow:hidden;background:#3a4836}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.06)}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(16,20,15,.75))}
+.tile .cap{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}
+.tile .cap h4{font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1}
+.tile .cap p{font-size:.92rem;opacity:.85;margin-top:6px;max-width:360px}
+.tile .chip{position:absolute;top:18px;left:18px;z-index:2;color:#EEE7DA;background:rgba(27,32,25,.45);backdrop-filter:blur(10px);border:1px solid rgba(238,231,218,.3);border-radius:999px;padding:6px 12px}
+.t1{grid-column:span 2;grid-row:span 2}.t2{grid-column:span 1;grid-row:span 2}.t3{grid-column:span 1}.t4{grid-column:span 1}
+.t5{grid-column:span 4!important;background:#D99A72;color:var(--ink);padding:30px 40px;display:grid;grid-template-columns:auto 1fr auto;gap:40px;align-items:center;min-height:auto}
+.t5 .cta2{border:1px solid var(--ink);border-radius:999px;padding:12px 22px;font-size:.92rem;transition:background .3s,color .3s}.t5 .cta2:hover{background:var(--ink);color:#EEE7DA}
+.t5::after{display:none}
+.t5 b{font-family:var(--serif);font-weight:400;font-size:5rem;line-height:.9}
+
+/* STORY */
+.story{background:var(--moss);color:#EEE7DA;padding:20px 0 140px}
+.story .grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.story .ph{border-radius:18px;overflow:hidden;aspect-ratio:4/5;position:relative}
+.story .ph img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.story h2{font-size:clamp(2.8rem,5vw,5rem)}
+.story h2 i{color:#D99A72}
+.pillars{margin-top:40px;display:grid;gap:0}
+.pillars>div{display:grid;grid-template-columns:60px 1fr;gap:18px;padding:22px 0;border-top:1px solid rgba(238,231,218,.2)}
+.pillars span{font-family:var(--mono);font-size:.8rem;color:#D99A72;padding-top:6px}
+.pillars h5{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.1}
+.pillars p{font-size:.95rem;opacity:.75;margin-top:4px}
+
+/* MARQUEE */
+.marq{overflow:hidden;padding:44px 0;border-bottom:1px solid rgba(27,32,25,.15)}
+.marq .tr{display:flex;width:max-content;animation:mq 40s linear infinite}
+.marq span{font-family:var(--serif);font-size:clamp(3rem,6vw,5.8rem);padding-right:60px;white-space:nowrap;line-height:1}
+.marq span i{color:var(--clay)}
+.marq span.o{color:transparent;-webkit-text-stroke:1px var(--ink)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* OFFER */
+.offer{padding:130px 0}
+.ocard{position:relative;border-radius:28px;overflow:hidden;min-height:540px;display:grid;grid-template-columns:1fr 1fr;background:var(--sand2)}
+.ocard .img{background:url(assets/pool.jpg) center/cover}
+.ocard .c{padding:64px;display:flex;flex-direction:column;justify-content:center}
+.ocard h2{font-size:clamp(3rem,5vw,5rem)}
+.ocard h2 i{color:var(--clay)}
+.ocard ul{list-style:none;margin:26px 0 34px;display:grid;gap:10px}
+.ocard li{display:flex;gap:12px;align-items:baseline}
+.ocard li::before{content:"";width:18px;height:1px;background:var(--clay);translate:0 -5px}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--ink);color:#F4EFE6;border-radius:999px;padding:16px 30px;width:max-content;transition:background .3s,gap .3s}
+.cta:hover{background:var(--clay);gap:22px}
+
+/* FAQ / NEWS */
+.faqwrap{padding:0 0 130px;display:grid;grid-template-columns:1fr 1.3fr;gap:80px}
+.faqwrap h2{font-size:clamp(2.6rem,4.5vw,4.4rem)}
+details{border-top:1px solid rgba(27,32,25,.18);padding:22px 0}
+details:last-child{border-bottom:1px solid rgba(27,32,25,.18)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:var(--serif);font-size:1.6rem;line-height:1.15}
+summary::after{content:"";width:12px;height:12px;border-right:1px solid;border-bottom:1px solid;rotate:45deg;transition:rotate .35s;flex:none;margin-left:20px}
+details[open] summary::after{rotate:225deg}
+details p{margin-top:10px;color:#4a5045;max-width:620px}
+.news{margin-top:40px;padding:30px;border-radius:20px;background:var(--moss);color:#EEE7DA}
+.news form{display:flex;gap:10px;margin-top:16px;border-bottom:1px solid rgba(238,231,218,.4);padding-bottom:10px}
+.news input{flex:1;background:transparent;border:0;color:#EEE7DA;font-family:var(--serif);font-size:1.4rem;outline:none;min-width:0}
+.news input::placeholder{color:rgba(238,231,218,.5)}
+.news button{background:none;border:0;color:#D99A72;cursor:pointer;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;font-size:.75rem}
+
+footer{background:var(--ink);color:#D8D1C3;padding:100px 0 34px}
+.fbig{width:100%;height:auto;display:block;margin-bottom:70px;opacity:.95}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
+footer h6{font-family:var(--mono);font-weight:400;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:#D99A72;margin-bottom:16px}
+footer li{list-style:none;padding:4px 0;font-size:.95rem}
+.legal{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:70px;padding-top:24px;border-top:1px solid rgba(216,209,195,.15);font-size:.85rem;opacity:.7}
+
+.studio-pill{position:fixed;left:16px;bottom:16px;z-index:100;background:rgba(27,32,25,.72);color:#EEE7DA;backdrop-filter:blur(10px);border:1px solid rgba(238,231,218,.25);border-radius:999px;padding:8px 15px;font-size:.76rem;letter-spacing:.02em;transition:background .3s}
+.studio-pill:hover{background:var(--clay)}
+.toast{position:fixed;right:24px;bottom:24px;z-index:99;background:var(--ink);color:#EEE7DA;padding:14px 20px;border-radius:14px;font-size:.9rem;transform:translateY(150%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast:not(.show){opacity:0;visibility:hidden}
+.toast.show{transform:none}
+
+.rv{opacity:0;transform:translateY(46px);transition:opacity 1.1s cubic-bezier(.2,.8,.2,1),transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}
+
+@media (max-width:960px){
+  nav .links{display:none}
+  .hero{min-height:700px}
+  .hero .side,.hero .coords{display:none}
+  .hero .inner{padding-bottom:120px}
+  .bw{grid-template-columns:1fr 1fr}
+  .field:nth-child(2){border-right:0}
+  .field{border-bottom:1px solid rgba(27,32,25,.12)}
+  .go{grid-column:span 2;padding:20px}
+  .intro,.story .grid,.faqwrap,.ocard{grid-template-columns:1fr;gap:40px}
+  .intro{padding:90px 0}
+  .rooms{grid-template-columns:1fr}.room:nth-child(2){margin-top:0}
+  .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .tile{min-height:250px}.t1{grid-column:span 2;grid-row:auto;min-height:360px}.t2{grid-column:span 1;grid-row:span 1}.t4{grid-column:span 2}
+  .t5{grid-column:span 2!important;grid-template-columns:auto 1fr;gap:20px;padding:26px}.t5 .cta2{grid-column:span 2;justify-self:start}.t5 p{font-size:1.3rem!important}
+  .stats span{font-size:.8rem}
+  .field{padding:14px 16px}.field input,.field select,.guests{font-size:1.25rem}.field input::-webkit-calendar-picker-indicator{display:none}
+  .studio-pill{font-size:.68rem;padding:6px 12px;left:10px;bottom:10px}.hero{height:100svh}
+  .ocard .img{min-height:300px}.ocard .c{padding:34px 24px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .stats b{font-size:3rem}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav"><div class="wrap row">
+  <a href="#top" aria-label="Ondara home">
+    <svg class="wm" viewBox="0 0 210 40" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="18" cy="20" r="15"/>
+        <path d="M5 23 c4 -3 7 -3 10 0 s7 3 11 0 s6 -3 7 -1" />
+        <path d="M18 5 c-6 6 -6 10 0 15 c6 -5 6 -9 0 -15z" fill="currentColor" stroke="none" opacity=".9"/>
+      </g>
+      <text x="46" y="29" font-family="Instrument Serif" font-size="30" letter-spacing="7" fill="currentColor">ONDARA</text>
+    </svg>
+  </a>
+  <div class="links"><a href="#stay">Stay</a><a href="#experiences">Experiences</a><a href="#ground">Our ground</a><a href="#offer">Offers</a><a href="#faq">Plan</a></div>
+  <a href="#book" class="book-btn">Reserve</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="bg" role="img" aria-label="Ondara villas on a forested hillside above a turquoise cove"></div>
+  <div class="wrap inner" style="position:relative">
+    <p class="mono coords">8°44′ S · 115°10′ E<br>Taluma Coast</p>
+    <p class="mono" style="margin-bottom:26px;opacity:.9">A forest &amp; sea retreat · twelve villas</p>
+    <h1 class="serif"><span class="ln"><span>Where the forest</span></span><span class="ln"><span><i>meets the tide.</i></span></span></h1>
+    <p class="side">Twelve villas folded into forty hectares of old-growth forest, above a cove so calm it barely moves. Come for the silence; stay for the light.</p>
+  </div>
+  <div class="scroll-cue"></div>
+</header>
+
+<div class="wrap booking" id="book">
+  <div class="bw rv">
+    <div class="field"><label for="ci">Arrive</label><input id="ci" type="date" value="2027-02-12"></div>
+    <div class="field"><label for="co">Depart</label><input id="co" type="date" value="2027-02-16"></div>
+    <div class="field"><label>Guests</label><div class="guests"><button id="gm" aria-label="Fewer guests">−</button><span id="gn">2</span><button id="gp" aria-label="More guests">+</button></div></div>
+    <div class="field"><label for="rt">Villa</label><select id="rt"><option>Any villa</option><option>Canopy Treehouse</option><option>Cove Pool Villa</option><option>Forest Suite</option></select></div>
+    <button class="go" id="check">Check availability <svg width="18" height="12" viewBox="0 0 18 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 6h16M11 1l5 5-5 5"/></svg></button>
+  </div>
+  <p class="avail" id="avail"><span class="dot"></span>4 nights · 2 guests — live availability shown here (demo only, no booking is made)</p>
+</div>
+
+<section class="wrap intro" id="ground">
+  <div class="rv"><p class="mono" style="color:var(--clay);margin-bottom:22px">01 — The place</p>
+    <h2 class="serif">Built around the trees, <i>not instead of them.</i></h2></div>
+  <div class="rv d1">
+    <p class="txt">Every villa at Ondara was placed by hand, sited between existing trunks and raised on slim timber piles so the forest floor keeps breathing beneath it. Walls are limewashed earth, roofs are planted and the only sounds after dark are frogs, rain and the sea turning over below.</p>
+    <div class="stats">
+      <div><b data-n="12">0</b><span>villas, never more</span></div>
+      <div><b data-n="40">0</b><span>hectares of protected forest</span></div>
+      <div><b data-n="96">0</b><span>% of produce grown within 20 km</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stay"><div class="wrap">
+  <div class="shead rv"><h2 class="serif">Three ways <i>to stay</i></h2><p>Each villa has its own outdoor bath, a deep veranda and a view that changes every hour. Breakfast is included and brought to you.</p></div>
+  <div class="rooms">
+    <article class="room rv" data-room>
+      <div class="gal"><img class="on" src="assets/canopy.jpg" alt="Canopy Treehouse on stilts among tall trees" loading="lazy"><img src="assets/trail.jpg" alt="Boardwalk to the treehouses" loading="lazy"><img src="assets/bath.jpg" alt="Stone bathroom with forest view" loading="lazy">
+        <div class="ctrl"><div class="dots"><i class="on"></i><i></i><i></i></div><div class="arrows"><button aria-label="Previous photo" data-d="-1">←</button><button aria-label="Next photo" data-d="1">→</button></div></div></div>
+      <h3>Canopy Treehouse</h3><div class="meta mono"><span>58 m²</span><span>·</span><span>2 guests</span><span>·</span><span>Hammock deck</span></div>
+      <p>Eight metres up, level with the birds. A cedar cabin with a wraparound deck and a glass-walled bed nook.</p>
+      <div class="row"><b>from $420 <small class="mono" style="font-size:.7rem;color:var(--stone)">/ night</small></b><a href="#book">Check dates</a></div>
+    </article>
+    <article class="room rv d1" data-room>
+      <div class="gal"><img class="on" src="assets/pool.jpg" alt="Cove Pool Villa terrace with infinity pool" loading="lazy"><img src="assets/suite.jpg" alt="Bedroom opening to the pool" loading="lazy"><img src="assets/bath.jpg" alt="Terrazzo bathtub" loading="lazy">
+        <div class="ctrl"><div class="dots"><i class="on"></i><i></i><i></i></div><div class="arrows"><button aria-label="Previous photo" data-d="-1">←</button><button aria-label="Next photo" data-d="1">→</button></div></div></div>
+      <h3>Cove Pool Villa</h3><div class="meta mono"><span>110 m²</span><span>·</span><span>4 guests</span><span>·</span><span>Private pool</span></div>
+      <p>Stone terraces stepping down the headland, a twelve-metre infinity pool and sunsets straight across the bay.</p>
+      <div class="row"><b>from $780 <small class="mono" style="font-size:.7rem;color:var(--stone)">/ night</small></b><a href="#book">Check dates</a></div>
+    </article>
+    <article class="room rv d2" data-room>
+      <div class="gal"><img class="on" src="assets/suite.jpg" alt="Forest Suite with linen bed and garden view" loading="lazy"><img src="assets/bath.jpg" alt="Forest Suite bathroom" loading="lazy"><img src="assets/spa.jpg" alt="Outdoor stone soaking tub" loading="lazy">
+        <div class="ctrl"><div class="dots"><i class="on"></i><i></i><i></i></div><div class="arrows"><button aria-label="Previous photo" data-d="-1">←</button><button aria-label="Next photo" data-d="1">→</button></div></div></div>
+      <h3>Forest Suite</h3><div class="meta mono"><span>72 m²</span><span>·</span><span>2 guests</span><span>·</span><span>Plunge pool</span></div>
+      <p>Limewashed walls, oak floors and doors that fold away entirely onto your own plunge pool and fern garden.</p>
+      <div class="row"><b>from $560 <small class="mono" style="font-size:.7rem;color:var(--stone)">/ night</small></b><a href="#book">Check dates</a></div>
+    </article>
+  </div>
+</div></section>
+
+<section id="experiences"><div class="wrap">
+  <div class="shead rv"><h2 class="serif">Days, <i>unhurried</i></h2><p>No schedules, no wristbands. Choose what the day feels like — our hosts arrange the rest, quietly.</p></div>
+  <div class="bento">
+    <div class="tile t1 rv"><img src="assets/spa.jpg" alt="Open-air river spa pavilion" loading="lazy"><span class="chip mono">Wellness</span><div class="cap"><h4>The River Spa</h4><p>Volcanic-stone soaking tubs fed by a warm spring, and treatments using leaves and clays gathered on site.</p></div></div>
+    <div class="tile t2 rv d1"><img src="assets/canoe.jpg" alt="Canoe on the misty cove at sunrise" loading="lazy"><span class="chip mono">Sunrise</span><div class="cap"><h4>Dawn paddle</h4><p>Cedar canoes, a flask of coffee and the cove all to yourself.</p></div></div>
+    <div class="tile t3 rv d1"><img src="assets/dinner.jpg" alt="Candlelit dinner on a deck above the sea" loading="lazy"><span class="chip mono">Table</span><div class="cap"><h4>Shore suppers</h4></div></div>
+    <div class="tile t4 rv d2"><img src="assets/trail.jpg" alt="Rainforest boardwalk trail" loading="lazy"><span class="chip mono">Forest</span><div class="cap"><h4>Canopy walks</h4></div></div>
+    <div class="tile t5 rv d2"><b>7</b><div><span class="mono">Included in every stay</span><p style="margin-top:6px;max-width:560px;font-family:var(--serif);font-size:1.7rem;line-height:1.15">guided experiences each week — from tide-pool mornings to stargazing on the headland.</p></div><a href="#book" class="cta2">See the weekly rhythm →</a></div>
+  </div>
+</div></section>
+
+<section class="story"><div class="wrap grid">
+  <div class="ph rv"><img src="assets/garden.jpg" alt="Harvesting herbs in the kitchen garden" id="par" loading="lazy"></div>
+  <div class="rv d1"><p class="mono" style="color:#D99A72;margin-bottom:22px">02 — Our ground</p>
+    <h2 class="serif">We take very little, <i>and give back the rest.</i></h2>
+    <div class="pillars">
+      <div><span>I.</span><div><h5>Light on the land</h5><p>No concrete foundations, no felled trees; every villa could be lifted away tomorrow.</p></div></div>
+      <div><span>II.</span><div><h5>Food from the shore</h5><p>Our kitchen cooks with what the garden, the fishers and the season bring in each morning.</p></div></div>
+      <div><span>III.</span><div><h5>Forest first</h5><p>Five percent of every stay funds reforestation of the surrounding watershed.</p></div></div>
+    </div>
+  </div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="tr">
+  <span>Slow mornings <i>·</i></span><span class="o">Salt air</span><span><i>Barefoot</i> evenings ·</span><span class="o">Rain on the roof</span>
+  <span>Slow mornings <i>·</i></span><span class="o">Salt air</span><span><i>Barefoot</i> evenings ·</span><span class="o">Rain on the roof</span>
+</div></div>
+
+<section class="wrap offer" id="offer">
+  <div class="ocard rv">
+    <div class="img" role="img" aria-label="Infinity pool terrace overlooking the bay"></div>
+    <div class="c"><p class="mono" style="color:var(--clay)">Green season offer · May – October</p>
+      <h2 class="serif" style="margin-top:18px">Stay four nights, <i>the fourth is ours.</i></h2>
+      <ul><li>Every fourth night complimentary</li><li>A ninety-minute river spa ritual for two</li><li>Return transfers from Taluma airstrip</li></ul>
+      <a href="#book" class="cta">Plan your stay <span>→</span></a></div>
+  </div>
+</section>
+
+<section class="wrap faqwrap" id="faq">
+  <div class="rv"><p class="mono" style="color:var(--clay);margin-bottom:20px">03 — Plan</p><h2 class="serif">Before you <i>arrive</i></h2>
+    <div class="news"><p class="mono" style="color:#D99A72">Letters from Ondara</p><p class="serif" style="font-size:1.7rem;margin-top:10px;line-height:1.15">Seasonal notes, quiet offers — four times a year.</p>
+      <form onsubmit="event.preventDefault();toast('Thank you — demo only, nothing was sent.')"><input type="email" placeholder="Email address" aria-label="Email address" required><button>Subscribe</button></form></div></div>
+  <div class="rv d1">
+    <details open><summary>How do I get to Ondara?</summary><p>Fly into Taluma airstrip, where our driver will meet you for the forty-minute coastal drive. Boat transfers are available at high tide.</p></details>
+    <details><summary>Are children welcome?</summary><p>Yes — the Cove Pool Villas sleep up to four and our hosts run gentle nature mornings for younger guests.</p></details>
+    <details><summary>What is included in the rate?</summary><p>Breakfast, non-motorised water sports, guided walks, minibar soft drinks and Wi-Fi in every villa.</p></details>
+    <details><summary>When is the best time to visit?</summary><p>The dry season runs November to April. The green season brings warm rain, empty beaches and our best rates.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <svg class="fbig" viewBox="0 0 1200 190" aria-hidden="true"><text x="600" y="168" text-anchor="middle" font-family="Instrument Serif" font-size="232" letter-spacing="48" fill="none" stroke="#D8D1C3" stroke-width="1.2">ONDARA</text></svg>
+  <div class="fgrid">
+    <div><p class="serif" style="font-size:2rem;line-height:1.1;max-width:380px">A forest &amp; sea retreat on the Taluma Coast.</p></div>
+    <div><h6>Stay</h6><ul><li><a href="#stay">Canopy Treehouse</a></li><li><a href="#stay">Cove Pool Villa</a></li><li><a href="#stay">Forest Suite</a></li></ul></div>
+    <div><h6>Discover</h6><ul><li><a href="#experiences">Experiences</a></li><li><a href="#ground">Our ground</a></li><li><a href="#offer">Offers</a></li></ul></div>
+    <div><h6>Contact</h6><ul><li>stay@ondara.example</li><li>+00 000 000 000</li><li>Taluma Coast</li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Ondara Retreat — a fictional brand for portfolio purposes.</span><span>Concept design by Junayed Digital Studio</span></div>
+</div></footer>
+
+<a class="studio-pill" href="../../../index.html#work">← Junayed Digital Studio</a>
+<div class="toast" id="toast"></div>
+<script>
+const nav=document.getElementById('nav');
+const onS=()=>{nav.classList.toggle('solid',scrollY>innerHeight*.7);const p=document.getElementById('par');if(p){const r=p.parentElement.getBoundingClientRect();const k=Math.max(0,Math.min(1,1-(r.top+r.height)/(innerHeight+r.height)));p.style.transform=`translateY(${-k*16}%)`}};
+addEventListener('scroll',onS,{passive:true});onS();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function count(el){const n=+el.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1600);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+document.querySelectorAll('[data-room]').forEach(r=>{const im=[...r.querySelectorAll('.gal img')],ds=[...r.querySelectorAll('.dots i')];let i=0;
+  r.querySelectorAll('.arrows button').forEach(b=>b.onclick=()=>{im[i].classList.remove('on');ds[i].classList.remove('on');i=(i+ +b.dataset.d+im.length)%im.length;im[i].classList.add('on');ds[i].classList.add('on')})});
+let g=2;const gn=document.getElementById('gn');
+document.getElementById('gp').onclick=()=>{g=Math.min(6,g+1);gn.textContent=g;upd()};document.getElementById('gm').onclick=()=>{g=Math.max(1,g-1);gn.textContent=g;upd()};
+function nights(){const a=new Date(ci.value),b=new Date(co.value);return Math.max(1,Math.round((b-a)/864e5))||1}
+function upd(msg){document.getElementById('avail').innerHTML=`<span class="dot"></span>${msg||`${nights()} nights · ${g} guest${g>1?'s':''} — live availability shown here (demo only, no booking is made)`}`}
+ci.onchange=co.onchange=rt.onchange=()=>upd();
+document.getElementById('check').onclick=()=>{const v=rt.value==='Any villa'?'3 villas':rt.value;upd(`Good news — ${v} available for ${nights()} nights · ${g} guest${g>1?'s':''}. <b style="margin-left:6px">Demo only, no booking is made.</b>`)};
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

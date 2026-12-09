@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vantor &amp; Co. — Strategy for decisions that can't wait</title>
+<meta name="description" content="Vantor & Co. is an independent management consultancy helping leadership teams make high-stakes decisions in strategy, operations and transformation.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+:root{--bg:#0F1012;--bg2:#16171A;--card:#1B1C20;--line:rgba(236,232,224,.1);--text:#ECE8E0;--mute:#8E8B85;--amber:#FF8F3F;--amber2:#FFB37A;
+  --sans:"Archivo",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:clip;font-variation-settings:"wdth" 100}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1360px,92vw);margin:0 auto}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.it{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.01em;font-variation-settings:normal}
+.amber{color:var(--amber)}
+.grain{pointer-events:none;position:fixed;inset:0;z-index:80;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:20px 0;transition:background .4s,padding .4s}
+nav.solid{background:rgba(15,16,18,.78);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:12px 0;border-bottom:1px solid var(--line)}
+nav .row{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wm{height:26px;width:auto}
+nav .links{display:flex;gap:6px;background:rgba(236,232,224,.05);border:1px solid var(--line);border-radius:999px;padding:5px}
+nav .links a{font-size:.88rem;padding:8px 16px;border-radius:999px;color:var(--mute);transition:color .25s,background .25s}
+nav .links a:hover{color:var(--text);background:rgba(236,232,224,.08)}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--amber);color:#121212;font-weight:600;border-radius:999px;padding:12px 22px;font-size:.92rem;transition:gap .3s,background .3s;border:0;cursor:pointer;font-family:var(--sans)}
+.btn:hover{gap:20px;background:var(--amber2)}
+.btn.line{background:transparent;color:var(--text);border:1px solid rgba(236,232,224,.3)}
+.btn.line:hover{border-color:var(--text);background:transparent}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;padding:150px 0 60px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .bgimg{position:absolute;right:0;top:0;width:64%;height:100%;background:url(assets/stair.jpg) center/cover;opacity:.9;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 45%);mask-image:linear-gradient(90deg,transparent 0%,#000 45%)}
+.hero .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg) 0%,transparent 40%)}
+.hero .glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,143,63,.22),transparent 65%);right:10%;top:-10%;filter:blur(30px);animation:pulse 8s ease-in-out infinite}
+@keyframes pulse{50%{transform:translate(-40px,30px) scale(1.1);opacity:.7}}
+.hero .top{position:relative;display:flex;justify-content:space-between;align-items:flex-start;gap:30px;margin-bottom:auto}
+.hero .tag{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 8px;background:rgba(236,232,224,.04);backdrop-filter:blur(6px)}
+.hero .tag b{background:var(--amber);color:#111;font-family:var(--mono);font-size:.65rem;padding:3px 8px;border-radius:999px;font-weight:500}
+.hero h1{position:relative;font-weight:800;font-size:clamp(4.4rem,12.4vw,13.4rem);line-height:.84;letter-spacing:-.045em;font-variation-settings:"wdth" 125;margin-top:60px;text-transform:uppercase}
+.hero h1 .r{display:block;overflow:hidden;padding-bottom:.04em}
+.hero h1 .r>span{display:inline-block;transform:translateY(105%);animation:up 1.2s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .r:nth-child(2)>span{animation-delay:.12s}.hero h1 .r:nth-child(3)>span{animation-delay:.24s}
+.hero h1 .it{text-transform:none;font-size:.82em;letter-spacing:-.03em;color:var(--amber)}
+.hero h1 .ol{color:transparent;-webkit-text-stroke:1.5px rgba(236,232,224,.75)}
+@keyframes up{to{transform:none}}
+.hero .bottom{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:50px;padding-top:28px;border-top:1px solid var(--line);align-items:end}
+.hero .bottom p{max-width:380px;color:#BDB9B1;font-size:.98rem}
+
+/* SECTORS MARQUEE */
+.sectors{border-block:1px solid var(--line);overflow:hidden;padding:22px 0}
+.sectors .tr{display:flex;width:max-content;animation:mq 36s linear infinite}
+.sectors span{font-size:1.5rem;font-weight:500;font-variation-settings:"wdth" 110;color:var(--mute);padding-right:56px;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.sectors span::after{content:"";width:7px;height:7px;background:var(--amber);rotate:45deg}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{position:relative}
+.sh{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:70px;align-items:start}
+.sh h2{font-weight:700;font-size:clamp(2.8rem,6.4vw,6.8rem);line-height:.9;letter-spacing:-.04em;font-variation-settings:"wdth" 118}
+.sh h2 .it{color:var(--amber);font-size:.92em}
+
+/* SERVICES BENTO */
+#services{padding:150px 0 120px}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(240px,auto);gap:16px}
+.b{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;overflow:hidden;transition:border-color .4s,transform .4s}
+.b:hover{border-color:rgba(255,143,63,.5);transform:translateY(-4px)}
+.b::before{content:"";position:absolute;inset:0;background:radial-gradient(500px circle at var(--mx,50%) var(--my,0%),rgba(255,143,63,.12),transparent 45%);opacity:0;transition:opacity .4s}
+.b:hover::before{opacity:1}
+.b h3{font-size:1.9rem;font-weight:650;letter-spacing:-.02em;line-height:1.02;font-variation-settings:"wdth" 112;margin-top:14px;position:relative}
+.b p{color:#A9A59E;margin-top:12px;max-width:440px;position:relative;font-size:.96rem}
+.b .no{font-family:var(--mono);font-size:.72rem;color:var(--amber);position:relative}
+.b .arrow{position:absolute;right:26px;top:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:all .35s}
+.b:hover .arrow{background:var(--amber);color:#111;rotate:-45deg;border-color:var(--amber)}
+.s1{grid-column:span 4;grid-row:span 2;padding:0;display:flex;flex-direction:column;justify-content:flex-end}
+.s1 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:transform 1.4s,opacity .6s}
+.s1:hover img{transform:scale(1.05);opacity:.7}
+.s1::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,16,18,.95) 10%,transparent 70%)}
+.s1 .in{position:relative;z-index:2;padding:36px}
+.s1 h3{font-size:3rem}
+.s2,.s3{grid-column:span 2}
+.s4,.s5,.s6{grid-column:span 2}
+.s3{background:var(--amber);color:#121212;border-color:var(--amber)}
+.s3 p{color:#3a2a1d}.s3 .no{color:#121212}.s3 .arrow{border-color:rgba(0,0,0,.2)}
+.s3:hover .arrow{background:#121212;color:var(--amber)}
+.bars{display:flex;align-items:flex-end;gap:7px;height:70px;margin-top:20px;position:relative}
+.bars i{flex:1;background:linear-gradient(0deg,rgba(255,143,63,.15),rgba(255,143,63,.8));border-radius:4px 4px 0 0;height:0;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.in-view .bars i{height:var(--h)}
+
+/* STATS */
+#impact{padding:60px 0 140px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}
+.stat{padding:40px 30px 10px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat+.stat{padding-left:30px}
+.stat .n{font-size:clamp(3.6rem,7vw,7.4rem);font-weight:800;letter-spacing:-.05em;line-height:.9;font-variation-settings:"wdth" 125;display:flex;align-items:flex-start}
+.stat .n sup{font-size:.4em;color:var(--amber);margin-left:4px;font-weight:600;line-height:1.4}
+.stat p{color:var(--mute);margin-top:16px;max-width:240px;font-size:.95rem}
+
+/* STICKY PROCESS */
+#process{padding:120px 0;background:var(--bg2);border-block:1px solid var(--line)}
+.proc{display:grid;grid-template-columns:1fr 1.15fr;gap:90px}
+.proc .stick{position:sticky;top:120px;align-self:start}
+.proc .stick h2{font-weight:700;font-size:clamp(2.8rem,5.4vw,5.6rem);line-height:.9;letter-spacing:-.04em;font-variation-settings:"wdth" 118}
+.proc .stick h2 .it{color:var(--amber)}
+.bigno{font-size:clamp(8rem,16vw,15rem);font-weight:800;line-height:.8;letter-spacing:-.06em;font-variation-settings:"wdth" 125;color:transparent;-webkit-text-stroke:1.5px rgba(255,143,63,.7);margin-top:40px;transition:opacity .3s}
+.prog{height:2px;background:var(--line);margin-top:30px;position:relative;max-width:380px}
+.prog i{position:absolute;left:0;top:0;height:100%;background:var(--amber);width:25%;transition:width .5s}
+.steps{display:grid;gap:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:40px;min-height:300px;opacity:.38;transition:opacity .5s,border-color .5s,transform .5s;transform:scale(.97)}
+.step.act{opacity:1;border-color:rgba(255,143,63,.45);transform:none}
+.step h3{font-size:2.3rem;font-weight:650;letter-spacing:-.025em;font-variation-settings:"wdth" 112;margin:16px 0 14px}
+.step p{color:#B0ACA5}
+.step ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.step li{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:#C8C4BC}
+
+/* CASES */
+#work{padding:150px 0 130px}
+.cases{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.case{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--card)}
+.case img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.case:hover img{transform:scale(1.06)}
+.case::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,12,14,.96) 18%,rgba(12,12,14,.1) 75%)}
+.case .in{position:relative;z-index:2;padding:34px}
+.case .top{position:absolute;top:24px;left:28px;right:28px;z-index:2;display:flex;justify-content:space-between}
+.case .chip{background:rgba(236,232,224,.1);backdrop-filter:blur(10px);border:1px solid rgba(236,232,224,.18);border-radius:999px;padding:6px 12px;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase}
+.case h3{font-size:2.2rem;font-weight:650;letter-spacing:-.025em;line-height:1.02;font-variation-settings:"wdth" 110;max-width:560px}
+.case .res{display:flex;gap:40px;margin-top:22px;padding-top:20px;border-top:1px solid rgba(236,232,224,.15)}
+.case .res b{display:block;font-size:2.4rem;font-weight:800;letter-spacing:-.04em;font-variation-settings:"wdth" 125;color:var(--amber);line-height:1}
+.case .res span{font-size:.82rem;color:var(--mute)}
+.c1{grid-row:span 2;min-height:100%}
+.c1 h3{font-size:3rem}
+
+/* LEADERSHIP */
+#people{padding:20px 0 140px}
+.lead{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:center}
+.lead .ph{border-radius:24px;overflow:hidden;aspect-ratio:4/5;position:relative;border:1px solid var(--line)}
+.lead .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3) contrast(1.05)}
+.lead .ph .lbl{position:absolute;left:20px;bottom:20px;right:20px;background:rgba(15,16,18,.6);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.lead blockquote{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.1;letter-spacing:-.015em}
+.lead blockquote::before{content:"“";color:var(--amber)}
+.lead blockquote::after{content:"”";color:var(--amber)}
+.principles{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px}
+.principles div{border-top:1px solid var(--line);padding-top:18px}
+.principles h4{font-size:1.15rem;font-weight:600;font-variation-settings:"wdth" 108}
+.principles p{color:var(--mute);font-size:.93rem;margin-top:6px}
+
+/* CONTACT */
+#contact{padding:0 0 120px}
+.ct{position:relative;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:grid;grid-template-columns:1.1fr 1fr;gap:0}
+.ct .l{padding:70px 60px;position:relative}
+.ct .l::before{content:"";position:absolute;width:520px;height:520px;left:-160px;bottom:-260px;border-radius:50%;background:radial-gradient(circle,rgba(255,143,63,.3),transparent 65%);filter:blur(20px)}
+.ct h2{position:relative;font-weight:800;font-size:clamp(3rem,6vw,6.4rem);line-height:.86;letter-spacing:-.045em;font-variation-settings:"wdth" 125;text-transform:uppercase}
+.ct h2 .it{text-transform:none;color:var(--amber);font-size:.88em}
+.ct .r{padding:60px;border-left:1px solid var(--line);display:grid;gap:18px;align-content:center}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.f input,.f select,.f textarea{background:transparent;border:0;border-bottom:1px solid rgba(236,232,224,.2);color:var(--text);font-family:var(--sans);font-size:1.1rem;padding:8px 0;outline:none;transition:border-color .3s;resize:none}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--amber)}
+.f select option{background:var(--bg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* FAQ */
+.faq{padding:0 0 130px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+details{border-top:1px solid var(--line);padding:26px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-size:1.5rem;font-weight:550;font-variation-settings:"wdth" 108;letter-spacing:-.015em}
+summary::after{content:"+";color:var(--amber);font-weight:300;font-size:2rem;line-height:.8;transition:rotate .3s}
+details[open] summary::after{rotate:45deg}
+details p{color:#A9A59E;margin-top:12px;max-width:760px}
+
+footer{border-top:1px solid var(--line);padding:80px 0 30px}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+footer h6{font-family:var(--mono);font-weight:400;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+footer li{list-style:none;padding:4px 0;color:#B5B1AA;font-size:.95rem}
+.fword{display:block;width:100%;height:auto;margin-top:70px}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;border-top:1px solid var(--line);padding-top:24px;margin-top:10px;font-size:.84rem;color:var(--mute)}
+
+.studio-pill{position:fixed;left:16px;bottom:16px;z-index:100;background:rgba(27,28,32,.8);backdrop-filter:blur(10px);color:var(--text);border:1px solid rgba(255,143,63,.35);border-radius:999px;padding:8px 15px;font-family:var(--mono);font-size:.68rem;letter-spacing:.04em;transition:background .3s,color .3s}
+.studio-pill:hover{background:var(--amber);color:#111}
+.toast{position:fixed;right:24px;bottom:24px;z-index:99;background:var(--amber);color:#111;padding:14px 20px;border-radius:12px;font-weight:600;transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.toast:not(.show){opacity:0;visibility:hidden}
+.toast.show{transform:none}
+
+.rv{opacity:0;transform:translateY(50px);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}
+
+@media (max-width:960px){
+  nav .links{display:none}
+  .hero{padding-top:120px}
+  .hero .bgimg{width:100%;opacity:.55;-webkit-mask-image:none;mask-image:none}
+  .hero .bottom{grid-template-columns:1fr;gap:20px}
+  .hero .top .mono:last-child{display:none}
+  .sh,.faq{grid-template-columns:1fr;gap:16px}
+  .bento{grid-template-columns:1fr}.bento>*{grid-column:auto!important;grid-row:auto!important}
+  .s1{min-height:380px}
+  .stats{grid-template-columns:1fr 1fr}.stat{border-right:0;padding-left:0!important;border-bottom:1px solid var(--line);padding-bottom:30px}
+  .proc,.lead,.ct,.cases{grid-template-columns:1fr;gap:40px}
+  .proc .stick{position:relative;top:0}.bigno{display:none}
+  .step{opacity:1;transform:none;padding:28px;min-height:auto}
+  .c1{grid-row:auto;min-height:460px}
+  .ct .l,.ct .r{padding:36px 24px}.ct .r{border-left:0;border-top:1px solid var(--line)}
+  .principles,.row2{grid-template-columns:1fr}
+  .fg{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:3.5rem;margin-top:36px}
+  nav .btn{padding:10px 16px;font-size:.82rem}nav .btn span{display:none}nav .btn .ctl{font-size:0}nav .btn .ctl::after{content:'Contact';font-size:.82rem}
+  .case{min-height:auto!important}.case .in{padding:140px 24px 26px}.case h3,.c1 h3{font-size:1.9rem}
+  .case .res{flex-wrap:wrap;gap:20px 28px}.case .res b{font-size:1.9rem}
+  .hero .bottom>div{justify-content:flex-start!important}
+  .studio-pill{font-size:.6rem;padding:6px 11px;left:10px;bottom:10px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<nav id="nav"><div class="wrap row">
+  <a href="#top" aria-label="Vantor & Co. home">
+    <svg class="wm" viewBox="0 0 196 30" aria-hidden="true">
+      <path d="M0 2 L11 28 L15 28 L26 2 L20 2 L13 20 L6 2Z" fill="#ECE8E0"/>
+      <path d="M17 2 h9 l-4 9z" fill="#FF8F3F"/>
+      <text x="27.5" y="23" font-family="Archivo" font-weight="800" font-size="22" letter-spacing="3.5" fill="#ECE8E0" style="font-variation-settings:'wdth' 125">ANTOR</text>
+      <text x="146" y="23" font-family="Newsreader" font-style="italic" font-weight="300" font-size="22" fill="#FF8F3F">&amp; Co.</text>
+    </svg>
+  </a>
+  <div class="links"><a href="#services">Services</a><a href="#impact">Impact</a><a href="#process">Approach</a><a href="#work">Work</a><a href="#people">People</a></div>
+  <a href="#contact" class="btn"><b style="font-weight:600" class="ctl">Start a conversation</b><span>→</span></a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="bgimg" role="img" aria-label="Concrete staircase lit by a single beam of light"></div>
+  <div class="glow"></div>
+  <div class="wrap" style="position:relative;display:flex;flex-direction:column;min-height:calc(100vh - 210px)">
+    <div class="top"><span class="tag"><b>NEW</b><span class="mono" style="color:#C8C4BC">2027 Outlook: the cost of waiting</span></span><span class="mono" style="text-align:right">Independent strategy advisors<br>London · Singapore · Dubai</span></div>
+    <h1>
+      <span class="r"><span>Hard calls,</span></span>
+      <span class="r"><span class="ol">made</span> <span class="it">with</span></span>
+      <span class="r"><span>clarity.</span></span>
+    </h1>
+    <div class="bottom">
+      <p>We help leadership teams make the decisions that define the next decade — and then stay in the room until they're delivered.</p>
+      <p class="mono" style="color:var(--mute)">Strategy · Operations · Transformation · M&amp;A</p>
+      <div style="display:flex;gap:12px;justify-content:flex-end;flex-wrap:wrap"><a class="btn" href="#contact">Book a briefing →</a><a class="btn line" href="#work">See our work</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="sectors" aria-hidden="true"><div class="tr">
+  <span>Logistics</span><span>Healthcare</span><span>Energy transition</span><span>Financial services</span><span>Consumer</span><span>Infrastructure</span><span>Public sector</span>
+  <span>Logistics</span><span>Healthcare</span><span>Energy transition</span><span>Financial services</span><span>Consumer</span><span>Infrastructure</span><span>Public sector</span>
+</div></div>
+
+<section id="services"><div class="wrap">
+  <div class="sh rv"><p class="mono">( 01 ) Services</p><h2>Five disciplines.<br><span class="it">One</span> point of view.</h2></div>
+  <div class="bento">
+    <article class="b s1 rv"><img src="assets/team.jpg" alt="Consultants working in a boardroom at night" loading="lazy"><div class="in"><span class="no">01 / Strategy</span><h3>Corporate &amp; growth strategy</h3><p>Where to play, how to win and what to stop doing — grounded in hard numbers, not slideware.</p></div><span class="arrow" style="z-index:3">↗</span></article>
+    <article class="b s2 rv d1"><span class="no">02 / Operations</span><h3>Operating model redesign</h3><p>Leaner structures, faster decisions, clearer accountability.</p><div class="bars"><i style="--h:30%"></i><i style="--h:42%"></i><i style="--h:38%"></i><i style="--h:56%"></i><i style="--h:64%"></i><i style="--h:78%"></i><i style="--h:96%"></i></div><span class="arrow">↗</span></article>
+    <article class="b s3 rv d2"><span class="no">03 / Transformation</span><h3>Large-scale change, delivered</h3><p>We co-lead programmes with your people, so the change still holds when we leave.</p><span class="arrow">↗</span></article>
+    <article class="b s4 rv"><span class="no">04 / M&amp;A</span><h3>Deals &amp; integration</h3><p>Commercial due diligence, synergy cases and hundred-day integration plans.</p><span class="arrow">↗</span></article>
+    <article class="b s5 rv d1"><span class="no">05 / Data</span><h3>Analytics &amp; AI readiness</h3><p>Practical roadmaps that turn data you already own into decisions you can defend.</p><span class="arrow">↗</span></article>
+    <article class="b s6 rv d2" style="display:flex;flex-direction:column;justify-content:space-between"><span class="mono">Not sure where to start?</span><h3 style="font-size:2.4rem">A two-week <span class="it amber">diagnostic</span> tells you.</h3><a href="#contact" class="mono amber" style="position:relative">Request a diagnostic →</a></article>
+  </div>
+</div></section>
+
+<section id="impact"><div class="wrap">
+  <div class="sh rv"><p class="mono">( 02 ) Impact</p><h2>Measured in <span class="it">outcomes,</span><br>not hours.</h2></div>
+  <div class="stats rv">
+    <div class="stat"><div class="n"><span data-n="140">0</span><sup>+</sup></div><p>leadership teams advised across 22 countries</p></div>
+    <div class="stat"><div class="n"><span data-n="3.2" data-d="1">0</span><sup>×</sup></div><p>average return on fees, measured 24 months after delivery</p></div>
+    <div class="stat"><div class="n"><span data-n="87">0</span><sup>%</sup></div><p>of clients return for a second engagement</p></div>
+    <div class="stat"><div class="n"><span data-n="18">0</span><sup>yrs</sup></div><p>average partner experience in operating roles</p></div>
+  </div>
+</div></section>
+
+<section id="process"><div class="wrap proc">
+  <div class="stick">
+    <p class="mono">( 03 ) Approach</p>
+    <h2 style="margin-top:22px">Four moves from <span class="it">question</span> to results.</h2>
+    <div class="bigno" id="bigno">01</div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+  <div class="steps">
+    <article class="step act" data-step="01"><span class="mono amber">Weeks 1–2</span><h3>Diagnose</h3><p>We interview the people closest to the problem, pressure-test the numbers and frame the real question — which is rarely the one in the brief.</p><ul><li>Stakeholder interviews</li><li>Data deep-dive</li><li>Issue tree</li></ul></article>
+    <article class="step" data-step="02"><span class="mono amber">Weeks 3–6</span><h3>Decide</h3><p>Options are modelled side by side with their trade-offs made explicit, so your board chooses with eyes open — and quickly.</p><ul><li>Scenario models</li><li>Board workshops</li><li>Investment case</li></ul></article>
+    <article class="step" data-step="03"><span class="mono amber">Months 2–6</span><h3>Deliver</h3><p>Our partners sit inside your programme office, setting cadence, clearing blockers and building capability in your own teams.</p><ul><li>PMO set-up</li><li>Quick wins</li><li>Capability transfer</li></ul></article>
+    <article class="step" data-step="04"><span class="mono amber">Ongoing</span><h3>Sustain</h3><p>Quarterly check-ins track every committed outcome against the original case. If the numbers slip, we come back.</p><ul><li>Value tracking</li><li>Quarterly reviews</li><li>Leadership coaching</li></ul></article>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="sh rv"><p class="mono">( 04 ) Selected work</p><h2>Proof, <span class="it">not</span> promises.</h2></div>
+  <div class="cases">
+    <article class="case c1 rv"><img src="assets/port.jpg" alt="Container port at night" loading="lazy"><div class="top"><span class="chip">Logistics</span><span class="chip">Operating model</span></div>
+      <div class="in"><p class="mono">Halvard Freight Group · fictional client</p><h3 style="margin-top:12px">Rewiring a 9,000-person network for same-day decisions.</h3>
+        <div class="res"><div><b>−23%</b><span>cost to serve</span></div><div><b>11 wks</b><span>to first savings</span></div><div><b>+14 pts</b><span>on-time delivery</span></div></div></div></article>
+    <article class="case rv d1"><img src="assets/health.jpg" alt="Hospital corridor at night" loading="lazy"><div class="top"><span class="chip">Healthcare</span></div>
+      <div class="in"><p class="mono">Meridale Health · fictional client</p><h3 style="margin-top:10px">Cutting patient wait times across 14 hospitals.</h3>
+        <div class="res"><div><b>−38%</b><span>average wait</span></div><div><b>£41m</b><span>annual savings</span></div></div></div></article>
+    <article class="case rv d2"><img src="assets/energy.jpg" alt="Wind turbines at dusk" loading="lazy"><div class="top"><span class="chip">Energy</span></div>
+      <div class="in"><p class="mono">Calder Renewables · fictional client</p><h3 style="margin-top:10px">A growth plan that doubled the project pipeline.</h3>
+        <div class="res"><div><b>2.1×</b><span>pipeline value</span></div><div><b>3</b><span>new markets</span></div></div></div></article>
+  </div>
+</div></section>
+
+<section id="people"><div class="wrap lead">
+  <div class="ph rv"><img src="assets/partner.jpg" alt="Managing partner portrait" loading="lazy"><div class="lbl"><div><b style="font-weight:600">Our partners</b><p class="mono" style="margin-top:2px">Former operators, not career advisers</p></div><span class="amber">↗</span></div></div>
+  <div class="rv d1">
+    <p class="mono" style="margin-bottom:26px">( 05 ) How we work</p>
+    <blockquote>The best strategy is the one your people can still explain on a Tuesday afternoon.</blockquote>
+    <p class="mono" style="margin-top:22px">— Our founding principle</p>
+    <div class="principles">
+      <div><h4>Senior by default</h4><p>A partner leads every engagement, day to day. No bait-and-switch.</p></div>
+      <div><h4>Fixed fees, shared risk</h4><p>Up to 30% of our fee can be tied to the outcomes we commit to.</p></div>
+      <div><h4>Small teams</h4><p>Three to six people. Fewer handovers, faster thinking.</p></div>
+      <div><h4>Built to leave</h4><p>We measure success by how little you need us next year.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="ct rv">
+    <div class="l"><p class="mono" style="position:relative;margin-bottom:26px">( 06 ) Contact</p>
+      <h2>Got a <span class="it">decision</span><br>on the table?</h2>
+      <p style="position:relative;margin-top:26px;max-width:420px;color:#B5B1AA">Tell us what's at stake. A partner will reply within one working day — in confidence, with no obligation.</p>
+      <p class="mono" style="position:relative;margin-top:30px;color:var(--text)">partners@vantor.example</p></div>
+    <div class="r">
+      <div class="row2"><div class="f"><label for="n">Name</label><input id="n" placeholder="Your name"></div><div class="f"><label for="c">Company</label><input id="c" placeholder="Organisation"></div></div>
+      <div class="f"><label for="t">Topic</label><select id="t"><option>Growth strategy</option><option>Operating model</option><option>Transformation</option><option>M&amp;A / integration</option><option>Data &amp; AI</option></select></div>
+      <div class="f"><label for="m">What's the decision?</label><textarea id="m" rows="3" placeholder="A sentence or two is plenty"></textarea></div>
+      <button class="btn" style="justify-self:start;margin-top:8px" onclick="toast('Thanks — demo only, nothing was sent.')">Send in confidence →</button>
+    </div>
+  </div>
+</div></section>
+
+<section class="wrap faq">
+  <p class="mono rv">( 07 ) FAQ</p>
+  <div class="rv d1">
+    <details open><summary>What size of organisation do you work with?</summary><p>Mostly mid-market and large enterprises with revenues between $200m and $20bn, plus selected public-sector bodies.</p></details>
+    <details><summary>How quickly can you start?</summary><p>A diagnostic can usually begin within ten working days of our first conversation.</p></details>
+    <details><summary>Do you implement, or only advise?</summary><p>Both. Roughly two-thirds of our engagements continue into delivery, led by the same partner.</p></details>
+    <details><summary>How are fees structured?</summary><p>Fixed fees per phase, with an optional performance component linked to agreed outcomes.</p></details>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <div class="fg">
+    <div><svg class="wm" viewBox="0 0 196 30" style="height:30px" aria-hidden="true"><path d="M0 2 L11 28 L15 28 L26 2 L20 2 L13 20 L6 2Z" fill="#ECE8E0"/><path d="M17 2 h9 l-4 9z" fill="#FF8F3F"/><text x="27.5" y="23" font-family="Archivo" font-weight="800" font-size="22" letter-spacing="3.5" fill="#ECE8E0" style="font-variation-settings:'wdth' 125">ANTOR</text><text x="146" y="23" font-family="Newsreader" font-style="italic" font-weight="300" font-size="22" fill="#FF8F3F">&amp; Co.</text></svg>
+      <p style="margin-top:20px;color:var(--mute);max-width:320px">Independent strategy advisors for decisions that can't wait.</p></div>
+    <div><h6>Firm</h6><ul><li><a href="#services">Services</a></li><li><a href="#process">Approach</a></li><li><a href="#work">Work</a></li><li><a href="#people">People</a></li></ul></div>
+    <div><h6>Offices</h6><ul><li>London</li><li>Singapore</li><li>Dubai</li></ul></div>
+    <div><h6>Contact</h6><ul><li>partners@vantor.example</li><li>Careers</li><li>LinkedIn</li></ul></div>
+  </div>
+  <svg class="fword" viewBox="0 0 1000 190" aria-hidden="true"><defs><linearGradient id="fg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c2d32"/><stop offset="1" stop-color="#141518"/></linearGradient></defs><text x="0" y="172" textLength="1000" lengthAdjust="spacingAndGlyphs" font-family="Archivo" font-weight="900" font-size="230" fill="url(#fg)" style="font-variation-settings:'wdth' 125">VANTOR</text></svg>
+  <div class="legal"><span>© 2026 Vantor &amp; Co. — a fictional firm. All clients and figures are illustrative.</span><span>Concept design by Junayed Digital Studio</span></div>
+</div></footer>
+
+<a class="studio-pill" href="../../../index.html#work">← Junayed Digital Studio</a>
+<div class="toast" id="toast"></div>
+<script>
+const nav=document.getElementById('nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+function count(el){const n=+el.dataset.n,d=+(el.dataset.d||0),t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1800),e=1-Math.pow(1-k,4);el.textContent=(n*e).toFixed(d);if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in','in-view');e.target.querySelectorAll('[data-n]').forEach(count);io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('.b').forEach(b=>b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+const steps=[...document.querySelectorAll('.step')],big=document.getElementById('bigno'),prog=document.getElementById('prog');
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){steps.forEach(s=>s.classList.remove('act'));e.target.classList.add('act');big.textContent=e.target.dataset.step;prog.style.width=(+e.target.dataset.step*25)+'%'}}),{rootMargin:'-45% 0px -45% 0px'});
+steps.forEach(s=>so.observe(s));
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

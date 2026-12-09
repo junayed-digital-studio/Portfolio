@@ -1,0 +1,11 @@
+{
+  "sub": "tech",
+  "subLabel": "Tech & Gadgets",
+  "slug": "ohmi-store",
+  "title": "OHMI — Gadget Store",
+  "brand": "OHMI",
+  "description": "A dopamine-bright online gadget store for a fictional brand that curates playful tech. Built on a bento product grid with 3D-tilt product cards, a live flash-deals countdown, a draggable category rail, a bundle builder and a working demo cart drawer — oversized Unbounded type, lime and electric violet on warm off-white.",
+  "cover": "demos/tech/ohmi-store/cover.jpg",
+  "url": "demos/tech/ohmi-store/index.html",
+  "featured": false
+}

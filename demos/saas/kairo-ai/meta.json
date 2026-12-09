@@ -1,0 +1,11 @@
+{
+  "sub": "saas",
+  "subLabel": "SaaS & Startup",
+  "slug": "kairo-ai",
+  "title": "Kairo — AI Teammate Landing Page",
+  "brand": "Kairo",
+  "description": "A landing page for a fictional AI workspace that turns calls, docs and threads into finished work. It pairs an aurora-gradient glass hero with a fully coded, animated product UI (live agent steps, typing composer, collaborative cursors), bento features, a monthly/yearly pricing toggle and an FAQ accordion — editorial serif italics meet clean Geist sans.",
+  "cover": "demos/saas/kairo-ai/cover.jpg",
+  "url": "demos/saas/kairo-ai/index.html",
+  "featured": false
+}

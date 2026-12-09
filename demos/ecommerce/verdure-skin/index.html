@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verdure — Slow, Earth-Grown Skincare</title>
+<meta name="description" content="Verdure is a concept skincare house: cold-pressed botanicals, mineral clays and short ingredient lists, made in small batches.">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+<style>
+:root{
+  --bone:#F1E9DC; --sand:#E5D6BF; --sand2:#D9C5A6; --clay:#B4643F; --clay2:#8E4B2E;
+  --umber:#2F2219; --umber2:#5A4535; --sage:#8F9C7C; --moss:#4A5639; --cream:#FBF7F0;
+  --serif:'Fraunces',Georgia,serif; --sans:'Instrument Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bone);color:var(--umber);font-family:var(--sans);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.16;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.serif{font-family:var(--serif);font-variation-settings:"SOFT" 100,"WONK" 1}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--clay2);display:inline-flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+h2.big{font-family:var(--serif);font-weight:340;font-size:clamp(40px,5.6vw,86px);line-height:.98;letter-spacing:-.025em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144}
+h2.big em{font-style:italic;color:var(--clay);font-weight:300}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;font-weight:600;font-size:14px;letter-spacing:.02em;transition:.35s cubic-bezier(.2,.7,.2,1)}
+.btn-dark{background:var(--umber);color:var(--cream)}
+.btn-dark:hover{background:var(--clay);transform:translateY(-2px)}
+.btn-line{border:1px solid rgba(47,34,25,.3)}
+.btn-line:hover{background:var(--umber);color:var(--cream)}
+.btn .ar{width:26px;height:26px;border-radius:50%;background:var(--cream);color:var(--umber);display:grid;place-items:center;font-size:13px;transition:.35s}
+.btn-dark:hover .ar{transform:rotate(-45deg)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+/* announcement */
+.announce{background:var(--moss);color:#EDE6D4;font-size:12.5px;letter-spacing:.08em;text-align:center;padding:9px 12px}
+.announce b{color:#F3C9A8;font-weight:600}
+/* nav */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(241,233,220,.78);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(47,34,25,.08)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
+.links{display:flex;gap:34px;font-size:14px;font-weight:500}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;background:var(--clay);transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.links a:hover::after{transform:scaleX(1);transform-origin:left}
+.logo svg{height:34px;width:auto;display:block}
+.nav-r{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500}
+.cart-btn{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:var(--umber);color:var(--cream)}
+.cart-btn .n{min-width:22px;height:22px;border-radius:50%;background:var(--clay);display:grid;place-items:center;font-size:12px;transition:transform .3s}
+.cart-btn .n.pop{transform:scale(1.4)}
+
+/* hero */
+.hero{position:relative;padding:56px 0 0}
+.hero-grid{display:grid;grid-template-columns:1.02fr 1fr;gap:40px;align-items:stretch}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(64px,8.6vw,136px);line-height:.86;letter-spacing:-.045em;font-variation-settings:"SOFT" 100,"WONK" 1,"opsz" 144;margin:26px 0 30px}
+.hero h1 .i{font-style:italic;color:var(--clay);font-weight:280}
+.hero h1 .o{-webkit-text-stroke:1.4px var(--umber);color:transparent;font-style:italic}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln span{display:inline-block;animation:up 1.3s cubic-bezier(.2,.7,.1,1) both}
+.hero h1 .ln:nth-child(2) span{animation-delay:.12s}.hero h1 .ln:nth-child(3) span{animation-delay:.24s}
+@keyframes up{from{transform:translateY(105%)}to{transform:none}}
+.hero p.lead{max-width:440px;font-size:18px;color:var(--umber2)}
+.hero .ctas{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:40px;margin-top:54px;padding-top:26px;border-top:1px solid rgba(47,34,25,.15)}
+.hero-stats b{font-family:var(--serif);font-weight:400;font-size:36px;display:block;line-height:1;letter-spacing:-.02em}
+.hero-stats span{font-size:12.5px;color:var(--umber2)}
+.hero-visual{position:relative;border-radius:260px 260px 28px 28px;overflow:hidden;min-height:640px;box-shadow:0 40px 80px -40px rgba(47,34,25,.45)}
+.hero-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:slowzoom 18s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1.04)}to{transform:scale(1.14)}}
+.glass{background:rgba(251,247,240,.55);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.55);box-shadow:0 20px 40px -20px rgba(47,34,25,.35)}
+.float-card{position:absolute;left:24px;bottom:24px;right:24px;border-radius:22px;padding:18px;display:flex;gap:16px;align-items:center}
+.float-card img{position:static;width:70px;height:84px;border-radius:14px;object-fit:cover;animation:none}
+.float-card .t{flex:1}
+.float-card .t small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--clay2);font-weight:600}
+.float-card .t h4{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.1}
+.float-card .t div{font-size:13px;color:var(--umber2)}
+.float-card button{width:48px;height:48px;border-radius:50%;background:var(--umber);color:var(--cream);font-size:20px;transition:.3s}
+.float-card button:hover{background:var(--clay);transform:rotate(90deg)}
+.badge-rot{position:absolute;top:42%;left:26px;width:118px;height:118px;animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.badge-rot text{font-family:var(--sans);font-size:10.4px;letter-spacing:.32em;font-weight:600;fill:var(--cream);text-transform:uppercase}
+/* marquee */
+.marquee{margin-top:44px;background:var(--umber);color:var(--sand);overflow:hidden;padding:22px 0;transform:rotate(-1.2deg) scale(1.03)}
+.marquee .track{display:flex;gap:56px;width:max-content;animation:mq 34s linear infinite;font-family:var(--serif);font-size:34px;font-style:italic;font-weight:300;white-space:nowrap;align-items:center}
+.marquee .track i{font-style:normal;color:var(--clay);font-size:22px}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:130px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head p{max-width:380px;color:var(--umber2)}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:150px;gap:16px}
+.tile{position:relative;border-radius:28px;overflow:hidden;padding:28px;display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.tile:hover{transform:translateY(-6px)}
+.tile img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.tile:hover img.bg{transform:scale(1.07)}
+.tile > *{position:relative}
+.tile h3{font-family:var(--serif);font-weight:380;font-size:30px;line-height:1.02;letter-spacing:-.015em;font-variation-settings:"SOFT" 100,"WONK" 1}
+.tile .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
+.t1{grid-column:span 5;grid-row:span 4;color:var(--cream)}
+.t1::before,.t3::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,12,.05) 30%,rgba(30,20,12,.7));z-index:0}
+.t2{grid-column:span 4;grid-row:span 2;background:var(--moss);color:#EEE7D3}
+.t3{grid-column:span 3;grid-row:span 3;color:var(--cream)}
+.t4{grid-column:span 4;grid-row:span 2;background:var(--sand)}
+.t5{grid-column:span 3;grid-row:span 1;background:var(--clay);color:var(--cream);flex-direction:row;align-items:center}
+.t2 .num{font-family:var(--serif);font-size:96px;line-height:.8;font-weight:300;letter-spacing:-.05em}
+.t2 .num sup{font-size:34px;vertical-align:top}
+.pill-list{display:flex;flex-wrap:wrap;gap:8px}
+.pill-list span{padding:7px 13px;border-radius:99px;border:1px solid rgba(47,34,25,.25);font-size:13px;transition:.3s}
+.pill-list span:hover{background:var(--umber);color:var(--cream)}
+.t1 .glass{border-radius:18px;padding:16px 18px;color:var(--umber);font-size:14px;max-width:320px}
+.t5 b{font-family:var(--serif);font-size:44px;font-weight:300;line-height:1}
+
+/* products */
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filters button{padding:10px 18px;border-radius:99px;border:1px solid rgba(47,34,25,.2);font-size:14px;font-weight:500;transition:.3s}
+.filters button.on,.filters button:hover{background:var(--umber);color:var(--cream);border-color:var(--umber)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--cream);border-radius:28px;padding:12px;transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(47,34,25,.4)}
+.card .ph{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--sand)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.card:hover .ph img{transform:scale(1.08)}
+.card .ph .tint{position:absolute;inset:0;mix-blend-mode:color;opacity:.0;transition:.5s}
+.card .lbl{position:absolute;top:12px;left:12px;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:rgba(251,247,240,.85);backdrop-filter:blur(8px)}
+.card .fav{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(251,247,240,.85);display:grid;place-items:center;transition:.3s}
+.card .fav.on{background:var(--clay);color:var(--cream)}
+.card .body{padding:18px 8px 8px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.card h4{font-family:var(--serif);font-weight:420;font-size:23px;line-height:1.05;letter-spacing:-.01em}
+.card .price{font-family:var(--serif);font-size:21px;font-weight:400;transition:.3s}
+.card .desc{font-size:13.5px;color:var(--umber2)}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opts button{padding:6px 12px;border-radius:99px;border:1px solid rgba(47,34,25,.2);font-size:12.5px;font-weight:500;transition:.25s}
+.opts button.on{background:var(--umber);color:var(--cream);border-color:var(--umber)}
+.shades{display:flex;gap:8px;align-items:center}
+.shades button{width:26px;height:26px;border-radius:50%;border:2px solid var(--cream);box-shadow:0 0 0 1px rgba(47,34,25,.25);transition:.25s}
+.shades button.on{box-shadow:0 0 0 2px var(--umber);transform:scale(1.12)}
+.shades small{font-size:12.5px;color:var(--umber2);margin-left:4px}
+.add{margin-top:auto;width:100%;padding:14px;border-radius:16px;background:var(--sand);font-weight:600;font-size:14px;display:flex;justify-content:space-between;align-items:center;transition:.3s}
+.add:hover{background:var(--umber);color:var(--cream)}
+.add.done{background:var(--moss);color:var(--cream)}
+.card.hide{display:none}
+
+/* routine */
+.routine{background:var(--umber);color:var(--sand);border-radius:48px;margin:0 24px;padding:120px 0;position:relative;overflow:hidden}
+.routine::before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(180,100,63,.35),transparent 60%);top:-300px;right:-300px}
+.routine h2.big{color:var(--cream)}
+.routine h2.big em{color:#E09A73}
+.routine .eyebrow{color:#E09A73}
+.r-top{display:flex;justify-content:space-between;gap:30px;align-items:end;flex-wrap:wrap;margin-bottom:50px;position:relative}
+.toggle{display:inline-flex;padding:5px;border-radius:99px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.toggle button{padding:10px 22px;border-radius:99px;font-size:14px;font-weight:600;color:var(--sand);transition:.3s}
+.toggle button.on{background:var(--cream);color:var(--umber)}
+.r-grid{display:grid;grid-template-columns:320px 1fr;gap:40px;position:relative}
+.steps{display:flex;flex-direction:column;gap:8px}
+.step{display:flex;gap:16px;align-items:center;text-align:left;padding:18px 20px;border-radius:20px;border:1px solid rgba(255,255,255,.1);transition:.35s;color:var(--sand)}
+.step .no{font-family:var(--serif);font-style:italic;font-size:26px;width:36px;color:#E09A73}
+.step b{display:block;font-weight:600;font-size:15px;color:var(--cream)}
+.step span{font-size:13px;opacity:.7}
+.step.on{background:rgba(251,247,240,.1);border-color:rgba(224,154,115,.6)}
+.step:hover{border-color:rgba(255,255,255,.3)}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:32px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);min-height:440px}
+.panel .pimg{position:relative;overflow:hidden}
+.panel .pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .6s,transform 1.4s}
+.panel .pinfo{padding:44px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.panel h3{font-family:var(--serif);font-weight:320;font-size:44px;line-height:1;color:var(--cream);letter-spacing:-.02em}
+.panel h3 em{color:#E09A73}
+.panel p{opacity:.8}
+.meta-row{display:flex;gap:26px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+.meta-row b{display:block;font-family:var(--serif);font-size:22px;font-weight:400;color:var(--cream)}
+.fade-swap{animation:fsw .6s ease}
+@keyframes fsw{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.r-total{margin-top:26px;display:flex;justify-content:space-between;align-items:center;padding:22px 28px;border-radius:22px;background:rgba(251,247,240,.08);border:1px dashed rgba(224,154,115,.5);gap:20px;flex-wrap:wrap;position:relative}
+.r-total b{font-family:var(--serif);font-size:30px;font-weight:400;color:var(--cream)}
+.r-total .btn{background:var(--cream);color:var(--umber)}
+.r-total .btn:hover{background:#E09A73}
+
+/* story */
+.story-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:center}
+.story-img{position:relative}
+.story-img .a{border-radius:28px;overflow:hidden;aspect-ratio:4/5}
+.story-img .a img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.story-img .b{position:absolute;right:-50px;bottom:-50px;width:46%;border-radius:200px 200px 24px 24px;overflow:hidden;border:10px solid var(--bone);aspect-ratio:3/4}
+.story-img .b img{width:100%;height:100%;object-fit:cover}
+.process{margin-top:48px;display:flex;flex-direction:column}
+.process div{display:grid;grid-template-columns:70px 1fr;gap:20px;padding:24px 0;border-top:1px solid rgba(47,34,25,.15)}
+.process div:last-child{border-bottom:1px solid rgba(47,34,25,.15)}
+.process i{font-family:var(--serif);font-size:40px;font-weight:300;color:var(--clay);line-height:1}
+.process b{font-family:var(--serif);font-weight:420;font-size:22px;display:block;margin-bottom:4px}
+.process span{color:var(--umber2);font-size:15px}
+
+/* offer */
+.offer-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.plan{border-radius:30px;padding:36px;background:var(--cream);display:flex;flex-direction:column;gap:20px;border:1px solid rgba(47,34,25,.08);transition:.4s}
+.plan:hover{transform:translateY(-6px)}
+.plan h3{font-family:var(--serif);font-weight:380;font-size:32px;letter-spacing:-.015em}
+.plan .pr{font-family:var(--serif);font-size:64px;font-weight:300;line-height:1;letter-spacing:-.04em}
+.plan .pr small{font-family:var(--sans);font-size:14px;letter-spacing:0;color:var(--umber2)}
+.plan ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+.plan li::before{content:"✦";color:var(--clay);margin-right:10px}
+.plan .btn{justify-content:center;margin-top:auto}
+.plan.hot{background:var(--clay);color:var(--cream);position:relative}
+.plan.hot .pr small,.plan.hot li::before{color:#F7D9C4}
+.plan.hot .btn{background:var(--cream);color:var(--umber)}
+.plan .ribbon{position:absolute;top:22px;right:22px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.18)}
+
+/* faq + news */
+.fq-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px}
+.fq-grid>*,.story-grid>*,.hero-grid>*{min-width:0}
+details{border-top:1px solid rgba(47,34,25,.15);padding:24px 0}
+details:last-child{border-bottom:1px solid rgba(47,34,25,.15)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:23px;font-weight:400}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:300;font-size:28px;line-height:1;transition:transform .3s;color:var(--clay)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--umber2);max-width:560px}
+.news{margin-top:40px;padding:34px;border-radius:28px;background:var(--moss);color:#EEE7D3}
+.news h3{font-family:var(--serif);font-weight:340;font-size:34px;line-height:1.05;color:var(--cream)}
+.news .f{display:flex;margin-top:22px;background:rgba(255,255,255,.1);border-radius:99px;padding:6px;border:1px solid rgba(255,255,255,.18)}
+.news input{flex:1;background:none;border:0;outline:0;color:var(--cream);padding:0 16px;font:inherit;min-width:0}
+.news input::placeholder{color:rgba(238,231,211,.6)}
+.news .f button{padding:12px 22px;border-radius:99px;background:var(--cream);color:var(--umber);font-weight:600;font-size:14px}
+.news small{display:block;margin-top:12px;opacity:.7;font-size:12.5px}
+
+/* footer */
+footer{background:var(--umber);color:var(--sand);padding:90px 0 36px;margin-top:40px;position:relative;overflow:hidden}
+.f-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px;padding-bottom:60px}
+footer h5{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#E09A73;margin-bottom:16px}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px}
+footer ul a:hover{color:var(--cream)}
+.f-word{font-family:var(--serif);font-size:clamp(90px,19vw,300px);font-weight:300;font-style:italic;letter-spacing:-.06em;line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(229,214,191,.35);text-align:center;white-space:nowrap;font-variation-settings:"SOFT" 100,"WONK" 1}
+.f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:28px;border-top:1px solid rgba(229,214,191,.15);font-size:13px;opacity:.85}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(30,20,12,.45);backdrop-filter:blur(4px);z-index:100;opacity:0;pointer-events:none;transition:.4s}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--bone);z-index:101;transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.7,.1,1),visibility .55s;display:flex;flex-direction:column;visibility:hidden}
+.open .scrim{opacity:1;pointer-events:auto}.open .drawer{transform:none;visibility:visible}
+.dr-h{display:flex;justify-content:space-between;align-items:center;padding:26px 28px;border-bottom:1px solid rgba(47,34,25,.12)}
+.dr-h h3{font-family:var(--serif);font-weight:380;font-size:30px}
+.dr-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(47,34,25,.2);font-size:18px}
+.ship{padding:16px 28px;font-size:13px}
+.bar{height:5px;border-radius:9px;background:var(--sand);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--clay);width:0;transition:width .6s}
+.items{flex:1;overflow:auto;padding:0 28px}
+.it{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid rgba(47,34,25,.1);align-items:center}
+.it img{width:72px;height:86px;object-fit:cover;border-radius:14px}
+.it b{font-family:var(--serif);font-weight:420;font-size:18px;display:block}
+.it small{color:var(--umber2);font-size:12.5px}
+.qty{display:inline-flex;align-items:center;gap:10px;margin-top:6px;border:1px solid rgba(47,34,25,.2);border-radius:99px;padding:2px 10px;font-size:13px}
+.qty button{font-size:16px;width:16px}
+.empty{padding:60px 0;text-align:center;color:var(--umber2)}
+.empty b{font-family:var(--serif);font-size:26px;font-weight:340;display:block;color:var(--umber);margin-bottom:6px}
+.dr-f{padding:24px 28px;border-top:1px solid rgba(47,34,25,.12)}
+.dr-f .row{display:flex;justify-content:space-between;font-family:var(--serif);font-size:24px;margin-bottom:16px}
+.dr-f .btn{width:100%;justify-content:center}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,120px);opacity:0;visibility:hidden;background:var(--umber);color:var(--cream);padding:14px 22px;border-radius:99px;font-size:14px;z-index:120;transition:.5s cubic-bezier(.2,.7,.1,1)}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible}
+
+/* studio pill */
+.studio{position:fixed;left:18px;bottom:18px;z-index:99;padding:9px 15px;border-radius:99px;font-size:12px;font-weight:600;letter-spacing:.03em;background:rgba(47,34,25,.82);color:var(--sand);backdrop-filter:blur(10px);border:1px solid rgba(229,214,191,.2);transition:.3s}
+.studio:hover{background:var(--clay);color:var(--cream)}
+
+/* responsive */
+@media (max-width:1100px){
+  .products{grid-template-columns:repeat(2,1fr)}
+  .offer-grid{grid-template-columns:1fr}
+  .r-grid{grid-template-columns:1fr}
+  .steps{flex-direction:row;overflow-x:auto}
+  .step{min-width:220px}
+}
+@media (max-width:860px){
+  .wrap{width:calc(100% - 36px)}
+  .hero-stats{margin-bottom:30px}
+  .links,.nav-r .acc{display:none}
+  .hero{padding-top:28px}
+  .hero-grid,.story-grid,.fq-grid{grid-template-columns:1fr;gap:40px}
+  .hero-visual{min-height:480px;border-radius:200px 200px 24px 24px}
+  .hero-stats{gap:22px}
+  .hero-stats b{font-size:28px}
+  section{padding:90px 0}
+  .bento{grid-template-columns:repeat(2,1fr);grid-auto-rows:auto}
+  .t1,.t2,.t3,.t4,.t5{grid-column:span 2;grid-row:auto;min-height:220px}
+  .t1{min-height:440px}.t3{min-height:320px}.t5{min-height:150px;gap:20px}
+  .float-card{left:14px;right:14px;bottom:14px;padding:12px;gap:12px}.float-card img{width:54px;height:64px}.float-card .t h4{font-size:18px}.float-card .t div{font-size:12px}
+  .products{grid-template-columns:1fr}
+  .routine{margin:0 10px;border-radius:32px;padding:80px 0}
+  .panel{grid-template-columns:1fr}
+  .panel .pimg{min-height:280px}
+  .panel .pinfo{padding:28px}
+  .story-img .b{right:-10px;bottom:-30px}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .marquee .track{font-size:26px}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">Complimentary botanical sample with every ritual · <b>Free carbon-neutral shipping over $60</b></div>
+
+<nav class="top">
+  <div class="wrap">
+    <div class="links"><a href="#shop">Shop</a><a href="#ingredients">Ingredients</a><a href="#routine">Routine</a><a href="#story">Our Soil</a></div>
+    <a href="#top" class="logo" aria-label="Verdure home">
+      <svg viewBox="0 0 246 50" xmlns="http://www.w3.org/2000/svg">
+        <g fill="none" stroke="#2F2219" stroke-width="1.6" stroke-linecap="round">
+          <path d="M22 44 C10 30 8 16 22 5 C36 16 34 30 22 44 Z" fill="#B4643F" stroke="none"/>
+          <path d="M22 44 V13" stroke="#F1E9DC" stroke-width="1.4"/>
+          <path d="M22 30 L15 23 M22 22 L28 16" stroke="#F1E9DC" stroke-width="1.2"/>
+        </g>
+        <text x="46" y="36" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="380" letter-spacing="-1" fill="#2F2219" style="font-variation-settings:'SOFT' 100,'WONK' 1,'opsz' 144">Verd<tspan font-style="italic" fill="#B4643F">u</tspan>re</text>
+        <text x="182" y="20" font-family="Instrument Sans, sans-serif" font-size="9" font-weight="600" letter-spacing="2" fill="#5A4535">SKIN</text>
+        <text x="182" y="30" font-family="Instrument Sans, sans-serif" font-size="9" font-weight="600" letter-spacing="2" fill="#5A4535">ATELIER</text>
+      </svg>
+    </a>
+    <div class="nav-r"><a href="#faq" class="acc">Help</a><a href="#offer" class="acc">Ritual Box</a><button class="cart-btn" id="openCart">Bag <span class="n" id="count">0</span></button></div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Small-batch botanical skincare · Est. in clay</span>
+      <h1><span class="ln"><span>Skin,</span></span><span class="ln"><span class="i">grown</span></span><span class="ln"><span class="o">slowly.</span></span></h1>
+      <p class="lead">Cold-pressed oils, wild-harvested clays and ingredient lists short enough to read aloud. Skincare that works at the pace of nature — and shows it.</p>
+      <div class="ctas"><a class="btn btn-dark" href="#shop">Shop the collection <span class="ar">→</span></a><a class="btn btn-line" href="#routine">Build my routine</a></div>
+      <div class="hero-stats">
+        <div><b>97%</b><span>natural-origin<br>ingredients</span></div>
+        <div><b>11</b><span>ingredients max.<br>per formula</span></div>
+        <div><b>0</b><span>synthetic fragrance,<br>ever</span></div>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <img src="assets/hero.jpg" alt="Amber serum bottles resting on travertine blocks in warm sunlight">
+      <svg class="badge-rot" viewBox="0 0 120 120"><defs><path id="c" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#c">Cold-pressed · Small batch · Refillable ·</textPath></text><circle cx="60" cy="60" r="20" fill="#B4643F"/><path d="M60 48 C53 56 53 64 60 72 C67 64 67 56 60 48Z" fill="#F1E9DC"/></svg>
+      <div class="float-card glass">
+        <img src="assets/serum.jpg" alt="Sap Renewal Serum">
+        <div class="t"><small>Bestseller · ★ 4.9</small><h4>Sap Renewal Serum</h4><div>Bakuchiol + sea buckthorn · from $38</div></div>
+        <button aria-label="Add Sap Renewal Serum to bag" data-quick="0">+</button>
+      </div>
+    </div>
+  </div>
+  <div style="overflow:hidden;padding:20px 0"><div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div></div>
+</header>
+
+<section id="ingredients">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">The ingredient bento</span><h2 class="big rv d1" style="margin-top:18px">Eleven things.<br><em>Nothing to hide.</em></h2></div>
+      <p class="rv d2">Every formula starts with a handful of ingredients we can trace to the field, the river or the quarry they came from.</p>
+    </div>
+    <div class="bento">
+      <div class="tile t1 rv">
+        <img class="bg" src="assets/oil.jpg" alt="Golden oil droplet on a sage leaf">
+        <span class="tag">Hero active</span>
+        <div><h3>Sea buckthorn<br><em style="font-style:italic">& bakuchiol</em></h3><div class="glass" style="margin-top:16px">A plant-born alternative to retinol. Smooths texture and brightens without the sting — gentle enough for every night.</div></div>
+      </div>
+      <div class="tile t2 rv d1">
+        <div><span class="tag">Cold-pressed</span><h3 style="margin-top:12px;color:var(--cream)">Fresh oils,<br>full strength.</h3></div>
+        <div style="display:flex;align-items:end;justify-content:space-between;gap:20px"><div class="num serif">48<sup>h</sup></div><p style="font-size:14px;max-width:180px;opacity:.85">from harvest to bottle, so the oils keep their full antioxidant charge.</p></div>
+      </div>
+      <div class="tile t3 rv d2">
+        <img class="bg" src="assets/clay.jpg" alt="Pink kaolin clay mask texture">
+        <span class="tag">Mineral</span>
+        <h3>Rose kaolin,<br>quarried by hand</h3>
+      </div>
+      <div class="tile t4 rv d1">
+        <div><span class="tag" style="color:var(--clay2)">The never list</span><h3 style="margin-top:12px">Left out, on principle.</h3></div>
+        <div class="pill-list"><span>Synthetic fragrance</span><span>Silicones</span><span>Sulphates</span><span>Mineral oil</span><span>Parabens</span><span>PEGs</span><span>Microplastics</span></div>
+      </div>
+      <div class="tile t5 rv d2"><b class="serif">100%</b><span style="font-size:13.5px;max-width:150px">glass &amp; stone packaging, refillable for life</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="shop" style="padding-top:20px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">The collection</span><h2 class="big rv d1" style="margin-top:18px">Four formulas,<br><em>one quiet ritual.</em></h2></div>
+      <div class="filters rv d2" id="filters"><button class="on" data-f="all">All</button><button data-f="cleanse">Cleanse</button><button data-f="treat">Treat</button><button data-f="nourish">Nourish</button></div>
+    </div>
+    <div class="products" id="products"></div>
+  </div>
+</section>
+
+<section class="routine" id="routine">
+  <div class="wrap">
+    <div class="r-top">
+      <div><span class="eyebrow rv">Routine builder</span><h2 class="big rv d1" style="margin-top:18px">Your ritual,<br><em>step by step.</em></h2></div>
+      <div class="toggle rv d2" id="ampm"><button class="on" data-t="am">Morning</button><button data-t="pm">Evening</button></div>
+    </div>
+    <div class="r-grid">
+      <div class="steps" id="steps"></div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="r-total rv"><div><span style="font-size:13px;opacity:.75;display:block">Your <span id="rlabel">morning</span> routine · 3 steps</span><b id="rtotal">$0</b> <span style="font-size:13px;opacity:.75">— save 15% as a set</span></div><button class="btn" id="addRoutine">Add full routine <span class="ar" style="background:var(--umber);color:var(--cream)">→</span></button></div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story-grid">
+    <div class="story-img rv">
+      <div class="a"><img src="assets/ritual.jpg" alt="Hands holding an amber bottle in a sunlit stone bathroom" id="parallax"></div>
+      <div class="b"><img src="assets/portrait.jpg" alt="Woman with glowing skin in warm sunlight"></div>
+    </div>
+    <div>
+      <span class="eyebrow rv">Our soil, our process</span>
+      <h2 class="big rv d1" style="margin-top:18px">Made the long way,<br><em>on purpose.</em></h2>
+      <p class="rv d2" style="margin-top:24px;max-width:520px;color:var(--umber2);font-size:17px">We work with small growers and mineral quarries, press in tiny batches and pour by hand. It takes longer. Your skin can tell.</p>
+      <div class="process">
+        <div class="rv"><i>01</i><p><b>Harvest in season</b><span>Botanicals picked at peak potency by partner farms we visit every year.</span></p></div>
+        <div class="rv d1"><i>02</i><p><b>Press cold, pour small</b><span>Batches of 400 bottles or fewer, each one dated and numbered.</span></p></div>
+        <div class="rv d2"><i>03</i><p><b>Refill, never discard</b><span>Return your empties; we sterilise and refill them at 20% off.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="offer" style="padding-top:60px">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><span class="eyebrow rv">The Ritual Box</span><h2 class="big rv d1" style="margin-top:18px">Stay stocked,<br><em>skip the guesswork.</em></h2></div>
+      <p class="rv d2">Choose a rhythm. Pause, swap or cancel any time from your account — no forms, no phone calls.</p>
+    </div>
+    <div class="offer-grid">
+      <div class="plan rv"><h3>Single ritual</h3><div class="pr">$38<small> / one-off</small></div><ul><li>Any one formula</li><li>Free sample of your choice</li><li>Recyclable stone-paper wrap</li></ul><a href="#shop" class="btn btn-line">Shop singles</a></div>
+      <div class="plan hot rv d1"><span class="ribbon">Most chosen</span><h3>Seasonal box</h3><div class="pr">$96<small style="color:#F7D9C4"> / every 3 months</small></div><ul><li>Full 3-step routine, refilled</li><li>Save 15% on every box</li><li>A limited seasonal botanical</li><li>Free shipping, always</li></ul><button class="btn" data-routine-cta>Start my box <span class="ar" style="background:var(--umber);color:var(--cream)">→</span></button></div>
+      <div class="plan rv d2"><h3>Refill club</h3><div class="pr">$24<small> / per refill</small></div><ul><li>Send back your glass</li><li>20% off every refill</li><li>Prepaid return label</li></ul><a href="#faq" class="btn btn-line">How refills work</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top:40px">
+  <div class="wrap fq-grid">
+    <div>
+      <span class="eyebrow rv">Good to know</span>
+      <h2 class="big rv d1" style="margin-top:18px">Questions,<br><em>answered.</em></h2>
+      <div class="news rv d2">
+        <h3>Letters from the field</h3>
+        <p style="margin-top:10px;font-size:14.5px;opacity:.85">Harvest notes, new batches and early access — once a month, never more.</p>
+        <div class="f"><input type="email" placeholder="Your email address" aria-label="Email address"><button id="sub">Subscribe</button></div>
+        <small>Demo form — nothing is sent.</small>
+      </div>
+    </div>
+    <div class="rv d1">
+      <details open><summary>Is Verdure suitable for sensitive skin?</summary><p>Yes. Our formulas skip synthetic fragrance and essential-oil overload, and each one is dermatologically tested on sensitive skin panels.</p></details>
+      <details><summary>Can I use the serum with retinol?</summary><p>Bakuchiol works alongside most routines, but we recommend alternating nights with retinol for the first two weeks.</p></details>
+      <details><summary>How long does a 30 ml bottle last?</summary><p>Around 8–10 weeks with three drops each evening.</p></details>
+      <details><summary>How do refills work?</summary><p>Order a refill, use the prepaid label to return your empty glass, and we’ll sterilise it for the next pour.</p></details>
+      <details><summary>Do you ship internationally?</summary><p>We ship to 32 countries with carbon-neutral delivery. Duties are shown at checkout.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><svg viewBox="0 0 230 50" style="height:38px"><path d="M22 44 C10 30 8 16 22 5 C36 16 34 30 22 44 Z" fill="#B4643F"/><path d="M22 44 V13" stroke="#2F2219" stroke-width="1.4"/><text x="46" y="36" font-family="Fraunces, Georgia, serif" font-size="34" font-weight="380" letter-spacing="-1" fill="#F1E9DC">Verd<tspan font-style="italic" fill="#E09A73">u</tspan>re</text></svg><p style="margin-top:18px;max-width:300px;font-size:14.5px;opacity:.8">Botanical skincare grown slowly, poured by hand and packaged to last a lifetime.</p></div>
+      <div><h5>Shop</h5><ul><li><a href="#shop">Cleansers</a></li><li><a href="#shop">Serums</a></li><li><a href="#shop">Moisturisers</a></li><li><a href="#offer">Ritual Box</a></li></ul></div>
+      <div><h5>Learn</h5><ul><li><a href="#ingredients">Ingredients</a></li><li><a href="#routine">Routine builder</a></li><li><a href="#story">Our soil</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h5>Visit</h5><ul><li>Atelier &amp; refill bar</li><li>Open Tue–Sun, 10–7</li><li><a href="#faq">hello@verdure.example</a></li></ul></div>
+    </div>
+    <div class="f-word">Verdure</div>
+    <div class="f-bot"><span>© 2026 Verdure Skin Atelier — a fictional brand.</span><span>Concept design by Junayed Digital Studio</span></div>
+  </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" aria-label="Shopping bag">
+  <div class="dr-h"><h3>Your bag</h3><button class="dr-x" id="closeCart" aria-label="Close">✕</button></div>
+  <div class="ship"><span id="shipTxt">You’re $60 away from free shipping</span><div class="bar"><i id="shipBar"></i></div></div>
+  <div class="items" id="items"></div>
+  <div class="dr-f"><div class="row"><span>Subtotal</span><span id="sub-t">$0</span></div><button class="btn btn-dark" id="checkout">Checkout <span class="ar">→</span></button><p style="text-align:center;font-size:12px;margin-top:10px;color:var(--umber2)">Demo store — no payment is taken.</p></div>
+</aside>
+<div class="toast" id="toast">Added to bag</div>
+
+<a class="studio" href="../../../index.html#work">← Junayed Digital Studio</a>
+
+<script>
+const P=[
+ {id:0,name:'Sap Renewal Serum',cat:'treat',img:'assets/serum.jpg',lbl:'Bestseller',desc:'Bakuchiol, sea buckthorn & squalane for smoother, brighter skin.',type:'size',opts:[['15 ml',38],['30 ml',58],['50 ml',84]]},
+ {id:1,name:'Clay Cloud Cream',cat:'nourish',img:'assets/cream.jpg',lbl:'New',desc:'Whipped rose kaolin and shea for 72-hour cushiony comfort.',type:'size',opts:[['50 ml',46],['100 ml',72]]},
+ {id:2,name:'River Gel Cleanser',cat:'cleanse',img:'assets/cleanser.jpg',lbl:'Gentle',desc:'Low-foam gel with willow bark that rinses clean, never tight.',type:'size',opts:[['150 ml',26],['300 ml',40]]},
+ {id:3,name:'Sun-Kissed Skin Tint',cat:'nourish',img:'assets/portrait.jpg',lbl:'4 shades',desc:'A sheer, dewy balm tint with mineral SPF 30.',type:'shade',opts:[['Dune','#E3B892',34],['Clay','#C48A62',34],['Cacao','#8A5A3C',34],['Ember','#5E3B27',34]]}
+];
+const sel={0:1,1:0,2:0,3:0};
+const $=s=>document.querySelector(s);
+function render(){
+ $('#products').innerHTML=P.map(p=>{
+  const o=p.opts[sel[p.id]];const price=p.type=='size'?o[1]:o[2];
+  const opts=p.type=='size'
+   ?`<div class="opts">${p.opts.map((x,i)=>`<button class="${i==sel[p.id]?'on':''}" data-p="${p.id}" data-i="${i}">${x[0]}</button>`).join('')}</div>`
+   :`<div class="shades">${p.opts.map((x,i)=>`<button class="${i==sel[p.id]?'on':''}" style="background:${x[1]}" data-p="${p.id}" data-i="${i}" aria-label="${x[0]}"></button>`).join('')}<small>${o[0]}</small></div>`;
+  return `<article class="card rv in" data-cat="${p.cat}"><div class="ph"><img src="${p.img}" alt="${p.name}"><div class="tint" style="${p.type=='shade'?`background:${o[1]};opacity:.28`:''}"></div><span class="lbl">${p.lbl}</span><button class="fav" aria-label="Save">♡</button></div>
+  <div class="body"><div class="row"><h4>${p.name}</h4><span class="price">$${price}</span></div><p class="desc">${p.desc}</p>${opts}<button class="add" data-add="${p.id}"><span>Add to bag</span><span>+</span></button></div></article>`}).join('');
+ applyFilter();
+}
+let filter='all';
+function applyFilter(){document.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',filter!='all'&&c.dataset.cat!=filter))}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p!==undefined){sel[b.dataset.p]=+b.dataset.i;render();}
+ else if(b.dataset.add!==undefined){add(+b.dataset.add);b.classList.add('done');b.firstElementChild.textContent='Added ✓';setTimeout(()=>{b.classList.remove('done');b.firstElementChild.textContent='Add to bag'},1400)}
+ else if(b.dataset.quick!==undefined){add(+b.dataset.quick)}
+ else if(b.classList.contains('fav')){b.classList.toggle('on');b.textContent=b.classList.contains('on')?'♥':'♡'}
+ else if(b.dataset.f){filter=b.dataset.f;document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x==b));applyFilter()}
+});
+/* cart */
+const cart=[];
+function add(id,silent){const p=P[id],o=p.opts[sel[id]];const key=id+'-'+sel[id];const ex=cart.find(c=>c.key==key);
+ if(ex)ex.q++;else cart.push({key,name:p.name,img:p.img,v:o[0],price:p.type=='size'?o[1]:o[2],q:1});
+ drawCart();if(!silent){toast(p.name+' added to bag');}const n=$('#count');n.classList.add('pop');setTimeout(()=>n.classList.remove('pop'),300)}
+function drawCart(){
+ const t=cart.reduce((a,c)=>a+c.price*c.q,0),n=cart.reduce((a,c)=>a+c.q,0);
+ $('#count').textContent=n;$('#sub-t').textContent='$'+t;
+ $('#shipBar').style.width=Math.min(100,t/60*100)+'%';
+ $('#shipTxt').textContent=t>=60?'You’ve unlocked free shipping ✦':`You’re $${60-t} away from free shipping`;
+ $('#items').innerHTML=cart.length?cart.map((c,i)=>`<div class="it"><img src="${c.img}" alt=""><div><b>${c.name}</b><small>${c.v}</small><br><span class="qty"><button data-q="${i}" data-d="-1">−</button>${c.q}<button data-q="${i}" data-d="1">+</button></span></div><span class="serif" style="font-size:18px">$${c.price*c.q}</span></div>`).join(''):'<div class="empty"><b>Your bag is empty</b>Start with our bestselling serum.</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(b.dataset.q,1);drawCart()});
+const openC=()=>document.body.classList.add('open'),closeC=()=>document.body.classList.remove('open');
+$('#openCart').onclick=openC;$('#closeCart').onclick=closeC;$('#scrim').onclick=closeC;
+$('#checkout').onclick=()=>toast('Demo checkout — no payment taken');
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+$('#sub').onclick=()=>toast('Thanks — this is a demo, nothing was sent');
+/* routine */
+const R={am:[
+ {s:'Cleanse',n:'River Gel Cleanser',id:2,img:'assets/cleanser.jpg',t:'60 sec',d:'Massage onto damp skin, rinse with cool water.',why:'Willow bark'},
+ {s:'Treat',n:'Sap Renewal Serum',id:0,img:'assets/oil.jpg',t:'3 drops',d:'Press into skin while still slightly damp.',why:'Sea buckthorn'},
+ {s:'Protect',n:'Sun-Kissed Skin Tint',id:3,img:'assets/portrait.jpg',t:'1 pump',d:'Blend with fingertips as the final step.',why:'Mineral SPF 30'}],
+ pm:[
+ {s:'Cleanse',n:'River Gel Cleanser',id:2,img:'assets/cleanser.jpg',t:'Double',d:'Cleanse twice to lift sunscreen and the day.',why:'Willow bark'},
+ {s:'Mask',n:'Rose Kaolin Mask ritual',id:1,img:'assets/clay.jpg',t:'10 min',d:'Twice weekly, as part of the Cloud Cream ritual.',why:'Rose kaolin'},
+ {s:'Nourish',n:'Clay Cloud Cream',id:1,img:'assets/cream.jpg',t:'Pea-size',d:'Warm between palms and press over face and neck.',why:'Shea & kaolin'}]};
+let mode='am',step=0;
+function drawR(){
+ const L=R[mode];$('#steps').innerHTML=L.map((x,i)=>`<button class="step ${i==step?'on':''}" data-s="${i}"><span class="no">0${i+1}</span><span><b>${x.s}</b><span>${x.n}</span></span></button>`).join('');
+ const x=L[step];$('#panel').innerHTML=`<div class="pimg"><img src="${x.img}" alt="${x.n}" class="fade-swap"></div><div class="pinfo fade-swap"><span class="eyebrow" style="color:#E09A73">Step 0${step+1} · ${mode=='am'?'Morning':'Evening'}</span><h3>${x.s} <em class="serif" style="font-style:italic">with</em><br>${x.n}</h3><p>${x.d}</p><div class="meta-row"><div><b>${x.t}</b>dose</div><div><b>${x.why}</b>key ingredient</div></div></div>`;
+ const tot=L.reduce((a,y)=>{const p=P[y.id];const o=p.opts[0];return a+(p.type=='size'?o[1]:o[2])},0);
+ $('#rtotal').textContent='$'+Math.round(tot*.85);$('#rlabel').textContent=mode=='am'?'morning':'evening';
+}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-s]');if(s){step=+s.dataset.s;drawR()}const t=e.target.closest('[data-t]');if(t){mode=t.dataset.t;step=0;document.querySelectorAll('#ampm button').forEach(b=>b.classList.toggle('on',b==t));drawR()}});
+$('#addRoutine').onclick=()=>{[...new Set(R[mode].map(x=>x.id))].forEach(id=>add(id,true));toast('Routine added to bag');openC()};
+document.querySelector('[data-routine-cta]').onclick=()=>{location.hash='#routine'};
+/* auto-advance routine */
+setInterval(()=>{if(document.hidden)return;const r=$('#routine').getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0&&!document.body.classList.contains('open')){step=(step+1)%3;drawR()}},5000);
+/* marquee */
+const words=['Cold-pressed','Wild-harvested clay','Refillable glass','Small batch','Fragrance-free','Plant-born retinol alternative'];
+$('#mq').innerHTML=[...words,...words,...words,...words].map(w=>`<span>${w}</span><i>✦</i>`).join('');
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+/* parallax */
+const px=$('#parallax');
+if(!location.search.includes('shot'))addEventListener('scroll',()=>{const r=px.parentElement.getBoundingClientRect();px.style.transform=`translateY(${Math.max(-90,Math.min(0,(r.top/innerHeight)*-60-20))}px)`},{passive:true});
+render();drawR();drawCart();
+</script>
+
+<!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body>
+</html>

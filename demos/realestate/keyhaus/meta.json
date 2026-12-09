@@ -1,0 +1,11 @@
+{
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "keyhaus",
+  "title": "Keyhaus — Apartment Listing Platform",
+  "brand": "Keyhaus",
+  "description": "A bright, product-led property platform in off-white, electric cobalt and acid lime, built around a condensed variable grotesque. It features a tabbed search bar, filterable listing cards with favourite toggles and a live saved counter, a hand-drawn CSS/SVG map with price pins and walk-radius, an affordability calculator bento and an agent-booking chat UI with listing plans.",
+  "cover": "demos/realestate/keyhaus/cover.jpg",
+  "url": "demos/realestate/keyhaus/index.html",
+  "featured": false
+}

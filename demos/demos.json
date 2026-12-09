@@ -1,0 +1,167 @@
+[
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "noctere",
+  "title": "NOCTÈRE — Luxury Streetwear Store",
+  "brand": "NOCTÈRE",
+  "description": "An online flagship for a fictional luxury streetwear atelier, designed in the dark editorial style of 2026 fashion houses: an oversized custom serif wordmark over a full-bleed campaign hero, an asymmetric lookbook with slow zoom, and a parallax campaign-film section. It also works as a real shop, with hover second images, quick-add sizes, a live mini cart with a free-shipping progress bar, category bento tiles and an interactive size guide.",
+  "cover": "demos/ecommerce/noctere/cover.jpg",
+  "url": "demos/ecommerce/noctere/index.html",
+  "featured": true
+ },
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "verdure-skin",
+  "title": "Verdure — Botanical Skincare Store",
+  "brand": "Verdure Skin Atelier",
+  "description": "A nature-distilled skincare store in clay, sand and moss tones, with a soft custom serif wordmark, arched hero imagery and grain texture. It pairs an ingredient bento grid and frosted-glass details with real shopping interactions: size and shade selectors, a step-by-step morning/evening routine builder and a sliding cart drawer with a free-shipping progress bar.",
+  "cover": "demos/ecommerce/verdure-skin/cover.jpg",
+  "url": "demos/ecommerce/verdure-skin/index.html",
+  "featured": false
+ },
+ {
+  "sub": "business",
+  "subLabel": "Business & Corporate",
+  "slug": "ashcombe-lowell",
+  "title": "Ashcombe & Lowell — Counsel & Private Wealth",
+  "brand": "Ashcombe & Lowell",
+  "description": "A museumcore website for a private law and wealth-management house: editorial serif typography, deep navy with brass accents, arched gallery frames and 'plate' captions borrowed from museum labels. Restrained, slow motion — line reveals, a rotating wax-seal monogram and soft image drift — supports practice areas, partner profiles, insights and a private consultation form.",
+  "cover": "demos/business/ashcombe-lowell/cover.jpg",
+  "url": "demos/business/ashcombe-lowell/index.html",
+  "featured": false
+ },
+ {
+  "sub": "business",
+  "subLabel": "Business & Corporate",
+  "slug": "vantor",
+  "title": "Vantor & Co. — Management Consulting",
+  "brand": "Vantor & Co.",
+  "description": "A low-light, editorial website for an independent strategy consultancy: oversized expanded type with exaggerated hierarchy, charcoal surfaces and a single amber signal colour. A cursor-lit services bento, counting impact stats, a sticky four-step approach with progress tracking and results-led case-study cards (fictional clients) build authority before the confidential contact form.",
+  "cover": "demos/business/vantor/cover.jpg",
+  "url": "demos/business/vantor/index.html",
+  "featured": false
+ },
+ {
+  "sub": "tech",
+  "subLabel": "Tech & Gadgets",
+  "slug": "aevra",
+  "title": "AEVRA Halo — Wireless Earbuds Launch",
+  "brand": "AEVRA",
+  "description": "A cinematic, Apple-style launch page for AEVRA Halo, a concept pair of premium noise-cancelling earbuds. The hero product scales, rotates and morphs into a single earbud as you scroll, then a sticky exploded-view story walks through each internal layer, followed by a glass bento spec grid with live micro-interactions, a colourway picker that swaps the product finish, and a three-tier comparison. Dark low-light palette, oversized kinetic type mixed with an editorial italic serif, and a custom-drawn SVG wordmark.",
+  "cover": "demos/tech/aevra/cover.jpg",
+  "url": "demos/tech/aevra/index.html",
+  "featured": true
+ },
+ {
+  "sub": "tech",
+  "subLabel": "Tech & Gadgets",
+  "slug": "ohmi-store",
+  "title": "OHMI — Gadget Store",
+  "brand": "OHMI",
+  "description": "A dopamine-bright online gadget store for a fictional brand that curates playful tech. Built on a bento product grid with 3D-tilt product cards, a live flash-deals countdown, a draggable category rail, a bundle builder and a working demo cart drawer — oversized Unbounded type, lime and electric violet on warm off-white.",
+  "cover": "demos/tech/ohmi-store/cover.jpg",
+  "url": "demos/tech/ohmi-store/index.html",
+  "featured": false
+ },
+ {
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "vesperine",
+  "title": "Vesperine — Wood-fire Tasting Kitchen",
+  "brand": "Vesperine",
+  "description": "A cinematic, candlelit website for a fictional 28-seat fine-dining restaurant that cooks only over embers. Dark luxury palette with warm gold, an oversized editorial serif with a custom star-and-V wordmark, slow Ken Burns hero, and a tasting-menu reveal (Tasting / À la carte / Wine) where each dish swaps the plated photo beside it. A pinned horizontal-scroll gallery, bento 'hearth ritual' section, private-dining rooms and a working glass reservation widget (date, time, guests — demo only) complete the guest journey.",
+  "cover": "demos/food/vesperine/cover.jpg",
+  "url": "demos/food/vesperine/index.html",
+  "featured": true
+ },
+ {
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "oat-and-ember",
+  "title": "Oat & Ember — Artisan Bakehouse & Coffee Bar",
+  "brand": "Oat & Ember",
+  "description": "A warm, tactile-maximalist website for a neighbourhood sourdough bakery: hand-cut pastry collages on butter-yellow and tomato blobs, wonky soft-serif display type, hand-drawn SVG doodles and chunky offset shadows. A chalkboard menu, a two-day dough story told through taped polaroids and an interactive order-ahead box builder turn browsing into pre-orders.",
+  "cover": "demos/food/oat-and-ember/cover.jpg",
+  "url": "demos/food/oat-and-ember/index.html",
+  "featured": false
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Startup",
+  "slug": "cinder-money",
+  "title": "Cinder — Fintech App Landing",
+  "brand": "Cinder",
+  "description": "A low-light landing page for a fictional money app: charcoal surfaces with a single ember-orange accent. Coded phone mockups with live app screens, a sticky scroll-story that swaps screens chapter by chapter, kinetic counting numbers, an interactive security section and a bold download CTA give it a calm, premium fintech feel.",
+  "cover": "demos/saas/cinder-money/cover.jpg",
+  "url": "demos/saas/cinder-money/index.html",
+  "featured": false
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Startup",
+  "slug": "kairo-ai",
+  "title": "Kairo — AI Teammate Landing Page",
+  "brand": "Kairo",
+  "description": "A landing page for a fictional AI workspace that turns calls, docs and threads into finished work. It pairs an aurora-gradient glass hero with a fully coded, animated product UI (live agent steps, typing composer, collaborative cursors), bento features, a monthly/yearly pricing toggle and an FAQ accordion — editorial serif italics meet clean Geist sans.",
+  "cover": "demos/saas/kairo-ai/cover.jpg",
+  "url": "demos/saas/kairo-ai/index.html",
+  "featured": false
+ },
+ {
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "keyhaus",
+  "title": "Keyhaus — Apartment Listing Platform",
+  "brand": "Keyhaus",
+  "description": "A bright, product-led property platform in off-white, electric cobalt and acid lime, built around a condensed variable grotesque. It features a tabbed search bar, filterable listing cards with favourite toggles and a live saved counter, a hand-drawn CSS/SVG map with price pins and walk-radius, an affordability calculator bento and an agent-booking chat UI with listing plans.",
+  "cover": "demos/realestate/keyhaus/cover.jpg",
+  "url": "demos/realestate/keyhaus/index.html",
+  "featured": false
+ },
+ {
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "solenne-villas",
+  "title": "Solenne — Luxury Cliffside Villas",
+  "brand": "Solenne Estates",
+  "description": "A cinematic, dark-luxury launch site for a collection of five cliffside villas: a full-bleed Ken Burns hero with an oversized Bodoni wordmark, an editorial manifesto that lights up word by word as you scroll, and a parallax gallery. Villa tabs with live specs, an interactive SVG floor plan, an illustrated coastline map and a refined enquiry form complete the high-end sales experience.",
+  "cover": "demos/realestate/solenne-villas/cover.jpg",
+  "url": "demos/realestate/solenne-villas/index.html",
+  "featured": false
+ },
+ {
+  "sub": "agency",
+  "subLabel": "Creative Agency & Portfolio",
+  "slug": "okay-okay",
+  "title": "OKAY OKAY — Branding Studio for Loud Ideas",
+  "brand": "OKAY OKAY",
+  "description": "An elevated-neobrutalist site for an independent branding studio: giant kinetic letters that spring in and change weight on hover and scroll, thick outlines with offset shadows, stickers and tilted double marquees. A custom cursor follower, circular hover reveals on the project grid, an expanding services list and a bento process section keep every scroll playful.",
+  "cover": "demos/agency/okay-okay/cover.jpg",
+  "url": "demos/agency/okay-okay/index.html",
+  "featured": true
+ },
+ {
+  "sub": "agency",
+  "subLabel": "Creative Agency & Portfolio",
+  "slug": "elin-strand",
+  "title": "Elin Strand Arkitekter — Architecture of Quiet Places",
+  "brand": "Elin Strand Arkitekter",
+  "description": "An editorial-minimal portfolio for a Nordic architect: full-bleed imagery with a curtain-reveal hero, a manifesto that lights up word by word, and a sticky horizontal-scroll project gallery. Thin grotesque type paired with an italic serif, mask-reveal images, a hover-preview awards list and a calm dark contact section keep the focus on the buildings.",
+  "cover": "demos/agency/elin-strand/cover.jpg",
+  "url": "demos/agency/elin-strand/index.html",
+  "featured": false
+ },
+ {
+  "sub": "travel",
+  "subLabel": "Travel & Hotel",
+  "slug": "ondara",
+  "title": "Ondara — Forest & Sea Retreat",
+  "brand": "Ondara",
+  "description": "A 'nature distilled' website for a twelve-villa eco retreat: a full-bleed cinematic hero with a slow Ken Burns drift, an elegant condensed serif and an earthy moss, sand and clay palette. A frosted-glass booking widget, arched room cards with swipeable galleries, an experiences bento and quiet scroll reveals keep the mood calm and the path to booking short.",
+  "cover": "demos/travel/ondara/cover.jpg",
+  "url": "demos/travel/ondara/index.html",
+  "featured": false
+ }
+]

@@ -1,0 +1,11 @@
+{
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "oat-and-ember",
+  "title": "Oat & Ember — Artisan Bakehouse & Coffee Bar",
+  "brand": "Oat & Ember",
+  "description": "A warm, tactile-maximalist website for a neighbourhood sourdough bakery: hand-cut pastry collages on butter-yellow and tomato blobs, wonky soft-serif display type, hand-drawn SVG doodles and chunky offset shadows. A chalkboard menu, a two-day dough story told through taped polaroids and an interactive order-ahead box builder turn browsing into pre-orders.",
+  "cover": "demos/food/oat-and-ember/cover.jpg",
+  "url": "demos/food/oat-and-ember/index.html",
+  "featured": false
+}

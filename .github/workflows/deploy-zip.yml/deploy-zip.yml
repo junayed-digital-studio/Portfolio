@@ -1,0 +1,25 @@
+name: Deploy site zip
+on:
+  workflow_dispatch:
+    inputs:
+      zip_url:
+        description: 'ZIP URL'
+        required: true
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and unpack
+        run: |
+          curl -fL "${{ github.event.inputs.zip_url }}" -o /tmp/site.zip
+          unzip -o /tmp/site.zip -d .
+      - name: Commit
+        run: |
+          git config user.name "junayed-digital-studio"
+          git config user.email "junayed-digital-studio@users.noreply.github.com"
+          git add -A
+          git commit -m "Website update: old works kept + 15 website design demos, dark mode, new pricing, story" || echo "nothing to commit"
+          git push

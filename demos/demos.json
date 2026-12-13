@@ -8,7 +8,7 @@
   "description": "An online flagship for a fictional luxury streetwear atelier, designed in the dark editorial style of 2026 fashion houses: an oversized custom serif wordmark over a full-bleed campaign hero, an asymmetric lookbook with slow zoom, and a parallax campaign-film section. It also works as a real shop, with hover second images, quick-add sizes, a live mini cart with a free-shipping progress bar, category bento tiles and an interactive size guide.",
   "cover": "demos/ecommerce/noctere/cover.jpg",
   "url": "demos/ecommerce/noctere/index.html",
-  "featured": true
+  "featured": false
  },
  {
   "sub": "ecommerce",
@@ -52,7 +52,7 @@
   "description": "A cinematic, Apple-style launch page for AEVRA Halo, a concept pair of premium noise-cancelling earbuds. The hero product scales, rotates and morphs into a single earbud as you scroll, then a sticky exploded-view story walks through each internal layer, followed by a glass bento spec grid with live micro-interactions, a colourway picker that swaps the product finish, and a three-tier comparison. Dark low-light palette, oversized kinetic type mixed with an editorial italic serif, and a custom-drawn SVG wordmark.",
   "cover": "demos/tech/aevra/cover.jpg",
   "url": "demos/tech/aevra/index.html",
-  "featured": true
+  "featured": false
  },
  {
   "sub": "tech",
@@ -74,7 +74,7 @@
   "description": "A cinematic, candlelit website for a fictional 28-seat fine-dining restaurant that cooks only over embers. Dark luxury palette with warm gold, an oversized editorial serif with a custom star-and-V wordmark, slow Ken Burns hero, and a tasting-menu reveal (Tasting / À la carte / Wine) where each dish swaps the plated photo beside it. A pinned horizontal-scroll gallery, bento 'hearth ritual' section, private-dining rooms and a working glass reservation widget (date, time, guests — demo only) complete the guest journey.",
   "cover": "demos/food/vesperine/cover.jpg",
   "url": "demos/food/vesperine/index.html",
-  "featured": true
+  "featured": false
  },
  {
   "sub": "food",
@@ -140,7 +140,7 @@
   "description": "An elevated-neobrutalist site for an independent branding studio: giant kinetic letters that spring in and change weight on hover and scroll, thick outlines with offset shadows, stickers and tilted double marquees. A custom cursor follower, circular hover reveals on the project grid, an expanding services list and a bento process section keep every scroll playful.",
   "cover": "demos/agency/okay-okay/cover.jpg",
   "url": "demos/agency/okay-okay/index.html",
-  "featured": true
+  "featured": false
  },
  {
   "sub": "agency",
@@ -162,6 +162,556 @@
   "description": "A 'nature distilled' website for a twelve-villa eco retreat: a full-bleed cinematic hero with a slow Ken Burns drift, an elegant condensed serif and an earthy moss, sand and clay palette. A frosted-glass booking widget, arched room cards with swipeable galleries, an experiences bento and quiet scroll reveals keep the mood calm and the path to booking short.",
   "cover": "demos/travel/ondara/cover.jpg",
   "url": "demos/travel/ondara/index.html",
+  "featured": false
+ },
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "shopkart",
+  "title": "ShopKart — Global Marketplace",
+  "brand": "ShopKart",
+  "description": "A premium-clean global marketplace concept in indigo and amber: an obvious search header, dense hero with side deal cards, two-layer category entry, a flash-deals band with live countdown and claimed bars, and eight comparison-ready Best Seller cards with ratings, colour dots and delivery dates. Live search and category filtering, a working cart drawer with free-shipping progress, wishlist hearts and a mobile bottom nav make it feel like a real store.",
+  "cover": "demos/ecommerce/shopkart/cover.jpg",
+  "url": "demos/ecommerce/shopkart/index.html",
+  "featured": true
+ },
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "voltedge",
+  "title": "VoltEdge — Electronics Megastore & PC Builder",
+  "brand": "VoltEdge",
+  "description": "A dark neon-tech electronics megastore in charcoal and electric cyan: split hero with floating spec chips, spec-led product cards with EMI-per-month and warranty badges, category routing, and a working PC-builder configurator where picking CPU, GPU, RAM, storage and PSU updates total price, estimated wattage and monthly EMI live before adding the build to cart.",
+  "cover": "demos/ecommerce/voltedge/cover.jpg",
+  "url": "demos/ecommerce/voltedge/index.html",
+  "featured": false
+ },
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "casaliving",
+  "title": "CasaLiving — Furniture & Home, Warmly Made",
+  "brand": "CasaLiving",
+  "description": "A warm editorial furniture and home store in cream, terracotta and walnut: full-bleed shoppable living-room hero with pulsing hotspots that open product popovers and add straight to cart, shop-by-room tiles, a room-bundle builder with bundle savings, and hand-finished product cards with delivery and returns proof.",
+  "cover": "demos/ecommerce/casaliving/cover.jpg",
+  "url": "demos/ecommerce/casaliving/index.html",
+  "featured": false
+ },
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "freshcart",
+  "title": "FreshCart Global — Groceries in 30 Minutes",
+  "brand": "FreshCart",
+  "description": "An earthy-organic grocery delivery store in white, fresh green and lime: dense marketplace hero with a live delivery-slot picker, category chips, basket stepper cards that turn into quantity controls in place, a one-tap recipe bundle, and a basket drawer with free-delivery progress.",
+  "cover": "demos/ecommerce/freshcart/cover.jpg",
+  "url": "demos/ecommerce/freshcart/index.html",
+  "featured": false
+ },
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "toyverse",
+  "title": "ToyVerse — Toys by Age, Gifts by Magic",
+  "brand": "ToyVerse",
+  "description": "A bold commercial toy store in cream, coral, sky and yellow colour blocks: diagonal collage hero, shop-by-age routing tiles, an interactive three-question gift-finder quiz that recommends a real product from the shelf, and age-badged product cards with cart and gift-wrap proof.",
+  "cover": "demos/ecommerce/toyverse/cover.jpg",
+  "url": "demos/ecommerce/toyverse/index.html",
+  "featured": false
+ },
+ {
+  "sub": "ecommerce",
+  "subLabel": "eCommerce",
+  "slug": "petparadise",
+  "title": "PetParadise — Happy Pets, Delivered on Schedule",
+  "brand": "PetParadise",
+  "description": "A pastel friendly pet supplies store in mint, peach and deep teal: bento hero grid with photo, autoship and vet-proof cells, pet-type routing for dogs, cats, fish and small pets, an autoship planner that calculates subscription savings live, and rounded product cards with cart.",
+  "cover": "demos/ecommerce/petparadise/cover.jpg",
+  "url": "demos/ecommerce/petparadise/index.html",
+  "featured": false
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "shuddho-bazar",
+  "title": "Shuddho Bazar — Bangladeshi Organic Grocery",
+  "brand": "Shuddho Bazar · শুদ্ধ বাজার",
+  "description": "A premium Bangladeshi organic grocery store in warm cream, deep green and turmeric gold, built around big Bangla display typography (খাঁটি খাবার, ঘরে পৌঁছে যাক) paired with Fraunces and Plus Jakarta Sans. It keeps the trust mechanics BD shoppers expect — Save ৳ badges, cash on delivery, bKash/Nagad strip, 64-district delivery, combo packs and a winter gur seasonal band with live countdown — executed at editorial level, with a working cart drawer, free-delivery progress, category filtering, live search, wishlist hearts, weight selectors and a sticky mobile Call/WhatsApp/Cart bar.",
+  "cover": "demos/bangladeshi/shuddho-bazar/cover.jpg",
+  "url": "demos/bangladeshi/shuddho-bazar/index.html",
+  "featured": true
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "dhakamart",
+  "title": "DhakaMart — সারা দেশে ডেলিভারি, সেরা দামে",
+  "brand": "DhakaMart",
+  "description": "A bold Bangladeshi general marketplace in deep maroon, gold and cream (not Daraz orange): dense hero with category mega-menu rail, flash-sale band with live countdown and claimed-stock bars, ৳ prices with Save ৳X badges, COD/bKash/Nagad trust strip, 64-district delivery proof, Bangla accents, and working cart plus search filtering.",
+  "cover": "demos/bangladeshi/dhakamart/cover.jpg",
+  "url": "demos/bangladeshi/dhakamart/index.html",
+  "featured": false
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "techbari",
+  "title": "TechBari — টেকবাড়ি | PC Builder, Laptops & Gadgets in Bangladesh",
+  "brand": "TechBari · টেকবাড়ি",
+  "description": "Build your PC part by part with live total and EMI, official warranty electronics, price-match promise and delivery in all 64 districts. Dashboard/configurator hero: interactive PC Builder (CPU/GPU/RAM/SSD/monitor selects, live total, 12-month EMI, PSU wattage estimate, add-build-to-cart). Clean tech light, white + deep indigo + amber. Official-warranty badges, price-match, EMI lines, Save ৳ badges, cart drawer, filter chips + live search, wishlist, countdown festival band, FAQ, newsletter, sticky mobile bar.",
+  "cover": "demos/bangladeshi/techbari/cover.jpg",
+  "url": "demos/bangladeshi/techbari/index.html",
+  "featured": false
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "boighor",
+  "title": "BoiGhor — বইঘর | Bangladeshi Books, Delivered to Your Door",
+  "brand": "BoiGhor · বইঘর",
+  "description": "Bangla literature, Islamic books, admission guides and childrens books with honest discounts, cash on delivery in all 64 districts. Editorial magazine hero: newspaper masthead rule, giant Noto Serif Bengali display headline (বই পড়ুন, মন ভরুন), parchment + deep burgundy + gold, Fraunces serif. Top Writer rail (scroll buttons + tap-to-filter by writer), Islamic & admission shelf cards, book cards with Save ৳ badges, search/filter, cart drawer, countdown Boi Mela band, FAQ, newsletter, mobile bar.",
+  "cover": "demos/bangladeshi/boighor/cover.jpg",
+  "url": "demos/bangladeshi/boighor/index.html",
+  "featured": false
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "rannaghor",
+  "title": "RannaGhor — রান্নাঘর | Food Delivery Across Bangladesh",
+  "brand": "RannaGhor · রান্নাঘর",
+  "description": "Biryani, burgers, pizza and mishti from 2,400+ restaurants, delivered hot with cash on delivery, bKash and Nagad in 64 districts. Search-bar hero: location-first search (area select + craving input with live results feedback that also filters the grid), cream + chilli red + turmeric, Baloo Da 2 display. Restaurant cards with rating·time·fee, cuisine filter chips/categories, signature-dish add-to-basket drawer, Fatafati Friday countdown band, FAQ, newsletter, mobile bar.",
+  "cover": "demos/bangladeshi/rannaghor/cover.jpg",
+  "url": "demos/bangladeshi/rannaghor/index.html",
+  "featured": false
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "takapay",
+  "title": "TakaPay — টাকাপে | Send Money, Pay Bills, Recharge — সহজে",
+  "brand": "TakaPay · টাকাপে",
+  "description": "Bangla-first mobile financial services: send money, cash out, pay bills and recharge with transparent fees and PIN-safe security across 64 districts. Split hero, phone mockup right (Bangla app UI, balance hide/show eye, tappable service icons that drive the fee calculator), Bangla-first display type, deep teal + mint + white (deliberately not bKash pink). Interactive fee calculator (service select + amount slider, fee/total/receiver), service icon grid, 3-step account opening, QR/PIN safety section, account-opening modal with BD mobile validation, festival band, FAQ.",
+  "cover": "demos/bangladeshi/takapay/cover.jpg",
+  "url": "demos/bangladeshi/takapay/index.html",
+  "featured": false
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "nakshi",
+  "title": "Nakshi — নকশি | Jamdani, Sarees & Handcrafted Bangladeshi Fashion",
+  "brand": "Nakshi · নকশি",
+  "description": "Handwoven jamdani, Tangail sarees, panjabis and kurtis from 1,200 artisan families, delivered with COD in all 64 districts. Centred luxury serif hero: arched editorial portrait, Cormorant Garamond + Noto Serif Bengali pairing, ivory + maroon + antique gold. Eid/Boishakh collection, craft story with artisan-pay transparency, product cards with size quick-add (S–XL selectable, size flows into cart), Save ৳ badges, filter/search, cart drawer, countdown festival band, FAQ, newsletter, mobile bar.",
+  "cover": "demos/bangladeshi/nakshi/cover.jpg",
+  "url": "demos/bangladeshi/nakshi/index.html",
+  "featured": false
+ },
+ {
+  "sub": "bangladeshi",
+  "subLabel": "Bangladeshi Websites",
+  "slug": "baribazar",
+  "title": "BariBazar — বাড়িবাজার | Buy & Sell Everything in Bangladesh",
+  "brand": "BariBazar · বাড়িবাজার",
+  "description": "Bangladeshi classifieds with location, condition and seller-age badges, safety-first meetups and free ad posting in all 64 districts. Marketplace dense hero: big search bar (keyword + area + category, working combined filter with results feedback), white + forest green + small orange accent, clean Swiss/Inter. Listing cards with location + condition + seller-age/verified badges, Save & chat, safety-tips band, post-ad CTA modal with validation, category tiles, countdown Boishakh band, FAQ, newsletter, mobile bar.",
+  "cover": "demos/bangladeshi/baribazar/cover.jpg",
+  "url": "demos/bangladeshi/baribazar/index.html",
+  "featured": false
+ },
+ {
+  "sub": "fashion-beauty",
+  "subLabel": "Fashion & Beauty",
+  "slug": "velmara",
+  "title": "VELMARA — Luxury Fashion",
+  "brand": "VELMARA",
+  "description": "A dark editorial luxury fashion concept in black, ivory and champagne: an oversized serif wordmark overlapping a sculptural evening-gown hero, an asymmetric five-look lookbook, and an ivory shop with size selectors, sold-out states and a cart drawer with free-delivery progress. Numbered-edition storytelling, atelier craft band, reviews, FAQ and newsletter complete the homepage.",
+  "cover": "demos/fashion-beauty/velmara/cover.jpg",
+  "url": "demos/fashion-beauty/velmara/index.html",
+  "featured": true
+ },
+ {
+  "sub": "fashion-beauty",
+  "subLabel": "Fashion & Beauty",
+  "slug": "stride",
+  "title": "STRIDE — Sneakers & Streetwear",
+  "brand": "STRIDE",
+  "description": "A bold kinetic sneaker concept in off-white, black and volt: diagonal clip-path hero with outlined and highlighted type, a dark Colourway Lab where swatches swap the shoe, price, stock and sold-out sizes live, a Drop 015 countdown with claimed-slots bar and queue join, plus a filterable shop grid and cart drawer with free-express progress.",
+  "cover": "demos/fashion-beauty/stride/cover.jpg",
+  "url": "demos/fashion-beauty/stride/index.html",
+  "featured": false
+ },
+ {
+  "sub": "fashion-beauty",
+  "subLabel": "Fashion & Beauty",
+  "slug": "lumiere-skin",
+  "title": "Lumière Skin — Skincare",
+  "brand": "Lumière Skin",
+  "description": "A pastel beauty DTC concept in blush, cream and sage: split hero with arched product imagery and floating clinical cards, a clickable ingredient bento with evidence stats, and an AM/PM routine builder where per-step choices update a 15%-off bundle summary live before adding the whole ritual to the cart. Animated clinical-result bars, reviews, FAQ and newsletter complete it.",
+  "cover": "demos/fashion-beauty/lumiere-skin/cover.jpg",
+  "url": "demos/fashion-beauty/lumiere-skin/index.html",
+  "featured": false
+ },
+ {
+  "sub": "fashion-beauty",
+  "subLabel": "Fashion & Beauty",
+  "slug": "oro-jewellery",
+  "title": "ORO — Fine Jewellery",
+  "brand": "ORO",
+  "description": "A centred luxury-serif jewellery concept in ivory, gold and espresso: macro hero with a price-led caption, a dark appointment booking bar that confirms in a modal with date, time and reference, three collections with from-prices, and eight price-led pieces showing specs, markdowns and monthly finance. A published price ledger, dark atelier band, reviews and FAQ complete the maison.",
+  "cover": "demos/fashion-beauty/oro-jewellery/cover.jpg",
+  "url": "demos/fashion-beauty/oro-jewellery/index.html",
+  "featured": false
+ },
+ {
+  "sub": "fashion-beauty",
+  "subLabel": "Fashion & Beauty",
+  "slug": "atelier-nine",
+  "title": "Atelier Nine — Menswear Tailoring",
+  "brand": "Atelier Nine",
+  "description": "A Swiss minimal-premium tailoring concept in stone, navy and tan: editorial magazine hero with masthead and numbered sections, a Fabric Lab where swatches swap the suit preview, cloth story and price live, and a Fit Guide whose height/chest/waist sliders compute your jacket size and tailor notes before booking a free fitting in a modal. Process steps, suits rail, reviews and FAQ complete it.",
+  "cover": "demos/fashion-beauty/atelier-nine/cover.jpg",
+  "url": "demos/fashion-beauty/atelier-nine/index.html",
+  "featured": false
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Dashboard",
+  "slug": "flowdesk",
+  "title": "Flowdesk — SaaS Project Tool",
+  "brand": "Flowdesk",
+  "description": "A clean SaaS concept in white, restrained violet and slate: a dashboard-in-frame hero built entirely in CSS with working Overview/Board/Timeline tabs, tickable tasks with live progress and an animated chart, a fictional logo cloud, bento features, and highlighted-middle pricing whose monthly/yearly toggle reprices every plan live. Stats, testimonials, FAQ and a dark CTA band complete it.",
+  "cover": "demos/saas/flowdesk/cover.jpg",
+  "url": "demos/saas/flowdesk/index.html",
+  "featured": false
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Dashboard",
+  "slug": "cloudnest",
+  "title": "CloudNest — Cloud Hosting That Bills Honestly",
+  "brand": "CloudNest",
+  "description": "Dark neon-tech cloud hosting concept: type-as-hero with a live deploy terminal, 90-day uptime proof strip, a working pricing calculator (vCPU/RAM/storage/transfer sliders, region multipliers, add-ons), feature grid, plans with monthly/yearly toggle, testimonials and FAQ.",
+  "cover": "demos/saas/cloudnest/cover.jpg",
+  "url": "demos/saas/cloudnest/index.html",
+  "featured": false
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Dashboard",
+  "slug": "insightboard",
+  "title": "InsightBoard — Analytics Dashboard",
+  "brand": "InsightBoard",
+  "description": "Full analytics dashboard homepage in clean Swiss style: sidebar workspace, KPI cards with sparklines, revenue chart with 3M/6M/12M range tabs, Q4 goal bars, filterable customer table with status pills, live activity feed, a working ⌘K command palette (filter, arrow keys, Enter) and a working dark/light theme toggle.",
+  "cover": "demos/saas/insightboard/cover.jpg",
+  "url": "demos/saas/insightboard/index.html",
+  "featured": true
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Dashboard",
+  "slug": "shopmetrics",
+  "title": "ShopMetrics — Seller Dashboard for Bangladesh",
+  "brand": "ShopMetrics",
+  "description": "Warm cream/emerald/amber e-commerce seller dashboard with a Bangladeshi angle: ৳ KPI cards with sparklines, revenue bar chart with range tabs, bKash payout panel with COD reconciliation, order table with working status filter chips and search, top products, district sales breakdown, pricing band and Bangla testimonial.",
+  "cover": "demos/saas/shopmetrics/cover.jpg",
+  "url": "demos/saas/shopmetrics/index.html",
+  "featured": false
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Dashboard",
+  "slug": "aiwrite-studio",
+  "title": "AIWrite Studio — Blank Page In, Brilliant Draft Out",
+  "brand": "AIWrite Studio",
+  "description": "Light gradient-mesh AI writing SaaS with type-as-hero and a working live typing demo: pick one of four templates (including a Bangla post) and three tones and watch the draft type itself out with word count and copy button. Bento feature grid, pricing with monthly/yearly toggle, testimonials and FAQ.",
+  "cover": "demos/saas/aiwrite-studio/cover.jpg",
+  "url": "demos/saas/aiwrite-studio/index.html",
+  "featured": false
+ },
+ {
+  "sub": "saas",
+  "subLabel": "SaaS & Dashboard",
+  "slug": "securevault",
+  "title": "SecureVault — Security Your Board Can Read",
+  "brand": "SecureVault",
+  "description": "Dark luxury-tech cybersecurity concept in graphite, silver chrome and signal green: split hero with an interactive security-score checker (tick controls, watch score/grade/shield update), compliance trust strip, animated threat counters, a live SOC defence feed with pause control, feature grid and per-user pricing toggle.",
+  "cover": "demos/saas/securevault/cover.jpg",
+  "url": "demos/saas/securevault/index.html",
+  "featured": false
+ },
+ {
+  "sub": "agency",
+  "subLabel": "Agency & Portfolio",
+  "slug": "studio-north",
+  "title": "Studio North — Brands With a Point of View",
+  "brand": "Studio North",
+  "description": "Warm editorial agency concept in bone, ink and burnt orange: oversized mixed serif/sans type hero with outlined word, client marquee, numbered services accordion, filterable work grid with hover states and result metrics, process steps, rotating testimonials, enquiry form with budget chips and a giant footer CTA.",
+  "cover": "demos/agency/studio-north/cover.jpg",
+  "url": "demos/agency/studio-north/index.html",
+  "featured": false
+ },
+ {
+  "sub": "agency",
+  "subLabel": "Agency & Portfolio",
+  "slug": "pixelforge",
+  "title": "PixelForge — Web Design Agency",
+  "brand": "PixelForge",
+  "description": "A clean Swiss-light web design agency concept in white, ink and electric blue: a bento-grid hero with a live browser mockup, animated stats and sparkline, filterable work cards with measured results, a four-step process timeline on ink, fixed-price packages with a pay-monthly toggle, testimonials, FAQ accordion and a free-audit CTA with working validation.",
+  "cover": "demos/agency/pixelforge/cover.jpg",
+  "url": "demos/agency/pixelforge/index.html",
+  "featured": false
+ },
+ {
+  "sub": "agency",
+  "subLabel": "Agency & Portfolio",
+  "slug": "arif-rahman",
+  "title": "Arif Rahman — Photographer Portfolio",
+  "brand": "Arif Rahman",
+  "description": "A dark editorial photographer portfolio in black, warm white and amber: a full-bleed slow-zoom gallery hero with vertical caption and stats bar, marquee discipline strip, filterable 9-frame gallery with editorial captions and a full lightbox (prev/next, keyboard, counter), about story with credentials, three commission packages with starting prices, press proof, 2026 availability list and a working booking inquiry form.",
+  "cover": "demos/agency/arif-rahman/cover.jpg",
+  "url": "demos/agency/arif-rahman/index.html",
+  "featured": false
+ },
+ {
+  "sub": "agency",
+  "subLabel": "Agency & Portfolio",
+  "slug": "brandkraft",
+  "title": "BrandKraft — Branding Agency",
+  "brand": "BrandKraft",
+  "description": "A bold commercial branding agency concept in cobalt, cream and red: diagonal collage hero with tilted identity cards and spinning badge, angled marquee strip, logo marquee, six colour-field case-study cards with measured results, a cobalt services accordion with deliverables and from-prices, red stats band, six-week process, testimonials and a 60-second brief form with budget selector.",
+  "cover": "demos/agency/brandkraft/cover.jpg",
+  "url": "demos/agency/brandkraft/index.html",
+  "featured": false
+ },
+ {
+  "sub": "agency",
+  "subLabel": "Agency & Portfolio",
+  "slug": "motionlab",
+  "title": "MotionLab — Video & Motion Studio",
+  "brand": "MotionLab",
+  "description": "A neon cinematic dark motion-studio concept in black, magenta and cyan: a full-bleed animated canvas showreel hero (neon ribbons, particles, live timecode, working play/pause), rotated gradient marquee energy strip, filterable work grid with hover scanlines and durations, services with from-prices, a second live-grade canvas screen, testimonials, production calendar and booking brief form.",
+  "cover": "demos/agency/motionlab/cover.jpg",
+  "url": "demos/agency/motionlab/index.html",
+  "featured": false
+ },
+ {
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "ember-and-oak",
+  "title": "Ember & Oak — Fine Dining",
+  "brand": "Ember & Oak",
+  "description": "A dark-luxury fine-dining concept in charcoal, ember copper and cream with Cormorant serif display: full-bleed candlelit hero, reservation bar overlapping the hero (date/time/guests with Monday-closure logic and held-table confirmation), menu highlight tabs across starters, embers and desserts with dotted price leaders and pairings, chef story with layered photos, tasting-menu course selector, guest-book reviews and private dining.",
+  "cover": "demos/food/ember-and-oak/cover.jpg",
+  "url": "demos/food/ember-and-oak/index.html",
+  "featured": false
+ },
+ {
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "burgerbarn",
+  "title": "BurgerBarn — Fast Food Chain",
+  "brand": "BurgerBarn",
+  "description": "A bold commercial fast-food concept in cream, barn red and mustard: split hero with product photo, starburst price badge and floating delivery card, rotated marquee strip, three combo-deal cards with save badges, filterable menu cards with ratings and calories, a working cart drawer with quantity controls and free-delivery progress, sticky order-now bar, rewards band, tappable location strip and reviews.",
+  "cover": "demos/food/burgerbarn/cover.jpg",
+  "url": "demos/food/burgerbarn/index.html",
+  "featured": false
+ },
+ {
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "sakura-sushi",
+  "title": "Sakura Sushi — Chef's Counter Restaurant",
+  "brand": "Sakura Sushi",
+  "description": "Minimal Japanese editorial restaurant concept in rice white, ink and sakura red: vertical Japanese type, a twelve-seat chef's counter booking bar with live seat feedback, three omakase courses, tabbed seasonal menu, gallery lightbox and guest-book testimonials.",
+  "cover": "demos/food/sakura-sushi/cover.jpg",
+  "url": "demos/food/sakura-sushi/index.html",
+  "featured": false
+ },
+ {
+  "sub": "food",
+  "subLabel": "Restaurant & Food",
+  "slug": "beancraft",
+  "title": "BeanCraft — Coffee Chain & Bean Subscription",
+  "brand": "BeanCraft",
+  "description": "Earthy organic coffee chain in cream, coffee brown and sage: split hero with quick-add card, a working subscription configurator (roast, grind, frequency, bags to live price and per-cup cost), filterable menu with cart drawer, farm origins and a city-filtered store locator.",
+  "cover": "demos/food/beancraft/cover.jpg",
+  "url": "demos/food/beancraft/index.html",
+  "featured": false
+ },
+ {
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "havenestate",
+  "title": "HavenEstate — Property Portal",
+  "brand": "HavenEstate",
+  "description": "Clean premium property portal in white, deep navy and teal: search-bar hero with buy/rent tabs that live-filters price-led listing cards, saved-home hearts with header counter, CSS map teaser with clickable price pins, area guides and a mortgage calculator.",
+  "cover": "demos/realestate/havenestate/cover.jpg",
+  "url": "demos/realestate/havenestate/index.html",
+  "featured": false
+ },
+ {
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "skyline-developers",
+  "title": "Skyline Developers — BD Apartments",
+  "brand": "Skyline Developers",
+  "description": "Bangladeshi apartment developer in deep green, gold and ivory: full-bleed tower hero with overlay project card, Eid offer band, area-filtered project showcase with ৳ prices and Save ৳ badges, interactive EMI calculator in lakh/crore, and a site-visit booking form with Bangla accents.",
+  "cover": "demos/realestate/skyline-developers/cover.jpg",
+  "url": "demos/realestate/skyline-developers/index.html",
+  "featured": false
+ },
+ {
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "cozynest",
+  "title": "CozyNest Rentals — Verified Rental Homes",
+  "brand": "CozyNest",
+  "description": "Friendly rounded rental platform in peach, cream and plum: bento hero with photo and stat cells, verified-badge rental cards filtered live by search, budget slider, bedrooms and furnished/pet/balcony toggles, tappable area guides and a three-step how-it-works band.",
+  "cover": "demos/realestate/cozynest/cover.jpg",
+  "url": "demos/realestate/cozynest/index.html",
+  "featured": false
+ },
+ {
+  "sub": "realestate",
+  "subLabel": "Real Estate",
+  "slug": "luxehomes",
+  "title": "LuxeHomes — Luxury Private Residences",
+  "brand": "LuxeHomes",
+  "description": "Dark luxury brokerage in espresso, champagne and ivory: centred editorial serif hero over a cinematic estate photograph, auto-advancing showcase stage with thumbnail rail, type-filtered featured listings, founder editorial and a private-viewing request modal.",
+  "cover": "demos/realestate/luxehomes/cover.jpg",
+  "url": "demos/realestate/luxehomes/index.html",
+  "featured": false
+ },
+ {
+  "sub": "travel",
+  "subLabel": "Travel",
+  "slug": "wanderair",
+  "title": "WanderAir — Airline & Flight Booking",
+  "brand": "WanderAir",
+  "description": "A clean sky-light airline concept in white, sky navy and coral: a search-bar hero with trip-type tabs, swap button and traveller/class picker that returns sortable all-in flight results, an interactive 14-day fare calendar that sets your departure date, deal destination cards with wishlist hearts, a popular-routes fare table and a WanderMiles loyalty band.",
+  "cover": "demos/travel/wanderair/cover.jpg",
+  "url": "demos/travel/wanderair/index.html",
+  "featured": false
+ },
+ {
+  "sub": "travel",
+  "subLabel": "Travel",
+  "slug": "triptales",
+  "title": "TripTales — Small-Group Tour Packages",
+  "brand": "TripTales",
+  "description": "A warm editorial tour-packages concept in sand, teal and terracotta with serif display type: a full-bleed balloon-valley hero with a journey search bar, six itinerary cards with days, price, rating and seats-left urgency, region filtering, an itinerary modal with traveller stepper and live total, a next-departures table, guide profiles and traveller reviews.",
+  "cover": "demos/travel/triptales/cover.jpg",
+  "url": "demos/travel/triptales/index.html",
+  "featured": false
+ },
+ {
+  "sub": "travel",
+  "subLabel": "Travel",
+  "slug": "staysuite",
+  "title": "StaySuite — Hotel Booking",
+  "brand": "StaySuite",
+  "description": "A premium calm hotel-booking concept in ivory, deep plum and gold with serif display type: a booking-bar hero (destination, dates, guests) that filters six room cards by amenity with rating, reviews and per-stay totals, a member-prices toggle that reprices every room by 18%, an itemised booking modal, experiences, a Suite Circle membership band and guest reviews.",
+  "cover": "demos/travel/staysuite/cover.jpg",
+  "url": "demos/travel/staysuite/index.html",
+  "featured": false
+ },
+ {
+  "sub": "education",
+  "subLabel": "Education",
+  "slug": "eduspark",
+  "title": "EduSpark — Online Courses",
+  "brand": "EduSpark",
+  "description": "A clean SaaS-light online-courses concept in white, indigo and amber: a bento hero mixing headline, learner photo, live-class widget, outcome stat and progress ring, category routing tiles, six course cards with price, rating and student counts, live header search, a working cart drawer with savings total, career tracks, mentor proof and monthly/yearly pricing toggle.",
+  "cover": "demos/education/eduspark/cover.jpg",
+  "url": "demos/education/eduspark/index.html",
+  "featured": false
+ },
+ {
+  "sub": "education",
+  "subLabel": "Education",
+  "slug": "kidslearn",
+  "title": "KidsLearn — Kids' Education App",
+  "brand": "KidsLearn",
+  "description": "A pastel playful kids' education concept in cream, sky, coral and sunny yellow: a diagonal collage hero with rotated photo cards and sticker badges, a parent trust strip, an interactive age-based path selector (3–5, 6–8, 9–12) that swaps lessons and goals, a playable five-question mini-quiz with stars and score, subject tiles, parent-report proof and family pricing with a billing toggle.",
+  "cover": "demos/education/kidslearn/cover.jpg",
+  "url": "demos/education/kidslearn/index.html",
+  "featured": false
+ },
+ {
+  "sub": "education",
+  "subLabel": "Education",
+  "slug": "varsitybd",
+  "title": "VarsityBD — BD University Admission Portal",
+  "brand": "VarsityBD",
+  "description": "A bold academic Bangladesh admission portal in deep green, cream and gold with Bangla + English UI: a marketplace-dense hero with search, category nav, live notice ticker, eligibility checker and deadline countdown, admission shelves for nine universities with deadlines, seats and fees, a tabbed results/notice board, ৳ course and model-test cards with Save badges and a cart drawer, plus bKash/Nagad/COD trust strip and hotline.",
+  "cover": "demos/education/varsitybd/cover.jpg",
+  "url": "demos/education/varsitybd/index.html",
+  "featured": false
+ },
+ {
+  "sub": "healthcare",
+  "subLabel": "Healthcare",
+  "slug": "medicare-plus",
+  "title": "MediCare Plus — Hospital & Clinic",
+  "brand": "MediCare Plus",
+  "description": "A clean medical-light hospital homepage in white, teal and soft blue: search-bar hero with a working appointment bar (specialty → doctor → date → instant confirmation), pulsing emergency strip, eight-department grid, doctor cards with fees and next slots, health-check packages, patient stories and FAQ.",
+  "cover": "demos/healthcare/medicare-plus/cover.jpg",
+  "url": "demos/healthcare/medicare-plus/index.html",
+  "featured": false
+ },
+ {
+  "sub": "healthcare",
+  "subLabel": "Healthcare",
+  "slug": "dentalsmile",
+  "title": "DentalSmile — Dental Clinic",
+  "brand": "DentalSmile",
+  "description": "A pastel beauty-light dental homepage in mint, white and coral: split hero with morphing blob and floating offer cards, draggable before/after whitening slider, filterable treatments with honest prices, a working day-and-slot booking calendar, team cards, stories and FAQ.",
+  "cover": "demos/healthcare/dentalsmile/cover.jpg",
+  "url": "demos/healthcare/dentalsmile/index.html",
+  "featured": false
+ },
+ {
+  "sub": "healthcare",
+  "subLabel": "Healthcare",
+  "slug": "fitlife",
+  "title": "FitLife — Gym & Fitness",
+  "brand": "FitLife",
+  "description": "A bold-dark gym homepage in black and volt lime: giant outlined type-as-hero over a deadlift photo, marquee offer strip, four training zones, a working class schedule with day tabs, intensity bars and bookable spots, membership pricing with a highlighted middle plan and monthly/annual toggle, trainer cards and a challenge countdown.",
+  "cover": "demos/healthcare/fitlife/cover.jpg",
+  "url": "demos/healthcare/fitlife/index.html",
+  "featured": false
+ },
+ {
+  "sub": "finance",
+  "subLabel": "Finance & Business",
+  "slug": "novabank",
+  "title": "NovaBank — Digital Bank",
+  "brand": "NovaBank",
+  "description": "A clean fintech-light homepage in white, deep violet and mint: split hero with a CSS 3D-tilting bank card and floating payday/interest chips, big-number rate proof cards, a working savings calculator with comparison bars, an app band with a detailed phone UI, customer stories and FAQ.",
+  "cover": "demos/finance/novabank/cover.jpg",
+  "url": "demos/finance/novabank/index.html",
+  "featured": false
+ },
+ {
+  "sub": "finance",
+  "subLabel": "Finance & Business",
+  "slug": "investiq",
+  "title": "InvestIQ — Investment Platform",
+  "brand": "InvestIQ",
+  "description": "A neon-tech-dark investment homepage in near-black, emerald and silver: live ticker tape, dashboard-in-frame hero with animated SVG portfolio chart (1D–ALL range switching), allocation bars and watchlist, portfolio widget cards, three plans with highlighted middle, investor stories, FAQ and a prominent honest risk disclaimer.",
+  "cover": "demos/finance/investiq/cover.jpg",
+  "url": "demos/finance/investiq/index.html",
+  "featured": false
+ },
+ {
+  "sub": "finance",
+  "subLabel": "Finance & Business",
+  "slug": "lawbridge",
+  "title": "LawBridge — Law Firm",
+  "brand": "LawBridge",
+  "description": "A museumcore serif law-firm homepage in navy, brass and ivory: editorial magazine hero with drop-cap lede, byline and verdict card over the library photo, numbered practice-area accordion with fixed fees, attorney profiles, a pull-quote band, and a consultation form with inline validation feedback.",
+  "cover": "demos/finance/lawbridge/cover.jpg",
+  "url": "demos/finance/lawbridge/index.html",
   "featured": false
  }
 ]

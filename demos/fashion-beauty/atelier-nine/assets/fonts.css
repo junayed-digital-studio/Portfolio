@@ -1,0 +1,13 @@
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(fonts/Inter-normal-400-latin.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:500;font-display:swap;src:url(fonts/Inter-normal-500-latin.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:600;font-display:swap;src:url(fonts/Inter-normal-600-latin.woff2) format('woff2')}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(fonts/Inter-normal-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:500;font-display:swap;src:url(fonts/PlusJakartaSans-normal-500-latin.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:600;font-display:swap;src:url(fonts/PlusJakartaSans-normal-600-latin.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:700;font-display:swap;src:url(fonts/PlusJakartaSans-normal-700-latin.woff2) format('woff2')}
+@font-face{font-family:'Plus Jakarta Sans';font-weight:800;font-display:swap;src:url(fonts/PlusJakartaSans-normal-800-latin.woff2) format('woff2')}
+@font-face{font-family:'Serif Display';font-weight:400;font-style:normal;font-display:swap;src:url(fonts/SerifDisplay-Regular.woff) format('woff')}
+@font-face{font-family:'Serif Display';font-weight:500;font-style:normal;font-display:swap;src:url(fonts/SerifDisplay-Medium.woff) format('woff')}
+@font-face{font-family:'Serif Display';font-weight:600;font-style:normal;font-display:swap;src:url(fonts/SerifDisplay-SemiBold.woff) format('woff')}
+@font-face{font-family:'Serif Display';font-weight:400;font-style:italic;font-display:swap;src:url(fonts/SerifDisplay-Italic.woff) format('woff')}
+@font-face{font-family:'Serif Display';font-weight:500;font-style:italic;font-display:swap;src:url(fonts/SerifDisplay-MediumItalic.woff) format('woff')}

@@ -1,0 +1,316 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TripTales — Small-group journeys, told properly</title>
+<meta name="description" content="TripTales is a fictional tour-packages concept: small-group itineraries with local guides, transparent per-person pricing and 4.9-star traveller reviews.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#faf3e7;color:#2e2a23;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--sand:#faf3e7;--sand2:#f3e7d3;--teal:#0f6a5f;--teal2:#0a4a42;--terra:#c75b39;--terra2:#e07a52;--ink:#2e2a23;--mut:#7a6f5e;--line:#e8dbc4;--gold:#d99a2b}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--terra);outline-offset:2px}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s;color:#fff}
+header.scrolled{background:rgba(250,243,231,.95);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 10px 34px rgba(90,60,20,.12)}
+.head{display:flex;align-items:center;gap:26px;padding:18px 0}
+.logo{font-family:Georgia,serif;font-size:29px;font-weight:700;letter-spacing:-.02em}.logo i{font-style:italic;color:var(--terra2)}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.32em;font-weight:800;opacity:.75}
+nav.main{display:flex;gap:4px;margin-left:10px}nav.main a{padding:9px 13px;border-radius:10px;font-weight:600;font-size:14.5px}nav.main a:hover{background:rgba(199,91,57,.16)}
+.head .sp{flex:1}.phone{font-size:13px;text-align:right;line-height:1.25;opacity:.9}.phone b{display:block;font-size:15px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--terra);color:#fff;font-weight:800;padding:13px 24px;border-radius:40px;box-shadow:0 12px 28px rgba(199,91,57,.4);transition:.2s}.btn:hover{background:#b04c2c;transform:translateY(-1px)}
+.btn.teal{background:var(--teal);box-shadow:0 12px 28px rgba(15,106,95,.35)}.btn.teal:hover{background:var(--teal2)}
+.btn.line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.hero{position:relative;min-height:96vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,40,38,.45),transparent 34%),linear-gradient(0deg,rgba(16,38,35,.88) 4%,rgba(16,38,35,.25) 48%,transparent 70%)}
+.hero-in{position:relative;z-index:2;padding:170px 0 0;width:100%}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(8px);font-weight:700;font-size:12.5px;padding:8px 16px;border-radius:30px;letter-spacing:.06em}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(46px,7vw,92px);line-height:1.02;letter-spacing:-.02em;max-width:820px;margin:24px 0 18px}
+h1 em{font-style:italic;color:#ffc9a8}
+.hero p.sub{font-size:19px;line-height:1.6;max-width:560px;color:#f3e9d8}
+.hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.hero-bar{position:relative;z-index:2;margin-top:56px;background:rgba(250,243,231,.97);color:var(--ink);border-radius:24px 24px 0 0;padding:22px 26px;display:grid;grid-template-columns:repeat(4,1fr) auto;gap:18px;align-items:center;box-shadow:0 -18px 50px rgba(0,0,0,.25)}
+.hb label{display:block;font-size:10.5px;letter-spacing:.16em;font-weight:800;color:var(--terra);text-transform:uppercase;margin-bottom:4px}
+.hb select,.hb input{border:0;background:none;font:700 16px Inter;color:var(--ink);outline:0;width:100%}
+.hb+.hb{border-left:1px solid var(--line);padding-left:18px}
+section{padding:82px 0 6px}.sec-head{display:flex;align-items:end;gap:22px;margin-bottom:30px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.24em;font-weight:800;color:var(--terra);text-transform:uppercase}
+h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,4vw,50px);letter-spacing:-.02em;line-height:1.08;margin-top:10px;color:#26332e}
+h2 em{font-style:italic;color:var(--teal)}
+.sec-head p{color:var(--mut);max-width:440px;line-height:1.6}.sec-head .sp{flex:1}
+.proof{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--teal2);color:#e9f4ef;border-radius:26px;overflow:hidden}
+.proof div{padding:30px 28px}.proof div+div{border-left:1px solid rgba(255,255,255,.14)}
+.proof b{font-family:Georgia,serif;font-size:38px;font-weight:500;display:block;color:#fff}.proof span{font-size:13px;color:#a9cfc4;line-height:1.5;display:block;margin-top:5px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:26px}
+.chip{padding:10px 20px;border-radius:30px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:14px;color:var(--mut);transition:.18s}
+.chip:hover{border-color:var(--terra);color:var(--terra)}.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.count-note{font-size:13.5px;color:var(--mut);margin:-12px 0 20px}.count-note b{color:var(--teal)}
+.tours{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tour{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column}
+.tour:hover{transform:translateY(-6px);box-shadow:0 30px 56px rgba(90,60,20,.18)}
+.tour.hide{display:none}
+.tour .ph{height:228px;position:relative;overflow:hidden}.tour .ph img{width:100%;height:100%;object-fit:cover;transition:.55s}.tour:hover .ph img{transform:scale(1.07)}
+.days{position:absolute;top:16px;left:16px;background:rgba(10,74,66,.92);color:#fff;font-weight:800;font-size:12.5px;padding:7px 14px;border-radius:30px}
+.heart{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);font-size:18px;color:var(--teal2);z-index:2}.heart.on{color:var(--terra)}
+.tour .bd{padding:22px;display:flex;flex-direction:column;flex:1}
+.tour .region{font-size:11.5px;letter-spacing:.18em;font-weight:800;color:var(--terra);text-transform:uppercase}
+.tour h3{font-family:Georgia,serif;font-weight:600;font-size:24px;line-height:1.18;margin:8px 0 9px;color:#26332e}
+.tour .desc{color:var(--mut);font-size:14.5px;line-height:1.6;flex:1}
+.tour .meta{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:16px 0;padding-top:15px;border-top:1px dashed var(--line)}
+.tour .meta b{color:var(--gold)}.tour .meta .rt{color:var(--ink);font-weight:800}
+.tour .row{display:flex;align-items:end;justify-content:space-between;gap:10px}
+.tour .from{font-size:12px;color:var(--mut)}.tour .amt{font-family:Georgia,serif;font-size:30px;font-weight:700;color:var(--teal2)}.tour .per{font-size:12.5px;color:var(--mut)}
+.tour .go{background:var(--sand2);color:var(--terra);font-weight:800;padding:11px 18px;border-radius:30px}.tour .go:hover{background:var(--terra);color:#fff}
+.seats{font-size:12px;font-weight:800;color:var(--terra);margin-top:10px}.seats.ok{color:var(--teal)}
+.story{display:grid;grid-template-columns:1.05fr 1fr;gap:52px;align-items:center}
+.story .ph{border-radius:28px;overflow:hidden;position:relative;min-height:480px}.story .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.quote-card{position:absolute;left:22px;bottom:22px;right:22px;background:rgba(250,243,231,.96);border-radius:20px;padding:20px 22px}
+.quote-card p{font-family:Georgia,serif;font-style:italic;font-size:18px;line-height:1.5;color:#26332e}.quote-card span{font-size:12.5px;color:var(--mut);font-weight:700}
+.steps{display:grid;gap:0;margin-top:26px}.step{display:flex;gap:18px;padding:18px 0;border-top:1px dashed var(--line)}
+.step .n{font-family:Georgia,serif;font-style:italic;font-size:30px;color:var(--terra);line-height:1;min-width:44px}
+.step h3{font-size:17px;margin-bottom:5px}.step p{color:var(--mut);font-size:14.5px;line-height:1.6}
+.departs{background:#fff;border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.departs table{width:100%;border-collapse:collapse;font-size:15px}.departs th{text-align:left;padding:16px 22px;background:var(--sand2);color:var(--mut);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.departs td{padding:17px 22px;border-top:1px solid #f1e7d2}.departs tr:hover td{background:#fffaf0}
+.departs .tname{font-weight:800;color:#26332e}.pill{font-size:12px;font-weight:800;padding:5px 12px;border-radius:20px;background:#e3f2ec;color:var(--teal)}.pill.low{background:#fde8df;color:var(--terra)}.pill.full{background:#eee;color:#888}
+.departs .book{font-weight:800;color:var(--terra)}.departs .book:hover{text-decoration:underline}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;position:relative}
+.rev:before{content:"“";font-family:Georgia,serif;font-size:74px;color:var(--sand2);position:absolute;top:2px;right:22px;line-height:1}
+.stars{color:var(--gold);letter-spacing:3px}.rev p{line-height:1.7;color:#4c4436;margin:15px 0 20px;font-size:15.5px;position:relative}
+.who{display:flex;gap:12px;align-items:center}.ava{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--teal)}
+.who b{display:block}.who span{font-size:12.5px;color:var(--mut)}
+.guides{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.guide{text-align:center;background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 20px}
+.guide .ava{width:76px;height:76px;font-size:26px;margin:0 auto 16px;font-family:Georgia,serif}
+.guide h3{font-family:Georgia,serif;font-size:20px}.guide .where{color:var(--terra);font-weight:800;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:5px 0 10px}
+.guide p{color:var(--mut);font-size:13.5px;line-height:1.6}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:start}
+.acc{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.acc button{width:100%;text-align:left;padding:19px 22px;font-weight:800;display:flex;justify-content:space-between;gap:14px;font-size:15.5px;color:#26332e}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .35s}.acc .ans p{padding:0 22px 20px;color:var(--mut);line-height:1.65;font-size:14.5px}
+.acc.open .ans{max-height:230px}.acc .chev{color:var(--terra);transition:.3s}.acc.open .chev{transform:rotate(180deg)}
+.news{background:var(--teal2);border-radius:28px;padding:48px;color:#e9f4ef;text-align:center;position:relative;overflow:hidden}
+.news:after{content:"✦";position:absolute;right:34px;top:8px;font-size:110px;color:rgba(255,255,255,.07)}
+.news h2{color:#fff}.news h2 em{color:#ffc9a8}.news p{color:#a9cfc4;margin-top:12px}
+.news form{display:flex;gap:10px;max-width:540px;margin:26px auto 0;position:relative;z-index:2}
+.news input{flex:1;border:0;border-radius:40px;padding:15px 22px;font:inherit;min-width:0}
+footer{background:#20302b;color:#a9bfb4;margin-top:86px;padding:62px 0 0}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:44px}
+footer h4{color:#fff;margin-bottom:16px;font-size:15px}footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
+footer .logo{color:#fff}.fbot{border-top:1px solid rgba(255,255,255,.13);padding:20px 0;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}.fbot .sp{flex:1}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s ease}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--teal2);color:#fff;padding:15px 24px;border-radius:16px;font-weight:700;z-index:120;transition:.4s;box-shadow:0 24px 50px rgba(0,0,0,.3);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.modal .bg{position:absolute;inset:0;background:rgba(24,36,32,.62);backdrop-filter:blur(5px)}
+.sheet{position:relative;background:var(--sand);border-radius:28px;max-width:760px;width:100%;max-height:90vh;overflow:auto;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sheet .ph{height:250px;position:relative}.sheet .ph img{width:100%;height:100%;object-fit:cover}
+.sheet .x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);font-size:18px;font-weight:800;z-index:2}
+.sheet .bd{padding:30px 34px 34px}.sheet h3{font-family:Georgia,serif;font-size:32px;font-weight:600;color:#26332e;margin:6px 0 8px}
+.timeline{margin:22px 0;border-left:2px dashed var(--line);padding-left:24px;display:grid;gap:16px}
+.timeline div{position:relative}.timeline div:before{content:"";position:absolute;left:-31px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--terra);border:3px solid var(--sand)}
+.timeline b{color:var(--teal)}.timeline p{color:var(--mut);font-size:14px;line-height:1.55}
+.bookrow{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 20px}
+.stepper{display:flex;align-items:center;gap:12px}.stepper button{width:38px;height:38px;border-radius:50%;background:var(--sand2);font-weight:800;font-size:18px;color:var(--terra)}
+.stepper b{font-size:18px;min-width:64px;text-align:center}.bookrow .total{margin-left:auto;text-align:right}.bookrow .total b{font-family:Georgia,serif;font-size:30px;color:var(--teal2)}.bookrow .total span{display:block;font-size:12px;color:var(--mut)}
+.mbar{display:none}
+@media(max-width:1020px){nav.main,.phone{display:none}.tours,.reviews{grid-template-columns:repeat(2,1fr)}.guides,.proof{grid-template-columns:repeat(2,1fr)}.proof div+div{border-left:0}.story,.faq{grid-template-columns:1fr}.hero-bar{grid-template-columns:1fr 1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{padding:0 18px}.hero-in{padding-top:128px}.hero-bar{grid-template-columns:1fr;padding:20px}.hb+.hb{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:12px}.tours,.reviews,.guides,.proof{grid-template-columns:1fr}.departs th:nth-child(3),.departs td:nth-child(3){display:none}.news{padding:34px 22px}.news form{flex-direction:column}.sheet .bd{padding:24px 20px}body{padding-bottom:66px}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.mbar a{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}.mbar a b{display:block;font-size:19px}.mbar a.on{color:var(--terra)}}
+</style></head><body>
+<header id="hdr"><div class="wrap head">
+<a class="logo" href="#">Trip<i>Tales</i><small>SMALL-GROUP JOURNEYS</small></a>
+<nav class="main"><a href="#tours">Journeys</a><a href="#story">How it works</a><a href="#departures">Departures</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+<span class="sp"></span><div class="phone">Talk to a trip designer<b>+880 9612-345678</b></div>
+<button class="btn" onclick="document.querySelector('#tours').scrollIntoView({behavior:'smooth'})">Find my trip</button>
+</div></header>
+
+<div class="hero"><img src="assets/hero.jpg" alt="Hot air balloons drifting over a valley at dawn">
+<div class="wrap hero-in">
+<span class="eyebrow">★ 4.9 from 38,400 travellers · max 12 per group</span>
+<h1>Go somewhere. Come back with <em>a story.</em></h1>
+<p class="sub">Small-group journeys led by local guides who know which alley has the best tea, which beach empties at sunset, and when to put the itinerary down.</p>
+<div class="hero-cta"><button class="btn" onclick="document.querySelector('#tours').scrollIntoView({behavior:'smooth'})">Browse 6 journeys ↓</button>
+<button class="btn line" onclick="toast('Our designers reply within one working day — tell us where your heart is pointing 🧭')">Design my own trip</button></div>
+<div class="hero-bar">
+<div class="hb"><label for="hRegion">Region</label><select id="hRegion"><option value="all">Anywhere wonderful</option><option value="asia">Asia</option><option value="europe">Europe</option><option value="africa">Africa &amp; Middle East</option><option value="americas">Americas</option></select></div>
+<div class="hb"><label for="hMonth">Travel month</label><select id="hMonth"><option>January 2027</option><option>February 2027</option><option>March 2027</option><option>April 2027</option><option>Flexible</option></select></div>
+<div class="hb"><label for="hDays">Trip length</label><select id="hDays"><option value="0">Any length</option><option value="7">Up to 7 days</option><option value="10">Up to 10 days</option><option value="14">Up to 14 days</option></select></div>
+<div class="hb"><label for="hBudget">Budget per person</label><select id="hBudget"><option value="99999">No limit</option><option value="1200">Under $1,200</option><option value="1800">Under $1,800</option><option value="2500">Under $2,500</option></select></div>
+<button class="btn teal" id="heroSearch">Search journeys</button>
+</div></div></div>
+
+<section style="padding-top:56px"><div class="wrap"><div class="proof reveal">
+<div><b>38,400+</b><span>travellers taken somewhere wonderful since 2016</span></div>
+<div><b>4.9 / 5</b><span>average rating across 21,900 verified reviews</span></div>
+<div><b>12 max</b><span>people per group — usually it's eight or nine</span></div>
+<div><b>100%</b><span>of departures run, even with just two travellers</span></div>
+</div></div></section>
+
+<section id="tours"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Tour packages</span><h2>Journeys worth <em>telling about</em></h2></div><span class="sp"></span><p>Every price includes local guide, hand-picked stays, most meals and all the transport in between. Flights are the only thing left to you.</p></div>
+<div class="filters" id="filters">
+<button class="chip on" data-f="all">All journeys</button><button class="chip" data-f="asia">Asia</button><button class="chip" data-f="europe">Europe</button><button class="chip" data-f="africa">Africa &amp; Middle East</button><button class="chip" data-f="americas">Americas</button>
+</div>
+<p class="count-note" id="countNote"></p>
+<div class="tours" id="tourGrid"></div>
+</div></section>
+
+<section id="story"><div class="wrap"><div class="story">
+<div class="ph reveal"><img src="assets/t-boat.jpg" alt="Wooden boat on an emerald bay between limestone cliffs">
+<div class="quote-card"><p>“Day four, our guide Linh ditched the plan and took us to her grandmother's village for lunch. Best meal of my life.”</p><span>— Priya S., Vietnam by Water, March 2026</span></div></div>
+<div class="reveal"><span class="kicker">How TripTales works</span><h2>Planned like a pro.<br><em>Feels like a friend.</em></h2>
+<div class="steps">
+<div class="step"><div class="n">01</div><div><h3>Pick a journey, pick a date</h3><p>Reserve with a $199 deposit. The rest is due 60 days before departure — and date changes are free up to 45 days out.</p></div></div>
+<div class="step"><div class="n">02</div><div><h3>Meet your group before you go</h3><p>A private group chat opens 30 days before departure. By the time you land, you're travelling with people you already like.</p></div></div>
+<div class="step"><div class="n">03</div><div><h3>Travel with a local, not a script</h3><p>Our guides live where they lead. The itinerary is the spine — the detours are where the stories come from.</p></div></div>
+<div class="step"><div class="n">04</div><div><h3>Come home, keep the tale</h3><p>Every traveller gets a printed photo book of the trip, edited by your guide. Yes, actual paper. You'll thank us.</p></div></div>
+</div></div>
+</div></div></section>
+
+<section id="departures"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Next departures</span><h2>Seats filling <em>this month</em></h2></div><span class="sp"></span><p>Groups cap at twelve and January is our busiest month. “Almost full” means four seats or fewer remain.</p></div>
+<div class="departs reveal"><table><thead><tr><th>Journey</th><th>Departs</th><th>Guide</th><th>Seats</th><th>Price</th><th></th></tr></thead><tbody id="depBody"></tbody></table></div>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Traveller reviews</span><h2>4.9 stars, <em>38,400 stories</em></h2></div></div>
+<div class="reviews">
+<div class="rev reveal"><div class="stars">★★★★★</div><p>I've done big-bus tours and I've done solo backpacking. TripTales is the thing in between I always wanted — everything handled, nothing herded. Our Morocco group still talks weekly.</p><div class="who"><div class="ava">JM</div><div><b>Jessica Moore</b><span>Sahara Slow Road · Oct 2026</span></div></div></div>
+<div class="rev reveal"><div class="stars">★★★★★</div><p>The price looked higher than the budget operators until I added up what was included: every transfer, most meals, stays I'd actually choose myself. It was cheaper. And incomparably better.</p><div class="who"><div class="ava" style="background:var(--terra)">AR</div><div><b>Arif Rahman</b><span>Alpine Villages on Foot · Sep 2026</span></div></div></div>
+<div class="rev reveal"><div class="stars">★★★★★</div><p>As a solo traveller I was nervous about the group thing. By day two we were sharing sunscreen and secrets. By day nine, planning the next trip together. Booked Bali before I got home.</p><div class="who"><div class="ava" style="background:var(--gold)">KT</div><div><b>Keiko Tanaka</b><span>Island Hopping, Slowly · Aug 2026</span></div></div></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Your guides</span><h2>Locals, <em>not lecturers</em></h2></div></div>
+<div class="guides">
+<div class="guide reveal"><div class="ava" style="background:var(--teal)">L</div><h3>Linh Nguyen</h3><div class="where">Vietnam</div><p>Former chef, current boat whisperer. Knows 40 family kitchens between Hanoi and Hoi An.</p></div>
+<div class="guide reveal"><div class="ava" style="background:var(--terra)">Y</div><h3>Youssef Amrani</h3><div class="where">Morocco</div><p>Born at the edge of the Erg Chebbi dunes. Reads sand like weather and brews legendary mint tea.</p></div>
+<div class="guide reveal"><div class="ava" style="background:var(--gold)">M</div><h3>Marta Keller</h3><div class="where">The Alps</div><p>Mountain rescue volunteer turned guide. Will get you up the pass and into the best bakery after.</p></div>
+<div class="guide reveal"><div class="ava" style="background:#7a5c9e">S</div><h3>Sofia Herrera</h3><div class="where">Peru</div><p>Archaeologist who left the dig site for the trail. Machu Picchu at dawn is her party trick.</p></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap"><div class="faq">
+<div class="reveal"><span class="kicker">Before you book</span><h2>Honest answers</h2><p style="color:var(--mut);line-height:1.65;margin-top:14px">No fine-print games. If we can't answer it here, a trip designer will — usually within the hour.</p><button class="btn teal" style="margin-top:20px" onclick="toast('A trip designer will reply within one working day 🧭')">Ask a designer</button></div>
+<div id="faqList"></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="news reveal">
+<span class="kicker" style="color:#ffc9a8">Postcards, monthly</span><h2>One beautiful email. <em>Twelve a year.</em></h2>
+<p>New journeys, guide stories and first dibs on small-group departures before they sell out.</p>
+<form id="newsForm"><input type="email" required placeholder="you@example.com" aria-label="Email address"><button class="btn" type="submit">Send postcards</button></form>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="#">Trip<i>Tales</i></a><p style="margin-top:16px;line-height:1.65;font-size:14px">A fictional tour-packages concept about small groups, local guides and itineraries with room to breathe.</p></div>
+<div><h4>Journeys</h4><a href="#tours">Asia</a><a href="#tours">Europe</a><a href="#tours">Africa &amp; Middle East</a><a href="#tours">Americas</a><a href="#departures">Last seats</a></div>
+<div><h4>Company</h4><a href="#story">How it works</a><a href="#">Our guides</a><a href="#">Responsible travel</a><a href="#">Careers</a><a href="#">Press</a></div>
+<div><h4>Support</h4><a href="#faq">FAQ</a><a href="#">Booking terms</a><a href="#">Travel insurance</a><a href="#">Visas &amp; entry</a><a href="#">Gift a trip</a></div>
+<div><h4>Talk to us</h4><a href="#">+880 9612-345678</a><a href="#">hello@triptales.example</a><a href="#">Dhaka · Lisbon · Cusco</a><a href="#">Mon–Sat, 9am–9pm</a></div>
+</div>
+<div class="fbot"><span>© 2026 TripTales (concept demo)</span><span class="sp"></span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div>
+</div></footer>
+
+<nav class="mbar"><a href="#tours" class="on"><b>🧭</b>Journeys</a><a href="#departures"><b>📅</b>Dates</a><a href="#reviews"><b>★</b>Reviews</a><a href="#story"><b>✦</b>Story</a><a href="#faq"><b>💬</b>FAQ</a></nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="bg" onclick="closeModal()"></div>
+<div class="sheet"><div class="ph"><img id="mImg" src="" alt=""><button class="x" onclick="closeModal()" aria-label="Close">✕</button></div>
+<div class="bd"><span class="kicker" id="mRegion"></span><h3 id="mTitle"></h3><p id="mMeta" style="color:var(--mut)"></p>
+<div class="timeline" id="mTimeline"></div>
+<div class="bookrow">
+<div><label style="font-size:11px;letter-spacing:.14em;font-weight:800;color:var(--terra)">TRAVELLERS</label>
+<div class="stepper"><button id="minus" aria-label="Fewer travellers">−</button><b id="paxN">2 people</b><button id="plus" aria-label="More travellers">+</button></div></div>
+<div class="total"><span id="mPer"></span><b id="mTotal"></b></div>
+<button class="btn" id="reserveBtn">Reserve · $199 deposit</button>
+</div>
+<p style="font-size:13px;color:var(--mut);margin-top:14px">Free date change up to 45 days before departure · balance due 60 days out · deposit fully refundable for 14 days.</p>
+</div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
+addEventListener('scroll',()=>$('#hdr').classList.toggle('scrolled',scrollY>window.innerHeight*.72),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+
+const tours=[
+ {id:0,img:'assets/t-boat.jpg',alt:'Wooden boat on an emerald bay',region:'asia',regionLabel:'Asia · Vietnam',title:'Vietnam by Water',desc:'Ha Long Bay by wooden junk, lantern-lit Hoi An, and a family-kitchen crawl through Hue with guide Linh.',days:9,price:1449,was:1699,rating:4.9,reviews:2314,seats:3,group:'Max 12 · avg 9',
+  itin:[['Days 1–2 · Hanoi','Old Quarter street-food walk, water puppets, and your first bowl of phở at 6am with the locals.'],['Days 3–4 · Ha Long Bay','Two nights on a wooden junk: kayaking lagoons, a floating village, sunrise tai chi on deck.'],['Days 5–7 · Hue & Hoi An','Imperial citadel, a cooking class in a family home, lantern-making and beach mornings.'],['Days 8–9 · Mekong Delta','Canals by sampan, coconut candy workshops, farewell dinner on a riverside terrace.']]},
+ {id:1,img:'assets/t-desert.jpg',alt:'Golden desert dunes with a lone traveller',region:'africa',regionLabel:'Africa · Morocco',title:'Sahara Slow Road',desc:'Marrakech medinas to a private dune camp. Camel at golden hour, drums after dark, silence at dawn.',days:8,price:1299,was:1499,rating:4.9,reviews:1876,seats:5,group:'Max 12 · avg 8',
+  itin:[['Days 1–2 · Marrakech','Medina maze with Youssef, rooftop mint tea, Jardin Majorelle before the crowds.'],['Days 3–4 · Atlas & Aït Benhaddou','Mountain pass switchbacks, kasbah villages, a night in a family-run riad.'],['Days 5–6 · Erg Chebbi','Camel caravan into the dunes, private camp, sandboarding and a sky full of stars.'],['Days 7–8 · Fès','Tanneries, tile workshops and a farewell feast in a 14th-century courtyard.']]},
+ {id:2,img:'assets/t-village.jpg',alt:'Colourful alpine village street with mountains behind',region:'europe',regionLabel:'Europe · Austria & Italy',title:'Alpine Villages on Foot',desc:'Village-to-village walking with luggage transferred ahead. Bakeries, cable cars and very good cheese.',days:7,price:1749,was:1999,rating:4.8,reviews:1204,seats:8,group:'Max 10 · avg 7',
+  itin:[['Days 1–2 · Innsbruck','Old town orientation, Nordkette cable car, schnitzel done properly.'],['Days 3–5 · Dolomites','Rifugio-to-rifugio walking, Lago di Braies at dawn, Marta\'s secret bakery stops.'],['Days 6–7 · Bolzano & Verona','Vineyard lunch, Juliet\'s balcony without the queue, farewell aperitivo.']]},
+ {id:3,img:'assets/t-beach.jpg',alt:'Aerial tropical beach with turquoise lagoon',region:'asia',regionLabel:'Asia · Thailand',title:'Island Hopping, Slowly',desc:'Three islands, one longtail boat, zero 6am alarms. Snorkel mornings, night markets, hammock afternoons.',days:10,price:1199,was:1399,rating:4.8,reviews:3041,seats:2,group:'Max 12 · avg 10',
+  itin:[['Days 1–3 · Krabi','Railay beach by longtail, lagoon kayaking, night-market tasting tour.'],['Days 4–6 · Koh Lanta','Snorkelling with reef sharks (friendly), cooking class, sunset beach barbecue.'],['Days 7–10 · Koh Yao Noi','Cycling rice fields, a homestay with a fishing family, bioluminescent plankton swim.']]},
+ {id:4,img:'assets/t-terraces.jpg',alt:'Green rice terraces at golden hour',region:'asia',regionLabel:'Asia · Bali',title:'Bali Beyond the Beach',desc:'Terraces, temples and a volcano sunrise — the island\'s green heart, guided by the people who farm it.',days:9,price:1349,was:1549,rating:4.9,reviews:2658,seats:6,group:'Max 12 · avg 9',
+  itin:[['Days 1–3 · Ubud','Sacred Monkey Forest, family compound visit, gamelan lesson.'],['Days 4–6 · Sidemen Valley','Terrace walks with local farmers, weaving village, river picnic.'],['Days 7–9 · Mount Batur & coast','Sunrise summit, hot springs, final-night seafood on Jimbaran beach.']]},
+ {id:5,img:'assets/t-alpine.jpg',alt:'Alpine lake beneath snow-capped peaks',region:'americas',regionLabel:'Americas · Peru',title:'Andes to Machu Picchu',desc:'Sacred Valley markets, a two-day Inca Trail finish, and the citadel at dawn before the day trains arrive.',days:11,price:2199,was:2499,rating:5.0,reviews:987,seats:4,group:'Max 10 · avg 8',
+  itin:[['Days 1–3 · Cusco','Acclimatise gently: San Pedro market, Sacsayhuamán, coca tea and early nights.'],['Days 4–6 · Sacred Valley','Maras salt terraces, Moray circles, a weaving cooperative in Chinchero.'],['Days 7–9 · Inca Trail','Two-day trail through the Sun Gate, arriving as the mist lifts.'],['Days 10–11 · Machu Picchu & return','Dawn entry with Sofia, hot springs at Aguas Calientes, farewell in Cusco.']]}];
+let wish=new Set();
+function renderTours(filter='all',maxDays=0,maxBudget=99999){
+ const list=tours.filter(t=>(filter==='all'||t.region===filter)&&(!maxDays||t.days<=maxDays)&&t.price<=maxBudget);
+ $('#tourGrid').innerHTML=list.length?list.map(t=>`<article class="tour">
+  <div class="ph"><span class="days">${t.days} days</span><button class="heart ${wish.has(t.id)?'on':''}" data-id="${t.id}" aria-label="Save ${t.title}">${wish.has(t.id)?'♥':'♡'}</button><img src="${t.img}" alt="${t.alt}" loading="lazy"></div>
+  <div class="bd"><span class="region">${t.regionLabel}</span><h3>${t.title}</h3><p class="desc">${t.desc}</p>
+  <div class="meta"><span><b>★</b> <span class="rt">${t.rating.toFixed(1)}</span> (${t.reviews.toLocaleString()} reviews)</span><span>👥 ${t.group}</span></div>
+  <div class="row"><div><span class="from">From <s>$${t.was.toLocaleString()}</s></span><br><span class="amt">$${t.price.toLocaleString()}</span> <span class="per">/ person</span></div>
+  <button class="go" data-open="${t.id}">View itinerary</button></div>
+  <p class="seats ${t.seats>4?'ok':''}">${t.seats<=4?'🔥 Only '+t.seats+' seats left on the next departure':'✓ Seats available on the next departure'}</p>
+  </div></article>`).join('')
+ :`<p style="grid-column:1/-1;text-align:center;color:var(--mut);padding:44px 0">No journeys match that combination yet — try widening the budget or length, or <a href="#faq" style="color:var(--terra);font-weight:800">ask a designer</a>.</p>`;
+ $('#countNote').innerHTML=`Showing <b>${list.length}</b> of ${tours.length} journeys`;
+ $$('.heart').forEach(h=>h.onclick=()=>{const id=+h.dataset.id;wish.has(id)?wish.delete(id):wish.add(id);h.classList.toggle('on');h.textContent=wish.has(id)?'♥':'♡';toast(wish.has(id)?'Saved to your wishlist ♥':'Removed from wishlist')});
+ $$('[data-open]').forEach(b=>b.onclick=()=>openTour(+b.dataset.open));
+}
+renderTours();
+$$('#filters .chip').forEach(c=>c.onclick=()=>{$$('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');renderTours(c.dataset.f)});
+$('#heroSearch').onclick=()=>{
+ const r=$('#hRegion').value,d=+$('#hDays').value,b=+$('#hBudget').value;
+ $$('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.f===r));
+ renderTours(r,d,b);
+ document.querySelector('#tours').scrollIntoView({behavior:'smooth'});
+ toast('Journeys filtered for '+$('#hMonth').value+' 🧭')};
+
+/* modal */
+let cur=null,pax=2;
+function openTour(id){cur=tours[id];pax=2;
+ $('#mImg').src=cur.img;$('#mImg').alt=cur.alt;$('#mRegion').textContent=cur.regionLabel+' · '+cur.days+' days';
+ $('#mTitle').textContent=cur.title;
+ $('#mMeta').textContent=`★ ${cur.rating.toFixed(1)} (${cur.reviews.toLocaleString()} reviews) · ${cur.group} · ${cur.seats} seats left on next departure`;
+ $('#mTimeline').innerHTML=cur.itin.map(i=>`<div><b>${i[0]}</b><p>${i[1]}</p></div>`).join('');
+ syncPax();$('#modal').classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(){$('#modal').classList.remove('show');document.body.style.overflow=''}
+function syncPax(){$('#paxN').textContent=pax+(pax===1?' person':' people');
+ $('#mPer').textContent='$'+cur.price.toLocaleString()+' per person · deposit $'+(199*pax).toLocaleString();
+ $('#mTotal').textContent='$'+(cur.price*pax).toLocaleString()}
+$('#minus').onclick=()=>{if(pax>1){pax--;syncPax()}};
+$('#plus').onclick=()=>{if(pax<12){pax++;syncPax()}else toast('Groups cap at 12 — that is the whole point 😉')};
+$('#reserveBtn').onclick=()=>{closeModal();toast(`Reserved: ${cur.title} for ${pax} — $${(199*pax).toLocaleString()} deposit, refundable for 14 days 🎉`)};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* departures */
+const deps=[['Vietnam by Water','18 Jan 2027','Linh Nguyen',3,1449],['Island Hopping, Slowly','24 Jan 2027','Nok Srisai',2,1199],['Sahara Slow Road','01 Feb 2027','Youssef Amrani',5,1299],['Bali Beyond the Beach','08 Feb 2027','Made Wirawan',6,1349],['Andes to Machu Picchu','15 Feb 2027','Sofia Herrera',4,2199],['Alpine Villages on Foot','12 Jun 2027','Marta Keller',8,1749]];
+$('#depBody').innerHTML=deps.map((d,i)=>`<tr><td class="tname">${d[0]}</td><td>${d[1]}</td><td>${d[2]}</td>
+<td><span class="pill ${d[3]<=4?'low':''}">${d[3]<=4?'Almost full · '+d[3]+' left':d[3]+' seats left'}</span></td>
+<td><b>$${d[4].toLocaleString()}</b></td><td><button class="book" data-dep="${i}">Reserve →</button></td></tr>`).join('');
+$$('[data-dep]').forEach(b=>b.onclick=()=>{const d=deps[+b.dataset.dep];toast(`${d[0]} departing ${d[1]} with ${d[2]} — $${d[4].toLocaleString()} per person held for 48h ✓`)});
+
+/* faq */
+const faqs=[['What exactly is included in the price?','Your local guide throughout, all accommodation (hand-picked 3–4 star stays and family guesthouses), every transfer within the trip, most breakfasts and around half of other meals, all listed activities and entrance fees. International flights, visas, insurance and a few free-choice meals are yours.'],
+['How big are the groups, really?','Twelve maximum, ten on walking trips. The average across all departures last year was 8.4 travellers. Solo travellers are about 40% of every group — you will not be the odd one out.'],
+['What if I need to cancel or move dates?','Date changes are free up to 45 days before departure. The $199 deposit is fully refundable for 14 days after booking, then becomes credit valid for two years. Cancel 60+ days out for a full refund minus deposit.'],
+['Will every departure definitely run?','Yes — once a date is listed, it runs even with two travellers. We have never cancelled a confirmed departure for low numbers in ten years.'],
+['How fit do I need to be?','Most journeys are a gentle 3–6km of walking a day. Alpine Villages and the Inca Trail are rated moderate (up to 12km with hills). Each itinerary lists daily distances honestly — no surprises.']];
+$('#faqList').innerHTML=faqs.map(f=>`<div class="acc"><button aria-expanded="false">${f[0]}<span class="chev">▾</span></button><div class="ans"><p>${f[1]}</p></div></div>`).join('');
+$$('.acc button').forEach(b=>b.onclick=()=>{const a=b.parentElement,open=a.classList.contains('open');$$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!open){a.classList.add('open');b.setAttribute('aria-expanded','true')}});
+$('#newsForm').onsubmit=e=>{e.preventDefault();toast('First postcard arrives with the new moon 🌙');e.target.reset()};
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

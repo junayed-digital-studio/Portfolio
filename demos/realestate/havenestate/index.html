@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HavenEstate — Find a Home That Fits Your Life</title><meta name="description" content="Clean premium property portal concept: buy/rent search that filters live listings, saved homes, map teaser.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:#f6f8fb;color:#12233d;line-height:1.6;overflow-x:hidden}
+:root{--navy:#0e2242;--teal:#0e9594;--teal2:#e2f4f3;--line:#dde6f0;--mut:#62748c;--amber:#f2a93b}
+img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}h1,h2,h3{font-family:"Plus Jakarta Sans",sans-serif}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;gap:10px;align-items:center;font-family:"Plus Jakarta Sans";font-weight:800;font-size:21px;color:var(--navy)}
+.logo i{width:38px;height:38px;border-radius:11px;background:var(--navy);display:grid;place-items:center;font-style:normal}
+.logo span{color:var(--teal)}
+.nav nav{display:flex;gap:30px}.nav nav a{color:#33465f;text-decoration:none;font-size:14px;font-weight:500}.nav nav a:hover{color:var(--teal)}
+.savedbtn{background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:10px 18px;font-weight:600;font-size:13.5px;color:var(--navy)}
+.savedbtn b{background:#e5484d;color:#fff;border-radius:99px;padding:1px 8px;margin-left:5px;font-size:12px}
+.btn{background:var(--teal);color:#fff;border:0;padding:14px 26px;border-radius:12px;font-weight:700;transition:.25s;display:inline-block;text-decoration:none}
+.btn:hover{background:var(--navy);transform:translateY(-1px)}
+/* search hero */
+.hero{position:relative;padding:76px 0 0;background:linear-gradient(180deg,#eaf2f8,#f6f8fb)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+.kicker{display:inline-flex;gap:8px;align-items:center;background:#fff;border:1px solid var(--line);color:var(--teal);font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:8px 15px;border-radius:99px}
+h1{font-size:clamp(42px,5.2vw,68px);line-height:1.06;font-weight:800;color:var(--navy);margin:22px 0 18px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--teal);position:relative}h1 em::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:10px;background:#bfe8e7;z-index:-1;border-radius:4px}
+.hero p.lede{font-size:17px;color:var(--mut);max-width:520px}
+.hero-img{position:relative}.hero-img .frame{border-radius:26px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 34px 64px rgba(14,34,66,.22)}
+.float-card{position:absolute;background:#fff;border-radius:16px;box-shadow:0 20px 44px rgba(14,34,66,.18);padding:15px 18px}
+.fc1{left:-40px;bottom:34px}.fc1 b{font-family:"Plus Jakarta Sans";font-size:19px;color:var(--navy);display:block}.fc1 small{color:var(--mut)}
+.fc2{right:-16px;top:26px;display:flex;gap:11px;align-items:center}.fc2 .dot{width:38px;height:38px;border-radius:50%;background:var(--teal2);display:grid;place-items:center;font-size:17px}
+.fc2 b{display:block;font-size:14px;color:var(--navy);line-height:1.25}.fc2 small{color:var(--mut);font-size:12px}
+/* search panel */
+.search{margin-top:52px;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 28px 56px rgba(14,34,66,.12);padding:22px;position:relative;z-index:3}
+.tabs{display:inline-flex;background:#eef3f8;border-radius:12px;padding:5px;margin-bottom:18px}
+.tab{border:0;background:none;padding:10px 30px;border-radius:9px;font-weight:700;font-size:14.5px;color:var(--mut);transition:.2s}
+.tab.on{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(14,34,66,.25)}
+.sfields{display:grid;grid-template-columns:1.5fr 1fr 1fr auto;gap:12px}
+.sfields label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:block}
+.sfields input,.sfields select{width:100%;margin-top:6px;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:14.5px;background:#fbfcfe;color:var(--navy)}
+.sfields .btn{align-self:end;padding:14px 30px}
+.smsg{margin-top:15px;font-size:14px;color:var(--teal);font-weight:600;display:none}.smsg.show{display:block}
+.trust{display:flex;flex-wrap:wrap;gap:12px 42px;justify-content:center;padding:30px 20px 6px;font-size:13.5px;color:var(--mut)}.trust b{color:var(--navy)}
+section{padding:84px 0}.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:40px}
+h2{font-size:clamp(32px,4vw,48px);font-weight:800;color:var(--navy);letter-spacing:-.02em;line-height:1.12}h2 em{font-style:normal;color:var(--teal)}
+.eyebrow{font-size:11.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:13px}
+.sec-head p{max-width:390px;color:var(--mut)}
+/* listings */
+.list-tools{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{border:1.5px solid var(--line);background:#fff;padding:9px 18px;border-radius:99px;font-weight:600;font-size:13.5px;color:#33465f;transition:.2s}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sortsel{border:1.5px solid var(--line);border-radius:99px;padding:10px 16px;font:inherit;font-weight:600;font-size:13.5px;background:#fff;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}.card:hover{transform:translateY(-5px);box-shadow:0 26px 48px rgba(14,34,66,.14)}
+.card .ph{aspect-ratio:16/10.5;position:relative;overflow:hidden}.card .ph img{transition:transform .6s}.card:hover .ph img{transform:scale(1.06)}
+.card .tag{position:absolute;top:13px;left:13px;background:var(--teal);color:#fff;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.card .tag.new{background:var(--amber);color:#3d2a05}
+.heart{position:absolute;top:11px;right:11px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:17px;color:#93a5bb;transition:.2s;display:grid;place-items:center}
+.heart.on{color:#e5484d;transform:scale(1.08)}
+.card .bd{padding:20px}.price{font-family:"Plus Jakarta Sans";font-size:26px;font-weight:800;color:var(--navy);line-height:1.1}
+.price small{font-size:13px;color:var(--mut);font-weight:600}.card h3{font-size:17.5px;font-weight:700;color:var(--navy);margin:7px 0 3px}
+.card .addr{font-size:13.5px;color:var(--mut)}
+.specs{display:flex;gap:16px;border-top:1px solid var(--line);margin-top:15px;padding-top:14px;font-size:13px;color:#43597a;font-weight:500;flex-wrap:wrap}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
+.agent{display:flex;gap:9px;align-items:center;font-size:12.5px;color:var(--mut)}.agent i{width:30px;height:30px;border-radius:50%;background:var(--teal2);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--teal);font-size:12px}
+.viewbtn{background:none;border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:8px 16px;font-weight:700;font-size:12.5px;transition:.2s}.viewbtn:hover{background:var(--navy);color:#fff}
+.empty{grid-column:1/-1;text-align:center;background:#fff;border:1.5px dashed var(--line);border-radius:20px;padding:56px 20px;color:var(--mut)}
+.empty b{font-family:"Plus Jakarta Sans";font-size:21px;color:var(--navy);display:block;margin-bottom:6px}
+/* map teaser */
+.mapwrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+.map{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:16/11;background:
+ linear-gradient(0deg,transparent 24%,rgba(14,149,148,.14) 25%,transparent 26%,transparent 49%,rgba(14,149,148,.14) 50%,transparent 51%,transparent 74%,rgba(14,149,148,.14) 75%,transparent 76%),
+ linear-gradient(90deg,transparent 24%,rgba(14,149,148,.14) 25%,transparent 26%,transparent 49%,rgba(14,149,148,.14) 50%,transparent 51%,transparent 74%,rgba(14,149,148,.14) 75%,transparent 76%),
+ linear-gradient(135deg,#e8f3f1,#dfeaf5)}
+.map .river{position:absolute;left:-10%;right:-10%;top:58%;height:64px;background:linear-gradient(90deg,#bcdcf2,#a8d2ee);transform:rotate(-7deg);border-radius:50%}
+.map .park{position:absolute;border-radius:46% 54% 52% 48%;background:#cde6c8}
+.pin{position:absolute;transform:translate(-50%,-100%);background:var(--navy);color:#fff;font-size:12px;font-weight:700;padding:6px 11px;border-radius:99px;border:2px solid #fff;box-shadow:0 10px 22px rgba(14,34,66,.3);transition:.2s;white-space:nowrap}
+.pin:hover,.pin.on{background:var(--teal);transform:translate(-50%,-112%) scale(1.07);z-index:2}
+.pin::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);border:4px solid transparent;border-top-color:inherit}
+.map-note{position:absolute;left:16px;bottom:16px;background:rgba(255,255,255,.94);border-radius:12px;padding:11px 15px;font-size:13px;font-weight:600;color:var(--navy);box-shadow:0 12px 28px rgba(14,34,66,.16)}
+.area-list{display:grid;gap:12px;margin-top:26px}
+.area{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:15px;padding:16px 20px;transition:.2s;width:100%;text-align:left}
+.area:hover{border-color:var(--teal);transform:translateX(4px)}.area b{color:var(--navy)}.area small{color:var(--mut);display:block}
+.area .avg{font-family:"Plus Jakarta Sans";font-weight:800;color:var(--teal);font-size:17px;text-align:right}.area .avg small{color:var(--mut);font-weight:500}
+/* calc */
+.calc{background:var(--navy);color:#dbe7f5;border-radius:28px;padding:50px;display:grid;grid-template-columns:1.1fr .9fr;gap:52px}
+.calc h2{color:#fff}.calc p{color:#a9bed6}
+.calc label{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#8fb3d9;display:block;margin:24px 0 9px}
+.calc input[type=range]{width:100%;accent-color:var(--teal);height:6px}
+.calc .val{font-family:"Plus Jakarta Sans";font-size:21px;font-weight:800;color:#fff}
+.calc-out{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:32px;display:flex;flex-direction:column;justify-content:center}
+.calc-out .big{font-family:"Plus Jakarta Sans";font-size:54px;font-weight:800;color:#fff;line-height:1}
+.calc-out .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed rgba(255,255,255,.16);font-size:14.5px}
+/* testi faq */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px}.stars{color:var(--amber);letter-spacing:3px}
+.tcard p{font-size:15.5px;color:#33465f;margin:15px 0}.tcard b{color:var(--navy)}.tcard small{color:var(--mut);display:block}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.acc{border-top:1px solid var(--line)}
+.acc .item button{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:19px 4px;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:18px;color:var(--navy)}
+.acc .a{display:none;padding:0 4px 19px;color:var(--mut);font-size:14.5px}.acc .item.open .a{display:block}.pl{color:var(--teal);transition:.25s;font-size:19px}.acc .item.open .pl{transform:rotate(45deg)}
+.cta{background:linear-gradient(120deg,var(--teal),#0b7c8c);border-radius:26px;padding:52px;color:#fff;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.cta h2{color:#fff}.cta form{display:flex;gap:10px}.cta input{flex:1;min-width:0;border:0;border-radius:12px;padding:15px 18px;font:inherit}
+.cta .btn{background:var(--navy)}
+footer{background:var(--navy);color:#a9bed6;padding:68px 0 104px}footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:38px}
+footer h5{color:#fff;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:17px}footer a{display:block;color:#a9bed6;text-decoration:none;margin-bottom:10px;font-size:14px}footer a:hover{color:#fff}
+.fine{border-top:1px solid #1e3a5f;margin-top:46px;padding-top:21px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:13px 24px;border-radius:99px;font-size:14px;font-weight:600;z-index:100;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.nav nav{display:none}.hero-grid,.mapwrap,.calc,.faq,.cta{grid-template-columns:1fr}.grid,.tgrid{grid-template-columns:1fr 1fr}
+.sfields{grid-template-columns:1fr 1fr}.sfields .btn{grid-column:1/-1}.fc1{left:14px}.fc2{right:14px}.calc{padding:34px 24px}section{padding:60px 0}
+footer .cols{grid-template-columns:1fr 1fr}.cta{padding:36px 24px}.cta form{flex-direction:column}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(14,34,66,.97);padding:11px 14px calc(11px + env(safe-area-inset-bottom));gap:9px}
+.mbar a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:12px;border:1px solid #2c4a73;border-radius:99px}.mbar a:first-child{background:var(--teal);border-color:var(--teal)}}
+@media(max-width:600px){.grid,.tgrid{grid-template-columns:1fr}.sfields{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 11 12 3l9 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M6 10v10h12V10" stroke="#0e9594" stroke-width="2.4" stroke-linecap="round"/></svg></i>Haven<span>Estate</span></div>
+<nav><a href="#listings">Buy</a><a href="#listings">Rent</a><a href="#areas">Areas</a><a href="#calc">Mortgage</a><a href="#faq">Agents</a></nav>
+<button class="savedbtn" id="savedBtn">♥ Saved<b id="savedCount">0</b></button></div></header>
+
+<div class="hero"><div class="wrap">
+<div class="hero-grid"><div>
+<span class="kicker">🏠 12,480 verified homes</span>
+<h1>Find a home that fits your <em>life</em>, not just your budget.</h1>
+<p class="lede">Every HavenEstate listing is visited, photographed and price-checked by a local agent — no stale ads, no bait prices, no surprises at the door.</p>
+<div class="trust" style="justify-content:flex-start;padding:26px 0 0"><span>★ <b>4.8</b> · 9,312 reviews</span><span><b>38</b> local agents</span><span><b>21 days</b> median to offer</span></div>
+</div>
+<div class="hero-img"><div class="frame"><img src="assets/living.jpg" alt="Bright modern apartment living room with navy accents"></div>
+<div class="float-card fc2"><span class="dot">✓</span><span><b>Verified listing</b><small>Visited 12 Dec by Agent Priya</small></span></div>
+<div class="float-card fc1"><b>$485,000</b><small>3 bed · Maplewood · Sold in 9 days</small></div></div>
+</div>
+
+<div class="search" id="search">
+<div class="tabs" role="tablist"><button class="tab on" data-mode="buy">Buy</button><button class="tab" data-mode="rent">Rent</button></div>
+<div class="sfields">
+<label>Area or keyword<input id="q" type="text" placeholder="Try “Maplewood” or “balcony”"></label>
+<label>Max price<select id="maxPrice"></select></label>
+<label>Bedrooms<select id="beds"><option value="0">Any</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option></select></label>
+<button class="btn" id="searchBtn">Search homes →</button>
+</div><p class="smsg" id="sMsg" role="status"></p></div>
+</div></div>
+
+<section id="listings"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow" id="listEyebrow">Homes for sale</div><h2 id="listTitle">Fresh on the <em>market</em></h2></div>
+<p id="listSub">Price-led cards, honest photos, agent-verified this week. Tap ♥ to save a home to your shortlist.</p></div>
+<div class="list-tools"><div class="chips" id="areaChips"></div>
+<select class="sortsel" id="sortSel" aria-label="Sort listings"><option value="feat">Sort: Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="beds">Most bedrooms</option></select></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="areas" style="padding-top:0"><div class="wrap mapwrap">
+<div class="reveal"><div class="eyebrow">Neighbourhoods</div><h2>Know the streets <em>before</em> the house</h2>
+<p style="color:var(--mut);margin-top:16px">Tap a price pin or an area to filter the listings above. Averages update weekly from completed sales.</p>
+<div class="area-list" id="areaList"></div></div>
+<div class="map reveal" id="map"><div class="river"></div>
+<div class="park" style="left:6%;top:8%;width:150px;height:110px"></div>
+<div class="park" style="right:8%;bottom:12%;width:170px;height:120px"></div>
+<div class="map-note" id="mapNote">📍 9 homes across 4 areas — tap a pin</div></div>
+</div></section>
+
+<section id="calc" style="padding-top:0"><div class="wrap"><div class="calc reveal">
+<div><div class="eyebrow" style="color:#5fd3d2">Mortgage calculator</div><h2>What would it cost <em style="color:#5fd3d2">monthly?</em></h2>
+<p>Slide to your numbers. Includes estimated taxes and insurance — the figure agents actually quote.</p>
+<label>Home price · <span class="val" id="vPrice"></span></label><input type="range" id="rPrice" min="150000" max="1200000" step="5000" value="485000">
+<label>Deposit · <span class="val" id="vDep"></span></label><input type="range" id="rDep" min="5" max="50" step="1" value="20">
+<label>Term · <span class="val" id="vTerm"></span></label><input type="range" id="rTerm" min="10" max="35" step="5" value="25">
+</div>
+<div class="calc-out"><small style="letter-spacing:.14em;text-transform:uppercase;color:#8fb3d9;font-weight:700">Estimated monthly payment</small>
+<div class="big" id="mPay">$0</div>
+<div style="margin-top:20px"><div class="row"><span>Loan amount</span><b id="mLoan"></b></div>
+<div class="row"><span>Rate (fixed, indicative)</span><b>5.4% APR</b></div>
+<div class="row"><span>Taxes &amp; insurance est.</span><b id="mTax"></b></div></div>
+<button class="btn" id="preBtn" style="margin-top:24px">Get pre-approved →</button></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Moved &amp; settled</div><h2>Keys handed over, <em>stories kept</em></h2></div><p>4.8 average from 9,312 buyers and renters.</p></div>
+<div class="tgrid">
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“The listing photos matched the house exactly — first time ever. Offer accepted in nine days.”</p><b>Hannah &amp; Tom W.</b><small>Bought in Maplewood · $485k</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Saved six rentals, toured three on Saturday, signed Monday. The verified badge is real.”</p><b>Marcus D.</b><small>Renting in Riverside</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Our agent talked us out of a house with a bad roof — then found us a better one for less.”</p><b>The Okafor family</b><small>Bought in Old Town</small></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+<div class="reveal"><div class="eyebrow">Before you offer</div><h2>Questions,<br><em>answered straight</em></h2></div>
+<div class="acc reveal" id="acc"></div></div>
+<div class="wrap" style="margin-top:60px"><div class="cta reveal"><div><h2>New homes, first to your inbox</h2><p style="opacity:.9;margin-top:10px">Tell us your area and budget — we send matches before they hit the public feed.</p></div>
+<form id="alertForm"><input type="email" required placeholder="your@email.com" aria-label="Email address"><button class="btn" type="submit">Set my alert</button></form></div>
+<p id="alertMsg" role="status" style="margin-top:14px;color:var(--teal);font-weight:700"></p></div>
+</section>
+
+<footer><div class="wrap"><div class="cols">
+<div><div style="font-family:'Plus Jakarta Sans';font-size:26px;font-weight:800;color:#fff">Haven<span style="color:var(--teal)">Estate</span></div>
+<p style="margin-top:13px;font-size:14px;max-width:300px">Verified homes, local agents, honest prices — since 2014.</p></div>
+<div><h5>Search</h5><a href="#listings">Homes for sale</a><a href="#listings">Homes to rent</a><a href="#areas">Neighbourhoods</a><a href="#calc">Mortgage calculator</a></div>
+<div><h5>Company</h5><a href="#faq">Our agents</a><a href="#faq">Sell with us</a><a href="#faq">Careers</a><a href="#faq">Press</a></div>
+<div><h5>Help</h5><a href="#faq">Buying guide</a><a href="#faq">Renting guide</a><a href="#faq">Fees explained</a><a href="#faq">Contact</a></div>
+</div><div class="fine"><span>© 2026 HavenEstate — concept demo site.</span><span>Licensed brokerage #HE-2014-038</span></div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+<div class="mbar"><a href="#search">Search</a><a href="#listings">Homes</a><a href="#areas">Areas</a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const HOMES=[
+{id:1,mode:'buy',price:485000,title:'Sunlit corner apartment',addr:'14 Maple Ave, Maplewood',area:'Maplewood',beds:3,baths:2,sqft:1240,img:'living',tag:'Verified',agent:'Priya N.',kw:'balcony sunny corner'},
+{id:2,mode:'buy',price:720000,title:'Detached family house',addr:'8 Willow Close, Riverside',area:'Riverside',beds:4,baths:3,sqft:2180,img:'house',tag:'New',agent:'Tom H.',kw:'garden garage family'},
+{id:3,mode:'buy',price:395000,title:'Marble-kitchen townhouse',addr:'221 Pine St, Old Town',area:'Old Town',beds:3,baths:2,sqft:1410,img:'kitchen',tag:'Verified',agent:'Ana R.',kw:'kitchen townhouse character'},
+{id:4,mode:'buy',price:565000,title:'Skyline-view penthouse flat',addr:'Tower B, Harbour Quarter',area:'Harbour Quarter',beds:3,baths:2,sqft:1560,img:'bedroom',tag:'Premium',agent:'Leo M.',kw:'view penthouse skyline'},
+{id:5,mode:'buy',price:340000,title:'Brick terrace starter home',addr:'47 Cobble Lane, Old Town',area:'Old Town',beds:2,baths:1,sqft:890,img:'townhouse',tag:'Price drop',agent:'Ana R.',kw:'starter terrace brick'},
+{id:6,mode:'buy',price:610000,title:'Balcony residence by the park',addr:'3 Fern Court, Maplewood',area:'Maplewood',beds:4,baths:2,sqft:1830,img:'balcony',tag:'Verified',agent:'Priya N.',kw:'balcony park plants'},
+{id:7,mode:'rent',price:1650,title:'Bright 2-bed near the river',addr:'19 Mill Walk, Riverside',area:'Riverside',beds:2,baths:1,sqft:820,img:'living',tag:'Verified',agent:'Tom H.',kw:'river bright furnished'},
+{id:8,mode:'rent',price:2400,title:'Harbour-view 3-bed flat',addr:'Tower A, Harbour Quarter',area:'Harbour Quarter',beds:3,baths:2,sqft:1290,img:'bedroom',tag:'New',agent:'Leo M.',kw:'view harbour balcony'},
+{id:9,mode:'rent',price:1250,title:'Cosy Old Town studio-plus',addr:'5 Lantern Yard, Old Town',area:'Old Town',beds:1,baths:1,sqft:560,img:'kitchen',tag:'Verified',agent:'Ana R.',kw:'cosy studio central'}];
+const AREAS=[['Maplewood','Leafy, schools, park life','$512k',28,30],['Riverside','River walks & cafés','$468k',70,22],['Old Town','Character streets, markets','$389k',24,68],['Harbour Quarter','Views & new towers','$601k',76,64]];
+let mode='buy',area='All';const saved=new Set();
+const fmt=p=>mode==='rent'?'$'+p.toLocaleString():'$'+p.toLocaleString();
+function priceOpts(){$('#maxPrice').innerHTML=(mode==='buy'?[0,400000,500000,650000,800000]:[0,1400,1800,2600]).map(v=>`<option value="${v}">${v?'Up to '+fmt(v)+(mode==='rent'?'/mo':''):'No max'}</option>`).join('')}
+function filtered(){const q=$('#q').value.trim().toLowerCase(),max=+$('#maxPrice').value,beds=+$('#beds').value;
+ let list=HOMES.filter(h=>h.mode===mode&&(area==='All'||h.area===area)&&(!max||h.price<=max)&&h.beds>=beds&&(!q||(h.title+' '+h.addr+' '+h.area+' '+h.kw).toLowerCase().includes(q)));
+ const s=$('#sortSel').value;if(s==='low')list.sort((a,b)=>a.price-b.price);if(s==='high')list.sort((a,b)=>b.price-a.price);if(s==='beds')list.sort((a,b)=>b.beds-a.beds);
+ return list}
+function render(){const list=filtered();
+ $('#grid').innerHTML=list.length?list.map(h=>`<article class="card"><div class="ph"><img src="assets/${h.img}.jpg" alt="${h.title} in ${h.area}">
+ <span class="tag${h.tag==='New'?' new':''}">${h.tag}</span>
+ <button class="heart${saved.has(h.id)?' on':''}" data-save="${h.id}" aria-label="Save ${h.title}">${saved.has(h.id)?'♥':'♡'}</button></div>
+ <div class="bd"><div class="price">${fmt(h.price)}${h.mode==='rent'?'<small> /month</small>':''}</div><h3>${h.title}</h3><p class="addr">📍 ${h.addr}</p>
+ <div class="specs"><span>🛏 ${h.beds} bed</span><span>🛁 ${h.baths} bath</span><span>⬜ ${h.sqft.toLocaleString()} sq ft</span></div>
+ <div class="foot"><span class="agent"><i>${h.agent[0]}</i>${h.agent}</span><button class="viewbtn" data-view="${h.title}">Book viewing</button></div></div></article>`).join('')
+ :`<div class="empty"><b>No homes match that search</b>Try widening the price or clearing the area filter.<br><br><button class="btn" id="resetBtn">Reset search</button></div>`;
+ $$('[data-save]').forEach(b=>b.onclick=()=>{const id=+b.dataset.save;saved.has(id)?saved.delete(id):saved.add(id);$('#savedCount').textContent=saved.size;render();
+   toast(saved.has(id)?'♥ Saved to your shortlist':'Removed from shortlist')});
+ $$('[data-view]').forEach(b=>b.onclick=()=>toast(`📅 Viewing requested for “${b.dataset.view}” — the agent will confirm within the hour.`));
+ const rb=$('#resetBtn');if(rb)rb.onclick=()=>{$('#q').value='';$('#maxPrice').value='0';$('#beds').value='0';area='All';renderChips();render()}}
+function renderChips(){$('#areaChips').innerHTML=['All',...AREAS.map(a=>a[0])].map(a=>`<button class="chip${a===area?' on':''}" data-area="${a}">${a==='All'?'All areas':a}</button>`).join('');
+ $$('#areaChips .chip').forEach(b=>b.onclick=()=>{area=b.dataset.area;renderChips();render()})}
+function setMode(m){mode=m;$$('.tab').forEach(t=>t.classList.toggle('on',t.dataset.mode===m));priceOpts();
+ $('#listEyebrow').textContent=m==='buy'?'Homes for sale':'Homes to rent';
+ $('#listTitle').innerHTML=m==='buy'?'Fresh on the <em>market</em>':'Ready to <em>move in</em>';render()}
+$$('.tab').forEach(t=>t.onclick=()=>setMode(t.dataset.mode));
+$('#searchBtn').onclick=()=>{render();const n=filtered().length;const m=$('#sMsg');m.classList.add('show');
+ m.textContent=n?`✓ ${n} ${mode==='buy'?'home':'rental'}${n>1?'s':''} match your search — shown below.`:'No matches yet — try widening your price.';
+ document.getElementById('listings').scrollIntoView({behavior:'smooth'})};
+['q','maxPrice','beds'].forEach(id=>$('#'+id).addEventListener('input',render));
+$('#sortSel').onchange=render;
+$('#savedBtn').onclick=()=>toast(saved.size?`♥ ${saved.size} home${saved.size>1?'s':''} in your shortlist — agents can tour them back-to-back Saturday.`:'Tap ♥ on any home to start your shortlist.');
+/* areas + map */
+$('#areaList').innerHTML=AREAS.map(a=>`<button class="area" data-area-go="${a[0]}"><span><b>${a[0]}</b><small>${a[1]}</small></span><span class="avg">${a[2]}<small>avg. sale</small></span></button>`).join('');
+const map=$('#map');
+AREAS.forEach(a=>{const pin=document.createElement('button');pin.className='pin';pin.style.left=a[3]+'%';pin.style.top=a[4]+'%';pin.textContent=a[2]+' · '+a[0];
+ pin.onclick=()=>{area=a[0];renderChips();render();$$('.pin').forEach(p=>p.classList.remove('on'));pin.classList.add('on');
+  $('#mapNote').textContent=`📍 ${a[0]} — ${HOMES.filter(h=>h.area===a[0]).length} homes listed · avg ${a[2]}`;
+  document.getElementById('listings').scrollIntoView({behavior:'smooth'})};map.appendChild(pin)});
+$$('[data-area-go]').forEach(b=>b.onclick=()=>{area=b.dataset.areaGo;renderChips();render();document.getElementById('listings').scrollIntoView({behavior:'smooth'})});
+/* calculator */
+function calc(){const P=+$('#rPrice').value,dep=+$('#rDep').value,term=+$('#rTerm').value;
+ $('#vPrice').textContent='$'+P.toLocaleString();$('#vDep').textContent=dep+'% ($'+Math.round(P*dep/100).toLocaleString()+')';$('#vTerm').textContent=term+' years';
+ const loan=P*(1-dep/100),r=.054/12,n=term*12,m=loan*r/(1-Math.pow(1+r,-n)),tax=P*.011/12;
+ $('#mPay').textContent='$'+Math.round(m+tax).toLocaleString();$('#mLoan').textContent='$'+Math.round(loan).toLocaleString();$('#mTax').textContent='$'+Math.round(tax).toLocaleString()+'/mo'}
+['rPrice','rDep','rTerm'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+$('#preBtn').onclick=()=>toast('✓ Pre-approval started — a lender partner will email your checklist within one working day.');
+/* faq */
+const FAQ=[["What does 'verified' actually mean?","An agent physically visited within the last 14 days, confirmed the price with the seller or landlord, and took the photos you see. No stock images, ever."],["Are there buyer fees?","No. Sellers and landlords pay our commission; buyers and renters use HavenEstate free, including viewings and alerts."],["How fast can I view a home?","Most viewings are confirmed within the hour and happen within 48 hours, including Saturday tour blocks for shortlists."],["Can I get alerts before homes go public?","Yes — set an alert below and matching homes reach you up to 24 hours before the public feed."],["Do you help with mortgages?","Our calculator gives indicative figures; pre-approval partners check affordability without affecting your credit score."]];
+$('#acc').innerHTML=FAQ.map(f=>`<div class="item"><button aria-expanded="false">${f[0]}<span class="pl">+</span></button><div class="a">${f[1]}</div></div>`).join('');
+$$('.acc .item button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=it.classList.contains('open');$$('.acc .item').forEach(x=>x.classList.remove('open'));if(!o)it.classList.add('open')});
+$('#alertForm').onsubmit=e=>{e.preventDefault();$('#alertMsg').textContent='✓ Alert set — new matches will reach you before the public feed.';e.target.reset()};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3000)}
+priceOpts();renderChips();render();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

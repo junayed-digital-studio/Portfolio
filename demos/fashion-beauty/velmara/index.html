@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VELMARA — Autumn Atelier 2026 | Luxury Fashion</title><meta name="description" content="VELMARA is a fictional luxury fashion house concept: sculptural eveningwear, ivory tailoring and champagne silk, cut in limited atelier runs.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#0c0b09;color:#f2ead9;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bg:#0c0b09;--panel:#161310;--ivory:#f2ead9;--mut:#a99f8a;--champ:#c9a86a;--champ2:#e6cf9f;--line:rgba(242,234,217,.16);--serif:"Serif Display",Georgia,serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.wrap{max-width:1400px;margin:0 auto;padding:0 40px}.eyebrow{letter-spacing:.34em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--champ)}
+.announce{background:var(--champ);color:#171207;text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px}
+header{position:sticky;top:0;z-index:60;background:rgba(12,11,9,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;justify-content:space-between;height:72px;gap:24px}
+nav{display:flex;gap:34px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}nav a{opacity:.82}nav a:hover{opacity:1;color:var(--champ2)}
+.logo{font-family:var(--serif);font-size:34px;letter-spacing:.42em;font-weight:600;padding-left:.42em}
+.hact{display:flex;gap:8px;align-items:center}.iconbtn{position:relative;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;font-size:16px}.iconbtn:hover{border-color:var(--champ);color:var(--champ2)}
+.count{position:absolute;top:-5px;right:-5px;background:var(--champ);color:#171207;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:20px;display:grid;place-items:center}
+/* HERO type-as-hero */
+.hero{position:relative;overflow:hidden;padding:64px 0 0}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;position:relative;z-index:3}
+.hero-top p{max-width:340px;color:var(--mut);line-height:1.7;font-size:15px}
+h1{font-family:var(--serif);font-weight:500;line-height:.82;letter-spacing:-.01em;text-transform:uppercase;font-size:clamp(54px,15.5vw,228px);white-space:nowrap;position:relative;z-index:2;margin-top:18px}
+h1 em{font-style:italic;text-transform:none;color:var(--champ2);font-weight:400}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:0;margin-top:-4.5vw;position:relative}
+.hero-img{height:640px;overflow:hidden}.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transform:scale(1.04);transition:transform 2.4s ease}.hero:hover .hero-img img{transform:scale(1.1)}
+.hero-side{background:var(--panel);padding:56px 52px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid var(--line)}
+.hero-side h2{font-family:var(--serif);font-size:52px;line-height:1.02;font-weight:500;margin:16px 0}.hero-side h2 em{color:var(--champ2)}
+.hero-side p{color:var(--mut);line-height:1.75}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ivory);color:#14110b;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:12px;padding:17px 28px;margin-top:30px;align-self:flex-start;transition:.25s}.btn:hover{background:var(--champ);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ivory);border:1px solid var(--line)}.btn.ghost:hover{border-color:var(--champ);color:var(--champ2)}
+.hero-meta{display:flex;gap:36px;margin-top:38px;padding-top:26px;border-top:1px solid var(--line)}.hero-meta b{font-family:var(--serif);font-size:30px;display:block;color:var(--champ2)}.hero-meta span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:16px 0;white-space:nowrap}.marquee div{display:inline-block;animation:mq 30s linear infinite;font-family:var(--serif);font-size:24px;font-style:italic;color:var(--mut)}.marquee b{color:var(--champ);font-style:normal;padding:0 22px}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:110px 0}.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:52px}
+.sec-head h2{font-family:var(--serif);font-size:clamp(44px,5.4vw,76px);line-height:.98;font-weight:500;margin-top:14px}.sec-head h2 em{color:var(--champ2)}
+.sec-head p{max-width:380px;color:var(--mut);line-height:1.7}
+/* asymmetric lookbook */
+.look{display:grid;grid-template-columns:repeat(12,1fr);gap:22px}
+.look figure{overflow:hidden;position:relative;background:var(--panel)}.look img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}.look figure:hover img{transform:scale(1.06)}
+.look figcaption{position:absolute;left:20px;bottom:18px;z-index:2}.look figcaption small{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:var(--champ2)}.look figcaption h3{font-family:var(--serif);font-size:34px;font-weight:500}
+.look figure:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(0,0,0,.68))}
+.l1{grid-column:1/6;height:620px}.l2{grid-column:6/10;height:440px;margin-top:90px}.l3{grid-column:10/13;height:560px}.l4{grid-column:2/7;height:480px;margin-top:-60px}.l5{grid-column:7/12;height:420px;margin-top:40px}
+/* shop */
+.shop{background:#f2ead9;color:#17130c}.shop .eyebrow{color:#8a6d35}.shop .sec-head p{color:#6d6350}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}.chip{border:1px solid #cbbd9d;padding:11px 20px;border-radius:30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}.chip.on,.chip:hover{background:#17130c;color:#f2ead9;border-color:#17130c}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.card{background:#fffdf7;border:1px solid #e3d8bf;overflow:hidden;transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(60,45,15,.16)}
+.card .ph{position:relative;aspect-ratio:4/5;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.card:hover .ph img{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;background:#17130c;color:var(--champ2);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:7px 11px;z-index:2}
+.wish{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,253,247,.92);display:grid;place-items:center;font-size:17px;z-index:2}.wish.on{color:#b03a2e}
+.card .bd{padding:20px}.card small{letter-spacing:.24em;text-transform:uppercase;font-size:10px;color:#8a6d35;font-weight:700}
+.card h3{font-family:var(--serif);font-size:27px;font-weight:600;margin:6px 0 4px}.stars{color:#b98a3e;font-size:13px}.stars span{color:#8b7f68}
+.price{display:flex;gap:10px;align-items:baseline;margin:10px 0 14px}.price b{font-size:19px}.price s{color:#9a8c70}
+.sizes{display:flex;gap:7px;margin-bottom:14px}.size{width:38px;height:36px;border:1px solid #d8cba9;font-size:12px;font-weight:700}.size.on{background:#17130c;color:#f2ead9}.size:disabled{opacity:.32;text-decoration:line-through;cursor:not-allowed}
+.add{width:100%;background:#17130c;color:#f2ead9;padding:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}.add:hover{background:#8a6d35}
+.resultline{font-size:13px;color:#6d6350;margin-bottom:18px}
+/* craft band */
+.craft{display:grid;grid-template-columns:1fr 1fr;min-height:560px}.craft .im{overflow:hidden}.craft .im img{width:100%;height:100%;object-fit:cover}
+.craft .tx{background:var(--panel);padding:80px 70px;display:flex;flex-direction:column;justify-content:center}.craft h2{font-family:var(--serif);font-size:58px;line-height:1;font-weight:500;margin:16px 0 20px}.craft p{color:var(--mut);line-height:1.8;max-width:480px}
+.craft ul{list-style:none;margin-top:30px;display:grid;gap:0}.craft li{display:flex;justify-content:space-between;padding:16px 0;border-top:1px solid var(--line);font-size:14px}.craft li b{color:var(--champ2);font-family:var(--serif);font-size:20px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}.quote{border:1px solid var(--line);padding:38px;background:var(--panel)}.quote p{font-family:var(--serif);font-size:27px;line-height:1.3;font-style:italic}.quote footer{margin-top:24px;color:var(--mut);font-size:13px}.quote footer b{color:var(--ivory);display:block}
+.faq{max-width:860px;margin:0 auto}.acc{border-top:1px solid var(--line)}.acc:last-child{border-bottom:1px solid var(--line)}
+.acc button{width:100%;display:flex;justify-content:space-between;gap:20px;text-align:left;padding:24px 4px;font-family:var(--serif);font-size:26px}.acc .panel{max-height:0;overflow:hidden;transition:max-height .4s ease}.acc .panel p{color:var(--mut);line-height:1.75;padding:0 4px 26px;max-width:680px}
+.news{text-align:center;background:linear-gradient(180deg,var(--panel),#0c0b09);border-block:1px solid var(--line)}
+.news h2{font-family:var(--serif);font-size:clamp(42px,5vw,68px);font-weight:500}.news p{color:var(--mut);margin:16px auto 32px;max-width:480px;line-height:1.7}
+.news form{display:flex;max-width:520px;margin:0 auto;border:1px solid var(--line)}.news input{flex:1;background:transparent;border:0;color:var(--ivory);padding:17px 20px;font:inherit;min-width:0}.news form button{background:var(--champ);color:#171207;font-weight:800;padding:0 26px;letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.msg{margin-top:16px;font-size:14px;color:var(--champ2);min-height:20px}
+footer.site{padding:80px 0 0}.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;padding-bottom:60px}
+.fgrid h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--champ);margin-bottom:20px}.fgrid a{display:block;color:var(--mut);padding:6px 0;font-size:14px}.fgrid a:hover{color:var(--ivory)}
+.fgrid p{color:var(--mut);line-height:1.75;max-width:320px;margin-top:16px}
+.fbot{border-top:1px solid var(--line);padding:24px 0;display:flex;justify-content:space-between;gap:20px;color:var(--mut);font-size:12.5px;flex-wrap:wrap}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;transition:.3s;z-index:80}.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,92vw);background:#171410;z-index:90;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:none}.drawer header{position:static;background:none;border-bottom:1px solid var(--line);padding:24px 28px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3{font-family:var(--serif);font-size:30px;font-weight:500}.ship{padding:20px 28px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}.ship b{color:var(--champ2)}
+.bar{height:5px;background:#2c261d;margin-top:12px}.bar i{display:block;height:100%;background:var(--champ);width:0;transition:width .5s}
+.items{flex:1;overflow:auto;padding:10px 28px}.citem{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.citem img{width:70px;height:88px;object-fit:cover}
+.citem h4{font-family:var(--serif);font-size:21px}.citem p{color:var(--mut);font-size:13px;margin:4px 0}.qty{display:inline-flex;border:1px solid var(--line);margin-top:8px}.qty button{width:30px;height:30px}.qty span{width:32px;display:grid;place-items:center}
+.rm{color:var(--mut);font-size:12px;text-decoration:underline;margin-left:12px}.empty{color:var(--mut);text-align:center;padding:60px 10px;line-height:1.7}
+.dfoot{padding:24px 28px;border-top:1px solid var(--line)}.dfoot .row{display:flex;justify-content:space-between;margin-bottom:8px;color:var(--mut)}.dfoot .row.total{color:var(--ivory);font-size:19px;font-weight:800;margin:14px 0}
+.checkout{width:100%;background:var(--champ);color:#171207;padding:17px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,80px);background:var(--ivory);color:#17130c;padding:15px 24px;font-weight:700;font-size:14px;z-index:120;transition:.4s;box-shadow:0 20px 44px rgba(0,0,0,.4);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}.reveal.in{opacity:1;transform:none}
+.mnav{display:none}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(2,1fr)}.hero-grid{grid-template-columns:1fr}.hero-img{height:520px}.craft{grid-template-columns:1fr}.proof{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}nav{display:none}.l1,.l2,.l3,.l4,.l5{grid-column:1/13;height:420px;margin:0}}
+@media(max-width:640px){.wrap{padding:0 20px}.logo{font-size:24px}.hero{padding-top:36px}.hero-top{flex-direction:column;align-items:flex-start}.hero-img{height:430px}.hero-side{padding:38px 24px}.hero-side h2{font-size:40px}.hero-meta{gap:20px}section{padding:72px 0}.sec-head{flex-direction:column;align-items:flex-start}.grid{grid-template-columns:1fr 1fr;gap:14px}.card .bd{padding:14px}.card h3{font-size:21px}.sizes{flex-wrap:wrap}.craft .tx{padding:48px 24px}.craft h2{font-size:42px}
+.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:70;background:rgba(12,11,9,.96);border-top:1px solid var(--line);padding:10px 8px calc(10px + env(safe-area-inset-bottom))}.mnav a,.mnav button{flex:1;text-align:center;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);padding:6px 2px}.mnav b{display:block;font-size:18px;color:var(--ivory)}body{padding-bottom:66px}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.hero-meta{flex-wrap:wrap}}
+</style></head><body>
+<div class="announce">Autumn Atelier ’26 — complimentary worldwide delivery over $400</div>
+<header><div class="wrap head">
+<nav aria-label="Primary"><a href="#lookbook">Lookbook</a><a href="#shop">Shop</a><a href="#craft">Atelier</a></nav>
+<a class="logo" href="#" aria-label="VELMARA home">VELMARA</a>
+<div class="hact"><button class="iconbtn" aria-label="Search" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">⌕</button>
+<button class="iconbtn" aria-label="Open bag" id="bagBtn">♡<span class="count" id="bagCount">0</span></button></div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<div class="hero-top"><div><p class="eyebrow">Autumn Atelier — Collection 09</p></div>
+<p>Sculptural silhouettes cut in numbered runs of three hundred. No logos. No noise. Only line, cloth and light.</p></div>
+<h1>Vel<em>mara</em></h1>
+<div class="hero-grid">
+<div class="hero-img"><img src="assets/hero.jpg" alt="Model in a sculptural black VELMARA evening gown against a dark studio background"></div>
+<div class="hero-side"><p class="eyebrow">The Evening Edit</p><h2>Black, but<br><em>never</em> plain.</h2>
+<p>Hand-draped bodices, champagne silk linings and hems finished by a single pair of hands in our Milan atelier. Each piece is numbered inside the seam.</p>
+<a class="btn" href="#shop">Shop the collection →</a>
+<div class="hero-meta"><div><b>300</b><span>Pieces per run</span></div><div><b>4.9★</b><span>2,184 reviews</span></div><div><b>60d</b><span>Free returns</span></div></div>
+</div></div></div></div>
+
+<div class="marquee" aria-hidden="true"><div>Ivory tailoring <b>✦</b> Champagne silk <b>✦</b> Sculptural black <b>✦</b> Numbered editions <b>✦</b> Ivory tailoring <b>✦</b> Champagne silk <b>✦</b> Sculptural black <b>✦</b> Numbered editions <b>✦</b>&nbsp;</div></div>
+
+<section id="lookbook"><div class="wrap">
+<div class="sec-head reveal"><div><p class="eyebrow">Lookbook 09</p><h2>Worn like<br><em>architecture.</em></h2></div>
+<p>Five looks from the autumn fitting room — asymmetric hems, a coat cut like a column, and silk that moves half a second after you do.</p></div>
+<div class="look">
+<figure class="l1 reveal"><img src="assets/p1.jpg" alt="Ivory tailored long coat"><figcaption><small>Look 01</small><h3>The Column Coat</h3></figcaption></figure>
+<figure class="l2 reveal"><img src="assets/p2.jpg" alt="Champagne silk slip dress"><figcaption><small>Look 02</small><h3>Champagne Slip</h3></figcaption></figure>
+<figure class="l3 reveal"><img src="assets/p7.jpg" alt="Flowing ivory gown in motion"><figcaption><small>Look 03</small><h3>Ivory in Motion</h3></figcaption></figure>
+<figure class="l4 reveal"><img src="assets/p3.jpg" alt="Black structured blazer outfit"><figcaption><small>Look 04</small><h3>Tailored Black</h3></figcaption></figure>
+<figure class="l5 reveal"><img src="assets/p8.jpg" alt="Charcoal suit with champagne top"><figcaption><small>Look 05</small><h3>Charcoal &amp; Champagne</h3></figcaption></figure>
+</div></div></section>
+
+<section class="shop" id="shop"><div class="wrap">
+<div class="sec-head reveal"><div><p class="eyebrow">Shop — Collection 09</p><h2>The pieces,<br><em>priced plainly.</em></h2></div>
+<p>Choose a size on each card — sold-out sizes are struck through honestly. Add to your bag and watch the complimentary-delivery bar fill.</p></div>
+<div class="filters" role="group" aria-label="Filter products">
+<button class="chip on" data-filter="all">All pieces</button><button class="chip" data-filter="evening">Evening</button>
+<button class="chip" data-filter="tailoring">Tailoring</button><button class="chip" data-filter="silk">Silk &amp; Knit</button><button class="chip" data-filter="accessories">Accessories</button></div>
+<p class="resultline" id="resultLine"></p>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<div class="craft" id="craft">
+<div class="im"><img src="assets/p6.jpg" alt="Black leather handbag and heels still life on ivory"></div>
+<div class="tx reveal"><p class="eyebrow">Inside the atelier</p><h2>Three hundred pieces.<br>Then the pattern retires.</h2>
+<p>We cut each silhouette once, in one cloth, and archive the pattern. When a size sells out it does not return — which is why the numbers inside the seam matter.</p>
+<ul><li><span>Hand-finished hems</span><b>100%</b></li><li><span>Natural fibres only</span><b>92%</b></li><li><span>Average days, order to door</span><b>4.2</b></li><li><span>Repairs honoured, for life</span><b>Free</b></li></ul>
+<a class="btn ghost" href="#faq">How numbering works</a></div></div>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><div><p class="eyebrow">Worn &amp; reviewed</p><h2>Quiet clothes,<br><em>loud reviews.</em></h2></div><p>4.9 average across 2,184 verified orders in the last twelve months.</p></div>
+<div class="proof">
+<article class="quote reveal"><p>“The column coat is the first thing strangers have ever stopped me to ask about. Twice in one week.”</p><footer><b>Amara L. — London</b>Verified order · Look 01 · ★★★★★</footer></article>
+<article class="quote reveal"><p>“It fits like it was pinned on me. The numbered label inside the seam is a lovely, serious detail.”</p><footer><b>Sofia R. — Milan</b>Verified order · Champagne Slip · ★★★★★</footer></article>
+<article class="quote reveal"><p>“Returned a size, exchanged in three days, no questions. The new one has not left my rotation since.”</p><footer><b>June K. — Seoul</b>Verified order · Tailored Black · ★★★★★</footer></article>
+</div></div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+<div class="sec-head reveal" style="justify-content:center;text-align:center"><div><p class="eyebrow">Questions</p><h2>Before you <em>order</em></h2></div></div>
+<div class="faq">
+<div class="acc"><button aria-expanded="false">How does the numbered edition work?<span>+</span></button><div class="panel"><p>Each silhouette is cut in a single run of 300 pieces across all sizes. Your number is stitched inside the left seam. When the run ends, the pattern is archived and the piece is never recut in that cloth.</p></div></div>
+<div class="acc"><button aria-expanded="false">What if my size sells out?<span>+</span></button><div class="panel"><p>Join the waitlist on the product card. If a return comes back in your size within 60 days, waitlist members are offered it first, in order, for 24 hours each.</p></div></div>
+<div class="acc"><button aria-expanded="false">Delivery and returns?<span>+</span></button><div class="panel"><p>Orders leave Milan within 48 hours. Delivery is complimentary over $400 (otherwise $18) and typically lands in 3–5 days. Returns are free for 60 days, unworn with the numbered label intact.</p></div></div>
+<div class="acc"><button aria-expanded="false">Do you offer alterations?<span>+</span></button><div class="panel"><p>Yes — hemming and waist adjustments are complimentary in the first year at our Milan, London and Seoul fitting rooms, or by insured post anywhere else.</p></div></div>
+</div></div></section>
+
+<section class="news"><div class="wrap reveal"><p class="eyebrow">The Fitting Room List</p>
+<h2>First sight of Collection 10</h2><p>One letter a month: the new silhouettes, the cloth story, and 48 hours of early access before the run opens publicly.</p>
+<form id="newsForm"><label class="sr" for="newsEmail" style="position:absolute;left:-9999px">Email address</label><input id="newsEmail" type="email" placeholder="your@email.com" autocomplete="email"><button type="submit">Join</button></form>
+<p class="msg" id="newsMsg" role="status"></p></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="#">VELMARA</a><p>A fictional luxury fashion house concept. Sculptural eveningwear and ivory tailoring, cut in numbered atelier runs.</p></div>
+<div><h4>Shop</h4><a href="#shop">Evening</a><a href="#shop">Tailoring</a><a href="#shop">Silk &amp; Knit</a><a href="#shop">Accessories</a></div>
+<div><h4>House</h4><a href="#lookbook">Lookbook 09</a><a href="#craft">The Atelier</a><a href="#faq">Numbering</a><a href="#faq">Alterations</a></div>
+<div><h4>Care</h4><a href="#faq">Delivery</a><a href="#faq">60-day returns</a><a href="#faq">Lifetime repairs</a><a href="#faq">Size guide</a></div>
+</div><div class="fbot"><span>© 2026 VELMARA — concept demo, not a real store.</span><span>Milan · London · Seoul</span><span>Visa · Mastercard · Amex · Apple Pay</span></div></div></footer>
+
+<nav class="mnav" aria-label="Mobile"><a href="#lookbook"><b>◇</b>Looks</a><a href="#shop"><b>✦</b>Shop</a><a href="#craft"><b>✂</b>Atelier</a><button id="mBag"><b>♡</b>Bag</button></nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"><header><h3>Your bag <span id="drawerCount"></span></h3><button class="iconbtn" id="closeDrawer" aria-label="Close bag">✕</button></header>
+<div class="ship" id="shipMsg"></div><div class="items" id="items"></div>
+<div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal">$0</span></div><div class="row"><span>Delivery</span><span id="delivery">—</span></div>
+<div class="row total"><span>Total</span><span id="total">$0</span></div><button class="checkout" id="checkout">Checkout securely</button></div></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PRODUCTS=[
+{id:1,name:"The Column Coat",cat:"tailoring",catLabel:"Tailoring",price:890,was:1090,rating:"4.9",reviews:412,img:"assets/p1.jpg",tag:"Bestseller",soldOut:["XS"]},
+{id:2,name:"Champagne Slip Dress",cat:"silk",catLabel:"Silk & Knit",price:540,was:null,rating:"4.8",reviews:286,img:"assets/p2.jpg",tag:"Numbered",soldOut:[]},
+{id:3,name:"Tailored Black Blazer",cat:"tailoring",catLabel:"Tailoring",price:620,was:740,rating:"4.9",reviews:358,img:"assets/p3.jpg",tag:"-16%",soldOut:["XL"]},
+{id:4,name:"Noir Lace Evening Dress",cat:"evening",catLabel:"Evening",price:1180,was:null,rating:"5.0",reviews:97,img:"assets/p4.jpg",tag:"Only 41 left",soldOut:["XS","S"]},
+{id:5,name:"Ivory Cloud Knit Set",cat:"silk",catLabel:"Silk & Knit",price:430,was:510,rating:"4.7",reviews:203,img:"assets/p5.jpg",tag:"-16%",soldOut:[]},
+{id:6,name:"Atelier Leather Bag",cat:"accessories",catLabel:"Accessories",price:760,was:null,rating:"4.9",reviews:164,img:"assets/p6.jpg",tag:"Hand-finished",soldOut:[]},
+{id:7,name:"Ivory Motion Gown",cat:"evening",catLabel:"Evening",price:1420,was:1690,rating:"4.9",reviews:88,img:"assets/p7.jpg",tag:"-16%",soldOut:["M"]},
+{id:8,name:"Charcoal Suit, Champagne Top",cat:"tailoring",catLabel:"Tailoring",price:980,was:null,rating:"4.8",reviews:141,img:"assets/p8.jpg",tag:"New",soldOut:[]}];
+const SIZES=["XS","S","M","L","XL"];let cart=[],wishlist=new Set(),chosen={};
+const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString();
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function render(filter="all"){
+ const list=PRODUCTS.filter(p=>filter==="all"||p.cat===filter);
+ $("#resultLine").textContent=list.length+" pieces"+(filter==="all"?" in Collection 09":" in this edit")+" — sizes update live as runs sell through.";
+ $("#grid").innerHTML=list.map(p=>`<article class="card">
+  <div class="ph"><span class="tag">${p.tag}</span><button class="wish ${wishlist.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${p.name}">${wishlist.has(p.id)?"♥":"♡"}</button>
+  <img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+  <div class="bd"><small>${p.catLabel}</small><h3>${p.name}</h3>
+  <div class="stars">★★★★★ <span>${p.rating} (${p.reviews} reviews)</span></div>
+  <div class="price"><b>${money(p.price)}</b>${p.was?`<s>${money(p.was)}</s>`:""}</div>
+  <div class="sizes" role="group" aria-label="Choose size for ${p.name}">${p.cat==="accessories"?`<span style="font-size:12px;color:#8b7f68;padding:8px 0">One size</span>`:SIZES.map(s=>`<button class="size ${chosen[p.id]===s?"on":""}" data-size="${p.id}:${s}" ${p.soldOut.includes(s)?"disabled":""}>${s}</button>`).join("")}</div>
+  <button class="add" data-add="${p.id}">Add to bag</button></div></article>`).join("");
+}
+render();
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("on"));b.classList.add("on");render(b.dataset.filter)});
+$("#grid").addEventListener("click",e=>{
+ const sz=e.target.closest("[data-size]"),ad=e.target.closest("[data-add]"),wi=e.target.closest("[data-wish]");
+ if(sz){const[id,s]=sz.dataset.size.split(":");chosen[id]=s;sz.parentElement.querySelectorAll(".size").forEach(x=>x.classList.toggle("on",x===sz));}
+ if(wi){const id=+wi.dataset.wish;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);wi.textContent=wishlist.has(id)?"♥":"♡";wi.classList.toggle("on",wishlist.has(id));toast(wishlist.has(id)?"Saved to your wishlist":"Removed from wishlist");}
+ if(ad){const p=PRODUCTS.find(x=>x.id==ad.dataset.add);const size=p.cat==="accessories"?"One size":chosen[p.id];
+  if(!size){toast("Please choose a size for "+p.name+" first");return}
+  const key=p.id+"-"+size,found=cart.find(i=>i.key===key);
+  found?found.qty++:cart.push({key,id:p.id,name:p.name,price:p.price,img:p.img,size,qty:1});
+  updateCart();toast(p.name+" ("+size+") added to your bag");openDrawer();}
+});
+function updateCart(){
+ const n=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0);
+ $("#bagCount").textContent=n;$("#drawerCount").textContent=n?"("+n+")":"";
+ const left=Math.max(0,400-sub);
+ $("#shipMsg").innerHTML=cart.length?(left?`Add <b>${money(left)}</b> more for complimentary delivery`:`<b>Complimentary delivery unlocked</b> — nicely done`)+`<div class="bar"><i style="width:${Math.min(100,sub/400*100)}%"></i></div>`:"Complimentary delivery on orders over $400.";
+ $("#items").innerHTML=cart.length?cart.map(i=>`<div class="citem"><img src="${i.img}" alt="${i.name}"><div><h4>${i.name}</h4><p>Size ${i.size} · ${money(i.price)}</p>
+  <span class="qty"><button data-dec="${i.key}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-inc="${i.key}" aria-label="Increase quantity">+</button></span>
+  <button class="rm" data-rm="${i.key}">Remove</button></div></div>`).join(""):`<div class="empty">Your bag is empty.<br>The evening edit is waiting.</div>`;
+ const del=cart.length?(sub>=400?0:18):0;
+ $("#subtotal").textContent=money(sub);$("#delivery").textContent=cart.length?(del?money(del):"Free"):"—";$("#total").textContent=money(sub+del);
+}
+$("#items").addEventListener("click",e=>{
+ const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rm=e.target.closest("[data-rm]");
+ if(inc)cart.find(i=>i.key===inc.dataset.inc).qty++;
+ if(dec){const i=cart.find(i=>i.key===dec.dataset.dec);i.qty--;if(i.qty<1)cart=cart.filter(x=>x!==i)}
+ if(rm)cart=cart.filter(i=>i.key!==rm.dataset.rm);
+ if(inc||dec||rm)updateCart();
+});
+function openDrawer(){$("#drawer").classList.add("open");$("#scrim").classList.add("open")}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#scrim").classList.remove("open")}
+$("#bagBtn").onclick=openDrawer;$("#mBag").onclick=openDrawer;$("#closeDrawer").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+$("#checkout").onclick=()=>toast(cart.length?"Demo checkout — no real order placed. Thank you for visiting VELMARA.":"Your bag is empty — add a piece first.");
+updateCart();
+document.querySelectorAll(".acc button").forEach(b=>b.onclick=()=>{const p=b.nextElementSibling,open=b.getAttribute("aria-expanded")==="true";
+ document.querySelectorAll(".acc button").forEach(x=>{x.setAttribute("aria-expanded","false");x.nextElementSibling.style.maxHeight=0;x.querySelector("span").textContent="+"});
+ if(!open){b.setAttribute("aria-expanded","true");p.style.maxHeight=p.scrollHeight+"px";b.querySelector("span").textContent="−"}});
+$("#newsForm").onsubmit=e=>{e.preventDefault();const v=$("#newsEmail").value.trim();
+ $("#newsMsg").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Welcome to the Fitting Room List — Collection 10 preview lands first with you.":"Please enter a valid email address.";
+ if($("#newsMsg").textContent.startsWith("Welcome"))$("#newsEmail").value=""};
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

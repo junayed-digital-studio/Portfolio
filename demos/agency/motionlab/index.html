@@ -1,0 +1,273 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MotionLab — Film & motion studio</title><meta name="description" content="MotionLab is a fictional video and motion studio concept: animated canvas showreel hero, marquee energy strip, hover work grid, services and booking.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:"Space Grotesk",system-ui,sans-serif;background:#060608;color:#f2f2f7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--mag:#ff2e9a;--cyan:#22d3ee;--mut:#9a9ab0;--line:rgba(255,255,255,.13);--card:#0e0e13}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 34px}
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}header.sc{background:rgba(6,6,8,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:38px;height:76px}
+.logo{font-family:Unbounded;font-weight:800;font-size:20px;letter-spacing:-.01em}.logo i{font-style:normal;color:var(--mag)}.logo .play{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--mag),#7c3aed);color:#fff;font-size:13px;margin-right:11px;vertical-align:-9px}
+nav.main{display:flex;gap:32px;font-weight:600;font-size:14.5px}nav.main a{opacity:.85}nav.main a:hover{opacity:1;color:var(--cyan)}.head .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--mag);color:#fff;font-weight:700;padding:14px 27px;border-radius:99px;font-size:14.5px;transition:.2s;box-shadow:0 12px 34px rgba(255,46,154,.35)}
+.btn:hover{transform:translateY(-2px);background:#ff4dab}
+.btn.ghost{background:rgba(255,255,255,.06);border:1px solid var(--line);box-shadow:none}.btn.ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.burger{display:none;font-size:25px}
+/* SHOWREEL HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#060608}
+#reel{position:absolute;inset:0;width:100%;height:100%}
+.hero .shade{position:absolute;inset:0;background:radial-gradient(900px 560px at 72% 42%,transparent,rgba(6,6,8,.55) 78%),linear-gradient(180deg,rgba(6,6,8,.6),transparent 30%,transparent 62%,#060608)}
+.hero-in{position:relative;z-index:2;width:100%;padding:150px 0 90px}
+.rec{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(6,6,8,.5);backdrop-filter:blur(8px);padding:9px 17px;border-radius:99px;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.rec i{width:9px;height:9px;border-radius:50%;background:#ff3b30;animation:blink 1.4s infinite}@keyframes blink{50%{opacity:.25}}
+h1{font-family:Unbounded;font-weight:800;font-size:clamp(44px,7vw,102px);line-height:1.02;letter-spacing:-.015em;margin:28px 0 24px;text-transform:uppercase}
+h1 .grad{background:linear-gradient(92deg,var(--mag),#a855f7 55%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .thin{display:block;font-weight:500;color:transparent;-webkit-text-stroke:1.5px rgba(242,242,247,.75)}
+.lede{font-size:18.5px;line-height:1.65;color:#cfcfe0;max-width:580px}.lede b{color:#fff}
+.herocta{display:flex;gap:15px;margin:34px 0 0;flex-wrap:wrap;align-items:center}
+.playbtn{display:inline-flex;align-items:center;gap:14px;font-weight:700}.playbtn .disc{width:60px;height:60px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:19px;transition:.25s;background:rgba(6,6,8,.4)}
+.playbtn:hover .disc{background:var(--mag);border-color:var(--mag);transform:scale(1.08)}
+.timecode{position:absolute;right:34px;bottom:44px;z-index:2;font-variant-numeric:tabular-nums;font-size:14px;letter-spacing:.14em;color:rgba(242,242,247,.75);text-align:right}
+.timecode b{color:var(--cyan)}
+.herostats{display:flex;gap:52px;flex-wrap:wrap;margin-top:64px;border-top:1px solid var(--line);padding-top:28px}
+.herostats b{font-family:Unbounded;font-size:27px;display:block}.herostats b em{font-style:normal;color:var(--mag)}
+.herostats span{color:var(--mut);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.energy{transform:rotate(-1.4deg) scale(1.03);background:linear-gradient(90deg,var(--mag),#7c3aed,var(--cyan));color:#fff;padding:15px 0;overflow:hidden;white-space:nowrap;margin:-8px 0 0;position:relative;z-index:3}
+.energy .track{display:inline-block;animation:mq 22s linear infinite;font-family:Unbounded;font-weight:700;text-transform:uppercase;font-size:16px;letter-spacing:.05em}
+.energy span{margin:0 24px}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:96px 0}.sec-head{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;margin-bottom:44px}
+.kicker{font-size:12.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:13px}.kicker:before{content:"";width:36px;height:2px;background:var(--mag)}
+.sec-head h2{font-family:Unbounded;font-weight:700;font-size:clamp(32px,4.4vw,56px);line-height:1.08;text-transform:uppercase;margin-top:18px}
+.sec-head h2 .grad{background:linear-gradient(92deg,var(--mag),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-head p{color:var(--mut);line-height:1.72;max-width:440px;margin-left:auto;font-size:16px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}.chip{padding:11px 20px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:14px;transition:.2s}.chip:hover{border-color:var(--cyan);color:var(--cyan)}.chip.on{background:#fff;color:#060608;border-color:#fff}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.wcard{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/11.5;cursor:pointer;border:1px solid var(--line);text-align:left;padding:0;width:100%}
+.wcard.wide{grid-column:span 2;aspect-ratio:auto;min-height:330px}
+.wcard .art{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.wcard:hover .art{transform:scale(1.07)}
+.wcard .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 4px);opacity:0;transition:.3s}
+.wcard:hover .scan{opacity:1}
+.wcard .meta{position:absolute;left:0;right:0;bottom:0;padding:64px 24px 20px;background:linear-gradient(transparent,rgba(4,4,6,.92));display:flex;align-items:flex-end;gap:14px}
+.wcard small{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);display:block;margin-bottom:6px}
+.wcard h3{font-family:Unbounded;font-weight:700;font-size:20px;line-height:1.2}
+.wcard .dur{margin-left:auto;background:rgba(6,6,8,.65);border:1px solid var(--line);padding:5px 11px;border-radius:7px;font-size:12.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wcard .pbtn{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;background:rgba(6,6,8,.55);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:16px;opacity:0;transform:scale(.8);transition:.3s}
+.wcard:hover .pbtn{opacity:1;transform:scale(1);background:var(--mag)}
+.wcard.hide{display:none}
+.g1{background:radial-gradient(420px 300px at 78% 22%,#ff2e9a,transparent 62%),radial-gradient(500px 340px at 12% 88%,#7c3aed,transparent 65%),linear-gradient(140deg,#160a24,#060608)}
+.g2{background:radial-gradient(420px 300px at 20% 18%,#22d3ee,transparent 60%),linear-gradient(150deg,#06222b,#060608)}
+.g3{background:radial-gradient(460px 320px at 82% 84%,#f59e0b,transparent 60%),linear-gradient(140deg,#241206,#060608)}
+.g4{background:radial-gradient(420px 300px at 24% 82%,#22c55e,transparent 60%),linear-gradient(150deg,#06240f,#060608)}
+.g5{background:radial-gradient(460px 320px at 76% 20%,#6366f1,transparent 62%),linear-gradient(140deg,#0b0b2e,#060608)}
+.g6{background:radial-gradient(420px 300px at 18% 24%,#ff2e9a,transparent 58%),radial-gradient(420px 300px at 86% 88%,#22d3ee,transparent 60%),#0a0a12}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.svc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px 27px;transition:.28s;position:relative;overflow:hidden}
+.svc:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--mag),var(--cyan));transform:scaleX(0);transform-origin:left;transition:.4s}
+.svc:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.3)}.svc:hover:before{transform:scaleX(1)}
+.svc .ic{font-size:32px;margin-bottom:20px}.svc h3{font-family:Unbounded;font-weight:700;font-size:18px;line-height:1.3;margin-bottom:12px}
+.svc p{color:var(--mut);line-height:1.68;font-size:14.5px}
+.svc .from{margin-top:22px;font-weight:700}.svc .from span{color:var(--mut);font-weight:500;font-size:13px}
+.reel-band{background:var(--card);border-block:1px solid var(--line);padding:84px 0}
+.reel-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px;align-items:center}
+.screen{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/9.6;border:1px solid var(--line)}
+#mini{position:absolute;inset:0;width:100%;height:100%}
+.screen .hud{position:absolute;left:20px;bottom:18px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;background:rgba(6,6,8,.6);padding:8px 14px;border-radius:8px;backdrop-filter:blur(6px)}
+.screen .hud b{color:var(--cyan)}
+.reel-grid h2{font-family:Unbounded;font-weight:700;font-size:clamp(30px,3.8vw,48px);line-height:1.12;text-transform:uppercase;margin:18px 0 20px}
+.reel-grid p{color:var(--mut);line-height:1.75;font-size:16.5px;margin-bottom:18px}.reel-grid p b{color:#fff}
+.ticks{list-style:none;display:grid;gap:13px;margin:26px 0 32px;font-weight:600}
+.ticks li:before{content:"▶";color:var(--mag);margin-right:13px;font-size:12px}
+.testi{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:22px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:32px}
+.quote.big{background:linear-gradient(145deg,#2a0a1e,#0e0e13 70%);border-color:rgba(255,46,154,.4)}
+.quote p{font-size:17px;line-height:1.68}.quote.big p{font-family:Unbounded;font-size:20px;line-height:1.5;font-weight:500}
+.stars{color:#ffb020;letter-spacing:3px}
+.who{display:flex;gap:13px;align-items:center;margin-top:24px}.who i{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-style:normal;font-family:"Space Grotesk"}
+.who b{display:block;font-size:14.5px}.who small{color:var(--mut);font-size:12.5px}
+.book{display:grid;grid-template-columns:1fr 1.2fr;gap:64px}
+.book h2{font-family:Unbounded;font-weight:700;font-size:clamp(30px,4vw,50px);line-height:1.12;text-transform:uppercase;margin:18px 0 20px}
+.book .intro{color:var(--mut);line-height:1.75;max-width:450px}
+.slots{margin-top:34px;border:1px solid var(--line);border-radius:16px;padding:24px;background:var(--card)}
+.slots h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.slots li{list-style:none;display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:14.5px}
+.open{color:#4ade80;font-weight:700}.few{color:#ffb020;font-weight:700}
+form.brief{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:36px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+input,select,textarea{width:100%;background:#08080c;border:1px solid var(--line);border-radius:11px;color:#fff;padding:14px 16px;font:inherit;font-size:15px;outline:0;margin-bottom:18px;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--cyan)}textarea{min-height:100px;resize:vertical}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.seg{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}.seg button{padding:10px 17px;border:1px solid var(--line);border-radius:99px;font-weight:600;font-size:13.5px;transition:.2s}
+.seg button.on{background:var(--mag);border-color:var(--mag);color:#fff}
+#briefmsg{margin-top:16px;font-weight:600;min-height:24px;line-height:1.55}
+footer{border-top:1px solid var(--line);padding:66px 0 0;background:#040405}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:46px;padding-bottom:50px}
+footer h4{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cyan);margin-bottom:19px}
+footer li{list-style:none;margin-bottom:12px;color:var(--mut);font-size:14.5px}footer a:hover{color:#fff}
+.fbrand p{color:var(--mut);line-height:1.75;margin-top:17px;max-width:340px;font-size:14.5px}
+.fbot{border-top:1px solid var(--line);padding:22px 0;display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#6d6d84}
+.reveal{opacity:0;transform:translateY(28px);transition:.75s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#fff;color:#060608;padding:15px 26px;border-radius:99px;font-weight:700;z-index:90;transition:.35s;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:1080px){.work{grid-template-columns:1fr 1fr}.services{grid-template-columns:1fr 1fr}.reel-grid,.book{grid-template-columns:1fr;gap:44px}.testi{grid-template-columns:1fr 1fr}nav.main{display:none}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap{padding:0 20px}.head .btn{display:none}.burger{display:block}
+nav.main.open{display:flex;position:absolute;top:76px;left:0;right:0;background:rgba(6,6,8,.97);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line)}
+.work,.services,.testi{grid-template-columns:1fr}.wcard.wide{grid-column:auto;min-height:0;aspect-ratio:16/11.5}.frow{grid-template-columns:1fr}
+.timecode{display:none}.herostats{gap:30px}form.brief{padding:27px 21px}.fgrid{grid-template-columns:1fr}section{padding:66px 0}}
+</style></head><body>
+<header id="hdr"><div class="wrap head"><a class="logo" href="#"><span class="play">▶</span>Motion<i>Lab</i></a>
+<nav class="main" id="nav"><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">Studio</a><a href="#book">Book</a></nav><span class="sp"></span>
+<a class="btn" href="#book">Start a project</a><button class="burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<div class="hero"><canvas id="reel" aria-hidden="true"></canvas><div class="shade"></div>
+<div class="wrap hero-in">
+<span class="rec"><i></i> Showreel 2026 — now playing</span>
+<h1><span class="thin">We make</span> brands <span class="grad">move.</span></h1>
+<p class="lede">A film &amp; motion studio for launches that need to be felt, not just seen. <b>Commercials, product films and social-first motion</b> — concept to final render, in-house.</p>
+<div class="herocta"><button class="playbtn" id="playreel"><span class="disc" id="playdisc">❚❚</span><span id="playlabel">Pause the reel</span></button>
+<a class="btn ghost" href="#work">Browse the work ↓</a></div>
+<div class="herostats">
+<div><b>380<em>+</em></b><span>Films delivered</span></div>
+<div><b>2.1<em>B</em></b><span>Organic views driven</span></div>
+<div><b>14 days</b><span>Typical first cut</span></div>
+<div><b>4.96<em>★</em></b><span>From 204 clients</span></div>
+</div></div>
+<div class="timecode">TC <b id="tc">00:00:00:00</b><br>24 FPS · 4K MASTER</div></div>
+
+<div style="overflow:hidden;padding:14px 0;margin:-14px 0"><div class="energy" aria-hidden="true"><div class="track" id="energy"></div></div></div>
+
+<section id="work"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Selected work</p><h2>Recent<br><span class="grad">releases.</span></h2></div>
+<p>Hover any frame to feel the grade. Filter by format — every project shipped with cutdowns for every platform that matters.</p></div>
+<div class="chips" role="group" aria-label="Filter work">
+<button class="chip on" data-f="all">All work</button><button class="chip" data-f="commercial">Commercials</button><button class="chip" data-f="product">Product films</button><button class="chip" data-f="social">Social-first</button><button class="chip" data-f="music">Music &amp; live</button></div>
+<div class="work" id="workgrid"></div>
+<p id="wcount" style="margin-top:22px;color:var(--mut);font-size:14px"></p>
+</div></section>
+
+<section id="services" style="padding-top:8px"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Services</p><h2>From spark<br>to <span class="grad">screen.</span></h2></div>
+<p>Directors, animators, editors and colourists under one roof — so nothing gets lost between handovers.</p></div>
+<div class="services">
+<div class="svc reveal"><div class="ic">🎬</div><h3>Commercials</h3><p>Broadcast and streaming spots with cinema craft and performance marketing discipline. Casting to clearance handled.</p><p class="from"><span>from</span> $8,500</p></div>
+<div class="svc reveal"><div class="ic">🧊</div><h3>Product films</h3><p>3D and tabletop films that make hardware look heroic — launches, explainers and Amazon-ready cutdowns.</p><p class="from"><span>from</span> $4,900</p></div>
+<div class="svc reveal"><div class="ic">📱</div><h3>Social-first motion</h3><p>Hook-first vertical video built for the first 1.5 seconds. Monthly content engines for always-on brands.</p><p class="from"><span>from</span> $2,400/mo</p></div>
+<div class="svc reveal"><div class="ic">✨</div><h3>Motion identity</h3><p>Logo animation, title systems and motion guidelines so your brand moves the same way everywhere.</p><p class="from"><span>from</span> $3,200</p></div>
+</div></div></section>
+
+<div class="reel-band" id="studio"><div class="wrap reel-grid">
+<div class="screen reveal"><canvas id="mini" aria-hidden="true"></canvas><span class="hud">Live grade — <b>Neon District</b> · Scene 04</span></div>
+<div class="reveal"><p class="kicker">Inside the lab</p><h2>Rendered with obsession.</h2>
+<p>Our colour suite and render farm sit ten steps from the edit bays. That is why a note at 9am is a new cut by lunch — and why <b>first cuts land in 14 days</b>, not six weeks.</p>
+<ul class="ticks"><li>In-house directors &amp; 3D team — no outsourcing roulette</li><li>Every master delivered with 16:9, 9:16 and 1:1 cutdowns</li><li>Captions, loudness and platform specs handled for you</li></ul>
+<a class="btn" href="#book">Book a studio call →</a></div>
+</div></div>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Client proof</p><h2>Directors of<br><span class="grad">applause.</span></h2></div></div>
+<div class="testi">
+<div class="quote big reveal"><span class="stars">★★★★★</span><p>“The launch film did what six months of ads couldn't. We sold out the first production run in nine days.”</p>
+<div class="who"><i style="background:#ff2e9a">AL</i><div><b>Ava Lindqvist</b><small>CMO, Northpeak</small></div></div></div>
+<div class="quote reveal"><span class="stars">★★★★★</span><p>“First cut in twelve days and it was 90% there. Their notes process is the best we have worked with.”</p>
+<div class="who"><i style="background:#0891b2">DO</i><div><b>David Osei</b><small>Head of Brand, Koda</small></div></div></div>
+<div class="quote reveal"><span class="stars">★★★★★</span><p>“Our monthly social engine now outperforms paid. The hooks team just gets the feed.”</p>
+<div class="who"><i style="background:#7c3aed">MR</i><div><b>Mia Rossi</b><small>Founder, Loopwear</small></div></div></div>
+</div></div></section>
+
+<section id="book" style="padding-top:8px"><div class="wrap book">
+<div class="reveal"><p class="kicker">Start a project</p><h2>Roll<br>camera.</h2>
+<p class="intro">Tell us the launch date and the feeling. We reply within one working day with availability, a ballpark and the reel most relevant to your brief.</p>
+<div class="slots"><h4>Production calendar</h4><ul>
+<li><b>January</b><span class="few">1 slot left</span></li>
+<li><b>February</b><span class="open">Booking now</span></li>
+<li><b>March</b><span class="open">Booking now</span></li></ul></div></div>
+<form class="brief reveal" id="briefform">
+<label>Project type</label><div class="seg" id="typeseg">
+<button type="button" class="on">Commercial</button><button type="button">Product film</button><button type="button">Social-first</button><button type="button">Motion identity</button></div>
+<div class="frow"><div><label for="nm">Your name</label><input id="nm" placeholder="e.g. Ava Lindqvist"></div>
+<div><label for="em">Work email</label><input id="em" type="email" placeholder="you@company.com"></div></div>
+<label for="when">Launch window</label>
+<select id="when"><option>Within 30 days</option><option>1–3 months</option><option>3+ months</option><option>Just exploring</option></select>
+<label for="msg">The brief in two lines</label><textarea id="msg" placeholder="What are we launching, and what should people feel?"></textarea>
+<button class="btn" type="submit" style="width:100%;justify-content:center;padding:16px">Send the brief →</button>
+<p id="briefmsg" role="status"></p></form>
+</div></section>
+
+<footer><div class="wrap"><div class="fgrid">
+<div class="fbrand"><a class="logo" href="#"><span class="play">▶</span>Motion<i>Lab</i></a>
+<p>A fictional film &amp; motion studio concept. Commercials, product films and social-first motion, rendered with obsession.</p></div>
+<div><h4>Services</h4><ul><li><a href="#services">Commercials</a></li><li><a href="#services">Product films</a></li><li><a href="#services">Social-first motion</a></li><li><a href="#services">Motion identity</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="#work">Selected work</a></li><li><a href="#studio">Inside the lab</a></li><li><a href="#book">Book a project</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>hello@motionlab.example</li><li>+1 (555) 017-3300</li><li>Mon–Fri, 9am–7pm</li><li>Remote-first, worldwide</li></ul></div>
+</div><div class="fbot"><span>© 2026 MotionLab (fictional concept demo)</span><span>Privacy</span><span>Terms</span><span style="margin-left:auto">TC 00:00:00:00 — always rolling ▶</span></div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>40),{passive:true});
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3600)}
+const en=['Commercials','Product films','Social-first','Motion identity','3D & VFX','Colour grade'];
+$('#energy').innerHTML=(en.concat(en)).map(w=>`<span>${w} ▶</span>`).join('');
+/* animated canvas showreel: drifting neon ribbons + particles */
+let playing=true;
+function makeReel(cv,ribbons){const ctx=cv.getContext('2d');let W,H,t=Math.random()*100;
+function size(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio}
+size();addEventListener('resize',size);
+const cols=['255,46,154','124,58,237','34,211,238'];
+const parts=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*2.2+.6,s:Math.random()*.0006+.0002,c:cols[Math.floor(Math.random()*3)]}));
+(function frame(){requestAnimationFrame(frame);if(!playing&&cv.id==='reel')return;t+=.008;
+ctx.fillStyle='#060608';ctx.fillRect(0,0,W,H);
+for(let k=0;k<ribbons;k++){ctx.beginPath();
+for(let x=0;x<=W;x+=14){const p=x/W;
+const y=H*(.30+k*.15)+Math.sin(p*5.2+t*1.6+k*1.7)*H*.085+Math.sin(p*11-t*2.3+k)*H*.03;
+x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}
+ctx.strokeStyle=`rgba(${cols[k%3]},${.55-k*.09})`;ctx.lineWidth=(2.6-k*.35)*devicePixelRatio;
+ctx.shadowColor=`rgba(${cols[k%3]},.9)`;ctx.shadowBlur=18*devicePixelRatio;ctx.stroke()}
+ctx.shadowBlur=0;
+parts.forEach(pt=>{pt.y-=pt.s;if(pt.y<-.02){pt.y=1.02;pt.x=Math.random()}
+ctx.beginPath();ctx.arc(pt.x*W,pt.y*H,pt.r*devicePixelRatio,0,7);
+ctx.fillStyle=`rgba(${pt.c},.75)`;ctx.fill()})})()}
+makeReel($('#reel'),4);makeReel($('#mini'),3);
+$('#playreel').onclick=()=>{playing=!playing;
+$('#playdisc').textContent=playing?'❚❚':'▶';$('#playlabel').textContent=playing?'Pause the reel':'Play the reel';
+toast(playing?'▶ Showreel playing':'❚❚ Showreel paused')};
+/* timecode */
+const t0=Date.now();setInterval(()=>{if(!playing)return;const e=Date.now()-t0;
+const f=Math.floor(e/1000*24)%24,s=Math.floor(e/1000)%60,m=Math.floor(e/60000)%60,h=Math.floor(e/3600000);
+$('#tc').textContent=[h,m,s,f].map(n=>String(n).padStart(2,'0')).join(':')},42);
+/* work */
+const WORK=[
+['Neon District','commercial','Commercial · Fizzpop','g1','0:30','wide','42M views · +212% recall'],
+['Hero in 3D','product','Product film · Koda','g2','1:12','','Sold out first run'],
+['Hook Factory','social','Social-first · Loopwear','g6','0:15','','2.1B organic views'],
+['Golden Hour Live','music','Music & live · Festival','g3','3:48','','18M impressions'],
+['Summit Launch','commercial','Commercial · Northpeak','g5','0:60','','9-day sell-out'],
+['The Quiet Machine','product','Product film · Halcyon','g4','0:45','','+91% demo requests']];
+$('#workgrid').innerHTML=WORK.map(w=>`<button class="wcard ${w[5]}" data-cat="${w[1]}" aria-label="Play ${w[0]}">
+<span class="art ${w[3]}"></span><span class="scan"></span><span class="pbtn">▶</span>
+<span class="meta"><span><small>${w[2]}</small><h3>${w[0]}</h3></span><span class="dur">${w[4]}</span></span></button>`).join('');
+let vis=WORK.length;function setCount(){$('#wcount').innerHTML=`Showing <b style="color:#fff">${vis}</b> of ${WORK.length} films — full reels and cutdowns on request.`}
+setCount();
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');vis=0;
+$$('.wcard').forEach(card=>{const show=c.dataset.f==='all'||card.dataset.cat===c.dataset.f;card.classList.toggle('hide',!show);if(show)vis++});setCount()});
+$$('.wcard').forEach((el,i)=>el.onclick=()=>toast(`▶ ${WORK[i][0]} (${WORK[i][4]}) — ${WORK[i][6]}. Full film on request.`));
+/* booking */
+let ptype='Commercial';
+$$('#typeseg button').forEach(b=>b.onclick=()=>{$$('#typeseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');ptype=b.textContent});
+$('#briefform').onsubmit=e=>{e.preventDefault();const nm=$('#nm').value.trim(),em=$('#em').value.trim();
+if(!nm||!em.includes('@')){$('#briefmsg').textContent='Add your name and a valid work email so we can reply.';return}
+$('#briefmsg').innerHTML=`<span style="color:var(--cyan)">✓ Brief received, ${nm.split(' ')[0]}.</span> ${ptype} launching ${$('#when').value.toLowerCase()} — availability and ballpark land at ${em} within one working day.`;
+toast('✓ Brief sent — reply within one working day')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

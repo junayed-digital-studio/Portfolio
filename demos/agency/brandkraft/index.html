@@ -1,0 +1,276 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrandKraft — Brands with backbone</title><meta name="description" content="BrandKraft is a fictional branding agency concept: diagonal collage hero, logo marquee, case-study cards, services accordion and bold colour-field sections.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#fff6e6;color:#10163a;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--cobalt:#1d3fe0;--cobalt2:#122a9e;--cream:#fff6e6;--red:#ff3b30;--ink:#10163a;--mut:#5a6080;--line:#e8dcc4}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 30px}
+header{position:sticky;top:0;z-index:60;background:rgba(255,246,230,.92);backdrop-filter:blur(12px);border-bottom:2px solid var(--ink)}
+.head{display:flex;align-items:center;gap:36px;height:76px}
+.logo{font-family:Archivo;font-weight:900;font-size:27px;letter-spacing:-.03em;text-transform:uppercase}.logo i{font-style:normal;color:var(--red)}.logo span{background:var(--cobalt);color:#fff;padding:2px 9px;border-radius:6px;margin-right:2px;display:inline-block;transform:rotate(-3deg)}
+nav.main{display:flex;gap:30px;font-weight:700;font-size:14.5px}nav.main a:hover{color:var(--cobalt)}.head .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:#fff;font-weight:800;padding:14px 26px;border-radius:99px;font-size:14.5px;transition:.2s;box-shadow:4px 4px 0 var(--red)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--red)}
+.btn.red{background:var(--red);box-shadow:4px 4px 0 var(--ink)}.btn.red:hover{box-shadow:7px 7px 0 var(--ink)}
+.btn.cream{background:var(--cream);color:var(--ink);box-shadow:4px 4px 0 var(--cobalt)}
+.burger{display:none;font-size:26px}
+/* DIAGONAL COLLAGE HERO */
+.hero{position:relative;overflow:hidden;padding:74px 0 0;background:radial-gradient(640px 420px at 92% 0,#ffe3ae,transparent 65%)}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:40px;align-items:center;position:relative;z-index:2}
+.sticker{display:inline-block;background:var(--red);color:#fff;font-family:Archivo;font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:9px 16px;border-radius:99px;transform:rotate(-2deg);box-shadow:3px 3px 0 var(--ink)}
+h1{font-family:Archivo;font-weight:900;font-size:clamp(50px,6.6vw,92px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase;margin:24px 0 22px}
+h1 .cob{color:var(--cobalt)}h1 .out{color:transparent;-webkit-text-stroke:2.5px var(--ink)}h1 .hl{background:linear-gradient(transparent 62%,#ffd23e 62%);padding:0 6px}
+.lede{font-size:18.5px;line-height:1.62;color:#333a63;max-width:560px}.lede b{color:var(--ink)}
+.herocta{display:flex;gap:16px;margin:32px 0 20px;flex-wrap:wrap}
+.proofline{display:flex;align-items:center;gap:14px;font-size:14px;color:var(--mut);font-weight:600}
+.avatars{display:flex}.avatars i{width:36px;height:36px;border-radius:50%;border:3px solid var(--cream);display:grid;place-items:center;color:#fff;font-size:11px;font-weight:800;font-style:normal;margin-left:-10px}.avatars i:first-child{margin:0}
+.stars{color:#f59e0b;letter-spacing:2px}
+.collage{position:relative;height:560px}
+.card{position:absolute;border:2.5px solid var(--ink);border-radius:18px;padding:24px;box-shadow:7px 7px 0 var(--ink);transition:.3s}
+.card:hover{transform:rotate(0) scale(1.03)!important;z-index:6}
+.c1{width:300px;height:300px;background:var(--cobalt);color:#fff;top:8px;left:6%;transform:rotate(-5deg);z-index:3;display:flex;flex-direction:column}
+.c1 .big{font-family:Archivo;font-weight:900;font-size:74px;line-height:.9;letter-spacing:-.03em}.c1 p{margin-top:auto;font-weight:600;color:#c3d0ff;line-height:1.5;font-size:14.5px}
+.c2{width:252px;background:#fff;top:56px;right:0;transform:rotate(4deg);z-index:2}
+.c2 h4{font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.08em;margin-bottom:14px}
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.swatches i{height:44px;border-radius:9px;border:2px solid var(--ink)}
+.c2 small{display:block;margin-top:12px;color:var(--mut);font-weight:600;font-size:12.5px}
+.c3{width:270px;background:#ffd23e;bottom:66px;left:0;transform:rotate(3deg);z-index:4}
+.c3 .big{font-family:Archivo;font-weight:900;font-size:52px;letter-spacing:-.03em}.c3 p{font-weight:700;font-size:14px;line-height:1.45}
+.c4{width:238px;background:var(--red);color:#fff;bottom:0;right:8%;transform:rotate(-4deg);z-index:5}
+.c4 p{font-family:Archivo;font-weight:800;font-size:21px;line-height:1.25;text-transform:uppercase}.c4 small{opacity:.85;font-weight:600}
+.badge-spin{position:absolute;top:300px;left:44%;z-index:7;width:104px;height:104px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-strip{margin-top:64px;background:var(--ink);color:var(--cream);transform:rotate(-1.2deg) scale(1.02);padding:16px 0;overflow:hidden;white-space:nowrap}
+.hero-strip .track{display:inline-block;animation:mq 26s linear infinite;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:17px;letter-spacing:.06em}
+.hero-strip span{margin:0 22px}.hero-strip b{color:#ffd23e}
+@keyframes mq{to{transform:translateX(-50%)}}
+.logos{padding:52px 0 6px;text-align:center}.logos p{font-family:Archivo;font-weight:800;font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
+.logorow{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap;margin-top:24px}
+.logorow span{font-family:Archivo;font-weight:900;font-size:23px;color:#a39a80;letter-spacing:-.02em;transition:.2s}.logorow span:hover{color:var(--ink);transform:rotate(-2deg)}
+.logorow .serif{font-family:Georgia,serif;font-style:italic;font-weight:400}.logorow .round{border:2.5px solid currentColor;border-radius:99px;padding:2px 16px;font-size:18px}
+section{padding:88px 0}.sec-head{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;margin-bottom:44px}
+.kicker{font-family:Archivo;font-weight:800;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.sec-head h2{font-family:Archivo;font-weight:900;font-size:clamp(38px,4.8vw,62px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;margin-top:14px}
+.sec-head h2 .cob{color:var(--cobalt)}.sec-head p{color:var(--mut);line-height:1.7;max-width:440px;margin-left:auto;font-size:16px}
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.case{border:2.5px solid var(--ink);border-radius:20px;overflow:hidden;background:#fff;box-shadow:6px 6px 0 var(--ink);transition:.25s;display:flex;flex-direction:column}
+.case:hover{transform:translate(-3px,-3px);box-shadow:11px 11px 0 var(--ink)}
+.case .art{height:230px;position:relative;overflow:hidden;display:grid;place-items:center}
+.case .art .word{font-family:Archivo;font-weight:900;font-size:52px;letter-spacing:-.03em;text-transform:uppercase;transition:.35s;text-align:center;line-height:.95;padding:0 16px}
+.case:hover .word{transform:scale(1.08) rotate(-2deg)}
+.case .art .tag{position:absolute;top:16px;left:16px;background:#fff;border:2px solid var(--ink);border-radius:99px;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:6px 13px}
+.a1{background:var(--cobalt);color:#fff}.a2{background:#ffd23e;color:var(--ink)}.a3{background:var(--red);color:#fff}
+.a4{background:#0e7a5f;color:#fff}.a5{background:#f3e7ff;color:#5b21b6}.a6{background:var(--ink);color:#ffd23e}
+.case .body{padding:24px 26px 26px;display:flex;flex-direction:column;flex:1}
+.case h3{font-family:Archivo;font-weight:800;font-size:22px;margin-bottom:9px}
+.case p{color:var(--mut);line-height:1.62;font-size:14.5px}
+.case .res{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.case .res span{background:#eef1ff;color:var(--cobalt2);font-weight:800;font-size:12.5px;padding:6px 12px;border-radius:99px}
+.case .more{margin-top:auto;padding-top:20px;font-weight:800;font-size:14px;color:var(--cobalt)}
+/* services accordion on cobalt */
+.services{background:var(--cobalt);color:#fff}
+.services .kicker{color:#ffd23e}.services .sec-head p{color:#c3d0ff}
+.acc{border-top:2px solid rgba(255,255,255,.35)}
+.accitem{border-bottom:2px solid rgba(255,255,255,.35)}
+.accbtn{width:100%;display:flex;align-items:center;gap:24px;text-align:left;padding:28px 6px;color:#fff}
+.accbtn .no{font-family:Archivo;font-weight:900;font-size:17px;color:#ffd23e}
+.accbtn .t{font-family:Archivo;font-weight:900;font-size:clamp(24px,3.4vw,40px);text-transform:uppercase;letter-spacing:-.02em;flex:1;transition:.2s}
+.accbtn:hover .t{transform:translateX(8px)}
+.accbtn .from{font-weight:700;color:#c3d0ff;font-size:14px;white-space:nowrap}
+.accbtn .plus{width:46px;height:46px;flex:none;border:2px solid #fff;border-radius:50%;display:grid;place-items:center;font-size:22px;transition:.3s}
+.accitem.open .plus{transform:rotate(45deg);background:#ffd23e;color:var(--ink);border-color:#ffd23e}
+.accbody{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.accbody .in{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding:4px 6px 34px 66px}
+.accbody p{color:#dbe3ff;line-height:1.75;font-size:16px}
+.accbody ul{list-style:none;display:grid;gap:10px;font-weight:600;font-size:14.5px}
+.accbody li:before{content:"▸";color:#ffd23e;margin-right:10px}
+/* stats colour field */
+.stats{background:var(--red);color:#fff;padding:74px 0}
+.stats .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;text-align:left}
+.stats b{font-family:Archivo;font-weight:900;font-size:clamp(44px,5vw,68px);letter-spacing:-.03em;display:block;line-height:1}
+.stats span{font-weight:700;opacity:.88;font-size:14.5px;line-height:1.5;display:block;margin-top:10px}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{border:2.5px solid var(--ink);border-radius:20px;padding:30px 26px;background:#fff;box-shadow:5px 5px 0 var(--ink);transition:.25s}
+.step:nth-child(2){background:#ffe9b8}.step:nth-child(3){background:#dbe3ff}.step:nth-child(4){background:#ffd9d6}
+.step:hover{transform:translateY(-6px) rotate(-1deg)}
+.step .n{font-family:Archivo;font-weight:900;font-size:15px;background:var(--ink);color:#fff;display:inline-block;padding:6px 14px;border-radius:99px;margin-bottom:20px}
+.step h3{font-family:Archivo;font-weight:900;font-size:23px;text-transform:uppercase;margin-bottom:11px}
+.step p{color:#333a63;line-height:1.65;font-size:14.5px}.step .when{margin-top:18px;font-weight:800;font-size:13px;color:var(--cobalt)}
+.testi{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:24px}
+.quote{border:2.5px solid var(--ink);border-radius:20px;padding:32px;background:#fff;box-shadow:6px 6px 0 var(--ink)}
+.quote.big{background:var(--ink);color:var(--cream)}.quote p{font-size:17px;line-height:1.65;font-weight:600}
+.quote.big p{font-family:Archivo;font-weight:800;font-size:24px;line-height:1.35;text-transform:uppercase}
+.who{display:flex;gap:13px;align-items:center;margin-top:24px}.who i{width:48px;height:48px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;color:#fff;font-weight:800;font-style:normal}
+.who b{display:block;font-size:14.5px}.who small{color:var(--mut);font-size:12.5px}.quote.big small{color:#b9c2e8}
+.cta{background:var(--ink);color:var(--cream);padding:88px 0;position:relative;overflow:hidden}
+.cta h2{font-family:Archivo;font-weight:900;font-size:clamp(42px,6vw,80px);line-height:.96;text-transform:uppercase;letter-spacing:-.025em}
+.cta h2 .y{color:#ffd23e}.cta p{color:#b9c2e8;line-height:1.7;max-width:560px;margin:22px 0 34px;font-size:17px}
+.brief{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:start}
+form.briefform{background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:20px;padding:32px;box-shadow:8px 8px 0 var(--red)}
+form.briefform h3{font-family:Archivo;font-weight:900;text-transform:uppercase;font-size:21px;margin-bottom:20px}
+label{display:block;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+input,select{width:100%;border:2px solid var(--line);border-radius:11px;padding:13px 15px;font:inherit;font-size:15px;outline:0;margin-bottom:16px;background:#fffdf7}
+input:focus,select:focus{border-color:var(--cobalt)}
+.budget{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:20px}
+.budget button{padding:10px 16px;border:2px solid var(--line);border-radius:99px;font-weight:800;font-size:13.5px;transition:.2s}
+.budget button.on{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
+#briefmsg{margin-top:15px;font-weight:700;min-height:22px;line-height:1.5}
+footer{background:#0a0e2a;color:#9aa3cf;padding:66px 0 0}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px}
+footer h4{color:#fff;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;margin-bottom:18px}
+footer li{list-style:none;margin-bottom:12px;font-size:14.5px}footer a:hover{color:#ffd23e}
+.fbrand p{line-height:1.72;font-size:14.5px;margin-top:16px;max-width:330px}
+.fbot{border-top:1px solid rgba(255,255,255,.12);padding:22px 0;display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:15px 26px;border-radius:99px;font-weight:700;z-index:90;transition:.35s;box-shadow:4px 4px 0 var(--red);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:1080px){.hero-grid{grid-template-columns:1fr}.collage{height:520px;max-width:560px}.cases,.testi{grid-template-columns:1fr 1fr}.process{grid-template-columns:1fr 1fr}.stats .grid{grid-template-columns:1fr 1fr}.brief{grid-template-columns:1fr}nav.main{display:none}.accbody .in{grid-template-columns:1fr;padding-left:6px}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap{padding:0 20px}.head .btn{display:none}.burger{display:block}
+nav.main.open{display:flex;position:absolute;top:76px;left:0;right:0;background:var(--cream);flex-direction:column;padding:22px 24px;gap:18px;border-bottom:2px solid var(--ink)}
+.cases,.testi,.process{grid-template-columns:1fr}.collage{height:470px}.c1{width:240px;height:240px}.c1 .big{font-size:56px}.c2{width:200px;top:190px}.c3{width:220px;bottom:20px}.c4{display:none}.badge-spin{display:none}
+.accbtn .from{display:none}.logorow{gap:30px}.fgrid{grid-template-columns:1fr}section{padding:64px 0}}
+</style></head><body>
+<header><div class="wrap head"><a class="logo" href="#"><span>B</span>Brand<i>Kraft</i></a>
+<nav class="main" id="nav"><a href="#work">Case studies</a><a href="#services">Services</a><a href="#process">Process</a><a href="#brief">Start a brief</a></nav><span class="sp"></span>
+<a class="btn red" href="#brief">Book a brand sprint ↗</a><button class="burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<span class="sticker">★ Branding agency — no bland allowed</span>
+<h1>Brands with <span class="cob">back-</span><span class="out">bone</span> &amp; <span class="hl">bite.</span></h1>
+<p class="lede">We build identities people remember after one glance — <b>strategy, logo systems, packaging and campaigns</b> for companies tired of blending in.</p>
+<div class="herocta"><a class="btn" href="#brief">Start your rebrand</a><a class="btn cream" href="#work">See case studies ↓</a></div>
+<div class="proofline"><div class="avatars"><i style="background:#1d3fe0">RM</i><i style="background:#ff3b30">SK</i><i style="background:#0e7a5f">JT</i><i style="background:#f59e0b">+</i></div>
+<span><span class="stars">★★★★★</span> <b style="color:var(--ink)">4.9/5</b> from 180+ founders &amp; CMOs</span></div>
+</div>
+<div class="collage" aria-hidden="true">
+<div class="card c1"><div class="big">BK®</div><p>The identity system behind 240+ launches — one mark, endless energy.</p></div>
+<div class="card c2"><h4>Palette — SS26</h4><div class="swatches"><i style="background:#1d3fe0"></i><i style="background:#ff3b30"></i><i style="background:#ffd23e"></i><i style="background:#0e7a5f"></i></div><small>Colour fields, not colour whispers.</small></div>
+<div class="card c3"><div class="big">+212%</div><p>Average brand-recall lift measured 6 months after relaunch.</p></div>
+<div class="card c4"><p>“Our shelf presence doubled.”</p><small>— CMO, Fizzpop Drinks</small></div>
+<svg class="badge-spin" viewBox="0 0 100 100"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+<circle cx="50" cy="50" r="49" fill="#10163a"/><text fill="#ffd23e" font-size="10.5" font-weight="800" letter-spacing="2.5"><textPath href="#circ">BRANDKRAFT • EST 2016 • BRANDKRAFT •</textPath></text>
+<text x="50" y="58" text-anchor="middle" fill="#fff" font-size="24" font-weight="900">★</text></svg>
+</div></div>
+<div class="hero-strip"><div class="track" id="strip"></div></div></div>
+
+<div class="logos wrap"><p>Identities shipped for</p>
+<div class="logorow"><span>FIZZPOP</span><span class="serif">maison&nbsp;olive</span><span class="round">loopwear</span><span>KODA▸</span><span class="serif">Brew &amp; Bean</span><span>NORTHPEAK</span></div></div>
+
+<section id="work"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Case studies</p><h2>Work that<br><span class="cob">moved numbers.</span></h2></div>
+<p>Pretty is table stakes. Every identity below shipped with a metric attached — recall, revenue or shelf space. Click a card for the headline result.</p></div>
+<div class="cases" id="cases"></div>
+</div></section>
+
+<section class="services" id="services"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Services</p><h2>Pick your<br>weapon.</h2></div>
+<p>Four disciplines, one team. Expand each service for deliverables and starting prices — no mystery quotes.</p></div>
+<div class="acc" id="acc"></div>
+</div></section>
+
+<div class="stats"><div class="wrap grid">
+<div class="reveal"><b><span data-count="240">0</span>+</b><span>Identities launched since 2016</span></div>
+<div class="reveal"><b><span data-count="31">0</span></b><span>International design awards</span></div>
+<div class="reveal"><b>6 wks</b><span>Average sprint, brief to launch</span></div>
+<div class="reveal"><b><span data-count="94">0</span>%</b><span>Clients who return for phase two</span></div>
+</div></div>
+
+<section id="process"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">The Kraft process</p><h2>Six weeks.<br><span class="cob">Zero drift.</span></h2></div>
+<p>A fixed sprint with weekly show-and-tells. You approve direction early, so launch week holds no surprises.</p></div>
+<div class="process">
+<div class="step reveal"><span class="n">STEP 01</span><h3>Dig</h3><p>Audience interviews, competitor teardown and the uncomfortable truths about your current brand.</p><p class="when">Week 1</p></div>
+<div class="step reveal"><span class="n">STEP 02</span><h3>Define</h3><p>Positioning, naming and messaging — the strategy every design decision answers to.</p><p class="when">Week 2</p></div>
+<div class="step reveal"><span class="n">STEP 03</span><h3>Design</h3><p>Two identity routes, real-world mockups, one clear recommendation. You pick with evidence.</p><p class="when">Weeks 3–4</p></div>
+<div class="step reveal"><span class="n">STEP 04</span><h3>Deploy</h3><p>Guidelines, asset library, packaging and launch campaign — handed over ready to use.</p><p class="when">Weeks 5–6</p></div>
+</div></div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Client words</p><h2>Loud brands,<br><span class="cob">louder praise.</span></h2></div></div>
+<div class="testi">
+<div class="quote big reveal"><p>“BrandKraft didn't redesign our logo. They redesigned how the whole market sees us.”</p>
+<div class="who"><i style="background:#ff3b30">RM</i><div><b>Rita Malone</b><small>CMO, Fizzpop Drinks</small></div></div></div>
+<div class="quote reveal"><span class="stars">★★★★★</span><p>“Investors literally complimented the deck design before the numbers. Series A closed two months after relaunch.”</p>
+<div class="who"><i style="background:#1d3fe0">SK</i><div><b>Samir Khan</b><small>Founder, Loopwear</small></div></div></div>
+<div class="quote reveal"><span class="stars">★★★★★</span><p>“Six weeks, fixed price, and our packaging finally outsells the brand next to it on shelf.”</p>
+<div class="who"><i style="background:#0e7a5f">JT</i><div><b>June Taylor</b><small>Owner, Brew &amp; Bean</small></div></div></div>
+</div></div></section>
+
+<div class="cta" id="brief"><div class="wrap brief">
+<div class="reveal"><p class="kicker" style="color:#ffd23e">Start a brief</p>
+<h2>Ready to be <span class="y">unignorable?</span></h2>
+<p>Tell us where your brand is stuck. Within two working days you get a straight answer: what we would do, what it costs, and when it ships. Two sprint slots open each month.</p>
+<p style="margin:0"><span class="stars">★★★★★</span> <b style="color:#fff">4.9/5</b> · 180+ reviews · Fixed-price sprints from $4,800</p></div>
+<form class="briefform reveal" id="briefform"><h3>60-second brief</h3>
+<label for="co">Company</label><input id="co" placeholder="e.g. Fizzpop Drinks">
+<label for="need">What do you need?</label>
+<select id="need"><option>Full rebrand</option><option>New brand from scratch</option><option>Packaging design</option><option>Campaign identity</option><option>Not sure — advise me</option></select>
+<label>Budget range</label>
+<div class="budget" id="budget"><button type="button">$4.8k–8k</button><button type="button" class="on">$8k–15k</button><button type="button">$15k–30k</button><button type="button">$30k+</button></div>
+<label for="em2">Work email</label><input id="em2" type="email" placeholder="you@company.com">
+<button class="btn red" type="submit" style="width:100%;justify-content:center">Send my brief →</button>
+<p id="briefmsg" role="status"></p></form>
+</div></div>
+
+<footer><div class="wrap"><div class="fgrid">
+<div class="fbrand"><a class="logo" href="#" style="color:#fff"><span>B</span>Brand<i>Kraft</i></a>
+<p>A fictional branding agency concept. Strategy-led identities, packaging and campaigns with backbone and bite.</p></div>
+<div><h4>Services</h4><ul><li><a href="#services">Brand identity</a></li><li><a href="#services">Packaging</a></li><li><a href="#services">Naming &amp; voice</a></li><li><a href="#services">Campaigns</a></li></ul></div>
+<div><h4>Studio</h4><ul><li><a href="#work">Case studies</a></li><li><a href="#process">Process</a></li><li><a href="#brief">Start a brief</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>hello@brandkraft.example</li><li>+1 (555) 019-8840</li><li>Mon–Fri, 9am–6pm</li><li>Remote-first, worldwide</li></ul></div>
+</div><div class="fbot"><span>© 2026 BrandKraft (fictional concept demo)</span><span>Privacy</span><span>Terms</span><span style="margin-left:auto">No bland allowed ★</span></div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3600)}
+const strip=['Brand identity','Packaging','Naming','Campaigns','Art direction','Guidelines'];
+$('#strip').innerHTML=(strip.concat(strip)).map(w=>`<span>${w} <b>★</b></span>`).join('');
+const CASES=[
+['FIZZPOP','a1','Drinks · Rebrand','Fizzpop Drinks','A challenger soda reborn in cobalt and fizz — new identity, cans and launch campaign in six weeks.',['+212% brand recall','2× shelf facings']],
+['loopwear','a2','Fashion · Identity','Loopwear','Circular-fashion startup with a loop-mark system that flexes from tags to storefront.',['Series A in 2 months','+64% conversion']],
+['OLIVE','a3','Hospitality · Naming','Maison Olive','Name, identity and menus for a Mediterranean group expanding to five cities.',['5 locations launched','+38% bookings']],
+['KODA▸','a4','Tech · Rebrand','Koda Systems','B2B software shed its grey-suit image for a mark engineers actually wear on hoodies.',['+91% demo requests','-27% CAC']],
+['Brew&Bean','a5','Retail · Packaging','Brew & Bean','Coffee packaging that finally outsells the giant next to it — colour-coded by roast.',['+57% retail sales','14 new stockists']],
+['NORTHPEAK','a6','Outdoor · Campaign','Northpeak','Launch campaign identity for a technical outerwear line, built for billboards and feeds.',['18M impressions','Sold out in 9 days']]];
+$('#cases').innerHTML=CASES.map(c=>`<article class="case reveal" tabindex="0" role="button" aria-label="${c[3]} case study">
+<div class="art ${c[1]}"><span class="tag">${c[2]}</span><span class="word">${c[0]}</span></div>
+<div class="body"><h3>${c[3]}</h3><p>${c[4]}</p><div class="res">${c[5].map(r=>`<span>${r}</span>`).join('')}</div>
+<span class="more">Read the case study →</span></div></article>`).join('');
+$$('.case').forEach((el,i)=>{const go=()=>toast(`${CASES[i][3]}: ${CASES[i][5].join(' · ')} — full case study on request.`);
+el.onclick=go;el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}});
+const SVC=[
+['Brand identity','from $4,800','The full system: strategy, logo suite, colour, typography and the rules that keep it coherent everywhere it shows up. Built in a six-week sprint with weekly show-and-tells.',['Positioning & strategy','Logo suite + icon system','Colour & typography','60-page brand guidelines','Asset library & templates']],
+['Packaging design','from $3,600','Shelf-first packaging engineered to be picked up. We prototype in 3D, test against real competitors and design the whole range as one family.',['Range architecture','3D pack visualisation','Print-ready artwork','Retail display & POS','Sustainability review']],
+['Naming & voice','from $2,400','Names that survive trademark search and pub conversation alike — plus the verbal identity to match: tone, taglines and messaging hierarchy.',['Name generation & screening','Trademark pre-checks','Tagline & messaging','Tone-of-voice guide','Launch announcement copy']],
+['Campaign identity','from $5,900','A visual world for your launch moment — key visuals, motion language and templates your team can run without us.',['Campaign concept & KV','Motion & social templates','OOH & print adaptations','Art-direction toolkit','Launch-week support']]];
+$('#acc').innerHTML=SVC.map((s,i)=>`<div class="accitem${i===0?' open':''}">
+<button class="accbtn" aria-expanded="${i===0}"><span class="no">0${i+1}</span><span class="t">${s[0]}</span><span class="from">${s[1]}</span><span class="plus">+</span></button>
+<div class="accbody"><div class="in"><p>${s[2]}</p><ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul></div></div></div>`).join('');
+function accHeights(){$$('.accitem').forEach(it=>{const b=it.querySelector('.accbody');b.style.maxHeight=it.classList.contains('open')?b.scrollHeight+'px':'0'})}
+accHeights();addEventListener('resize',accHeights);
+$$('.accbtn').forEach(btn=>btn.onclick=()=>{const it=btn.parentElement,was=it.classList.contains('open');
+$$('.accitem').forEach(x=>{x.classList.remove('open');x.querySelector('.accbtn').setAttribute('aria-expanded','false')});
+if(!was){it.classList.add('open');btn.setAttribute('aria-expanded','true')}accHeights()});
+let budget='$8k–15k';
+$$('#budget button').forEach(b=>b.onclick=()=>{$$('#budget button').forEach(x=>x.classList.remove('on'));b.classList.add('on');budget=b.textContent});
+$('#briefform').onsubmit=e=>{e.preventDefault();const co=$('#co').value.trim(),em=$('#em2').value.trim();
+if(!co||!em.includes('@')){$('#briefmsg').textContent='Add your company and a valid work email so we can reply.';return}
+$('#briefmsg').innerHTML=`<span style="color:var(--cobalt)">✓ Brief received, ${co}.</span> ${$('#need').value} in the ${budget} range — expect our straight answer at ${em} within 2 working days.`;
+toast('✓ Brief sent — reply within 2 working days')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+e.target.querySelectorAll('[data-count]').forEach(el=>{const end=+el.dataset.count;let v=0;const step=Math.max(1,Math.round(end/45));
+const t=setInterval(()=>{v+=step;if(v>=end){v=end;clearInterval(t)}el.textContent=v},24)});io.unobserve(e.target)}),{threshold:.16});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

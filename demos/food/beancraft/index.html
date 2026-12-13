@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BeanCraft — Coffee, Crafted Slowly</title><meta name="description" content="Earthy organic coffee chain concept: bean subscription configurator, menu with cart, store locator.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:#f7f1e5;color:#33241a;line-height:1.6;overflow-x:hidden}
+:root{--brown:#4a2f1d;--dark:#2e1c10;--cream:#f7f1e5;--sage:#7d8f69;--sage2:#e6ead9;--clay:#c47b4a;--line:#e3d5bf;--mut:#85705c}
+img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--clay);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}h1,h2,h3,.fr{font-family:Fraunces,serif}
+header{position:sticky;top:0;z-index:50;background:rgba(247,241,229,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}.logo{display:flex;gap:11px;align-items:center;font-family:Fraunces,serif;font-size:23px;font-weight:700;color:var(--brown)}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--brown);display:grid;place-items:center;font-style:normal}
+.nav nav{display:flex;gap:30px}.nav nav a{color:var(--brown);text-decoration:none;font-size:14px;font-weight:500}.nav nav a:hover{color:var(--clay)}
+.cartbtn{position:relative;background:var(--brown);color:#fff;border:0;border-radius:99px;padding:11px 20px;font-weight:600;font-size:13.5px}
+.cartbtn b{position:absolute;top:-7px;right:-4px;background:var(--clay);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px}
+.btn{background:var(--brown);color:#fff;border:0;padding:15px 28px;border-radius:99px;font-weight:600;transition:.25s;display:inline-block;text-decoration:none}
+.btn:hover{background:var(--clay);transform:translateY(-2px)}.btn.ghost{background:transparent;color:var(--brown);border:1.5px solid var(--brown)}.btn.ghost:hover{background:var(--sage2)}
+/* split hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;min-height:640px}
+.hero-l{padding:84px 64px 84px max(28px,calc((100vw - 1240px)/2 + 28px));display:flex;flex-direction:column;justify-content:center;position:relative}
+.bean{position:absolute;right:36px;top:44px;font-size:13px;letter-spacing:.3em;color:var(--sage);writing-mode:vertical-rl;font-weight:700}
+.kicker{display:inline-flex;gap:10px;align-items:center;background:var(--sage2);color:#55663f;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:8px 16px;border-radius:99px;width:fit-content}
+h1{font-size:clamp(48px,5.6vw,80px);line-height:1.02;font-weight:600;margin:26px 0 22px;color:var(--dark)}h1 em{color:var(--clay);font-style:italic}
+.hero-l p{font-size:17.5px;color:#5d4a38;max-width:500px}
+.hero-cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.hero-proof{display:flex;gap:34px;margin-top:44px;border-top:1px dashed var(--line);padding-top:24px;flex-wrap:wrap}
+.hero-proof b{font-family:Fraunces,serif;font-size:27px;display:block;line-height:1;color:var(--brown)}.hero-proof span{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:.07em}
+.hero-r{position:relative;min-height:520px}.hero-r>img{position:absolute;inset:0}
+.hero-card{position:absolute;left:-54px;bottom:44px;background:#fffdf8;border-radius:18px;padding:18px 20px;box-shadow:0 24px 50px rgba(46,28,16,.22);display:flex;gap:15px;align-items:center;max-width:330px}
+.hero-card .thumb{width:62px;height:62px;border-radius:12px;overflow:hidden;flex:none}.hero-card b{font-family:Fraunces,serif;font-size:17px;display:block;line-height:1.25}
+.hero-card small{color:var(--mut)}.hero-card .add{margin-left:auto;background:var(--sage);color:#fff;border:0;width:38px;height:38px;border-radius:50%;font-size:19px;flex:none}
+.badge-rot{position:absolute;top:34px;right:34px;width:104px;height:104px;border-radius:50%;background:var(--clay);color:#fff;display:grid;place-items:center;text-align:center;font-size:10.5px;font-weight:700;letter-spacing:.13em;line-height:1.55;transform:rotate(9deg);box-shadow:0 16px 34px rgba(196,123,74,.4)}
+.trust{display:flex;flex-wrap:wrap;gap:12px 42px;justify-content:center;padding:26px 20px;background:var(--brown);color:#e8dcc8;font-size:13.5px}.trust b{color:#fff}
+section{padding:88px 0}.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+h2{font-size:clamp(36px,4.4vw,56px);line-height:1.08;font-weight:600;color:var(--dark)}h2 em{color:var(--clay)}
+.eyebrow{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--sage);font-weight:700;margin-bottom:14px}
+.sec-head p{max-width:390px;color:var(--mut)}
+/* configurator */
+.config{background:#fffdf8;border:1px solid var(--line);border-radius:26px;display:grid;grid-template-columns:1.25fr .75fr;overflow:hidden}
+.config-l{padding:44px}.step{margin-bottom:30px}.step h4{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-bottom:13px}.step h4 b{color:var(--clay)}
+.opts{display:flex;gap:10px;flex-wrap:wrap}.opt{border:1.5px solid var(--line);background:var(--cream);border-radius:14px;padding:13px 18px;font-weight:600;font-size:14px;transition:.2s;text-align:left}
+.opt small{display:block;font-weight:500;color:var(--mut);font-size:12px}.opt:hover{border-color:var(--sage)}
+.opt.on{background:var(--brown);color:#fff;border-color:var(--brown)}.opt.on small{color:#d8c6ac}
+.config-r{background:var(--sage2);padding:44px;display:flex;flex-direction:column}
+.config-r .ph{border-radius:18px;overflow:hidden;aspect-ratio:16/10;margin-bottom:24px}
+.sum-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed #c4cdaa;font-size:14.5px}
+.bigprice{font-family:Fraunces,serif;font-size:52px;font-weight:700;color:var(--dark);line-height:1;margin:20px 0 4px}
+.bigprice small{font-size:16px;color:var(--mut);font-family:Inter;font-weight:500}
+.save{background:var(--sage);color:#fff;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px;width:fit-content;margin:10px 0 20px}
+/* menu */
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:34px}.chip{border:1.5px solid var(--line);background:#fffdf8;padding:10px 20px;border-radius:99px;font-weight:600;font-size:13.5px;transition:.2s}
+.chip.on{background:var(--sage);border-color:var(--sage);color:#fff}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.mcard{background:#fffdf8;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.3s}.mcard:hover{transform:translateY(-5px);box-shadow:0 22px 42px rgba(74,47,29,.14)}
+.mcard .ph{aspect-ratio:4/3;overflow:hidden;position:relative}.mcard .ph img{transition:transform .6s}.mcard:hover .ph img{transform:scale(1.06)}
+.mcard .tag{position:absolute;top:12px;left:12px;background:rgba(46,28,16,.85);color:#fff;font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:99px}
+.mcard .bd{padding:19px}.mcard h3{font-size:20px;font-weight:600}.mcard p{font-size:13.5px;color:var(--mut);min-height:42px}
+.mcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-weight:700;font-size:17px}
+.addbtn{background:var(--brown);color:#fff;border:0;border-radius:99px;padding:9px 17px;font-weight:600;font-size:13px;transition:.2s}.addbtn:hover{background:var(--clay)}
+.stars{color:#d99a3d;font-size:13px;letter-spacing:2px}.stars span{color:var(--mut);letter-spacing:0;font-size:12px}
+/* origins */
+.origins{background:var(--dark);color:#eadfca}.origins h2{color:#fff}.origins .sec-head p{color:#b7a68c}
+.ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ocard{border:1px solid #4a3524;border-radius:20px;padding:30px;transition:.3s}.ocard:hover{background:#38220f;transform:translateY(-4px)}
+.ocard .alt{font-family:Fraunces,serif;font-size:40px;color:var(--clay);line-height:1}.ocard h3{font-size:23px;margin:12px 0 6px;color:#fff}
+.ocard p{font-size:14px;color:#c4b299}.notes{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}.notes span{font-size:11.5px;border:1px solid #5a4230;padding:4px 11px;border-radius:99px}
+/* stores */
+.stores{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.store{background:#fffdf8;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.store .ph{aspect-ratio:16/9}.store .bd{padding:22px}.store h3{font-size:21px}
+.store p{font-size:13.5px;color:var(--mut)}.store .row{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.open{color:#5c7a3e;font-weight:700;font-size:12.5px}.open::before{content:"● ";font-size:10px}
+.dir{background:none;border:1.5px solid var(--brown);color:var(--brown);border-radius:99px;padding:8px 16px;font-weight:600;font-size:12.5px}.dir:hover{background:var(--brown);color:#fff}
+/* testi faq news */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:28px}.tcard p{font-family:Fraunces,serif;font-size:19px;font-style:italic;line-height:1.5;margin:14px 0}
+.tcard small{color:var(--mut)}.tcard b{display:block}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}.acc{border-top:1px solid var(--line)}
+.acc .item button{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:19px 4px;font-weight:600;font-size:15.5px;display:flex;justify-content:space-between;gap:18px;color:var(--brown)}
+.acc .a{display:none;padding:0 4px 19px;color:var(--mut);font-size:14.5px}.acc .item.open .a{display:block}.pl{color:var(--clay);transition:.25s;font-size:19px}.acc .item.open .pl{transform:rotate(45deg)}
+.news{background:linear-gradient(120deg,var(--sage2),#fffdf8);border:1px solid var(--line);border-radius:24px;padding:46px;display:grid;grid-template-columns:1.2fr 1fr;gap:38px;align-items:center}
+.news form{display:flex;gap:10px}.news input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:99px;padding:14px 20px;font:inherit;background:#fff}
+footer{background:var(--dark);color:#c9b797;padding:68px 0 104px}footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:38px}
+footer h5{color:#fff;font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:17px}footer a{display:block;color:#c9b797;text-decoration:none;margin-bottom:10px;font-size:14px}footer a:hover{color:#fff}
+.fine{border-top:1px solid #43301e;margin-top:46px;padding-top:21px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(46,28,16,.55);z-index:80;opacity:0;pointer-events:none;transition:.3s}.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(400px,92vw);background:#fffdf8;z-index:90;transform:translateX(105%);transition:transform .35s;display:flex;flex-direction:column}
+.drawer.open{transform:none}.drawer header{position:static;background:none;border-bottom:1px solid var(--line);padding:22px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3{font-size:23px}.drawer .x{background:var(--cream);border:0;width:38px;height:38px;border-radius:50%;font-size:16px}
+.ditems{flex:1;overflow:auto;padding:18px 22px}.ditem{display:flex;gap:13px;padding:13px 0;border-bottom:1px dashed var(--line);align-items:center}
+.ditem .thumb{width:54px;height:54px;border-radius:11px;overflow:hidden;flex:none}.ditem b{font-size:14.5px;display:block;line-height:1.3}.ditem small{color:var(--mut)}
+.qty{margin-left:auto;display:flex;align-items:center;gap:9px}.qty button{width:27px;height:27px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-weight:700}
+.dfoot{padding:20px 22px;border-top:1px solid var(--line)}.dfoot .row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14.5px}
+.dfoot .total{font-weight:700;font-size:18px}.dfoot .btn{width:100%;text-align:center;margin-top:12px}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--dark);color:#fff;padding:13px 24px;border-radius:99px;font-size:14px;font-weight:600;z-index:100;opacity:0;pointer-events:none;transition:.3s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}.reveal{opacity:0;transform:translateY(26px);transition:.7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.nav nav{display:none}.hero{grid-template-columns:1fr}.hero-l{padding:52px 28px}.hero-r{min-height:400px}.hero-card{left:18px}
+.config,.faq,.news{grid-template-columns:1fr}.config-l,.config-r{padding:30px 24px}.mgrid{grid-template-columns:1fr 1fr}.ogrid,.stores,.tgrid{grid-template-columns:1fr}
+footer .cols{grid-template-columns:1fr 1fr}section{padding:60px 0}.news{padding:32px 24px}.news form{flex-direction:column}.bean{display:none}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(46,28,16,.97);padding:11px 14px calc(11px + env(safe-area-inset-bottom));gap:9px}
+.mbar a,.mbar button{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:12px;border:1px solid #5a4230;border-radius:99px;background:none}.mbar a:first-child{background:var(--clay);border-color:var(--clay)}}
+@media(max-width:520px){.mgrid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="12" rx="7" ry="10" fill="#e8c39a" transform="rotate(24 12 12)"/><path d="M8 4c5 5 3 11 8 16" stroke="#4a2f1d" stroke-width="2" fill="none"/></svg></i>BeanCraft</div>
+<nav><a href="#subscribe">Subscribe</a><a href="#menu">Menu</a><a href="#origins">Origins</a><a href="#stores">Stores</a><a href="#faq">FAQ</a></nav>
+<button class="cartbtn" id="cartOpen">Your order <b id="cartCount">0</b></button></div></header>
+
+<div class="hero">
+<div class="hero-l"><div class="bean">SMALL BATCH · ROASTED WEEKLY</div>
+<span class="kicker">🌿 14 cafés · Beans by post</span>
+<h1>Slow coffee for <em>fast</em> mornings.</h1>
+<p>We roast in small batches every Tuesday, pour with patience in fourteen neighbourhood cafés, and post fresh beans to your door before the old bag runs out.</p>
+<div class="hero-cta"><a class="btn" href="#subscribe">Build my subscription</a><a class="btn ghost" href="#menu">See the menu</a></div>
+<div class="hero-proof"><div><b>4.9★</b><span>18,240 reviews</span></div><div><b>32k</b><span>Subscribers</span></div><div><b>48h</b><span>Roast to door</span></div><div><b>9</b><span>Partner farms</span></div></div></div>
+<div class="hero-r"><img src="assets/cafe.jpg" alt="Earthy BeanCraft café interior with plants and wooden tables">
+<div class="badge-rot">ROASTED<br>EVERY<br>TUESDAY</div>
+<div class="hero-card"><div class="thumb"><img src="assets/latte.jpg" alt="Latte art in a handmade cup"></div>
+<div><b>Oat Flat White</b><small>★ 4.9 (3,102) · $4.80</small></div>
+<button class="add" data-add="Oat Flat White|4.8|latte" aria-label="Add Oat Flat White to order">+</button></div></div>
+</div>
+<div class="trust"><span>☕ <b>Free delivery</b> on subscriptions</span><span>🌱 <b>Compostable</b> packaging</span><span>🤝 <b>Fair-trade</b> farm partners</span><span>↩ <b>Pause or cancel</b> anytime</span></div>
+
+<section id="subscribe"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Bean subscription</div><h2>Your beans, <em>your ritual</em></h2></div><p>Pick a roast, a grind and a rhythm. We roast Tuesday, you brew by Friday. Change anything, anytime.</p></div>
+<div class="config reveal"><div class="config-l">
+<div class="step"><h4><b>01</b> · Roast</h4><div class="opts" id="optRoast"></div></div>
+<div class="step"><h4><b>02</b> · Grind</h4><div class="opts" id="optGrind"></div></div>
+<div class="step"><h4><b>03</b> · How often</h4><div class="opts" id="optFreq"></div></div>
+<div class="step" style="margin:0"><h4><b>04</b> · Bags per delivery</h4><div class="opts" id="optBags"></div></div>
+</div>
+<div class="config-r"><div class="ph"><img src="assets/bag.jpg" alt="Plain kraft bag of roasted coffee beans"></div>
+<div id="sumRows"></div>
+<div class="bigprice" id="bigPrice">$17.10<small> / delivery</small></div>
+<div class="save" id="saveBadge"></div>
+<button class="btn" id="subBtn" style="width:100%">Start subscription →</button>
+<p style="font-size:12.5px;color:#66754f;margin-top:13px;text-align:center">First bag ships this Tuesday · skip a week in one tap</p>
+</div></div></div></section>
+
+<section id="menu" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Café menu</div><h2>Poured, baked, <em>brewed cold</em></h2></div><p>Order ahead for pickup, or add beans to take home. Prices include the cup — bring your own and save 40¢.</p></div>
+<div class="chips" id="menuChips"></div>
+<div class="mgrid" id="menuGrid"></div>
+</div></section>
+
+<section class="origins" id="origins"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow" style="color:var(--clay)">Where it grows</div><h2>Nine farms, <em>three altitudes</em></h2></div><p>We buy the whole harvest from small farms we visit yearly — and pay 22% above fair-trade floor price.</p></div>
+<div class="ogrid">
+<div class="ocard reveal"><div class="alt">1,900m</div><h3>Yirgacheffe, Ethiopia</h3><p>Washed heirloom lots from the Alemu family cooperative, sun-dried on raised beds.</p><div class="notes"><span>Jasmine</span><span>Bergamot</span><span>Peach</span></div></div>
+<div class="ocard reveal"><div class="alt">1,450m</div><h3>Huila, Colombia</h3><p>Volcanic soil, shade-grown under plantain. Our house espresso backbone since 2018.</p><div class="notes"><span>Caramel</span><span>Red apple</span><span>Cocoa</span></div></div>
+<div class="ocard reveal"><div class="alt">1,100m</div><h3>Cerrado, Brazil</h3><p>Natural-process lots dried whole-fruit for the deep, nutty base of our dark roast.</p><div class="notes"><span>Hazelnut</span><span>Molasses</span><span>Dark choc</span></div></div>
+</div></div></section>
+
+<section id="stores"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Find a café</div><h2>Fourteen corners <em>of calm</em></h2></div><p>Every café roasts nothing and brews everything — beans arrive fresh from the Tuesday roast.</p></div>
+<div class="chips" id="cityChips"></div>
+<div class="stores" id="storeGrid"></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Regulars</div><h2>From the <em>morning crowd</em></h2></div><p>4.9 average across cafés and subscriptions.</p></div>
+<div class="tgrid">
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“The subscription lands the day my bag empties. I don't know how they time it. I don't ask.”</p><b>Marta L.</b><small>Subscriber since 2021 · Huila medium</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Their pour-over bar converted me from pod coffee in one cup. The barista remembered my order by visit two.”</p><b>Devon A.</b><small>Riverside café regular</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Paused for a month of travel, resumed in one tap, beans waiting when I got home. Perfect.”</p><b>Sofia R.</b><small>Subscriber · Yirgacheffe light</small></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+<div class="reveal"><div class="eyebrow">Good questions</div><h2>Before your<br><em>first bag</em></h2></div>
+<div class="acc reveal" id="acc"></div></div>
+<div class="wrap" style="margin-top:60px"><div class="news reveal"><div><h2 style="font-size:34px">First taste, <em>15% off</em></h2><p style="color:var(--mut)">Join The Slow Pour — one Sunday letter, brew recipes, and 15% off your first bag.</p></div>
+<form id="newsForm"><input type="email" required placeholder="your@email.com" aria-label="Email address"><button class="btn" type="submit">Get 15% off</button></form></div>
+<p id="newsMsg" role="status" style="margin-top:14px;color:var(--sage);font-weight:700"></p></div>
+</section>
+
+<footer><div class="wrap"><div class="cols">
+<div><div class="fr" style="font-size:30px;color:#fff;font-weight:700">BeanCraft</div><p style="margin-top:13px;font-size:14px;max-width:300px">Small-batch coffee, roasted Tuesdays, poured slowly in fourteen cafés.</p></div>
+<div><h5>Shop</h5><a href="#subscribe">Subscriptions</a><a href="#menu">Café menu</a><a href="#origins">Origins</a><a href="#stores">Gift cards</a></div>
+<div><h5>Company</h5><a href="#origins">Our farms</a><a href="#stores">Cafés</a><a href="#faq">Careers</a><a href="#faq">Wholesale</a></div>
+<div><h5>Help</h5><a href="#faq">Pause / cancel</a><a href="#faq">Delivery</a><a href="#faq">Brew guides</a><a href="#faq">Contact</a></div>
+</div><div class="fine"><span>© 2026 BeanCraft — concept demo site.</span><span>Roasted with patience ☕</span></div></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order"><header><h3>Your order</h3><button class="x" id="cartClose" aria-label="Close cart">✕</button></header>
+<div class="ditems" id="dItems"></div>
+<div class="dfoot"><div class="row"><span>Subtotal</span><span id="dSub">$0.00</span></div>
+<div class="row"><span>Pickup</span><span style="color:var(--sage);font-weight:700">Free · ready in 10 min</span></div>
+<div class="row total"><span>Total</span><span id="dTotal">$0.00</span></div>
+<button class="btn" id="checkoutBtn">Order for pickup →</button></div></aside>
+<div class="toast" id="toast" role="status"></div>
+<div class="mbar"><a href="#subscribe">Subscribe</a><a href="#menu">Menu</a><button id="mCart">Order (<span id="mCount">0</span>)</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* configurator */
+const CFG={roast:[["Light — Yirgacheffe","jasmine · peach",19],["Medium — Huila","caramel · apple",18],["Dark — Cerrado","hazelnut · molasses",17],["Decaf — Swiss Water","cocoa · plum",18]],
+grind:[["Whole bean","freshest, our pick",0],["Filter grind","V60 & drip",0],["Espresso grind","fine & even",0],["French press","coarse",0]],
+freq:[["Every week","for heavy brewers",0],["Every 2 weeks","most popular",0],["Every month","light sipping",0]],
+bags:[["1 bag · 250g","~15 cups",1],["2 bags · 500g","save 5%",2],["3 bags · 750g","save 10%",3]]};
+const sel={roast:1,grind:0,freq:1,bags:0};
+function opts(id,key){$('#'+id).innerHTML=CFG[key].map((o,i)=>`<button class="opt${i===sel[key]?' on':''}" data-k="${key}" data-i="${i}">${o[0]}<small>${o[1]}</small></button>`).join('')}
+function price(){const base=CFG.roast[sel.roast][2],n=CFG.bags[sel.bags][2],disc=n===2?.95:n===3?.9:1;return base*n*disc*.95}
+function renderCfg(){['Roast','Grind','Freq','Bags'].forEach(k=>opts('opt'+k,k.toLowerCase()));
+ const p=price(),retail=CFG.roast[sel.roast][2]*CFG.bags[sel.bags][2];
+ $('#sumRows').innerHTML=[["Roast",CFG.roast[sel.roast][0]],["Grind",CFG.grind[sel.grind][0]],["Delivery",CFG.freq[sel.freq][0]],["Quantity",CFG.bags[sel.bags][0]]].map(r=>`<div class="sum-row"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
+ $('#bigPrice').innerHTML=`$${p.toFixed(2)}<small> / delivery</small>`;
+ $('#saveBadge').textContent=`You save $${(retail-p).toFixed(2)} vs one-off · $${(p/(15*CFG.bags[sel.bags][2])).toFixed(2)} per cup`;
+ $$('.opt').forEach(b=>b.onclick=()=>{sel[b.dataset.k]=+b.dataset.i;renderCfg()})}
+renderCfg();
+/* menu + cart */
+const MENU=[["Oat Flat White","Double shot, silk-steamed oat milk, single-origin Huila.",4.8,"latte","Hot",4.9,3102],["Pour-Over of the Day","Rotating single origin, brewed to order at the slow bar.",5.6,"pourover","Hot",4.8,1874],["Cold Brew Tonic","18-hour cold brew over artisan tonic, orange oils.",5.9,"coldbrew","Cold",4.7,942],["Iced Caramel Latte","House caramel, double shot, cold milk over clear ice.",5.4,"coldbrew","Cold",4.8,2210],["Butter Croissant","Laminated over three days, baked at dawn in-house.",3.9,"croissant","Bakery",4.9,4105],["Cardamom Bun","Swedish-style knot, pearl sugar, warm spice.",4.2,"croissant","Bakery",4.8,1330],["Huila Beans 250g","Take the house roast home — roasted this Tuesday.",18,"bag","Beans",4.9,5620],["Yirgacheffe Beans 250g","Bright and floral, light roast, whole bean.",19,"bag","Beans",4.8,2980]];
+let cat='All';const cart={};
+function renderChips(){$('#menuChips').innerHTML=['All','Hot','Cold','Bakery','Beans'].map(c=>`<button class="chip${c===cat?' on':''}" data-c="${c}">${c}</button>`).join('');
+ $$('#menuChips .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;renderChips();renderMenu()})}
+function renderMenu(){$('#menuGrid').innerHTML=MENU.filter(m=>cat==='All'||m[4]===cat).map(m=>`
+<article class="mcard"><div class="ph"><img src="assets/${m[3]}.jpg" alt="${m[0]}"><span class="tag">${m[4]}</span></div><div class="bd">
+<div class="stars">★★★★★ <span>${m[5]} (${m[6].toLocaleString()})</span></div><h3>${m[0]}</h3><p>${m[1]}</p>
+<div class="row"><span class="price">$${m[2].toFixed(2)}</span><button class="addbtn" data-add="${m[0]}|${m[2]}|${m[3]}">Add +</button></div></div></article>`).join('');
+ bindAdds()}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600)}
+function addToCart(name,p,img){cart[name]=cart[name]||{p:+p,img,q:0};cart[name].q++;renderCart();toast(`✓ ${name} added to your order`)}
+function bindAdds(){$$('[data-add]').forEach(b=>b.onclick=()=>{const[n,p,i]=b.dataset.add.split('|');addToCart(n,p,i)})}
+function renderCart(){const items=Object.entries(cart),n=items.reduce((a,[,v])=>a+v.q,0),sub=items.reduce((a,[,v])=>a+v.q*v.p,0);
+ $('#cartCount').textContent=n;$('#mCount').textContent=n;
+ $('#dItems').innerHTML=items.length?items.map(([name,v])=>`<div class="ditem"><div class="thumb"><img src="assets/${v.img}.jpg" alt="${name}"></div>
+ <div><b>${name}</b><small>$${v.p.toFixed(2)} each</small></div>
+ <div class="qty"><button data-q="${name}|-1" aria-label="Decrease">−</button><b>${v.q}</b><button data-q="${name}|1" aria-label="Increase">+</button></div></div>`).join('')
+ :'<div class="empty">☕<br>Your order is empty.<br>Add something warm from the menu.</div>';
+ $('#dSub').textContent='$'+sub.toFixed(2);$('#dTotal').textContent='$'+sub.toFixed(2);
+ $$('[data-q]').forEach(b=>b.onclick=()=>{const[name,d]=b.dataset.q.split('|');cart[name].q+=+d;if(cart[name].q<1)delete cart[name];renderCart()})}
+renderChips();renderMenu();renderCart();bindAdds();
+const openCart=()=>{$('#drawer').classList.add('open');$('#scrim').classList.add('open')};
+const closeCart=()=>{$('#drawer').classList.remove('open');$('#scrim').classList.remove('open')};
+$('#cartOpen').onclick=openCart;$('#mCart').onclick=openCart;$('#cartClose').onclick=closeCart;$('#scrim').onclick=closeCart;
+$('#checkoutBtn').onclick=()=>{if(!Object.keys(cart).length)return toast('Your order is empty — add a coffee first ☕');
+ toast('✓ Order placed! Ready for pickup in ~10 minutes.');Object.keys(cart).forEach(k=>delete cart[k]);renderCart();closeCart()};
+$('#subBtn').onclick=()=>toast(`✓ Subscription started — ${CFG.roast[sel.roast][0]}, ${CFG.freq[sel.freq][0].toLowerCase()}, first bag Tuesday.`);
+/* stores */
+const STORES=[["Riverside","12 Mill Lane, Portland","cafe","Portland","7:00–18:00"],["Old Town","48 Cobble St, Portland","latte","Portland","7:30–17:00"],["Harbourfront","3 Pier Walk, Seattle","pourover","Seattle","7:00–19:00"],["Capitol Hill","221 Pine Ave, Seattle","croissant","Seattle","6:30–18:00"],["Garden District","9 Magnolia Rd, Austin","coldbrew","Austin","7:00–17:30"],["South Congress","1400 S Congress, Austin","bag","Austin","7:00–18:00"]];
+let city='All';
+function renderCities(){$('#cityChips').innerHTML=['All','Portland','Seattle','Austin'].map(c=>`<button class="chip${c===city?' on':''}" data-city="${c}">${c==='All'?'All cities':c}</button>`).join('');
+ $$('#cityChips .chip').forEach(b=>b.onclick=()=>{city=b.dataset.city;renderCities();renderStores()})}
+function renderStores(){$('#storeGrid').innerHTML=STORES.filter(s=>city==='All'||s[3]===city).map(s=>`
+<article class="store"><div class="ph"><img src="assets/${s[2]}.jpg" alt="BeanCraft ${s[0]} café"></div><div class="bd">
+<h3>${s[0]} <small style="color:var(--mut);font-size:13px;font-family:Inter">· ${s[3]}</small></h3><p>${s[1]}<br>Slow bar · Beans to go · Dog friendly</p>
+<div class="row"><span class="open">Open now · ${s[4]}</span><button class="dir" data-dir="${s[0]}">Directions</button></div></div></article>`).join('');
+ $$('[data-dir]').forEach(b=>b.onclick=()=>toast(`🧭 Directions to BeanCraft ${b.dataset.dir} would open in your maps app.`))}
+renderCities();renderStores();
+/* faq + news + reveal */
+const FAQ=[["When are beans roasted and shipped?","Every Tuesday morning. Orders placed by Monday midnight ship the same day; most doors see beans within 48 hours of roast."],["Can I pause or skip a delivery?","Yes — pause, skip or cancel in one tap from your account, up to Sunday midnight before a roast. No fees, no guilt trips."],["How fresh is 'fresh'?","We print the roast date on every bag and never ship beans older than 72 hours. Peak flavour lands 5–21 days after roast."],["Do cafés sell the subscription beans?","Yes — every café stocks all four roasts, and subscribers get a free coffee when they collect in store."],["What if I don't love a roast?","Tell us within 14 days and the next bag — a different roast — is on us."]];
+$('#acc').innerHTML=FAQ.map(f=>`<div class="item"><button aria-expanded="false">${f[0]}<span class="pl">+</span></button><div class="a">${f[1]}</div></div>`).join('');
+$$('.acc .item button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=it.classList.contains('open');$$('.acc .item').forEach(x=>x.classList.remove('open'));if(!o)it.classList.add('open')});
+$('#newsForm').onsubmit=e=>{e.preventDefault();$('#newsMsg').textContent='✓ Welcome to The Slow Pour — your 15% code is on its way.';e.target.reset()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

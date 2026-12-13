@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopMetrics — Seller Dashboard for Bangladesh</title><meta name="description" content="Real profit after courier, COD and returns. ৳ pricing, bKash payouts.">
+<link rel="stylesheet" href="assets/fonts.css"><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--focus,#6366f1);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.axis{font-size:11px;fill:var(--muted,#64748b);font-family:Inter,sans-serif}.gridline{stroke:var(--line,#e2e8f0);stroke-width:1}
+.spark{width:100%;height:36px;display:block}.bigchart{width:100%;height:auto;display:block}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:13px 14px;font-size:14px}th{font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#111827;color:#fff;padding:13px 20px;border-radius:12px;font-size:14px;font-weight:600;z-index:200;transition:transform .35s ease;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq.open .faq-a{max-height:240px}
+@media(max-width:760px){.wrap{padding:0 16px}}
+
+:root{--bg:#faf6ee;--panel:#fffdf8;--line:#eadfc9;--txt:#2b2118;--muted:#8a7a63;--em:#047857;--em2:#059669;--amber:#d97706;--focus:#047857}
+body{background:var(--bg);color:var(--txt)}
+header{background:#123528;color:#e8f3ec;position:sticky;top:0;z-index:60}
+.nav{display:flex;align-items:center;gap:28px;height:66px}.logo{font-family:'Plus Jakarta Sans';font-weight:800;font-size:20px;display:flex;gap:10px;align-items:center;color:#fff}
+.logo i{width:31px;height:31px;border-radius:9px;background:linear-gradient(135deg,#f59e0b,#d97706);display:grid;place-items:center;font-style:normal;font-size:16px}
+.nav nav{display:flex;gap:24px;font-size:14px;font-weight:600;color:#b9d4c4}.nav nav a:hover{color:#fff}
+.store{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);padding:7px 14px 7px 8px;border-radius:99px;font-size:13.5px;font-weight:700;color:#fff}
+.store .ava{width:28px;height:28px;border-radius:50%;background:#f59e0b;display:grid;place-items:center;color:#3a2403;font-size:13px}
+.hero{padding:46px 0 8px}.hero h1{font-family:'Plus Jakarta Sans';font-size:clamp(30px,4.6vw,46px);letter-spacing:-.02em;margin:0 0 10px;line-height:1.12}
+.hero h1 em{font-style:normal;color:var(--em)}.hero p{color:var(--muted);font-size:16.5px;line-height:1.65;max-width:720px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:30px 0 16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:21px;box-shadow:0 2px 10px rgba(90,64,20,.05)}
+.kpi .lab{color:var(--muted);font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;display:flex;justify-content:space-between;gap:8px}
+.kpi .val{font-family:'Plus Jakarta Sans';font-size:29px;font-weight:800;margin:9px 0 2px}
+.delta{font-size:12px;font-weight:800;padding:3px 8px;border-radius:99px;background:rgba(5,150,105,.12);color:var(--em);white-space:nowrap}
+.delta.bad{background:rgba(220,38,38,.1);color:#dc2626}
+.grid2{display:grid;grid-template-columns:1.85fr 1fr;gap:15px;margin-bottom:15px}.grid2>*,.kpis>*{min-width:0}.tblwrap{max-width:100%}
+.card h2{font-family:'Plus Jakarta Sans';font-size:17px;margin:0}.hint{color:var(--muted);font-size:13px;margin:4px 0 0}
+.tabs{display:inline-flex;background:#f3ead8;border-radius:10px;padding:3px}.tabs button{border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13px;padding:7px 14px;border-radius:8px}
+.tabs button.on{background:#fff;color:var(--txt);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:99px;padding:8px 15px;font-weight:700;font-size:13px}
+.chip.on{background:var(--em);border-color:var(--em);color:#fff}.chip .cnt{opacity:.75;font-weight:600}
+th{color:var(--muted);border-bottom:1px solid var(--line)}td{border-bottom:1px solid #f1e7d2}tbody tr:hover{background:#fbf4e4}
+.pill{font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.p-del{background:rgba(5,150,105,.13);color:var(--em)}.p-ship{background:rgba(217,119,6,.14);color:var(--amber)}.p-pend{background:rgba(100,116,139,.14);color:#475569}.p-ret{background:rgba(220,38,38,.1);color:#dc2626}
+.pay{font-size:12px;font-weight:700;color:var(--muted)}
+.prod{display:flex;gap:13px;align-items:center;padding:13px 0;border-bottom:1px dashed var(--line)}.prod:last-child{border:0}
+.thumb{width:46px;height:46px;border-radius:12px;flex:none;display:grid;place-items:center;font-size:21px}
+.prod b{font-size:14px;display:block}.prod small{color:var(--muted)}
+.prod .amt{margin-left:auto;text-align:right}.prod .amt b{font-family:'Plus Jakarta Sans'}
+.mbar{height:6px;background:#f3ead8;border-radius:99px;margin-top:7px;overflow:hidden}.mbar i{display:block;height:100%;background:linear-gradient(90deg,var(--em2),#f59e0b);border-radius:99px}
+.payout{background:linear-gradient(140deg,#0d3b2a,#123528 60%,#1a4a36);color:#e8f3ec;border-radius:17px;padding:26px}
+.payout .big{font-family:'Plus Jakarta Sans';font-size:38px;font-weight:800;margin:8px 0 2px}
+.payout button{border:0;background:#f59e0b;color:#3a2403;font-weight:800;padding:13px 20px;border-radius:11px;width:100%;margin-top:16px}
+.split{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.18);color:#b9d4c4}.split b{color:#fff}
+.district{display:flex;justify-content:space-between;font-size:13.5px;padding:9px 0;border-bottom:1px dashed var(--line)}.district:last-child{border:0}
+section{padding:34px 0}.band{background:#123528;color:#e8f3ec;border-radius:22px;padding:48px;display:grid;grid-template-columns:1.3fr .7fr;gap:34px;align-items:center}
+.band h2{font-family:'Plus Jakarta Sans';font-size:clamp(26px,3.6vw,38px);margin:0 0 12px;line-height:1.15}.band p{color:#b9d4c4;line-height:1.7;margin:0}
+.pricebox{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:24px}
+.pricebox .amt{font-family:'Plus Jakarta Sans';font-size:42px;font-weight:800}.pricebox ul{list-style:none;padding:0;margin:14px 0 0;line-height:2;color:#cfe5d8;font-size:14px}
+.pricebox li:before{content:"✓ ";color:#f59e0b;font-weight:800}
+.btn{display:inline-flex;border:0;border-radius:11px;padding:13px 22px;font-weight:800;background:#f59e0b;color:#3a2403}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.quote p{line-height:1.7;font-size:14.5px}.quote footer{display:flex;gap:11px;align-items:center;margin-top:16px}
+.ava2{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff}
+.quote small{color:var(--muted);display:block}.stars{color:#f59e0b;letter-spacing:2px}
+.faq{border-bottom:1px solid var(--line)}.faq-q{width:100%;background:none;border:0;color:var(--txt);display:flex;justify-content:space-between;gap:16px;text-align:left;padding:19px 4px;font-weight:700;font-size:15.5px}
+.faq-a p{color:var(--muted);line-height:1.7;margin:0 0 18px;max-width:760px}
+footer.site{border-top:1px solid var(--line);padding:44px 0 30px;color:var(--muted);font-size:13.5px;margin-top:20px}
+@media(max-width:980px){.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.band{grid-template-columns:1fr}.quotes{grid-template-columns:1fr}.nav nav{display:none}}
+@media(max-width:540px){.kpis{grid-template-columns:1fr}.band{padding:30px 22px}.store span{display:none}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#"><i>▥</i>ShopMetrics</a><nav><a href="#orders">Orders</a><a href="#products">Products</a><a href="#payout">Payouts</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<div style="flex:1"></div><div class="store"><span class="ava">F</span><span>Farhana's Fashion</span><span aria-hidden="true">▾</span></div></div></header>
+<main><div class="wrap">
+<div class="hero"><p style="color:var(--amber);font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:0">Seller dashboard · Live demo</p>
+<h1>Assalamu alaikum, Farhana —<br>December is your <em>best month yet.</em> 🎉</h1>
+<p>Revenue is up 18.2% with 18 days still to go. COD is 61% of orders, bKash 24%, and Sylhet just overtook Khulna as your third-biggest market.</p></div>
+<div class="kpis"><article class="card kpi rv"><div class="lab">Revenue · Dec<span class="delta">+18.2%</span></div><div class="val">৳4,86,250</div><div style="color:var(--muted);font-size:12.5px">vs November · 1,142 orders</div><svg viewBox="0 0 220 38" class="spark" aria-hidden="true"><polygon points="2,38 2.0,35.0 21.6,31.7 41.3,33.4 60.9,28.7 80.5,26.3 100.2,27.9 119.8,23.0 139.5,20.0 159.1,22.0 178.7,15.2 198.4,11.1 218.0,5.0 218,38" fill="#059669" opacity=".14"/><polyline points="2.0,35.0 21.6,31.7 41.3,33.4 60.9,28.7 80.5,26.3 100.2,27.9 119.8,23.0 139.5,20.0 159.1,22.0 178.7,15.2 198.4,11.1 218.0,5.0" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218.0" cy="5.0" r="3.2" fill="#059669"/></svg></article><article class="card kpi rv"><div class="lab">Orders today<span class="delta">+9 vs Sun</span></div><div class="val">47</div><div style="color:var(--muted);font-size:12.5px">Avg basket ৳1,284 · COD 61%</div><svg viewBox="0 0 220 38" class="spark" aria-hidden="true"><polygon points="2,38 2.0,35.0 21.6,30.2 41.3,32.6 60.9,25.4 80.5,27.8 100.2,20.6 119.8,24.2 139.5,15.8 159.1,18.2 178.7,12.2 198.4,8.6 218.0,5.0 218,38" fill="#d97706" opacity=".14"/><polyline points="2.0,35.0 21.6,30.2 41.3,32.6 60.9,25.4 80.5,27.8 100.2,20.6 119.8,24.2 139.5,15.8 159.1,18.2 178.7,12.2 198.4,8.6 218.0,5.0" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218.0" cy="5.0" r="3.2" fill="#d97706"/></svg></article><article class="card kpi rv"><div class="lab">Return rate<span class="delta">−0.8 pts</span></div><div class="val">3.1%</div><div style="color:var(--muted);font-size:12.5px">Best in your category (avg 6.4%)</div><svg viewBox="0 0 220 38" class="spark" aria-hidden="true"><polygon points="2,38 2.0,5.0 21.6,7.9 41.3,10.7 60.9,9.3 80.5,15.0 100.2,16.4 119.8,19.3 139.5,22.1 159.1,25.0 178.7,29.3 198.4,32.1 218.0,35.0 218,38" fill="#b45309" opacity=".14"/><polyline points="2.0,5.0 21.6,7.9 41.3,10.7 60.9,9.3 80.5,15.0 100.2,16.4 119.8,19.3 139.5,22.1 159.1,25.0 178.7,29.3 198.4,32.1 218.0,35.0" fill="none" stroke="#b45309" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218.0" cy="35.0" r="3.2" fill="#b45309"/></svg></article><article class="card kpi rv"><div class="lab">Ad spend ROAS<span class="delta">+0.7×</span></div><div class="val">4.6×</div><div style="color:var(--muted);font-size:12.5px">৳38,900 spent · ৳1,78,940 back</div><svg viewBox="0 0 220 38" class="spark" aria-hidden="true"><polygon points="2,38 2.0,35.0 21.6,31.7 41.3,33.3 60.9,26.7 80.5,23.3 100.2,25.0 119.8,18.3 139.5,15.0 159.1,16.7 178.7,11.7 198.4,8.3 218.0,5.0 218,38" fill="#047857" opacity=".14"/><polyline points="2.0,35.0 21.6,31.7 41.3,33.3 60.9,26.7 80.5,23.3 100.2,25.0 119.8,18.3 139.5,15.0 159.1,16.7 178.7,11.7 198.4,8.3 218.0,5.0" fill="none" stroke="#047857" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="218.0" cy="5.0" r="3.2" fill="#047857"/></svg></article></div>
+<div class="grid2">
+<section class="card rv" aria-label="Revenue chart"><div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:start">
+<div><h2>Revenue</h2><p class="hint" id="rev-hint">Daily revenue (৳ thousand) · last 14 days</p></div>
+<div class="tabs" role="group" aria-label="Revenue range"><button data-r="14" class="on">14 days</button><button data-r="30">30 days</button><button data-r="90">90 days</button></div></div>
+<div id="rev-chart" style="margin-top:12px"><svg viewBox="0 0 640 240" class="bigchart" role="img" aria-label="Bar chart"><rect x="32" y="145" width="33" height="65" rx="6" fill="#059669" opacity="0.63"><title>18</title></rect><text x="48" y="230" text-anchor="middle" class="axis">1</text><rect x="75" y="135" width="33" height="75" rx="6" fill="#059669" opacity="0.66"><title>21</title></rect><text x="91" y="230" text-anchor="middle" class="axis">2</text><rect x="118" y="142" width="33" height="68" rx="6" fill="#059669" opacity="0.64"><title>19</title></rect><text x="134" y="230" text-anchor="middle" class="axis">3</text><rect x="161" y="124" width="33" height="86" rx="6" fill="#059669" opacity="0.69"><title>24</title></rect><text x="177" y="230" text-anchor="middle" class="axis">4</text><rect x="203" y="113" width="33" height="97" rx="6" fill="#059669" opacity="0.72"><title>27</title></rect><text x="220" y="230" text-anchor="middle" class="axis">5</text><rect x="246" y="120" width="33" height="90" rx="6" fill="#059669" opacity="0.70"><title>25</title></rect><text x="263" y="230" text-anchor="middle" class="axis">6</text><rect x="289" y="99" width="33" height="111" rx="6" fill="#059669" opacity="0.77"><title>31</title></rect><text x="306" y="230" text-anchor="middle" class="axis">7</text><rect x="332" y="106" width="33" height="104" rx="6" fill="#059669" opacity="0.75"><title>29</title></rect><text x="348" y="230" text-anchor="middle" class="axis">8</text><rect x="375" y="88" width="33" height="122" rx="6" fill="#059669" opacity="0.80"><title>34</title></rect><text x="391" y="230" text-anchor="middle" class="axis">9</text><rect x="418" y="95" width="33" height="115" rx="6" fill="#059669" opacity="0.78"><title>32</title></rect><text x="434" y="230" text-anchor="middle" class="axis">10</text><rect x="461" y="74" width="33" height="136" rx="6" fill="#059669" opacity="0.84"><title>38</title></rect><text x="477" y="230" text-anchor="middle" class="axis">11</text><rect x="503" y="81" width="33" height="129" rx="6" fill="#059669" opacity="0.82"><title>36</title></rect><text x="520" y="230" text-anchor="middle" class="axis">12</text><rect x="546" y="59" width="33" height="151" rx="6" fill="#059669" opacity="0.88"><title>42</title></rect><text x="563" y="230" text-anchor="middle" class="axis">13</text><rect x="589" y="41" width="33" height="169" rx="6" fill="#059669" opacity="0.93"><title>47</title></rect><text x="606" y="230" text-anchor="middle" class="axis">14</text></svg></div>
+<p style="font-size:13.5px;color:var(--muted);margin:8px 0 0">💡 Fridays spike <b style="color:var(--txt)">+41%</b> — schedule your live sessions Thursday evening to catch the wave.</p></section>
+<section class="payout rv" id="payout" aria-label="Next payout"><p style="margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#9fd8bb">Next payout · Tue 16 Dec</p>
+<div class="big">৳1,24,860</div><p style="margin:0;color:#b9d4c4;font-size:13.5px">to bKash •••• 10460 · arrives by 11:00 AM</p>
+<div style="margin-top:16px"><div class="split"><span>COD collected by courier</span><b>৳86,420</b></div>
+<div class="split"><span>bKash / Nagad settled</span><b>৳41,930</b></div>
+<div class="split"><span>Courier fees (212 parcels)</span><b>−৳3,490</b></div></div>
+<button id="payout-btn">Request early payout (1% fee)</button></section>
+</div>
+<div class="grid2">
+<section class="card rv" id="orders" aria-label="Orders"><div style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:start">
+<div><h2>Recent orders</h2><p class="hint" id="order-hint">Showing all 8 orders · updated just now</p></div>
+<input id="order-search" type="search" placeholder="Search order, name, district…" aria-label="Search orders" style="border:1px solid var(--line);background:#fff;color:var(--txt);border-radius:10px;padding:10px 14px;font:inherit;font-size:13.5px"></div>
+<div class="chips" id="status-chips" style="margin:16px 0 6px">
+<button class="chip on" data-f="all">All <span class="cnt">8</span></button>
+<button class="chip" data-f="delivered">Delivered <span class="cnt">3</span></button>
+<button class="chip" data-f="shipped">Shipped <span class="cnt">2</span></button>
+<button class="chip" data-f="pending">Pending <span class="cnt">2</span></button>
+<button class="chip" data-f="returned">Returned <span class="cnt">1</span></button></div>
+<div class="tblwrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Item</th><th>Amount</th><th>Payment</th><th>Status</th></tr></thead><tbody id="order-body"><tr data-status="delivered"><td><b>#SM-8841</b></td><td>Fatima Akter · Dhaka</td><td>Wireless earbuds ×1</td><td><b>৳2,450</b></td><td><span class="pay">COD</span></td><td><span class="pill p-del">Delivered</span></td></tr><tr data-status="shipped"><td><b>#SM-8840</b></td><td>Rahim Uddin · Chattogram</td><td>Cotton panjabi (L) ×2</td><td><b>৳3,180</b></td><td><span class="pay">bKash</span></td><td><span class="pill p-ship">Shipped</span></td></tr><tr data-status="pending"><td><b>#SM-8839</b></td><td>Nusrat Jahan · Sylhet</td><td>Organic honey 500g ×3</td><td><b>৳1,920</b></td><td><span class="pay">COD</span></td><td><span class="pill p-pend">Pending</span></td></tr><tr data-status="delivered"><td><b>#SM-8838</b></td><td>Tanvir Hasan · Khulna</td><td>LED desk lamp ×1</td><td><b>৳1,150</b></td><td><span class="pay">Nagad</span></td><td><span class="pill p-del">Delivered</span></td></tr><tr data-status="shipped"><td><b>#SM-8837</b></td><td>Sharmin Sultana · Rajshahi</td><td>Skincare combo set</td><td><b>৳2,890</b></td><td><span class="pay">COD</span></td><td><span class="pill p-ship">Shipped</span></td></tr><tr data-status="returned"><td><b>#SM-8836</b></td><td>Ariful Islam · Dhaka</td><td>Running shoes (42)</td><td><b>৳3,650</b></td><td><span class="pay">Card</span></td><td><span class="pill p-ret">Returned</span></td></tr><tr data-status="delivered"><td><b>#SM-8835</b></td><td>Mitu Rani · Barishal</td><td>Jamdani saree ×1</td><td><b>৳5,400</b></td><td><span class="pay">bKash</span></td><td><span class="pill p-del">Delivered</span></td></tr><tr data-status="pending"><td><b>#SM-8834</b></td><td>Kamal Hossain · Cumilla</td><td>Bluetooth speaker ×1</td><td><b>৳1,780</b></td><td><span class="pay">COD</span></td><td><span class="pill p-pend">Pending</span></td></tr></tbody></table></div>
+<p id="order-empty" style="display:none;color:var(--muted);font-size:14px">No orders match — try another status or search.</p></section>
+<div style="display:grid;gap:15px;align-content:start">
+<section class="card rv" id="products" aria-label="Top products"><h2>Top products</h2><p class="hint">December · by revenue</p><div class="prod"><span class="thumb" style="background:#fef3c7" aria-hidden="true">🎧</span><span style="flex:1;min-width:0"><b>Wireless earbuds Pro</b><small>412 sold · 4.8★</small><span class="mbar"><i style="width:100%"></i></span></span><span class="amt"><b>৳9,08,600</b><small style="display:block">Dec revenue</small></span></div><div class="prod"><span class="thumb" style="background:#d1fae5" aria-hidden="true">👕</span><span style="flex:1;min-width:0"><b>Premium cotton panjabi</b><small>286 sold · 4.9★</small><span class="mbar"><i style="width:71%"></i></span></span><span class="amt"><b>৳6,42,100</b><small style="display:block">Dec revenue</small></span></div><div class="prod"><span class="thumb" style="background:#fde68a" aria-hidden="true">🍯</span><span style="flex:1;min-width:0"><b>Organic honey 500g</b><small>531 sold · 4.7★</small><span class="mbar"><i style="width:37%"></i></span></span><span class="amt"><b>৳3,39,840</b><small style="display:block">Dec revenue</small></span></div><div class="prod"><span class="thumb" style="background:#e0e7ff" aria-hidden="true">💡</span><span style="flex:1;min-width:0"><b>LED desk lamp</b><small>198 sold · 4.6★</small><span class="mbar"><i style="width:25%"></i></span></span><span class="amt"><b>৳2,27,700</b><small style="display:block">Dec revenue</small></span></div><div class="prod"><span class="thumb" style="background:#ffe4e6" aria-hidden="true">👟</span><span style="flex:1;min-width:0"><b>Running shoes AirFlex</b><small>154 sold · 4.5★</small><span class="mbar"><i style="width:62%"></i></span></span><span class="amt"><b>৳5,62,100</b><small style="display:block">Dec revenue</small></span></div></section>
+<section class="card rv" aria-label="Sales by district"><h2>Where your buyers are</h2><p class="hint">All 64 districts · December revenue</p><div style="margin-top:8px"><div class="district"><span>Dhaka <span style="color:var(--muted)">· 38%</span></span><b>৳1,84,775</b></div><div class="district"><span>Chattogram <span style="color:var(--muted)">· 17%</span></span><b>৳82,663</b></div><div class="district"><span>Sylhet <span style="color:var(--muted)">· 11%</span></span><b>৳53,488</b></div><div class="district"><span>Khulna <span style="color:var(--muted)">· 9%</span></span><b>৳43,763</b></div><div class="district"><span>Other 60 districts <span style="color:var(--muted)">· 25%</span></span><b>৳1,21,561</b></div></div></section>
+</div></div>
+<section id="pricing"><div class="band rv"><div>
+<p style="color:#fbbf24;font-weight:800;letter-spacing:.14em;font-size:12px;text-transform:uppercase;margin:0 0 12px">For Bangladeshi sellers</p>
+<h2>Know your real profit —<br>after courier, COD &amp; returns.</h2>
+<p>Connect your Facebook page, website or marketplace shop. ShopMetrics reconciles courier payouts, tracks return reasons by district, and shows profit per product — not just sales. Join 3,800+ sellers from Dhaka to Dinajpur.</p>
+<p style="margin-top:20px"><button class="btn" id="trial-btn">Start 14-day free trial</button></p></div>
+<div class="pricebox"><p style="margin:0;color:#9fd8bb;font-weight:700;font-size:13px">GROWTH PLAN</p>
+<div class="amt">৳999<small style="font-size:15px;color:#b9d4c4">/month</small></div>
+<ul><li>Unlimited orders &amp; products</li><li>COD + courier reconciliation</li><li>Profit per product &amp; district</li><li>bKash / Nagad payout tracking</li><li>Bangla support, 9 AM–11 PM</li></ul>
+<p style="color:#b9d4c4;font-size:13px;margin:14px 0 0">Starter ৳499 · Scale ৳2,499 · Pay via bKash, Nagad or card. Cancel anytime.</p></div>
+</div></section>
+<section style="padding-top:6px"><h2 style="font-family:'Plus Jakarta Sans';font-size:clamp(26px,3.6vw,38px);margin:0 0 22px" class="rv">Sellers who stopped guessing.</h2>
+<div class="quotes"><article class="card quote rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“আগে Excel-এ হিসাব রাখতাম, এখন সকালে উঠেই দেখি কোন প্রোডাক্টে লাভ হচ্ছে। Return rate অর্ধেক হয়ে গেছে।”</p><footer><span class="ava2" style="background:#db2777">F</span><span><b>Farhana Islam</b><small>Fashion seller, Dhaka · ৳6.2L/mo</small></span></footer></article><article class="card quote rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“COD reconciliation used to eat my Fridays. ShopMetrics matches courier payouts to orders automatically — I found ৳11,400 the courier owed me.”</p><footer><span class="ava2" style="background:#047857">I</span><span><b>Imran Chowdhury</b><small>Electronics, Chattogram</small></span></footer></article><article class="card quote rv"><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The district report told me Sylhet loves our honey. One targeted ad later, Sylhet is our #2 market.”</p><footer><span class="ava2" style="background:#d97706">R</span><span><b>Ruma Das</b><small>Organic foods, Sylhet</small></span></footer></article></div></section>
+<section id="faq" style="max-width:860px;margin:0 auto"><h2 style="font-family:'Plus Jakarta Sans';font-size:clamp(26px,3.6vw,38px)" class="rv">Questions, answered.</h2>
+<div class="faq"><button class="faq-q" aria-expanded="false">Which shops can I connect?<span aria-hidden="true">+</span></button><div class="faq-a"><p>Facebook/Instagram shops, WooCommerce, Shopify, and CSV import for marketplace orders. Courier integrations include Pathao, Steadfast, RedX and Paperfly, with payout auto-matching.</p></div></div><div class="faq"><button class="faq-q" aria-expanded="false">How does COD reconciliation work?<span aria-hidden="true">+</span></button><div class="faq-a"><p>We match each courier payout line to its order. If a delivered COD order is missing from a payout, it is flagged with the exact amount — sellers recover an average of ৳8,300 in the first month.</p></div></div><div class="faq"><button class="faq-q" aria-expanded="false">Is my customer data safe?<span aria-hidden="true">+</span></button><div class="faq-a"><p>Your data is encrypted in transit and at rest, hosted in Singapore, and never sold. You can export or delete everything at any time.</p></div></div><div class="faq"><button class="faq-q" aria-expanded="false">Can I pay with bKash?<span aria-hidden="true">+</span></button><div class="faq-a"><p>Yes — bKash, Nagad, Rocket and cards. Annual plans get two months free, and there is a 14-day trial with no payment method required.</p></div></div>
+</section>
+</div></main>
+<footer class="site"><div class="wrap" style="display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between">
+<span><b style="color:var(--txt)">ShopMetrics</b> (fictional demo) · Gulshan, Dhaka</span><span>Hotline 09612-345678 · Sat–Thu 9 AM–11 PM</span><span>© 2026 ShopMetrics Ltd.</span></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement,o=f.classList.contains('open');document.querySelectorAll('.faq').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false')});if(!o){f.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+document.querySelectorAll('form[data-toast]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.toast);f.reset()}));
+const counters=document.querySelectorAll('[data-count]');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';let s=null;function step(ts){if(!s)s=ts;const p=Math.min((ts-s)/1500,1);el.textContent=pre+(end*(1-Math.pow(1-p,3))).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}),{threshold:.4});
+counters.forEach(el=>cio.observe(el));
+
+let status='all';
+function applyOrders(){const q=document.getElementById('order-search').value.toLowerCase();let n=0;
+document.querySelectorAll('#order-body tr').forEach(tr=>{const show=(status==='all'||tr.dataset.status===status)&&tr.textContent.toLowerCase().includes(q);tr.style.display=show?'':'none';if(show)n++});
+document.getElementById('order-empty').style.display=n?'none':'block';
+document.getElementById('order-hint').textContent='Showing '+n+' of 8 orders'+(status==='all'?'':' · '+status)}
+document.querySelectorAll('#status-chips .chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('#status-chips .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');status=c.dataset.f;applyOrders()}));
+document.getElementById('order-search').addEventListener('input',applyOrders);
+const REV={'14':{v:[18,21,19,24,27,25,31,29,34,32,38,36,42,47],l:['1','2','3','4','5','6','7','8','9','10','11','12','13','14'],h:'Daily revenue (৳ thousand) · last 14 days'},
+'30':{v:[96,104,98,112,121,118,130,126,138,145,152,149,163,171],l:['W1','','','','W2','','','','W3','','','','W4',''],h:'Revenue by period (৳ thousand) · last 30 days'},
+'90':{v:[288,301,295,318,332,326,351,368,362,389,402,418,441,486],l:['Sep','','','','Oct','','','','Nov','','','','Dec',''],h:'Revenue by period (৳ thousand) · last 90 days'}};
+function drawBars(vals,labels){const w=640,h=240,mx=Math.max(...vals)*1.15,bw=(w-40)/vals.length;let out='';
+vals.forEach((v,i)=>{const bh=v/mx*(h-46),x=28+i*bw+4,y=h-30-bh;
+out+='<rect x="'+x.toFixed(0)+'" y="'+y.toFixed(0)+'" width="'+(bw-10).toFixed(0)+'" height="'+bh.toFixed(0)+'" rx="6" fill="#059669" opacity="'+(0.45+0.55*v/mx).toFixed(2)+'"><title>৳'+v+',000</title></rect>';
+if(labels[i])out+='<text x="'+(x+(bw-10)/2).toFixed(0)+'" y="'+(h-10)+'" text-anchor="middle" class="axis">'+labels[i]+'</text>'});
+return '<svg viewBox="0 0 '+w+' '+h+'" class="bigchart" role="img" aria-label="Revenue bar chart">'+out+'</svg>'}
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+const d=REV[b.dataset.r];document.getElementById('rev-chart').innerHTML=drawBars(d.v,d.l);document.getElementById('rev-hint').textContent=d.h}));
+document.getElementById('payout-btn').addEventListener('click',e=>{e.target.textContent='✓ Early payout requested — ৳1,23,612 by 6 PM';e.target.disabled=true;toast('Early payout confirmed. Fee ৳1,248 (1%).')});
+document.getElementById('trial-btn').addEventListener('click',()=>toast('Trial started — connect your shop to see your real numbers.'));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

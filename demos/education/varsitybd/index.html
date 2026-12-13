@@ -1,0 +1,453 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VarsityBD — বিশ্ববিদ্যালয় ভর্তি তথ্য, এক জায়গায়</title>
+<meta name="description" content="VarsityBD is a fictional Bangladesh admission portal concept: university circulars, deadlines, results, model tests and admission courses in Bangla and English.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+@font-face{font-family:'Noto Sans Bengali';src:url(assets/fonts/NotoSansBengali-Medium.ttf) format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Noto Sans Bengali';src:url(assets/fonts/NotoSansBengali-Bold.ttf) format('truetype');font-weight:700 800;font-display:swap}
+@font-face{font-family:'Noto Serif Bengali';src:url(assets/fonts/NotoSerifBengali-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,'Noto Sans Bengali',system-ui,sans-serif;background:#f7f3e8;color:#1d2b24;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--green:#0c4a34;--green2:#083626;--green3:#127a55;--cream:#f7f3e8;--cream2:#efe6d0;--gold:#c79a2e;--gold2:#e3bc55;--ink:#1d2b24;--mut:#67766c;--line:#e2d9c2;--red:#c0392b}
+.bn{font-family:'Noto Sans Bengali',Inter,sans-serif}
+.bn-serif{font-family:'Noto Serif Bengali','Noto Sans Bengali',serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1300px;margin:0 auto;padding:0 24px}
+.topbar{background:var(--green2);color:#bcd8c9;font-size:12.5px}.topbar .wrap{display:flex;gap:18px;align-items:center;height:37px}.topbar b{color:var(--gold2)}.topbar .sp{flex:1}.topbar a:hover{color:#fff}
+header{position:sticky;top:0;z-index:60;background:rgba(247,243,232,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:20px;padding:13px 0}
+.logo{font-size:28px;font-weight:800;letter-spacing:-.03em;color:var(--green)}.logo i{font-style:normal;color:var(--gold)}.logo small{display:block;font-size:10.5px;letter-spacing:.06em;font-weight:700;color:var(--mut);font-family:'Noto Sans Bengali'}
+.hsearch{flex:1;max-width:520px;display:flex;background:#fff;border:2px solid var(--green);border-radius:14px;overflow:hidden;height:48px}
+.hsearch input{flex:1;border:0;outline:0;padding:0 16px;font:600 14.5px Inter,'Noto Sans Bengali';min-width:0}
+.hsearch button{background:var(--gold);color:#2b1f00;font-weight:800;padding:0 22px}
+.head .sp{flex:1}
+.cartbtn{position:relative;width:47px;height:47px;border-radius:14px;background:#e7efdf;font-size:20px}
+.cartn{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:11.5px;font-weight:800;min-width:21px;height:21px;border-radius:20px;display:grid;place-items:center;padding:0 5px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:800;padding:13px 24px;border-radius:13px;transition:.2s}.btn:hover{background:var(--green3);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#2b1f00}.btn.gold:hover{background:var(--gold2)}
+.btn.line{background:#fff;color:var(--green);box-shadow:inset 0 0 0 1.5px var(--line)}
+nav.cats{background:var(--green);color:#d9ecdf}
+nav.cats .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}nav.cats .wrap::-webkit-scrollbar{display:none}
+nav.cats a{padding:12px 15px;font-weight:700;font-size:14px;white-space:nowrap;border-radius:9px}nav.cats a:hover{background:rgba(255,255,255,.13);color:#fff}
+nav.cats a.hot{color:var(--gold2)}
+.ticker{background:#fff8e6;border-bottom:1px solid #f0dfae;overflow:hidden}
+.ticker .wrap{display:flex;align-items:center;gap:16px;height:42px}
+.ticker .lbl{background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:5px 13px;border-radius:20px;white-space:nowrap}
+.ticker .track{overflow:hidden;flex:1;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.ticker .move{display:flex;gap:52px;white-space:nowrap;animation:tick 38s linear infinite;font-size:13.5px;font-weight:600;color:#5c4d14;width:max-content}
+.ticker:hover .move{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+.hero{padding:26px 0 8px}
+.hero-grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px}
+.hero-main{position:relative;border-radius:28px;overflow:hidden;min-height:470px;color:#fff;background:var(--green2)}
+.hero-main>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.hero-main:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,42,30,.88),rgba(6,42,30,.45) 55%,rgba(6,42,30,.05) 82%)}
+.hero-copy{position:relative;z-index:2;padding:46px 48px;max-width:600px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(6px);font-weight:700;font-size:12.5px;padding:7px 15px;border-radius:30px}
+h1{font-size:clamp(38px,4.4vw,58px);line-height:1.14;letter-spacing:-.02em;font-weight:800;margin:20px 0 14px}
+h1 .bn-serif{display:block;font-size:.92em;color:var(--gold2)}
+.hero-copy p{color:#d9ecdf;line-height:1.65;font-size:16.5px;max-width:480px}
+.hero-cta{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:30px;margin-top:30px}.hero-stats b{font-size:23px;display:block;color:#fff}.hero-stats span{font-size:12px;color:#a9cbb8;font-weight:700}
+.side{display:grid;gap:18px}
+.elig{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:24px}
+.elig h3{font-size:19px;font-weight:800;color:var(--green)}.elig h3 .bn{color:var(--gold)}
+.elig p{font-size:13.5px;color:var(--mut);line-height:1.55;margin:7px 0 16px}
+.gpa-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{background:var(--cream);border:1.5px solid var(--line);border-radius:13px;padding:8px 13px}
+.field label{display:block;font-size:10px;letter-spacing:.13em;font-weight:800;color:var(--mut);text-transform:uppercase}
+.field input,.field select{border:0;background:none;outline:0;font:800 17px Inter;color:var(--green);width:100%;padding:2px 0}
+.elig .btn{width:100%;justify-content:center;margin-top:13px}
+.elig-result{margin-top:14px;font-size:13.5px;line-height:1.6;display:none;background:#eef6ee;border:1.5px dashed #a9cbb8;border-radius:14px;padding:13px 15px}
+.elig-result.show{display:block;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.elig-result b{color:var(--green)}
+.deadline-card{background:linear-gradient(140deg,var(--green),var(--green3));border-radius:24px;padding:24px;color:#d9ecdf;position:relative;overflow:hidden}
+.deadline-card:after{content:"🎓";position:absolute;right:12px;bottom:-16px;font-size:86px;opacity:.16}
+.deadline-card .k{font-size:11.5px;letter-spacing:.18em;font-weight:800;color:var(--gold2);text-transform:uppercase}
+.deadline-card h3{color:#fff;font-size:21px;margin:8px 0 4px;line-height:1.3}
+.countdown{display:flex;gap:9px;margin-top:16px;position:relative;z-index:2}
+.cd{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);border-radius:13px;padding:9px 0;text-align:center;min-width:62px}
+.cd b{font-size:22px;display:block;color:#fff}.cd span{font-size:10px;letter-spacing:.12em;font-weight:800;color:#a9cbb8;text-transform:uppercase}
+.trust{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px 24px;display:flex;gap:26px;flex-wrap:wrap;align-items:center;font-size:13.5px;font-weight:700;color:#46564c}
+.trust b{color:var(--green)}.pay{display:inline-flex;gap:7px;align-items:center;background:var(--cream);border:1px solid var(--line);padding:6px 13px;border-radius:20px}
+section{padding:64px 0 4px}.sec-head{display:flex;align-items:end;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--gold);text-transform:uppercase}
+h2{font-size:clamp(29px,3.6vw,43px);letter-spacing:-.025em;line-height:1.12;font-weight:800;color:var(--green2);margin-top:8px}
+h2 .bn{color:var(--gold)}
+.sec-head p{color:var(--mut);max-width:450px;line-height:1.6}.sec-head .sp{flex:1}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{padding:9px 18px;border-radius:30px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:13.5px;color:var(--mut)}
+.chip:hover{border-color:var(--green);color:var(--green)}.chip.on{background:var(--green);border-color:var(--green);color:#fff}
+.filters select{margin-left:auto;border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;font:700 13.5px Inter;color:var(--green);background:#fff}
+.count-note{font-size:13.5px;color:var(--mut);margin-bottom:18px}.count-note b{color:var(--green)}
+.unis{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.uni{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.uni:hover{transform:translateY(-5px);box-shadow:0 26px 50px rgba(12,74,52,.16)}
+.uni .ph{height:158px;position:relative;overflow:hidden}.uni .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}.uni:hover .ph img{transform:scale(1.07)}
+.unit-tag{position:absolute;top:13px;left:13px;background:var(--green);color:#fff;font-weight:800;font-size:11.5px;padding:6px 12px;border-radius:20px}
+.days-left{position:absolute;top:13px;right:13px;background:#fff;color:var(--red);font-weight:800;font-size:11.5px;padding:6px 12px;border-radius:20px}
+.days-left.ok{color:var(--green3)}
+.uni .bd{padding:19px;display:flex;flex-direction:column;flex:1}
+.uni h3{font-size:19px;font-weight:800;color:var(--green2);line-height:1.28}
+.uni .bn-name{font-family:'Noto Sans Bengali';color:var(--mut);font-size:13.5px;margin-top:3px}
+.uni .meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;font-size:13px;color:var(--mut);margin:15px 0;padding-top:14px;border-top:1px dashed var(--line)}
+.uni .meta b{color:var(--ink);display:block;font-size:14px}
+.uni .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.uni .fee{font-size:12.5px;color:var(--mut)}.uni .fee b{font-size:19px;color:var(--green)}
+.uni .go{background:#e7efdf;color:var(--green);font-weight:800;padding:10px 16px;border-radius:11px}.uni .go:hover{background:var(--gold);color:#2b1f00}
+.board{background:var(--green2);border-radius:28px;padding:36px;color:#cfe5d8;position:relative;overflow:hidden}
+.board h2{color:#fff}.board .kicker{color:var(--gold2)}
+.board-tabs{display:flex;gap:8px;margin:24px 0 20px;flex-wrap:wrap}
+.btab{padding:10px 20px;border-radius:30px;background:rgba(255,255,255,.1);color:#cfe5d8;font-weight:800;font-size:14px;border:1px solid rgba(255,255,255,.2)}
+.btab.on{background:var(--gold);color:#2b1f00;border-color:var(--gold)}
+.notices{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.notice{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:17px;padding:17px 19px;display:flex;gap:15px;align-items:flex-start;transition:.2s;text-align:left;width:100%;color:inherit}
+.notice:hover{background:rgba(255,255,255,.11);transform:translateY(-2px)}
+.notice .date{background:var(--gold);color:#2b1f00;border-radius:12px;text-align:center;padding:7px 0;min-width:54px;flex:none}
+.notice .date b{display:block;font-size:19px;line-height:1}.notice .date span{font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.notice b.t{color:#fff;display:block;line-height:1.4;font-size:15px}
+.notice span.s{font-size:12.5px;color:#a9cbb8;line-height:1.5;display:block;margin-top:3px}
+.notice .new{background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:3px 9px;border-radius:12px;margin-left:8px;vertical-align:2px}
+.courses{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.course{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.course:hover{transform:translateY(-5px);box-shadow:0 26px 50px rgba(12,74,52,.16)}
+.course .ph{height:150px;position:relative;overflow:hidden}.course .ph img{width:100%;height:100%;object-fit:cover}
+.save-badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:800;font-size:11.5px;padding:6px 12px;border-radius:20px}
+.course .bd{padding:18px;display:flex;flex-direction:column;flex:1}
+.course .cat-l{font-size:11px;letter-spacing:.15em;font-weight:800;color:var(--gold);text-transform:uppercase}
+.course h3{font-size:17.5px;font-weight:800;line-height:1.32;margin:7px 0 6px;color:var(--green2)}
+.course .meta{font-size:12.5px;color:var(--mut);line-height:1.6;flex:1}
+.course .meta b{color:var(--gold)}
+.course .row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:15px;border-top:1px dashed var(--line);padding-top:14px}
+.was{text-decoration:line-through;color:var(--mut);font-size:13px;display:block}
+.amt{font-size:22px;font-weight:800;color:var(--green)}
+.add{background:var(--green);color:#fff;font-weight:800;padding:10px 16px;border-radius:11px}.add:hover{background:var(--gold);color:#2b1f00}.add.in{background:#e2f6ec;color:#147a45}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:27px;position:relative}
+.step .n{font-size:15px;font-weight:800;color:#fff;background:var(--gold);width:38px;height:38px;border-radius:12px;display:grid;place-items:center;transform:rotate(-5deg)}
+.step h3{font-size:17.5px;font-weight:800;margin:16px 0 8px;color:var(--green2)}.step p{color:var(--mut);font-size:14px;line-height:1.62}
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:22px;padding:27px}
+.stars{color:var(--gold);letter-spacing:3px}.tcard p{line-height:1.68;color:#3c4a41;margin:14px 0 19px;font-size:15px}
+.who{display:flex;gap:12px;align-items:center}.who .ava{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--green3)}
+.who b{display:block}.who span{font-size:12.5px;color:var(--mut)}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:42px;align-items:start}
+.acc{background:#fff;border:1px solid var(--line);border-radius:17px;margin-bottom:12px;overflow:hidden}
+.acc button{width:100%;text-align:left;padding:18px 21px;font-weight:800;display:flex;justify-content:space-between;gap:14px;font-size:15.5px;color:var(--green2)}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .35s}.acc .ans p{padding:0 21px 19px;color:var(--mut);line-height:1.66;font-size:14.5px}
+.acc.open .ans{max-height:240px}.acc .chev{color:var(--gold);transition:.3s}.acc.open .chev{transform:rotate(180deg)}
+.cta{background:linear-gradient(125deg,var(--green2),var(--green3));border-radius:30px;color:#d9ecdf;padding:52px;text-align:center;position:relative;overflow:hidden}
+.cta h2{color:#fff}.cta h2 .bn{color:var(--gold2)}.cta p{margin:14px auto 28px;max-width:540px;line-height:1.66;position:relative;z-index:2}
+footer{background:var(--green2);color:#a9cbb8;margin-top:86px;padding:60px 0 0}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:32px;padding-bottom:42px}
+footer h4{color:#fff;margin-bottom:15px;font-size:15px}footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
+footer .logo{color:#fff}.fbot{border-top:1px solid rgba(255,255,255,.14);padding:19px 0;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}.fbot .sp{flex:1}
+.reveal{opacity:0;transform:translateY(25px);transition:.7s ease}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--green2);color:#fff;padding:15px 24px;border-radius:15px;font-weight:700;z-index:130;transition:.4s;box-shadow:0 24px 50px rgba(0,0,0,.3);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(410px,94vw);background:#fff;z-index:110;transform:translateX(105%);transition:.38s ease;box-shadow:-30px 0 70px rgba(8,54,38,.28);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(8,54,38,.52);z-index:105;opacity:0;pointer-events:none;transition:.3s}.scrim.show{opacity:1;pointer-events:auto}
+.drawer .dh{padding:23px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer .dh h3{font-size:21px;font-weight:800;color:var(--green2)}
+.drawer .items{flex:1;overflow:auto;padding:17px 23px;display:grid;gap:13px;align-content:start}
+.citem{display:flex;gap:13px;background:var(--cream);border:1px solid var(--line);border-radius:15px;padding:12px}
+.citem img{width:72px;height:62px;object-fit:cover;border-radius:10px}
+.citem b{font-size:13.5px;line-height:1.35;display:block}.citem span{font-size:12.5px;color:var(--mut)}
+.citem .rm{margin-left:auto;color:var(--red);font-weight:800;align-self:start}
+.drawer .df{padding:21px 23px;border-top:1px solid var(--line)}
+.drawer .df .row{display:flex;justify-content:space-between;font-size:14.5px;padding:5px 0;color:var(--mut)}
+.drawer .df .tot{font-weight:800;color:var(--green2);font-size:18px;border-top:1.5px dashed var(--line);margin-top:9px;padding-top:13px}
+.mbar{display:none}
+@media(max-width:1060px){.hero-grid{grid-template-columns:1fr}.unis{grid-template-columns:repeat(2,1fr)}.courses,.steps{grid-template-columns:repeat(2,1fr)}.notices{grid-template-columns:1fr}.testi{grid-template-columns:1fr 1fr}.faq{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.hsearch{max-width:none}}
+@media(max-width:620px){.wrap{padding:0 17px}.topbar .hide{display:none}.head .btn{display:none}.hero-copy{padding:32px 24px}.unis,.courses,.steps,.testi{grid-template-columns:1fr}.board,.cta{padding:30px 21px}.trust{gap:14px}body{padding-bottom:66px}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.mbar a{flex:1;text-align:center;font-size:11px;font-weight:800;color:var(--mut)}.mbar a b{display:block;font-size:19px}.mbar a.on{color:var(--green)}}
+</style></head><body>
+<div class="topbar"><div class="wrap"><span>📢 <b>ভর্তি মৌসুম ২০২৬–২৭</b> — 42 university circulars live</span><span class="hide">64 districts covered</span><span class="sp"></span><a href="#board">Results</a><a href="#courses" class="hide">Model tests</a><a href="#">EN | বাংলা</a></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#">Varsity<i>BD</i><small>ভর্তি তথ্য · এক জায়গায়</small></a>
+<div class="hsearch"><input id="hSearch" type="search" placeholder="Search university, unit, circular… যেমন: ঢাকা বিশ্ববিদ্যালয়" aria-label="Search universities"><button id="hSearchBtn">Search</button></div>
+<span class="sp"></span>
+<button class="cartbtn" id="cartBtn" aria-label="Open cart">🛒<span class="cartn" id="cartN">0</span></button>
+<button class="btn gold" onclick="toast('স্বাগতম! Your admission dashboard is ready 🎓')">Student login</button>
+</div></header>
+<nav class="cats"><div class="wrap">
+<a href="#unis" class="hot">🔥 Deadlines this week</a><a href="#unis">Public universities</a><a href="#unis">Medical &amp; Dental</a><a href="#unis">Engineering (BUET, RUET…)</a><a href="#unis">GST cluster</a><a href="#board">Results &amp; notices</a><a href="#courses">Admission courses</a><a href="#faq">Help</a>
+</div></nav>
+<div class="ticker"><div class="wrap"><span class="lbl">সর্বশেষ · LIVE</span>
+<div class="track"><div class="move" id="tickerMove"></div></div>
+</div></div>
+
+<div class="hero"><div class="wrap">
+<div class="hero-grid">
+<div class="hero-main"><img src="assets/hero.jpg" alt="Historic red-brick university building with students on a green lawn">
+<div class="hero-copy">
+<span class="eyebrow">🎓 Admission season 2026–27 · updated today</span>
+<h1><span class="bn-serif">স্বপ্নের বিশ্ববিদ্যালয়ে ভর্তি,</span> without the confusion.</h1>
+<p>Every circular, deadline, result and model test for Bangladesh's public universities — in Bangla and English, checked daily so you never miss a date.</p>
+<div class="hero-cta"><button class="btn gold" onclick="document.querySelector('#unis').scrollIntoView({behavior:'smooth'})">Browse universities ↓</button>
+<button class="btn line" onclick="document.querySelector('#board').scrollIntoView({behavior:'smooth'})">Check results</button></div>
+<div class="hero-stats"><div><b>42</b><span>live circulars</span></div><div><b>3.8 lakh</b><span>students this season</span></div><div><b>64</b><span>districts covered</span></div></div>
+</div></div>
+<div class="side">
+<div class="elig">
+<h3>Eligibility checker <span class="bn">· যোগ্যতা যাচাই</span></h3>
+<p>Enter your SSC &amp; HSC GPA — we'll instantly show which universities and units you can apply to.</p>
+<div class="gpa-row">
+<div class="field"><label for="ssc">SSC GPA</label><input id="ssc" type="number" step="0.01" min="0" max="5" value="4.83"></div>
+<div class="field"><label for="hsc">HSC GPA</label><input id="hsc" type="number" step="0.01" min="0" max="5" value="4.67"></div>
+<div class="field"><label for="group">Group</label><select id="group"><option>Science</option><option>Humanities</option><option>Business Studies</option></select></div>
+<div class="field"><label for="second">2nd time?</label><select id="second"><option>No — first time</option><option>Yes — second time</option></select></div>
+</div>
+<button class="btn" id="eligBtn">Check my eligibility →</button>
+<div class="elig-result" id="eligResult" aria-live="polite"></div>
+</div>
+<div class="deadline-card">
+<span class="k">⏰ Next big deadline</span>
+<h3>University of Dhaka — Ka Unit application closes</h3>
+<p style="font-size:13.5px">31 December 2026 · 11:59 PM · fee ৳1,050</p>
+<div class="countdown">
+<div class="cd"><b id="cdD">–</b><span>Days</span></div><div class="cd"><b id="cdH">–</b><span>Hours</span></div>
+<div class="cd"><b id="cdM">–</b><span>Mins</span></div><div class="cd"><b id="cdS">–</b><span>Secs</span></div>
+</div></div>
+</div>
+</div>
+<div class="trust">
+<span>✓ <b>Daily-verified</b> circulars</span><span>📞 Hotline <b>09612-345678</b> (9am–9pm)</span>
+<span class="pay">💵 Cash on delivery</span><span class="pay">📱 bKash</span><span class="pay">📲 Nagad</span><span class="pay">💳 Cards</span>
+<span>🚚 Books delivered to all <b>64 districts</b></span>
+</div>
+</div></div>
+
+<section id="unis"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Admission shelves · ভর্তি বিজ্ঞপ্তি</span><h2>Universities &amp; <span class="bn">শেষ তারিখ</span></h2></div><span class="sp"></span><p>Application windows, seat counts and fees — sorted by deadline so the urgent ones surface first. Fees include service charge, no surprises.</p></div>
+<div class="filters" id="filters">
+<button class="chip on" data-f="all">All</button><button class="chip" data-f="general">General</button><button class="chip" data-f="engineering">Engineering</button><button class="chip" data-f="medical">Medical</button><button class="chip" data-f="gst">GST cluster</button><button class="chip" data-f="closing">⏰ Closing soon</button>
+<select id="sortSel" aria-label="Sort universities"><option value="deadline">Deadline: soonest</option><option value="seats">Most seats</option><option value="fee">Fee: low to high</option></select>
+</div>
+<p class="count-note" id="countNote"></p>
+<div class="unis" id="uniGrid"></div>
+</div></section>
+
+<section id="board"><div class="wrap"><div class="board reveal">
+<span class="kicker">Notice board · নোটিশ বোর্ড</span><h2>Results, circulars <span class="bn" style="color:var(--gold2)">&amp; নোটিশ</span></h2>
+<div class="board-tabs">
+<button class="btab on" data-tab="notice">📢 Notices</button>
+<button class="btab" data-tab="result">🏆 Results</button>
+<button class="btab" data-tab="circular">📄 Circulars</button>
+</div>
+<div class="notices" id="noticeGrid"></div>
+</div></div></section>
+
+<section id="courses"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Courses &amp; model tests · কোর্স ও মডেল টেস্ট</span><h2>Prepare smarter, <span class="bn">খরচ কমে</span></h2></div><span class="sp"></span><p>Live classes, recorded lectures and 40+ model tests per course. Pay by bKash, Nagad or cash on delivery for printed books.</p></div>
+<div class="courses" id="courseGrid"></div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">How it works</span><h2>From circular to <span class="bn">ক্যাম্পাস</span></h2></div></div>
+<div class="steps">
+<div class="step reveal"><span class="n">১</span><h3>Track your universities</h3><p>Follow the units you care about. We SMS and email you the moment a circular, admit card or result drops.</p></div>
+<div class="step reveal"><span class="n">২</span><h3>Check eligibility</h3><p>GPA requirements, subject conditions and second-timer rules — explained in plain Bangla, no PDF archaeology.</p></div>
+<div class="step reveal"><span class="n">৩</span><h3>Prepare with model tests</h3><p>Exam-hall style tests with instant merit position among 40,000+ students nationwide.</p></div>
+<div class="step reveal"><span class="n">৪</span><h3>Apply without panic</h3><p>Step-by-step application guides, photo/signature resizer and deadline reminders at 7, 3 and 1 day.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Student stories · শিক্ষার্থীদের গল্প</span><h2>3.8 lakh students, <span class="bn">একটাই লক্ষ্য</span></h2></div></div>
+<div class="testi">
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“আমি গ্রামে থাকি, কোচিংয়ের সুযোগ ছিল না। VarsityBD-র মডেল টেস্ট আর নোটিশ অ্যালার্টই আমার প্রস্তুতি। এখন আমি ঢাকা বিশ্ববিদ্যালয়ের ছাত্রী।”</p><div class="who"><div class="ava">না</div><div><b>Nabila Akter</b><span>DU Ka Unit · Kurigram → Dhaka</span></div></div></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“The deadline countdown saved me twice — BUET and GST both. The eligibility checker told me exactly where I stood with a 4.67, no false hope, no missed chances.”</p><div class="who"><div class="ava" style="background:var(--gold)">TR</div><div><b>Tanvir Rahman</b><span>BUET · Chattogram</span></div></div></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“বই অর্ডার করেছিলাম ক্যাশ অন ডেলিভারিতে, তিন দিনে সিলেটে পৌঁছেছে। লাইভ ক্লাসের শিক্ষকরা প্রশ্নের উত্তর দেন ধৈর্য ধরে। মেডিকেলে চান্স পেয়েছি, আলহামদুলিল্লাহ।”</p><div class="who"><div class="ava" style="background:#8b6fd8">শা</div><div><b>Shahriar Hossain</b><span>Dhaka Medical · Sylhet</span></div></div></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap"><div class="faq">
+<div class="reveal"><span class="kicker">সাধারণ প্রশ্ন · FAQ</span><h2>Admission, explained simply</h2><p style="color:var(--mut);line-height:1.66;margin-top:14px">Still confused? Call the hotline <b>09612-345678</b> (9am–9pm) — real counsellors, in Bangla.</p><button class="btn line" style="margin-top:20px" onclick="toast('Counsellor callback booked — we will ring within 2 hours 📞')">Request a callback</button></div>
+<div id="faqList"></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="cta reveal">
+<h2><span class="bn">তোমার ক্যাম্পাস অপেক্ষা করছে।</span><br>Your campus is waiting.</h2>
+<p>Join 3.8 lakh students tracking deadlines, results and model tests in one place. Free alerts, forever.</p>
+<button class="btn gold" style="position:relative;z-index:2" onclick="toast('স্বাগতম VarsityBD-তে! Deadline alerts are on 🔔')">Create free account</button>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="#">Varsity<i>BD</i></a><p style="margin-top:15px;line-height:1.66;font-size:14px">A fictional Bangladesh admission-portal concept. University names are shown as listings for demonstration; always confirm details on official university websites.</p></div>
+<div><h4>Universities</h4><a href="#unis">General</a><a href="#unis">Engineering</a><a href="#unis">Medical &amp; Dental</a><a href="#unis">GST cluster</a><a href="#unis">Closing soon</a></div>
+<div><h4>Prepare</h4><a href="#courses">Admission courses</a><a href="#courses">Model tests</a><a href="#board">Results</a><a href="#board">Notices</a><a href="#">Question bank</a></div>
+<div><h4>Support</h4><a href="#faq">FAQ</a><a href="#">Eligibility rules</a><a href="#">Photo resizer</a><a href="#">Refund policy</a><a href="#">For guardians</a></div>
+<div><h4>Contact</h4><a href="#">Hotline 09612-345678</a><a href="#">hello@varsitybd.example</a><a href="#">Dhaka · all 64 districts</a><a href="#">bKash · Nagad · COD</a></div>
+</div>
+<div class="fbot"><span>© 2026 VarsityBD (concept demo)</span><span class="sp"></span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Refund policy</a></div>
+</div></footer>
+
+<nav class="mbar"><a href="#unis" class="on"><b>🎓</b>Varsity</a><a href="#board"><b>📢</b>Notices</a><a href="#courses"><b>📚</b>Courses</a><a href="#faq"><b>❓</b>FAQ</a><a href="#" onclick="openCart();return false"><b>🛒</b>Cart</a></nav>
+
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+<div class="dh"><h3>Your cart <span id="cartTitleN" style="color:var(--mut);font-size:15px"></span></h3><button onclick="closeCart()" aria-label="Close cart" style="font-size:20px;font-weight:800">✕</button></div>
+<div class="items" id="cartItems"></div>
+<div class="df" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3600)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+const taka=n=>'৳'+n.toLocaleString('en-IN');
+
+/* ticker */
+const ticks=['ঢাকা বিশ্ববিদ্যালয় ক ইউনিট আবেদন শেষ ৩১ ডিসেম্বর','BUET preliminary result published — check merit position','GST cluster admit card download starts 5 January','Medical admission test date announced: 17 January','রাজশাহী বিশ্ববিদ্যালয় A ইউনিট সার্কুলার প্রকাশিত','JU D Unit result & viva schedule live now'];
+$('#tickerMove').innerHTML=[...ticks,...ticks].map(t=>`<span>📌 ${t}</span>`).join('');
+
+/* countdown to 31 Dec 2026 23:59 +06 */
+const target=new Date('2026-12-31T23:59:00+06:00');
+function tickCd(){let d=Math.max(0,target-new Date());
+ const days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,m=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60;
+ $('#cdD').textContent=days;$('#cdH').textContent=String(h).padStart(2,'0');$('#cdM').textContent=String(m).padStart(2,'0');$('#cdS').textContent=String(s).padStart(2,'0')}
+tickCd();setInterval(tickCd,1000);
+
+/* universities */
+const unis=[
+ {img:'assets/hero.jpg',alt:'Historic university building and lawn',cat:'general',name:'University of Dhaka',bn:'ঢাকা বিশ্ববিদ্যালয়',unit:'Ka Unit · Science',deadline:'2026-12-31',seats:1896,fee:1050,exam:'24 Jan 2027',req:8.0},
+ {img:'assets/v-modern.jpg',alt:'Modern university building with glass facade',cat:'engineering',name:'BUET',bn:'বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়',unit:'Engineering',deadline:'2026-12-22',seats:1305,fee:1200,exam:'10 Jan 2027',req:9.5},
+ {img:'assets/v-library.jpg',alt:'Students studying in a bright library',cat:'general',name:'University of Rajshahi',bn:'রাজশাহী বিশ্ববিদ্যালয়',unit:'A Unit · Humanities',deadline:'2027-01-08',seats:2430,fee:1320,exam:'7 Feb 2027',req:7.5},
+ {img:'assets/v-lecture.jpg',alt:'Lecture hall with professor and students',cat:'medical',name:'Dhaka Medical College',bn:'ঢাকা মেডিকেল কলেজ',unit:'MBBS · Medical',deadline:'2026-12-28',seats:250,fee:1000,exam:'17 Jan 2027',req:9.0},
+ {img:'assets/v-avenue.jpg',alt:'Tree-lined campus avenue with students',cat:'gst',name:'GST Cluster (24 universities)',bn:'গুচ্ছ ভর্তি পরীক্ষা',unit:'A Unit · Science',deadline:'2027-01-15',seats:28500,fee:1500,exam:'21 Feb 2027',req:7.0},
+ {img:'assets/v-study.jpg',alt:'Study group of students around a table',cat:'general',name:'Jahangirnagar University',bn:'জাহাঙ্গীরনগর বিশ্ববিদ্যালয়',unit:'D Unit · Biology',deadline:'2027-01-03',seats:1140,fee:900,exam:'31 Jan 2027',req:7.5},
+ {img:'assets/v-exam.jpg',alt:'Rows of exam hall desks',cat:'engineering',name:'RUET',bn:'রাজশাহী প্রকৌশল বিশ্ববিদ্যালয়',unit:'Engineering',deadline:'2027-01-10',seats:1230,fee:1100,exam:'14 Feb 2027',req:9.0},
+ {img:'assets/v-results.jpg',alt:'Students celebrating admission results outdoors',cat:'gst',name:'University of Chittagong',bn:'চট্টগ্রাম বিশ্ববিদ্যালয়',unit:'A Unit · Science',deadline:'2027-01-20',seats:2210,fee:950,exam:'28 Feb 2027',req:7.5},
+ {img:'assets/v-books.jpg',alt:'Stack of textbooks and notebook on a desk',cat:'medical',name:'Dental Colleges (BDS)',bn:'ডেন্টাল কলেজসমূহ',unit:'BDS · Dental',deadline:'2027-01-05',seats:545,fee:1000,exam:'24 Jan 2027',req:8.5}];
+let filter='all',query='';
+function daysLeft(d){return Math.ceil((new Date(d+'T23:59:00+06:00')-new Date())/864e5)}
+function renderUnis(){
+ let list=unis.filter(u=>{
+  if(filter==='closing'&&daysLeft(u.deadline)>21)return false;
+  if(filter!=='all'&&filter!=='closing'&&u.cat!==filter)return false;
+  if(query&&!(u.name+' '+u.bn+' '+u.unit).toLowerCase().includes(query))return false;
+  return true});
+ const s=$('#sortSel').value;
+ if(s==='deadline')list.sort((a,b)=>a.deadline.localeCompare(b.deadline));
+ if(s==='seats')list.sort((a,b)=>b.seats-a.seats);
+ if(s==='fee')list.sort((a,b)=>a.fee-b.fee);
+ $('#countNote').innerHTML=`Showing <b>${list.length}</b> admission circulars${query?` matching “${query}”`:''} · deadlines verified today`;
+ $('#uniGrid').innerHTML=list.length?list.map(u=>{const dl=daysLeft(u.deadline);
+  return `<article class="uni"><div class="ph"><span class="unit-tag">${u.unit}</span>
+  <span class="days-left ${dl>14?'ok':''}">${dl>0?dl+' days left':'Closing today'}</span>
+  <img src="${u.img}" alt="${u.alt}" loading="lazy"></div>
+  <div class="bd"><h3>${u.name}</h3><p class="bn-name">${u.bn}</p>
+  <div class="meta"><span>Deadline<b>${new Date(u.deadline).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</b></span>
+  <span>Exam date<b>${u.exam}</b></span><span>Total seats<b>${u.seats.toLocaleString()}</b></span>
+  <span>Min. GPA (SSC+HSC)<b>${u.req.toFixed(1)}</b></span></div>
+  <div class="row"><span class="fee">Application fee<b>${taka(u.fee)}</b></span>
+  <button class="go" onclick="toast('${u.name} ${u.unit} — circular, syllabus & apply guide sent to your dashboard 📄')">View circular</button></div>
+  </div></article>`}).join('')
+ :`<p style="grid-column:1/-1;text-align:center;color:var(--mut);padding:44px 0">কোনো সার্কুলার পাওয়া যায়নি — no circulars match. Try “Dhaka”, “medical” or clear the filter.</p>`;
+}
+$$('#filters .chip').forEach(c=>c.onclick=()=>{$$('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.f;renderUnis()});
+$('#sortSel').onchange=renderUnis;
+function doSearch(){query=$('#hSearch').value.trim().toLowerCase();renderUnis();document.querySelector('#unis').scrollIntoView({behavior:'smooth'})}
+$('#hSearchBtn').onclick=doSearch;
+$('#hSearch').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderUnis()});
+renderUnis();
+
+/* eligibility */
+$('#eligBtn').onclick=()=>{
+ const ssc=parseFloat($('#ssc').value),hsc=parseFloat($('#hsc').value),grp=$('#group').value,second=$('#second').value.startsWith('Yes');
+ const box=$('#eligResult');
+ if(isNaN(ssc)||isNaN(hsc)||ssc>5||hsc>5||ssc<0||hsc<0){box.innerHTML='⚠️ Please enter valid GPAs between 0 and 5.00.';box.classList.add('show');return}
+ const total=ssc+hsc;
+ const ok=unis.filter(u=>total>=u.req&&(!second||u.cat==='gst'||u.name.includes('Rajshahi')||u.name.includes('Chittagong')));
+ box.innerHTML=`<b>Total GPA ${total.toFixed(2)}</b> (${grp}${second?', second timer':''})<br>
+ ${ok.length?`✅ You can apply to <b>${ok.length} of ${unis.length}</b> listed options: ${ok.map(u=>u.name).join(', ')}.`:'❌ Below the minimum for listed public universities — consider GST cluster & private options, and talk to a counsellor.'}
+ ${second?'<br>ℹ️ Second-timer rules applied (DU/BUET/medical excluded).':''}`;
+ box.classList.add('show');
+ toast(ok.length?`Eligible for ${ok.length} options — শুভকামনা! 🎓`:'Check the guidance below your GPA inputs')};
+
+/* notice board */
+const board={
+ notice:[
+  ['13','Dec','DU Ka Unit seat plan published','Centre list & room allocation for 24 Jan exam',true],
+  ['12','Dec','GST admit card photo re-upload window','Fix rejected photos before 20 December',true],
+  ['11','Dec','Medical test centre change: Sylhet','New venue notice for Sylhet division candidates',false],
+  ['10','Dec','BUET preliminary exam instructions','What to bring, reporting time & calculator rules',false]],
+ result:[
+  ['12','Dec','BUET preliminary result — 6,000 shortlisted','Check merit position with your application ID',true],
+  ['09','Dec','JU D Unit result & viva schedule','Subject choice form opens 15 December',true],
+  ['05','Dec','RU A Unit waiting list (2nd call)','Report with original documents by 18 December',false],
+  ['02','Dec','GST A Unit migration result','Upgraded subjects visible in student dashboard',false]],
+ circular:[
+  ['13','Dec','University of Rajshahi A Unit circular','Application 15 Dec – 8 Jan · fee ৳1,320',true],
+  ['10','Dec','Dental (BDS) admission circular 2026–27','545 seats across government dental colleges',true],
+  ['08','Dec','RUET engineering admission circular','Minimum GPA 9.0 combined, maths & physics conditions',false],
+  ['04','Dec','CU A Unit circular & syllabus','Exam 28 February · second timers eligible',false]]};
+function renderBoard(tab){
+ $('#noticeGrid').innerHTML=board[tab].map(n=>`<button class="notice" onclick="toast('Opening: ${n[2]} 📄')">
+  <span class="date"><b>${n[0]}</b><span>${n[1]}</span></span>
+  <span><b class="t">${n[2]}${n[4]?'<span class="new">NEW</span>':''}</b><span class="s">${n[3]}</span></span></button>`).join('');
+}
+$$('.btab').forEach(t=>t.onclick=()=>{$$('.btab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderBoard(t.dataset.tab)});
+renderBoard('notice');
+
+/* courses + cart */
+const courses=[
+ {id:0,img:'assets/v-exam.jpg',alt:'Exam hall desks ready for a model test',cat:'Model test pack',title:'DU Ka Unit — 40 Model Tests + Solve Classes',meta:'★ <b>4.9</b> (12,400 reviews) · 40 tests · merit position',price:499,was:999},
+ {id:1,img:'assets/v-lecture.jpg',alt:'Lecture hall class in session',cat:'Live course',title:'Medical Admission Crash Course (45 days)',meta:'★ <b>4.8</b> (8,900 reviews) · live + recorded · biology focus',price:2499,was:4999},
+ {id:2,img:'assets/v-books.jpg',alt:'Admission guide books on a desk',cat:'Printed book',title:'GST A Unit Question Bank 2015–2026 (Print)',meta:'★ <b>4.9</b> (21,300 reviews) · COD available · 64 districts',price:650,was:950},
+ {id:3,img:'assets/v-study.jpg',alt:'Students preparing together',cat:'Live course',title:'Engineering (BUET/RUET) Physics + Maths Batch',meta:'★ <b>4.8</b> (6,700 reviews) · 60 live classes · doubt sessions',price:3499,was:6999}];
+let cart=new Set();
+function renderCourses(){
+ $('#courseGrid').innerHTML=courses.map(c=>`<article class="course">
+  <div class="ph"><span class="save-badge">Save ${taka(c.was-c.price)}</span><img src="${c.img}" alt="${c.alt}" loading="lazy"></div>
+  <div class="bd"><span class="cat-l">${c.cat}</span><h3>${c.title}</h3><p class="meta">${c.meta}</p>
+  <div class="row"><div><span class="was">${taka(c.was)}</span><span class="amt">${taka(c.price)}</span></div>
+  <button class="add ${cart.has(c.id)?'in':''}" data-add="${c.id}">${cart.has(c.id)?'✓ Added':'Add to cart'}</button></div>
+  </div></article>`).join('');
+ $$('[data-add]').forEach(b=>b.onclick=()=>toggleCart(+b.dataset.add));
+}
+function toggleCart(id){const c=courses[id];
+ if(cart.has(id)){cart.delete(id);toast('Removed from cart')}else{cart.add(id);toast(`Added: ${c.title} — ${taka(c.price)} 🛒`)}
+ syncCart();renderCourses()}
+function syncCart(){
+ $('#cartN').textContent=cart.size;$('#cartTitleN').textContent=cart.size?`(${cart.size})`:'';
+ const items=[...cart].map(id=>courses[id]);
+ $('#cartItems').innerHTML=items.length?items.map(c=>`<div class="citem"><img src="${c.img}" alt="">
+  <div><b>${c.title}</b><span>${c.cat}</span><br><b style="color:var(--green)">${taka(c.price)}</b> <span style="text-decoration:line-through">${taka(c.was)}</span></div>
+  <button class="rm" data-rm="${c.id}" aria-label="Remove ${c.title}">✕</button></div>`).join('')
+ :`<p style="text-align:center;color:var(--mut);padding:36px 0">কার্ট খালি — your cart is empty.<br>Model tests are a good place to start. 📚</p>`;
+ const sub=items.reduce((a,c)=>a+c.price,0),was=items.reduce((a,c)=>a+c.was,0);
+ $('#cartFoot').innerHTML=items.length?`
+  <div class="row"><span>Subtotal</span><span>${taka(sub)}</span></div>
+  <div class="row"><span style="color:#147a45;font-weight:700">Total savings</span><span style="color:#147a45;font-weight:700">−${taka(was-sub)}</span></div>
+  <div class="row"><span>Delivery (books) / access (courses)</span><span style="color:#147a45;font-weight:700">Free</span></div>
+  <div class="row tot"><span>Total</span><span>${taka(sub)}</span></div>
+  <button class="btn gold" style="width:100%;justify-content:center;margin-top:14px;padding:15px" onclick="checkout()">Checkout · bKash / Nagad / COD</button>`:'';
+ $$('[data-rm]').forEach(b=>b.onclick=()=>toggleCart(+b.dataset.rm));
+}
+function openCart(){$('#drawer').classList.add('show');$('#scrim').classList.add('show')}
+function closeCart(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show')}
+$('#cartBtn').onclick=openCart;
+function checkout(){const n=cart.size;cart.clear();syncCart();renderCourses();closeCart();toast(`অর্ডার সম্পন্ন! ${n} item${n>1?'s':''} confirmed — access sent by SMS 🎓`)}
+renderCourses();syncCart();
+
+/* faq */
+const faqs=[['আমি কি সেকেন্ড টাইমার হিসেবে আবেদন করতে পারব?','Depends on the university. DU, BUET and medical do not allow second timers; GST cluster, Rajshahi and Chittagong generally do (with conditions). Use the eligibility checker above — tick “second time” and it applies the rules for you.'],
+['What GPA do I need for public universities?','It varies: GST cluster starts around 7.0 combined (SSC+HSC), most general universities 7.5–8.0, medical 9.0 and BUET 9.5 with subject conditions. Every card above shows the minimum for that unit.'],
+['How do I pay for courses and books?','bKash, Nagad, cards, or cash on delivery for printed books anywhere in the 64 districts. Course access activates instantly after mobile payment; books arrive in 2–4 days.'],
+['Will I really get deadline alerts for free?','Yes — follow any university and we send SMS + email alerts for circulars, admit cards, seat plans and results. Free forever; courses and books are how we earn.'],
+['Is VarsityBD an official university website?','No. We are an independent information and preparation platform. We verify circulars daily against official sources, but always confirm final details on the university\'s own website before applying.']];
+$('#faqList').innerHTML=faqs.map(f=>`<div class="acc"><button aria-expanded="false">${f[0]}<span class="chev">▾</span></button><div class="ans"><p>${f[1]}</p></div></div>`).join('');
+$$('.acc button').forEach(b=>b.onclick=()=>{const a=b.parentElement,open=a.classList.contains('open');$$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!open){a.classList.add('open');b.setAttribute('aria-expanded','true')}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

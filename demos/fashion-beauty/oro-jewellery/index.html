@@ -1,0 +1,350 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORO — Fine Jewellery in 18k Gold</title><meta name="description" content="ORO is a fictional fine jewellery house concept: 18k gold pieces priced plainly, macro craftsmanship, collections and private appointment booking.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#faf6ee;color:#2b1d12;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--ivory:#faf6ee;--gold:#b08a3e;--gold2:#d4af5f;--esp:#241610;--mut:#8a7663;--line:#e7dbc4;--serif:"Serif Display",Georgia,serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1340px;margin:0 auto;padding:0 36px}
+.announce{background:var(--esp);color:#e9d9b8;text-align:center;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;padding:11px 14px}
+header{position:sticky;top:0;z-index:60;background:rgba(250,246,238,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;gap:20px}
+nav{display:flex;gap:30px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}nav a:hover{color:var(--gold)}
+.logo{font-family:var(--serif);font-size:40px;letter-spacing:.5em;padding-left:.5em;font-weight:600;text-align:center}
+.hact{display:flex;gap:10px;justify-content:flex-end;align-items:center}
+.bookbtn{background:var(--esp);color:#f3e6c8;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;padding:13px 22px}.bookbtn:hover{background:var(--gold);color:#fff}
+.iconbtn{position:relative;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#fff}
+.count{position:absolute;top:-5px;right:-5px;background:var(--gold);color:#fff;font-size:11px;font-weight:800;min-width:19px;height:19px;border-radius:20px;display:grid;place-items:center}
+/* centred hero */
+.hero{text-align:center;padding:78px 0 0;position:relative;overflow:hidden}
+.hero .kick{letter-spacing:.4em;text-transform:uppercase;font-size:11.5px;font-weight:700;color:var(--gold)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(58px,8vw,124px);line-height:1.0;margin:24px auto 20px;max-width:1000px}
+h1 em{font-style:italic;color:var(--gold)}
+.hero p.lead{color:var(--mut);font-size:17.5px;line-height:1.75;max-width:600px;margin:0 auto}
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--esp);color:#f3e6c8;font-weight:700;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;padding:18px 32px;transition:.25s}
+.btn:hover{background:var(--gold);color:#fff;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--esp);border:1px solid #cdbb96}.btn.ghost:hover{border-color:var(--gold);color:var(--gold);background:transparent}
+.hero-media{margin-top:64px;position:relative}
+.hero-media img{width:100%;height:640px;object-fit:cover;object-position:center 42%}
+.hero-media:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,rgba(36,22,16,.55))}
+.hero-caption{position:absolute;z-index:2;left:0;right:0;bottom:34px;color:#f7ecd2;text-align:center;padding:0 20px}
+.hero-caption small{letter-spacing:.34em;text-transform:uppercase;font-size:11px;color:var(--gold2)}
+.hero-caption h2{font-family:var(--serif);font-size:clamp(30px,4vw,48px);font-weight:500;margin-top:8px}
+.hero-caption p{color:#e3d2ae;margin-top:6px;font-size:14.5px}
+/* appointment bar */
+.bookbar{background:var(--esp);color:#f3e6c8}
+.bookbar .wrap{display:grid;grid-template-columns:auto 1fr 1fr 1fr auto;gap:0;align-items:stretch}
+.bookbar .bb-title{padding:26px 30px 26px 0;display:flex;flex-direction:column;justify-content:center}
+.bookbar .bb-title small{letter-spacing:.3em;text-transform:uppercase;font-size:10.5px;color:var(--gold2)}
+.bookbar .bb-title b{font-family:var(--serif);font-size:27px;font-weight:500;margin-top:4px;white-space:nowrap}
+.field{border-left:1px solid rgba(243,230,200,.18);padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:7px}
+.field label{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:#c9b58c;font-weight:700}
+.field select,.field input{background:transparent;border:0;color:#fff;font:600 16px Inter;outline:0;width:100%}
+.field select option{color:#241610}.field input::-webkit-calendar-picker-indicator{filter:invert(.85)}
+.bb-go{background:var(--gold);color:#fff;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;padding:0 36px}.bb-go:hover{background:var(--gold2)}
+section{padding:108px 0}
+.sec-head{text-align:center;max-width:760px;margin:0 auto 56px}
+.sec-head .kick{letter-spacing:.4em;text-transform:uppercase;font-size:11.5px;font-weight:700;color:var(--gold)}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(44px,5.4vw,72px);line-height:1.04;margin:18px 0 16px}
+.sec-head h2 em{font-style:italic;color:var(--gold)}.sec-head p{color:var(--mut);line-height:1.75}
+/* collections */
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.col{position:relative;overflow:hidden;min-height:520px;background:var(--esp)}
+.col img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.3s ease;opacity:.94}
+.col:hover img{transform:scale(1.07)}
+.col:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 48%,rgba(30,18,10,.82))}
+.col .tx{position:absolute;z-index:2;left:30px;right:30px;bottom:28px;color:#f7ecd2}
+.col small{letter-spacing:.32em;text-transform:uppercase;font-size:10.5px;color:var(--gold2)}
+.col h3{font-family:var(--serif);font-size:40px;font-weight:500;margin:8px 0 6px}
+.col p{color:#e0cda6;font-size:14px;line-height:1.6}
+.col .from{margin-top:14px;font-size:13px;letter-spacing:.14em;text-transform:uppercase}.col .from b{color:#fff;font-family:var(--serif);font-size:22px;letter-spacing:0}
+/* pieces price-led */
+.filters{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.chip{border:1px solid #cdbb96;padding:11px 24px;border-radius:30px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;background:#fff}
+.chip.on,.chip:hover{background:var(--esp);color:#f3e6c8;border-color:var(--esp)}
+.resultline{text-align:center;color:var(--mut);font-size:13.5px;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);overflow:hidden;transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 28px 54px rgba(90,64,25,.16)}
+.card .ph{position:relative;aspect-ratio:4/4.4;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s}.card:hover .ph img{transform:scale(1.08)}
+.tag{position:absolute;top:14px;left:14px;background:rgba(36,22,16,.88);color:var(--gold2);font-size:10px;letter-spacing:.22em;text-transform:uppercase;padding:7px 11px;z-index:2}
+.wish{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:16px;z-index:2}.wish.on{color:#b03a2e}
+.card .bd{padding:22px;text-align:center}.card small{letter-spacing:.26em;text-transform:uppercase;font-size:10px;color:var(--gold);font-weight:700}
+.card h3{font-family:var(--serif);font-size:27px;font-weight:600;margin:7px 0 4px}
+.card .spec{color:var(--mut);font-size:13px}
+.price{margin:14px 0 4px}.price b{font-family:var(--serif);font-size:31px;font-weight:600}.price s{color:var(--mut);margin-left:8px}
+.finance{color:var(--mut);font-size:12.5px;margin-bottom:16px}.finance b{color:var(--gold)}
+.add{width:100%;background:var(--esp);color:#f3e6c8;padding:15px;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}.add:hover{background:var(--gold);color:#fff}
+/* dark craft */
+.craft{background:var(--esp);color:#f3e6c8}
+.craft-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.craft .im{overflow:hidden}.craft .im img{width:100%;height:620px;object-fit:cover}
+.craft .kick{letter-spacing:.4em;text-transform:uppercase;font-size:11.5px;font-weight:700;color:var(--gold2)}
+.craft h2{font-family:var(--serif);font-weight:500;font-size:clamp(42px,4.8vw,64px);line-height:1.05;margin:18px 0 20px}
+.craft h2 em{font-style:italic;color:var(--gold2)}.craft p{color:#cdbb96;line-height:1.8;max-width:520px}
+.craft ul{list-style:none;margin-top:36px}.craft li{display:flex;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid rgba(243,230,200,.18);font-size:14.5px}
+.craft li b{font-family:var(--serif);font-size:24px;color:var(--gold2);white-space:nowrap}
+/* price transparency */
+.ledger{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.led{background:#fff;border:1px solid var(--line);padding:38px;text-align:center}
+.led .pct{font-family:var(--serif);font-size:64px;font-style:italic;color:var(--gold)}
+.led h3{font-family:var(--serif);font-size:27px;font-weight:600;margin:10px 0 8px}.led p{color:var(--mut);line-height:1.7;font-size:14.5px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.quote{background:#fff;border:1px solid var(--line);padding:38px;text-align:center}
+.quote .stars{color:var(--gold);letter-spacing:.2em}.quote p{font-family:var(--serif);font-size:25px;line-height:1.35;font-style:italic;margin:18px 0 22px}
+.quote footer{color:var(--mut);font-size:13px}.quote footer b{color:var(--esp);display:block}
+.faq{max-width:860px;margin:0 auto}.acc{border-top:1px solid var(--line)}.acc:last-child{border-bottom:1px solid var(--line)}
+.acc button{width:100%;display:flex;justify-content:space-between;gap:18px;text-align:left;padding:24px 4px;font-family:var(--serif);font-size:26px;font-weight:500}
+.acc .panel{max-height:0;overflow:hidden;transition:max-height .4s}.acc .panel p{color:var(--mut);line-height:1.75;padding:0 4px 26px;max-width:680px}
+.news{text-align:center;background:linear-gradient(180deg,#f4ead3,var(--ivory));border-block:1px solid var(--line)}
+.news h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,64px)}.news h2 em{font-style:italic;color:var(--gold)}
+.news p{color:var(--mut);margin:16px auto 30px;max-width:500px;line-height:1.7}
+.news form{display:flex;max-width:530px;margin:0 auto;border:1px solid #cdbb96;background:#fff}
+.news input{flex:1;border:0;outline:0;padding:17px 20px;font:inherit;min-width:0}
+.news form button{background:var(--esp);color:#f3e6c8;font-weight:700;padding:0 28px;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+.msg{margin-top:15px;font-weight:600;color:var(--gold);min-height:20px}
+footer.site{background:var(--esp);color:#e9d9b8;padding:78px 0 0}.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:42px;padding-bottom:56px}
+.fgrid h4{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:18px}
+.fgrid a{display:block;color:#c4ae87;padding:6px 0;font-size:14px}.fgrid a:hover{color:#fff}
+.fgrid p{color:#c4ae87;line-height:1.75;max-width:320px;margin-top:14px}
+.fbot{border-top:1px solid rgba(243,230,200,.16);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#a68f68;font-size:12.5px}
+/* drawer + modal */
+.scrim{position:fixed;inset:0;background:rgba(30,18,10,.62);opacity:0;pointer-events:none;transition:.3s;z-index:80}.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,92vw);background:var(--ivory);z-index:90;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:none}.drawer header{position:static;background:none;border-bottom:1px solid var(--line);padding:22px 26px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3{font-family:var(--serif);font-size:29px;font-weight:500}
+.ship{padding:18px 26px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mut)}.ship b{color:var(--esp)}
+.bar{height:6px;background:#eee0c4;margin-top:11px}.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .5s}
+.items{flex:1;overflow:auto;padding:8px 26px}.citem{display:flex;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}.citem img{width:72px;height:84px;object-fit:cover}
+.citem h4{font-family:var(--serif);font-size:21px}.citem p{color:var(--mut);font-size:13px;margin:3px 0}
+.qty{display:inline-flex;border:1px solid var(--line);margin-top:7px;background:#fff}.qty button{width:29px;height:29px}.qty span{width:30px;display:grid;place-items:center}
+.rm{color:var(--mut);font-size:12px;text-decoration:underline;margin-left:11px}.empty{color:var(--mut);text-align:center;padding:56px 8px;line-height:1.7}
+.dfoot{padding:22px 26px;border-top:1px solid var(--line);background:#fff}.dfoot .row{display:flex;justify-content:space-between;margin-bottom:7px;color:var(--mut)}
+.dfoot .row.total{color:var(--esp);font-size:19px;font-weight:800;margin:13px 0}
+.checkout{width:100%;background:var(--esp);color:#f3e6c8;padding:17px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;opacity:0;pointer-events:none;transition:.3s}
+.modal.open{opacity:1;pointer-events:auto}
+.modal .box{background:var(--ivory);max-width:560px;width:100%;padding:48px 46px;position:relative;box-shadow:0 40px 90px rgba(30,18,10,.4);transform:translateY(16px);transition:.35s;max-height:92dvh;overflow:auto}
+.modal.open .box{transform:none}
+.modal .kick{letter-spacing:.36em;text-transform:uppercase;font-size:11px;font-weight:700;color:var(--gold)}
+.modal h3{font-family:var(--serif);font-size:40px;font-weight:500;margin:14px 0 10px}.modal h3 em{font-style:italic;color:var(--gold)}
+.modal p{color:var(--mut);line-height:1.7}
+.modal .summary{margin:26px 0;border-block:1px solid var(--line)}
+.modal .summary div{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--line);font-size:14.5px}
+.modal .summary div:first-child{border-top:0}.modal .summary span{color:var(--mut)}
+.modal .close{position:absolute;top:16px;right:16px;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#fff}
+.modal .btn{width:100%;justify-content:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--esp);color:#f3e6c8;padding:15px 24px;font-weight:600;font-size:14px;z-index:120;transition:.4s;max-width:92vw;text-align:center;box-shadow:0 20px 44px rgba(30,18,10,.4)}.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .85s,transform .85s}.reveal.in{opacity:1;transform:none}
+.mnav{display:none}
+@media(max-width:1020px){.cols,.ledger,.proof{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.craft-grid{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}nav{display:none}.head{grid-template-columns:auto 1fr auto}.logo{text-align:left}
+.bookbar .wrap{grid-template-columns:1fr 1fr}.bookbar .bb-title{grid-column:1/3;padding:24px 0 6px}.field{border-left:0;border-top:1px solid rgba(243,230,200,.18);padding:16px 8px 16px 0}.bb-go{grid-column:1/3;padding:18px;margin-bottom:22px}}
+@media(max-width:640px){.wrap{padding:0 20px}.hero{padding-top:52px}.hero-media img{height:460px}section{padding:74px 0}.craft .im img{height:420px}.modal .box{padding:38px 26px}.bookbtn{display:none}
+.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:70;background:rgba(36,22,16,.97);padding:9px 8px calc(9px + env(safe-area-inset-bottom))}.mnav a,.mnav button{flex:1;text-align:center;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#c4ae87;font-weight:700}.mnav b{display:block;font-size:18px;color:var(--gold2)}body{padding-bottom:64px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.logo{font-size:32px}}
+</style></head><body>
+<div class="announce">Complimentary insured delivery worldwide · 60-day returns · Lifetime resizing</div>
+<header><div class="wrap head">
+<nav aria-label="Primary"><a href="#collections">Collections</a><a href="#pieces">Pieces</a><a href="#craft">Maison</a></nav>
+<a class="logo" href="#" aria-label="ORO home">ORO</a>
+<div class="hact"><button class="bookbtn" data-book-open>Book appointment</button>
+<button class="iconbtn" id="bagBtn" aria-label="Open bag">♡<span class="count" id="bagCount">0</span></button></div>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<p class="kick">Maison ORO — Est. 2016</p>
+<h1>Gold, weighed<br><em>honestly.</em></h1>
+<p class="lead">18k solid gold and laboratory-grown diamonds, priced by material and making — never by mystique. Every piece lists its weight, its stones, and its price. In that order.</p>
+<div class="hero-cta"><a class="btn" href="#pieces">Shop the pieces</a><button class="btn ghost" data-book-open>Private appointment</button></div>
+</div>
+<div class="hero-media"><img src="assets/hero.jpg" alt="Macro photograph of a gold diamond ring and necklace on ivory silk">
+<div class="hero-caption"><small>The Solitaire Edit</small><h2>The Aurelia Ring — 1.02ct</h2><p>18k yellow gold · D colour · VS1 · <b>$2,450</b> — or $205/mo for 12 months</p></div>
+</div></div>
+
+<div class="bookbar" id="book"><div class="wrap">
+<div class="bb-title"><small>Private salon</small><b>Book a viewing</b></div>
+<div class="field"><label for="bkService">Appointment</label>
+<select id="bkService"><option>Engagement ring consultation</option><option>Wedding bands fitting</option><option>Collection viewing</option><option>Heirloom redesign</option></select></div>
+<div class="field"><label for="bkDate">Date</label><input type="date" id="bkDate"></div>
+<div class="field"><label for="bkTime">Time</label>
+<select id="bkTime"><option>10:00</option><option>11:30</option><option selected>14:00</option><option>15:30</option><option>17:00</option><option>18:30</option></select></div>
+<button class="bb-go" id="bkGo">Reserve</button>
+</div></div>
+
+<section id="collections"><div class="wrap">
+<div class="sec-head reveal"><p class="kick">Collections</p><h2>Three ways<br>to wear <em>light.</em></h2>
+<p>Each collection is made to order in our atelier — allow 10–14 days, because gold deserves better than a warehouse shelf.</p></div>
+<div class="cols">
+<article class="col reveal"><img src="assets/p1.jpg" alt="Gold diamond ring on ivory silk"><div class="tx"><small>01 — Rings</small><h3>The Solitaire Edit</h3><p>Single stones, cathedral settings, nothing to hide behind.</p><p class="from">From <b>$1,290</b></p></div></article>
+<article class="col reveal"><img src="assets/p2.jpg" alt="Gold pendant necklace worn on skin"><div class="tx"><small>02 — Necklaces</small><h3>Medallions &amp; Chains</h3><p>Hand-finished medallions on chains weighed to the gram.</p><p class="from">From <b>$640</b></p></div></article>
+<article class="col reveal"><img src="assets/p3.jpg" alt="Gold hoop earrings on ivory silk"><div class="tx"><small>03 — Earrings &amp; Bracelets</small><h3>Everyday Gold</h3><p>Hoops and chains built for daily wear, priced for real life.</p><p class="from">From <b>$380</b></p></div></article>
+</div></div></section>
+
+<section id="pieces" style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal"><p class="kick">The Pieces</p><h2>Priced plainly,<br><em>made slowly.</em></h2>
+<p>Weight, stones and making — itemised on every card. Finance is interest-free over 12 months, shown next to every price.</p></div>
+<div class="filters" role="group" aria-label="Filter pieces">
+<button class="chip on" data-filter="all">All pieces</button><button class="chip" data-filter="rings">Rings</button>
+<button class="chip" data-filter="necklaces">Necklaces</button><button class="chip" data-filter="everyday">Everyday Gold</button></div>
+<p class="resultline" id="resultLine"></p><div class="grid" id="grid"></div>
+</div></section>
+
+<div class="craft" id="craft"><section style="padding:0"><div class="wrap craft-grid" style="padding-top:108px;padding-bottom:108px">
+<div class="im reveal"><img src="assets/p4.jpg" alt="Gold bracelet on a wrist with a silk sleeve"></div>
+<div class="reveal"><p class="kick">Inside the maison</p><h2>One bench.<br>One pair of hands.<br><em>Your piece.</em></h2>
+<p>Every ORO piece is cast, set and polished by a single goldsmith who signs the inside of the band. No production line, no anonymous finishing — a name you can write to.</p>
+<ul><li><span>Recycled 18k gold, fully traceable</span><b>100%</b></li>
+<li><span>Lab-grown diamonds, certified</span><b>D–F · VS+</b></li>
+<li><span>Days from order to door</span><b>10–14</b></li>
+<li><span>Resizing &amp; refinishing</span><b>Lifetime</b></li></ul>
+<div class="hero-cta" style="justify-content:flex-start;margin-top:36px"><button class="btn" data-book-open style="background:var(--gold);color:#fff">Meet your goldsmith</button></div>
+</div></div></section></div>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><p class="kick">Price transparency</p><h2>Where the<br><em>money goes.</em></h2>
+<p>Traditional maisons mark up 8–10×. We publish our ledger instead — the same one on every product page.</p></div>
+<div class="ledger">
+<article class="led reveal"><div class="pct">58%</div><h3>Materials</h3><p>Recycled 18k gold at spot price plus certified lab-grown stones. The largest share, as it should be.</p></article>
+<article class="led reveal"><div class="pct">27%</div><h3>Making</h3><p>Your goldsmith’s bench time — casting, setting, polishing — paid at atelier rates, not piece rates.</p></article>
+<article class="led reveal"><div class="pct">15%</div><h3>Everything else</h3><p>Salon, insured delivery, lifetime care and a margin we can say out loud. That is the whole ledger.</p></article>
+</div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal"><p class="kick">Worn daily</p><h2>Proposals,<br><em>accepted.</em></h2><p>4.97 average across 3,840 verified orders and salon appointments.</p></div>
+<div class="proof">
+<article class="quote reveal"><div class="stars">★★★★★</div><p>“She said yes before I finished the question. The ring did half the talking.”</p><footer><b>Arif &amp; Nadia — Dhaka</b>Aurelia Ring 1.02ct · Verified</footer></article>
+<article class="quote reveal"><div class="stars">★★★★★</div><p>“The appointment felt like a gallery visit. No pressure, just gold and good light.”</p><footer><b>Claire D. — Paris</b>Salon appointment · Verified</footer></article>
+<article class="quote reveal"><div class="stars">★★★★★</div><p>“I compared the ledger with a heritage maison. Same gold, a third of the price.”</p><footer><b>Marcus L. — Singapore</b>Medallion Necklace · Verified</footer></article>
+</div></div></section>
+
+<section id="faq" style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal"><p class="kick">Questions</p><h2>Before the<br><em>appointment</em></h2></div>
+<div class="faq">
+<div class="acc"><button aria-expanded="false">Are the diamonds real?<span>+</span></button><div class="panel"><p>Yes — laboratory-grown diamonds are chemically and optically identical to mined stones, certified D–F colour and VS clarity or better. They cost less and carry no mining footprint, which is why our ledger looks the way it does.</p></div></div>
+<div class="acc"><button aria-expanded="false">What happens at a private appointment?<span>+</span></button><div class="panel"><p>Forty-five unhurried minutes in the salon (or by video) with a specialist and, for rings, sample settings in your size. Coffee, honest pricing, zero obligation — most guests book a second visit before deciding.</p></div></div>
+<div class="acc"><button aria-expanded="false">How long does made-to-order take?<span>+</span></button><div class="panel"><p>10–14 days from order to insured delivery, worldwide. Need it sooner for a proposal date? Tell us at booking — the atelier keeps two rush benches each week.</p></div></div>
+<div class="acc"><button aria-expanded="false">Returns and resizing?<span>+</span></button><div class="panel"><p>60-day returns, unworn, full refund. Resizing and refinishing are free for life — post it to us insured, we return it the same way.</p></div></div>
+</div></div></section>
+
+<section class="news"><div class="wrap reveal"><p class="kick" style="letter-spacing:.4em;text-transform:uppercase;font-size:11.5px;font-weight:700;color:var(--gold)">The Salon List</p>
+<h2>First viewings, <em>quietly first</em></h2>
+<p>New pieces and salon evenings, announced to the list a week before anyone else. One letter a month, written like one.</p>
+<form id="newsForm"><label for="newsEmail" style="position:absolute;left:-9999px">Email address</label><input id="newsEmail" type="email" placeholder="your@email.com" autocomplete="email"><button type="submit">Join</button></form>
+<p class="msg" id="newsMsg" role="status"></p></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="#" style="text-align:left;padding-left:0">ORO</a><p>A fictional fine jewellery house concept. 18k recycled gold, certified lab-grown diamonds, prices published like a ledger.</p></div>
+<div><h4>Collections</h4><a href="#collections">The Solitaire Edit</a><a href="#collections">Medallions &amp; Chains</a><a href="#collections">Everyday Gold</a><a href="#pieces">All pieces</a></div>
+<div><h4>Maison</h4><a href="#craft">The atelier</a><a href="#book">Book appointment</a><a href="#faq">Price ledger</a><a href="#faq">Lifetime care</a></div>
+<div><h4>Care</h4><a href="#faq">60-day returns</a><a href="#faq">Free resizing</a><a href="#faq">Insured delivery</a><a href="#faq">Ring size guide</a></div>
+</div><div class="fbot"><span>© 2026 ORO — concept demo, not a real store.</span><span>Dhaka · Paris · Singapore</span><span>Visa · Mastercard · Amex · 12-mo finance</span></div></div></footer>
+
+<nav class="mnav" aria-label="Mobile"><a href="#collections"><b>◇</b>Collections</a><a href="#pieces"><b>✦</b>Pieces</a><button data-book-open><b>◷</b>Book</button><button id="mBag"><b>♡</b>Bag</button></nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"><header><h3>Your bag <span id="drawerCount"></span></h3><button class="iconbtn" id="closeDrawer" aria-label="Close bag">✕</button></header>
+<div class="ship" id="shipMsg"></div><div class="items" id="items"></div>
+<div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal">$0</span></div><div class="row"><span>Insured delivery</span><span id="delivery">—</span></div>
+<div class="row total"><span>Total</span><span id="total">$0</span></div><button class="checkout" id="checkout">Checkout securely</button></div></aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="box"><button class="close" id="modalClose" aria-label="Close">✕</button>
+<p class="kick">Private salon</p><h3 id="modalTitle">Your appointment, <em>reserved.</em></h3>
+<p id="modalIntro">We have held the salon for you. A confirmation letter with directions and your specialist’s name is on its way.</p>
+<div class="summary" id="modalSummary"></div>
+<button class="btn" id="modalDone">Wonderful — thank you</button>
+<p style="text-align:center;margin-top:16px;font-size:13px">Need to move it? Reply to the confirmation letter anytime.</p>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const PRODUCTS=[
+{id:1,name:"The Aurelia Ring",cat:"rings",catLabel:"Rings",spec:"1.02ct · D · VS1 · 4.1g 18k gold",price:2450,was:3100,img:"assets/p1.jpg",tag:"Bestseller"},
+{id:2,name:"Medallion Necklace",cat:"necklaces",catLabel:"Necklaces",spec:"18k gold · 6.8g · 45cm chain",price:890,was:null,img:"assets/p2.jpg",tag:"Hand-finished"},
+{id:3,name:"Classic Gold Hoops",cat:"everyday",catLabel:"Everyday Gold",spec:"18k gold · 3.2g · 22mm",price:460,was:560,img:"assets/p3.jpg",tag:"-18%"},
+{id:4,name:"Chain Bracelet",cat:"everyday",catLabel:"Everyday Gold",spec:"18k gold · 5.4g · 19cm",price:720,was:null,img:"assets/p4.jpg",tag:"Daily wear"},
+{id:5,name:"Aurelia, Up Close",cat:"rings",catLabel:"Rings",spec:"0.70ct · E · VS1 · 3.6g 18k gold",price:1790,was:2200,img:"assets/p5.jpg",tag:"-19%"},
+{id:6,name:"Pendant, Detail",cat:"necklaces",catLabel:"Necklaces",spec:"18k gold · 4.9g · 40cm chain",price:640,was:null,img:"assets/p6.jpg",tag:"New"},
+{id:7,name:"Solitaire on Silk",cat:"rings",catLabel:"Rings",spec:"1.50ct · D · VVS2 · 4.4g 18k gold",price:3480,was:4200,img:"assets/p7.jpg",tag:"-17%"},
+{id:8,name:"Hoops, Macro",cat:"everyday",catLabel:"Everyday Gold",spec:"18k gold · 4.0g · 28mm",price:540,was:null,img:"assets/p8.jpg",tag:"Restocked"}];
+let cart=[],wishlist=new Set();
+const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString();
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2800)}
+function render(filter="all"){
+ const list=PRODUCTS.filter(p=>filter==="all"||p.cat===filter);
+ $("#resultLine").textContent=list.length+" pieces"+(filter==="all"?" across the maison":" in this collection")+" — every price itemised, finance interest-free.";
+ $("#grid").innerHTML=list.map(p=>`<article class="card"><div class="ph"><span class="tag">${p.tag}</span>
+ <button class="wish ${wishlist.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${p.name}">${wishlist.has(p.id)?"♥":"♡"}</button>
+ <img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="bd"><small>${p.catLabel}</small><h3>${p.name}</h3>
+ <p class="spec">${p.spec}</p>
+ <div class="price"><b>${money(p.price)}</b>${p.was?`<s>${money(p.was)}</s>`:""}</div>
+ <p class="finance">or <b>${money(Math.round(p.price/12))}/mo</b> × 12, interest-free</p>
+ <button class="add" data-add="${p.id}">Add to bag</button></div></article>`).join("");
+}
+render();
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("on"));b.classList.add("on");render(b.dataset.filter)});
+$("#grid").addEventListener("click",e=>{const ad=e.target.closest("[data-add]"),wi=e.target.closest("[data-wish]");
+ if(wi){const id=+wi.dataset.wish;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);wi.textContent=wishlist.has(id)?"♥":"♡";wi.classList.toggle("on",wishlist.has(id));toast(wishlist.has(id)?"Saved to wishlist":"Removed from wishlist")}
+ if(ad){const p=PRODUCTS.find(x=>x.id==ad.dataset.add);addToCart({key:"p"+p.id,name:p.name,price:p.price,img:p.img,note:p.spec})}});
+function addToCart(item){const f=cart.find(i=>i.key===item.key);f?f.qty++:cart.push({...item,qty:1});
+ updateCart();toast(item.name+" added to your bag");openDrawer()}
+function updateCart(){
+ const n=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0);
+ $("#bagCount").textContent=n;$("#drawerCount").textContent=n?"("+n+")":"";
+ $("#shipMsg").innerHTML=cart.length?`<b>Insured delivery is complimentary</b> on every ORO order.`:"Complimentary insured delivery, worldwide.";
+ $("#items").innerHTML=cart.length?cart.map(i=>`<div class="citem"><img src="${i.img}" alt="${i.name}"><div><h4>${i.name}</h4><p>${i.note} · ${money(i.price)}</p>
+ <span class="qty"><button data-dec="${i.key}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-inc="${i.key}" aria-label="Increase quantity">+</button></span>
+ <button class="rm" data-rm="${i.key}">Remove</button></div></div>`).join(""):`<div class="empty">Your bag is empty.<br>The Aurelia is patient. Mostly.</div>`;
+ $("#subtotal").textContent=money(sub);$("#delivery").textContent=cart.length?"Free":"—";$("#total").textContent=money(sub);
+}
+$("#items").addEventListener("click",e=>{const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rm=e.target.closest("[data-rm]");
+ if(inc)cart.find(i=>i.key===inc.dataset.inc).qty++;
+ if(dec){const i=cart.find(i=>i.key===dec.dataset.dec);i.qty--;if(i.qty<1)cart=cart.filter(x=>x!==i)}
+ if(rm)cart=cart.filter(i=>i.key!==rm.dataset.rm);if(inc||dec||rm)updateCart()});
+function openDrawer(){$("#drawer").classList.add("open");$("#scrim").classList.add("open")}
+function closeAll(){$("#drawer").classList.remove("open");$("#modal").classList.remove("open");$("#scrim").classList.remove("open")}
+$("#bagBtn").onclick=openDrawer;$("#mBag").onclick=openDrawer;$("#closeDrawer").onclick=closeAll;$("#scrim").onclick=closeAll;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+$("#checkout").onclick=()=>toast(cart.length?"Demo checkout — no real order placed. Merci.":"Your bag is empty — choose a piece first.");
+updateCart();
+/* appointment booking */
+const dateInput=$("#bkDate");
+const min=new Date(Date.now()+864e5),max=new Date(Date.now()+45*864e5);
+dateInput.min=min.toISOString().slice(0,10);dateInput.max=max.toISOString().slice(0,10);
+dateInput.value=new Date(Date.now()+3*864e5).toISOString().slice(0,10);
+function openBooking(){
+ const service=$("#bkService").value,time=$("#bkTime").value;
+ const d=new Date(dateInput.value+"T12:00:00");
+ if(isNaN(d)){toast("Please choose a date for your appointment.");dateInput.focus();return}
+ const nice=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ $("#modalSummary").innerHTML=`
+  <div><span>Appointment</span><b>${service}</b></div>
+  <div><span>Date</span><b>${nice}</b></div>
+  <div><span>Time</span><b>${time} (45 minutes)</b></div>
+  <div><span>Salon</span><b>ORO Private Salon, Gulshan</b></div>
+  <div><span>Reference</span><b>ORO-${Math.floor(1000+Math.random()*9000)}</b></div>`;
+ $("#modal").classList.add("open");$("#scrim").classList.add("open");
+}
+$("#bkGo").onclick=openBooking;
+document.querySelectorAll("[data-book-open]").forEach(b=>b.onclick=()=>{
+ document.getElementById("book").scrollIntoView({behavior:"smooth"});
+ setTimeout(()=>toast("Choose a date and time — then tap Reserve."),650)});
+$("#modalClose").onclick=closeAll;$("#modalDone").onclick=()=>{closeAll();toast("Appointment reserved — see you at the salon.")};
+document.querySelectorAll(".acc button").forEach(b=>b.onclick=()=>{const p=b.nextElementSibling,open=b.getAttribute("aria-expanded")==="true";
+ document.querySelectorAll(".acc button").forEach(x=>{x.setAttribute("aria-expanded","false");x.nextElementSibling.style.maxHeight=0;x.querySelector("span").textContent="+"});
+ if(!open){b.setAttribute("aria-expanded","true");p.style.maxHeight=p.scrollHeight+"px";b.querySelector("span").textContent="−"}});
+$("#newsForm").onsubmit=e=>{e.preventDefault();const v=$("#newsEmail").value.trim();
+ $("#newsMsg").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Welcome to the Salon List — first viewings, quietly first.":"Please enter a valid email address.";
+ if($("#newsMsg").textContent.startsWith("Welcome"))$("#newsEmail").value=""};
+const io=new IntersectionObserver(es=>es.forEach(x=>x.isIntersecting&&x.target.classList.add("in")),{threshold:.1});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

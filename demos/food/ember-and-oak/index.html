@@ -1,0 +1,255 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ember & Oak — Wood-fire fine dining</title><meta name="description" content="Ember & Oak is a fictional fine-dining concept: dark luxury serif, reservation bar overlapping the hero, menu highlight tabs and chef story.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Jost,system-ui,sans-serif;background:#12100e;color:#f0e7d8;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--copper:#c87f4a;--copper2:#a8642f;--cream:#f0e7d8;--mut:#a99c88;--line:rgba(240,231,216,.15);--card:#1a1714}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--copper);outline-offset:3px}
+.wrap{max-width:1260px;margin:0 auto;padding:0 34px}
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}header.sc{background:rgba(18,16,14,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:38px;height:80px}
+.logo{font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:600;letter-spacing:.04em}.logo i{color:var(--copper);font-style:italic}.logo small{display:block;font-family:Jost;font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--mut)}
+nav.main{display:flex;gap:34px;font-size:13px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}nav.main a{opacity:.88}nav.main a:hover{opacity:1;color:var(--copper)}.head .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--copper);color:#1d1208;font-weight:700;padding:14px 28px;border-radius:2px;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;transition:.25s}
+.btn:hover{background:#dc9660;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(240,231,216,.45)}.btn.ghost:hover{border-color:var(--copper);color:var(--copper)}
+.burger{display:none;font-size:25px}
+/* HERO + overlapping reservation */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:100%;object-fit:cover;animation:slowzoom 24s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1.02)}to{transform:scale(1.11)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.88) 8%,rgba(10,8,6,.45) 52%,rgba(10,8,6,.18)),linear-gradient(0deg,#12100e 2%,transparent 34%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:170px 0 190px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.4em;text-transform:uppercase;color:var(--copper);display:flex;align-items:center;gap:16px}.kicker:before{content:"";width:46px;height:1px;background:var(--copper)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(56px,8vw,118px);line-height:.98;margin:24px 0 22px}h1 em{font-style:italic;color:var(--copper)}
+.lede{font-size:18.5px;line-height:1.7;color:#ddd0ba;max-width:540px;font-weight:400}.lede b{color:#fff;font-weight:600}
+.hero-meta{display:flex;gap:14px;flex-wrap:wrap;margin-top:32px}
+.hero-meta span{border:1px solid rgba(240,231,216,.35);background:rgba(18,16,14,.45);backdrop-filter:blur(8px);padding:10px 18px;border-radius:99px;font-size:13.5px;font-weight:600;letter-spacing:.05em}
+.hero-meta b{color:var(--copper)}
+.reserve{position:relative;z-index:5;margin-top:-118px}
+.reserve .bar{background:#1d1915;border:1px solid rgba(200,127,74,.4);border-radius:6px;box-shadow:0 40px 90px rgba(0,0,0,.55);padding:26px 30px;display:grid;grid-template-columns:1.25fr 1fr 1fr auto;gap:22px;align-items:end}
+.reserve h2{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:27px;grid-column:1/-1;display:flex;align-items:center;gap:18px}
+.reserve h2:after{content:"";flex:1;height:1px;background:var(--line)}
+.reserve h2 small{font-family:Jost;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper)}
+label{display:block;font-size:11px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+input,select,textarea{width:100%;background:#12100e;border:1px solid var(--line);border-radius:3px;color:var(--cream);padding:14px 15px;font:inherit;font-size:15.5px;outline:0;transition:.2s;color-scheme:dark}
+input:focus,select:focus,textarea:focus{border-color:var(--copper)}
+#resmsg{grid-column:1/-1;font-weight:600;min-height:22px;line-height:1.55}
+section{padding:96px 0}.sec-head{text-align:center;max-width:720px;margin:0 auto 52px}
+.sec-head .kicker{justify-content:center}.sec-head .kicker:after{content:"";width:46px;height:1px;background:var(--copper)}
+.sec-head h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.05;margin:20px 0 16px}
+.sec-head h2 em{font-style:italic;color:var(--copper)}
+.sec-head p{color:var(--mut);line-height:1.75;font-size:16.5px}
+.orn{display:flex;align-items:center;gap:16px;justify-content:center;color:var(--copper);margin-top:26px}.orn:before,.orn:after{content:"";width:64px;height:1px;background:var(--line)}
+/* menu tabs */
+.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:44px}
+.tab{padding:13px 30px;border:1px solid var(--line);border-radius:99px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:13px;transition:.25s}
+.tab:hover{border-color:var(--copper);color:var(--copper)}.tab.on{background:var(--copper);color:#1d1208;border-color:var(--copper)}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.3s}
+.dish:hover{transform:translateY(-6px);border-color:rgba(200,127,74,.55);box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.dish .ph{position:relative;overflow:hidden}.dish img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
+.dish:hover img{transform:scale(1.07)}
+.dish .badge{position:absolute;top:15px;left:15px;background:rgba(18,16,14,.78);backdrop-filter:blur(6px);color:var(--copper);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;padding:7px 13px;border-radius:99px}
+.dish .body{padding:24px 26px 26px}
+.dish .row{display:flex;align-items:baseline;gap:14px}
+.dish h3{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;line-height:1.12}
+.dish .dots{flex:1;border-bottom:1px dotted rgba(200,127,74,.55);transform:translateY(-5px)}
+.dish .price{font-family:"Cormorant Garamond",serif;font-size:25px;color:var(--copper);font-weight:600;white-space:nowrap}
+.dish p{color:var(--mut);line-height:1.68;font-size:15px;margin-top:10px}
+.dish .pair{margin-top:16px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:#c9b18c}
+.menu-note{text-align:center;color:var(--mut);margin-top:38px;font-size:15px}.menu-note b{color:var(--cream)}
+/* chef story */
+.chef{display:grid;grid-template-columns:1fr 1.1fr;gap:70px;align-items:center}
+.chef .phs{position:relative;padding-bottom:64px}
+.chef .phs .main{width:88%;border-radius:6px;aspect-ratio:4/4.7;object-fit:cover}
+.chef .phs .small{position:absolute;right:0;bottom:0;width:52%;border:8px solid #12100e;border-radius:6px;aspect-ratio:4/3.1;object-fit:cover}
+.chef .stamp{position:absolute;top:26px;left:-14px;background:var(--copper);color:#1d1208;font-weight:700;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:11px 18px;transform:rotate(-3deg)}
+.chef h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,4.6vw,58px);line-height:1.06;margin:20px 0 22px}
+.chef h2 em{font-style:italic;color:var(--copper)}
+.chef p{color:#cfc2ab;line-height:1.82;font-size:16.5px;margin-bottom:18px}.chef p b{color:#fff;font-weight:600}
+.sig{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:31px;color:var(--copper)}
+.chefstats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px;border-top:1px solid var(--line);padding-top:30px}
+.chefstats b{font-family:"Cormorant Garamond",serif;font-size:38px;font-weight:600;display:block}.chefstats b em{color:var(--copper);font-style:normal}
+.chefstats span{color:var(--mut);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;line-height:1.5;display:block;margin-top:4px}
+/* tasting band */
+.tasting{position:relative;padding:110px 0;overflow:hidden}
+.tasting .bg{position:absolute;inset:0}.tasting .bg img{width:100%;height:100%;object-fit:cover}
+.tasting .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,8,6,.92),rgba(10,8,6,.55) 60%,rgba(10,8,6,.25))}
+.tasting .in{position:relative;z-index:2;max-width:620px}
+.tasting h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(40px,5vw,64px);line-height:1.05;margin:20px 0 18px}
+.tasting h2 em{font-style:italic;color:var(--copper)}
+.tasting p{color:#ddd0ba;line-height:1.78;font-size:17px;margin-bottom:30px}
+.courses{display:flex;gap:0;border:1px solid rgba(240,231,216,.3);border-radius:6px;overflow:hidden;margin-bottom:34px;background:rgba(18,16,14,.55);backdrop-filter:blur(8px)}
+.courses button{flex:1;padding:20px 10px;text-align:center;transition:.25s;border-right:1px solid rgba(240,231,216,.2)}
+.courses button:last-child{border-right:0}
+.courses b{font-family:"Cormorant Garamond",serif;font-size:30px;display:block;font-weight:600}
+.courses span{font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.courses button.on{background:var(--copper);color:#1d1208}.courses button.on span{color:#5a3a1c}
+/* reviews + private */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:34px 30px;text-align:center}
+.stars{color:var(--copper);letter-spacing:4px;font-size:16px}
+.review p{font-family:"Cormorant Garamond",serif;font-size:22px;line-height:1.45;font-style:italic;margin:20px 0 24px}
+.review b{display:block;font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+.review small{color:var(--mut);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+.private{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.private img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.private .body{padding:54px 50px;background:var(--card)}
+.private h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,50px);line-height:1.08;margin:18px 0 18px}
+.private h2 em{font-style:italic;color:var(--copper)}
+.private p{color:var(--mut);line-height:1.78;margin-bottom:26px}
+.private ul{list-style:none;display:grid;gap:13px;margin-bottom:34px;font-weight:500}
+.private li:before{content:"✦";color:var(--copper);margin-right:13px}
+footer{border-top:1px solid var(--line);padding:72px 0 0;background:#0d0b09}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding-bottom:52px}
+footer h4{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--copper);margin-bottom:20px}
+footer li{list-style:none;margin-bottom:13px;color:var(--mut);font-size:15px}footer a:hover{color:var(--copper)}
+.fbrand p{color:var(--mut);line-height:1.78;margin-top:18px;max-width:340px;font-size:15px}
+.fbot{border-top:1px solid var(--line);padding:24px 0;display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#7d7260}
+.reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--copper);color:#1d1208;padding:15px 27px;border-radius:99px;font-weight:700;z-index:90;transition:.35s;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:1080px){.menu-grid,.reviews{grid-template-columns:1fr 1fr}.chef,.private{grid-template-columns:1fr}.reserve .bar{grid-template-columns:1fr 1fr}nav.main{display:none}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap{padding:0 20px}.head .btn{display:none}.burger{display:block}
+nav.main.open{display:flex;position:absolute;top:80px;left:0;right:0;background:rgba(18,16,14,.97);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line)}
+.menu-grid,.reviews{grid-template-columns:1fr}.reserve .bar{grid-template-columns:1fr;padding:24px 20px}.hero-in{padding:150px 0 170px}
+.private .body{padding:38px 26px}.chefstats{grid-template-columns:1fr 1fr 1fr;gap:12px}.fgrid{grid-template-columns:1fr}section{padding:68px 0}}
+</style></head><body>
+<header id="hdr"><div class="wrap head"><a class="logo" href="#">Ember <i>&amp;</i> Oak<small>Wood-fire kitchen</small></a>
+<nav class="main" id="nav"><a href="#menu">Menu</a><a href="#chef">Chef</a><a href="#tasting">Tasting</a><a href="#private">Private dining</a></nav><span class="sp"></span>
+<a class="btn" href="#reserve">Reserve</a><button class="burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<div class="hero"><div class="bg"><img src="assets/interior.jpg" alt="Candlelit Ember and Oak dining room with copper pendant lights"></div><div class="shade"></div>
+<div class="wrap hero-in">
+<p class="kicker">Est. 2016 · One fire, every night</p>
+<h1>Cooked by fire.<br><em>Remembered</em> forever.</h1>
+<p class="lede">Everything at Ember &amp; Oak passes through oak smoke and ember heat — <b>seasonal tasting menus</b> from a kitchen with no gas, no shortcuts, and one very patient fire.</p>
+<div class="hero-meta"><span><b>★ 4.97</b> · 2,340 reviews</span><span>Tue–Sun · 5:30pm–11pm</span><span>Chef's counter · 8 seats</span></div>
+</div></div>
+
+<div class="reserve wrap" id="reserve"><form class="bar" id="resform">
+<h2>Reserve your evening <small id="slotnote">3 tables left tonight</small></h2>
+<div><label for="rdate">Date</label><input id="rdate" type="date"></div>
+<div><label for="rtime">Time</label><select id="rtime"><option>5:30 PM</option><option>6:00 PM</option><option selected>7:00 PM</option><option>7:30 PM</option><option>8:30 PM</option><option>9:30 PM</option></select></div>
+<div><label for="rguests">Guests</label><select id="rguests"><option>2 guests</option><option>3 guests</option><option selected>4 guests</option><option>5 guests</option><option>6 guests</option><option>7+ (private room)</option></select></div>
+<button class="btn" type="submit" style="padding:15px 30px">Find a table</button>
+<p id="resmsg" role="status"></p>
+</form></div>
+
+<section id="menu"><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">From the fire</p><h2>Menu <em>highlights</em></h2>
+<p>A short menu that changes with the market and the wood pile. These are the plates guests write home about.</p>
+<div class="orn">✦</div></div>
+<div class="tabs" role="group" aria-label="Menu courses">
+<button class="tab on" data-t="starters">Starters</button><button class="tab" data-t="mains">From the embers</button><button class="tab" data-t="desserts">Desserts &amp; pours</button></div>
+<div class="menu-grid" id="menugrid"></div>
+<p class="menu-note">Full menu changes nightly · <b>Tasting menu from $95</b> · Vegetarian tasting always available</p>
+</div></section>
+
+<section id="chef" style="padding-top:8px"><div class="wrap chef">
+<div class="phs reveal"><img class="main" src="assets/chef.jpg" alt="Chef plating a dish with tweezers in a dark kitchen">
+<span class="stamp">Chef Elena Marchetti</span>
+<img class="small" src="assets/fire.jpg" alt="Open wood-fire grill with flames"></div>
+<div class="reveal"><p class="kicker">The chef</p>
+<h2>“Fire is the oldest recipe. <em>We just listen to it.”</em></h2>
+<p>Elena Marchetti spent a decade in wood-fire kitchens from San Sebastián to Kyoto before lighting her own hearth. At Ember &amp; Oak there is <b>no gas line and no electric oven</b> — every course, from the bread to the burnt honey ice cream, is timed to the life of the fire.</p>
+<p>The menu is written each morning after the market run, then surrendered to the embers. What arrives at your table is <b>that day, that wood, that flame</b> — never repeated exactly.</p>
+<p class="sig">— Elena Marchetti</p>
+<div class="chefstats">
+<div><b>18<em> yrs</em></b><span>Cooking over fire</span></div>
+<div><b>2</b><span>Guide stars, 2025</span></div>
+<div><b>1</b><span>Fire, lit at dawn daily</span></div>
+</div></div></div></section>
+
+<div class="tasting" id="tasting"><div class="bg"><img src="assets/steak.jpg" alt="Sliced grilled steak with ember glow"></div><div class="shade"></div>
+<div class="wrap"><div class="in reveal">
+<p class="kicker">The tasting menu</p><h2>Surrender to<br>the <em>embers.</em></h2>
+<p>Choose your depth. Every course is a surprise from the hearth, paced to your table, with optional pours from our cellar of small-producer wines.</p>
+<div class="courses" id="courses">
+<button data-c="5" data-p="95"><b>5</b><span>Courses · $95</span></button>
+<button data-c="7" data-p="135" class="on"><b>7</b><span>Courses · $135</span></button>
+<button data-c="9" data-p="175"><b>9</b><span>Chef's counter · $175</span></button></div>
+<a class="btn" href="#reserve" id="tastingcta">Reserve the 7-course — $135</a>
+</div></div></div>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><p class="kicker">Guest book</p><h2>Evenings they<br><em>still talk about.</em></h2><div class="orn">✦</div></div>
+<div class="reviews">
+<div class="review reveal"><span class="stars">★★★★★</span><p>“The scallops alone are worth the flight. We rebooked for our anniversary before dessert arrived.”</p><b>Priya &amp; Daniel</b><small>Anniversary · Chef's counter</small></div>
+<div class="review reveal"><span class="stars">★★★★★</span><p>“A masterclass in restraint — smoke as seasoning, never as show. The city's most romantic room.”</p><b>The City Review</b><small>Restaurant of the Year, 2025</small></div>
+<div class="review reveal"><span class="stars">★★★★★</span><p>“Nine courses, zero misses. The burnt honey ice cream should be illegal in at least four countries.”</p><b>Marcus T.</b><small>Food writer · 214 restaurants</small></div>
+</div></div></section>
+
+<section id="private" style="padding-top:8px"><div class="wrap">
+<div class="private reveal"><img src="assets/private.jpg" alt="Private dining room with long table and warm lamps">
+<div class="body"><p class="kicker">Private dining</p><h2>The Oak Room,<br><em>yours alone.</em></h2>
+<p>Fourteen seats around one oak table, a dedicated sommelier, and a menu written for your occasion — proposals, milestones and very good Tuesdays.</p>
+<ul><li>Seats 8–14 guests</li><li>Bespoke tasting menu from $120 / guest</li><li>Private sommelier &amp; cellar access</li><li>No room hire fee, ever</li></ul>
+<button class="btn" id="privatebtn">Enquire about the Oak Room</button></div></div>
+</div></section>
+
+<footer><div class="wrap"><div class="fgrid">
+<div class="fbrand"><a class="logo" href="#">Ember <i>&amp;</i> Oak<small>Wood-fire kitchen</small></a>
+<p>A fictional fine-dining concept. One fire, lit at dawn, cooking everything that reaches your table.</p></div>
+<div><h4>Visit</h4><ul><li>14 Hearth Lane</li><li>Tue–Sun, 5:30pm–11pm</li><li>Closed Mondays</li><li>Valet from 6pm</li></ul></div>
+<div><h4>Explore</h4><ul><li><a href="#menu">Menu highlights</a></li><li><a href="#chef">Chef Elena</a></li><li><a href="#tasting">Tasting menu</a></li><li><a href="#private">Private dining</a></li></ul></div>
+<div><h4>Contact</h4><ul><li>reserve@emberandoak.example</li><li>+1 (555) 013-7740</li><li>Groups of 7+ by phone</li></ul></div>
+</div><div class="fbot"><span>© 2026 Ember &amp; Oak (fictional concept demo)</span><span>Allergy note</span><span>Gift cards</span><span style="margin-left:auto">Lit at dawn, every dawn ✦</span></div></div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>40),{passive:true});
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3600)}
+/* reservation */
+const today=new Date();const iso=d=>d.toISOString().slice(0,10);
+$('#rdate').min=iso(today);$('#rdate').value=iso(today);
+function slotNote(){const d=$('#rdate').value;if(!d)return;
+const day=new Date(d+'T00:00').getDay();
+$('#slotnote').textContent=day===1?'Closed Mondays — pick another evening':(d===iso(today)?'3 tables left tonight':'Good availability — book ahead for weekends')}
+$('#rdate').onchange=slotNote;slotNote();
+$('#resform').onsubmit=e=>{e.preventDefault();const d=$('#rdate').value;
+if(!d){$('#resmsg').textContent='Please choose a date for your evening.';return}
+const dt=new Date(d+'T00:00');
+if(dt.getDay()===1){$('#resmsg').innerHTML='<span style="color:var(--copper)">We rest the fire on Mondays.</span> Please choose Tuesday to Sunday.';return}
+const nice=dt.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+$('#resmsg').innerHTML=`<span style="color:var(--copper)">✓ Table held.</span> ${$('#rguests').value} on ${nice} at ${$('#rtime').value} — a confirmation is on its way. We hold tables for 15 minutes past the hour.`;
+toast('✓ Reservation held — see you by the fire')};
+/* menu tabs */
+const MENU={
+starters:[
+['scallops','Signature','Ember Scallops','24','Hand-dived scallops kissed by binchotan, brown butter, sea herbs and finger lime.','Pairs with Albariño'],
+['burrata','Vegetarian','Charred Peach & Burrata','19','Blistered peach, creamy burrata, basil oil and grilled sourdough from the hearth.','Pairs with Vermentino'],
+['fire','From the coals','Ash-Baked Leeks','17','Leeks buried in embers until silk-soft, romesco, toasted almonds, sherry caramel.','Pairs with Amontillado']],
+mains:[
+['steak','For two','45-Day Aged Ribeye','88','Dry-aged in-house, finished over oak embers, bone-marrow butter, watercress.','Pairs with Barolo'],
+['chef','Chef’s pick','Cedar-Plank Salmon','42','King salmon on smouldering cedar, fennel pollen, embered lemon, herb oil.','Pairs with Chablis'],
+['interior','Vegetarian','Whole Celeriac in Ash','34','Salt-crusted, ember-roasted, carved tableside with truffle and hazelnut.','Pairs with aged Riesling']],
+desserts:[
+['dessert','Signature','Burnt Honey & Chocolate','16','70% single-origin chocolate, burnt honeycomb, smoked sea salt, gold leaf.','Pairs with Pedro Ximénez'],
+['wine','Cellar pour','Sommelier’s Flight','38','Three pours from small-producer cellars, chosen nightly to follow the fire.','Ask your sommelier'],
+['private','To finish','Ember Espresso Martini','18','Oak-smoked vodka, cold-brew, cacao — stirred down over one clear cube.','Nightcap, perfected']]};
+function renderMenu2(key){$('#menugrid').innerHTML=MENU[key].map(d=>`<article class="dish">
+<div class="ph"><img src="assets/${d[0]}.jpg" alt="${d[2]}" loading="lazy"><span class="badge">${d[1]}</span></div>
+<div class="body"><div class="row"><h3>${d[2]}</h3><span class="dots"></span><span class="price">$${d[3]}</span></div>
+<p>${d[4]}</p><p class="pair">${d[5]}</p></div></article>`).join('')}
+renderMenu2('starters');
+$$('.tab').forEach(t=>t.onclick=()=>{$$('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderMenu2(t.dataset.t)});
+/* tasting selector */
+$$('#courses button').forEach(b=>b.onclick=()=>{$$('#courses button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+$('#tastingcta').textContent=`Reserve the ${b.dataset.c}-course — $${b.dataset.p}`});
+$('#privatebtn').onclick=()=>{document.querySelector('#reserve').scrollIntoView({behavior:'smooth'});
+$('#rguests').value='7+ (private room)';toast('The Oak Room — pick a date and we will call to plan it')};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.13});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

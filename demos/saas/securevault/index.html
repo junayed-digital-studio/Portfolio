@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureVault — Security Your Board Can Read</title><meta name="description" content="Endpoints, email, identity and cloud — one score, 24/7 human SOC.">
+<link rel="stylesheet" href="assets/fonts.css"><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--focus,#6366f1);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.axis{font-size:11px;fill:var(--muted,#64748b);font-family:Inter,sans-serif}.gridline{stroke:var(--line,#e2e8f0);stroke-width:1}
+.spark{width:100%;height:36px;display:block}.bigchart{width:100%;height:auto;display:block}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}table{border-collapse:collapse;width:100%;min-width:640px}
+th,td{text-align:left;padding:13px 14px;font-size:14px}th{font-size:11px;letter-spacing:.09em;text-transform:uppercase}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:#111827;color:#fff;padding:13px 20px;border-radius:12px;font-size:14px;font-weight:600;z-index:200;transition:transform .35s ease;box-shadow:0 18px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}.faq.open .faq-a{max-height:240px}
+@media(max-width:760px){.wrap{padding:0 16px}}
+
+:root{--bg:#0c0d10;--panel:#14161b;--panel2:#191c23;--line:#262a33;--txt:#f2f4f7;--muted:#9aa3b2;--silver:#c7cedb;--green:#22c55e;--green2:#4ade80;--focus:#4ade80}
+body{background:var(--bg);color:var(--txt)}
+header{position:sticky;top:0;z-index:60;background:rgba(12,13,16,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:32px;height:70px}.logo{font-family:'Space Grotesk';font-weight:700;font-size:20px;display:flex;gap:11px;align-items:center;letter-spacing:.01em}
+.logo i{width:32px;height:32px;border-radius:9px;background:linear-gradient(150deg,#e5e9f0,#8b95a7);display:grid;place-items:center;font-style:normal;color:#11141a;font-size:16px}
+.nav nav{display:flex;gap:27px;font-size:14.5px;font-weight:600;color:var(--muted)}.nav nav a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:11px;padding:13px 22px;font-weight:800;font-size:14.5px;background:var(--green);color:#04150a;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(34,197,94,.35)}.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line)}
+.hero{position:relative;overflow:hidden;padding:86px 0 76px;background:radial-gradient(820px 460px at 82% -60px,rgba(199,206,219,.13),transparent 62%),radial-gradient(600px 380px at 8% 110%,rgba(34,197,94,.10),transparent 62%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;position:relative}
+.pill{display:inline-flex;gap:9px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:8px 15px;border-radius:99px;font-size:13px;font-weight:700;color:var(--silver)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 4px rgba(74,222,128,.16)}
+h1{font-family:'Space Grotesk';font-size:clamp(42px,5.6vw,68px);line-height:1.05;letter-spacing:-.02em;margin:26px 0 20px}
+h1 .chrome{background:linear-gradient(180deg,#fff 20%,#aeb8c9 55%,#e8edf5 80%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--muted);font-size:17.5px;line-height:1.7;max-width:540px;margin:0 0 32px}
+.hero-proof{display:flex;gap:30px;margin-top:40px;flex-wrap:wrap}.hero-proof b{font-family:'Space Grotesk';font-size:24px;display:block}.hero-proof span{color:var(--muted);font-size:13px}
+.shield-card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 44px 90px rgba(0,0,0,.5)}
+.shield-top{display:flex;gap:20px;align-items:center}
+.shield{width:92px;height:104px;flex:none;position:relative}
+.score-num{font-family:'Space Grotesk';font-size:54px;line-height:1}.score-lab{color:var(--muted);font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.grade{margin-left:auto;text-align:center;background:rgba(34,197,94,.12);border:1px solid rgba(74,222,128,.4);color:var(--green2);border-radius:14px;padding:12px 16px;font-weight:800}
+.grade b{font-family:'Space Grotesk';font-size:28px;display:block;line-height:1}
+.check{margin-top:24px;display:grid;gap:4px}
+.check label{display:flex;gap:13px;align-items:center;padding:12px 13px;border-radius:12px;border:1px solid transparent;cursor:pointer;font-size:14.5px;font-weight:600;transition:background .15s,border-color .15s}
+.check label:hover{background:rgba(255,255,255,.03)}
+.check input{appearance:none;width:22px;height:22px;flex:none;border-radius:7px;border:1.5px solid #3a4152;display:grid;place-items:center;cursor:pointer;margin:0}
+.check input:checked{background:var(--green);border-color:var(--green)}
+.check input:checked:after{content:"✓";color:#04150a;font-weight:900;font-size:14px}
+.check .pts{margin-left:auto;color:var(--green2);font-weight:800;font-size:13px;white-space:nowrap}
+.check small{display:block;color:var(--muted);font-weight:500;font-size:12.5px}
+.meter{height:10px;border-radius:99px;background:#0a0b0e;border:1px solid var(--line);overflow:hidden;margin-top:20px}
+.meter i{display:block;height:100%;background:linear-gradient(90deg,#b45309,#eab308 45%,var(--green));border-radius:99px;transition:width .6s ease}
+.trust{border-block:1px solid var(--line);background:#0a0b0e}
+.trust .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-block:24px;flex-wrap:wrap}
+.badge{display:flex;gap:11px;align-items:center;border:1px solid var(--line);border-radius:13px;padding:11px 17px;background:var(--panel)}
+.badge b{font-size:14.5px;display:block}.badge small{color:var(--muted);font-size:11.5px}.badge .ic{font-size:21px}
+section{padding:88px 0}.kick{color:var(--green2);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+h2{font-family:'Space Grotesk';font-size:clamp(30px,4.4vw,48px);letter-spacing:-.02em;line-height:1.12;margin:14px 0}
+.sub{color:var(--muted);line-height:1.72;max-width:650px;font-size:16.5px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:44px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:27px}.stat b{font-family:'Space Grotesk';font-size:37px;display:block;color:#fff}
+.stat span{color:var(--muted);font-size:13.5px;line-height:1.55;display:block;margin-top:5px}
+.feed-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center;margin-top:10px}
+.feed{background:#08090c;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.feed-h{display:flex;align-items:center;gap:10px;padding:15px 19px;border-bottom:1px solid var(--line);font-weight:800;font-size:14px}
+.feed-h button{margin-left:auto;background:var(--panel2);color:var(--silver);border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-weight:700;font-size:12.5px}
+.feed ul{list-style:none;margin:0;padding:8px 19px 14px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.8px;line-height:1.5;min-height:252px}
+.feed li{display:flex;gap:12px;padding:9px 0;border-bottom:1px dashed #1d212b;animation:slidein .4s ease}
+.feed li:last-child{border:0}@keyframes slidein{from{opacity:0;transform:translateY(-6px)}}
+.feed time{color:#5f6a7d;flex:none}.feed .sev{flex:none;font-weight:800;font-size:10.5px;letter-spacing:.06em;padding:2px 8px;border-radius:99px;height:fit-content}
+.s-block{background:rgba(34,197,94,.14);color:var(--green2)}.s-warn{background:rgba(234,179,8,.14);color:#facc15}.s-info{background:rgba(148,163,184,.16);color:var(--silver)}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:44px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:28px;transition:transform .25s,border-color .25s}
+.feat:hover{transform:translateY(-5px);border-color:rgba(74,222,128,.45)}
+.feat .ic{width:47px;height:47px;border-radius:13px;background:linear-gradient(150deg,#232833,#15181f);border:1px solid var(--line);display:grid;place-items:center;font-size:21px;margin-bottom:17px}
+.feat h3{margin:0 0 9px;font-size:17px}.feat p{color:var(--muted);line-height:1.66;font-size:14.5px;margin:0}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-top:40px}
+.plan{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:rgba(74,222,128,.55);background:linear-gradient(180deg,rgba(34,197,94,.08),var(--panel))}
+.plan .tag{position:absolute;top:-13px;left:28px;background:var(--green);color:#04150a;font-size:11.5px;font-weight:900;letter-spacing:.07em;padding:5px 12px;border-radius:99px}
+.plan h3{margin:0;font-family:'Space Grotesk'}.plan .amt{font-family:'Space Grotesk';font-size:45px;margin:15px 0 3px}.plan .amt small{font-size:13.5px;color:var(--muted)}
+.plan ul{list-style:none;padding:0;margin:20px 0 26px;color:var(--muted);line-height:2.05;font-size:14.5px;flex:1}.plan li:before{content:"✓ ";color:var(--green2);font-weight:800}
+.toggle{display:inline-flex;background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:4px}.toggle button{border:0;background:transparent;color:var(--muted);padding:9px 18px;border-radius:99px;font-weight:800;font-size:14px}
+.toggle button.on{background:var(--green);color:#04150a}
+.quotes2{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:30px}
+.quote p{font-size:17px;line-height:1.72;color:#e6eaf2}.quote footer{display:flex;gap:13px;align-items:center;margin-top:20px}
+.ava{width:44px;height:44px;border-radius:50%;background:linear-gradient(140deg,#e5e9f0,#8b95a7);display:grid;place-items:center;font-weight:900;color:#11141a}
+.quote small{color:var(--muted);display:block}
+.faq{border-bottom:1px solid var(--line)}.faq-q{width:100%;background:none;border:0;color:var(--txt);display:flex;justify-content:space-between;gap:16px;text-align:left;padding:20px 4px;font-weight:800;font-size:16px}
+.faq-a p{color:var(--muted);line-height:1.72;margin:0 0 19px;max-width:770px}
+.band{border-radius:24px;padding:58px 40px;text-align:center;border:1px solid var(--line);background:radial-gradient(560px 260px at 50% -50px,rgba(34,197,94,.22),transparent),linear-gradient(180deg,#171a21,#0e1014)}
+footer.site{border-top:1px solid var(--line);padding:52px 0 32px;color:var(--muted);font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}.fgrid h4{color:var(--txt);margin:0 0 13px}.fgrid a{display:block;line-height:2.1}.fgrid a:hover{color:var(--green2)}
+@media(max-width:960px){.hero-grid,.feed-wrap{grid-template-columns:1fr}.stats,.feats,.plans{grid-template-columns:1fr 1fr}.nav nav{display:none}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.stats,.feats,.plans,.quotes2{grid-template-columns:1fr}.nav .btn.ghost{display:none}section{padding:60px 0}.shield-top{flex-wrap:wrap}}
+</style></head>
+<body>
+<header><div class="wrap nav"><a class="logo" href="#"><i>⛨</i>SecureVault</a><nav><a href="#score">Security score</a><a href="#live">Live defence</a><a href="#platform">Platform</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<div style="flex:1"></div><a class="btn ghost" href="#pricing">Sign in</a><a class="btn" href="#score">Free risk scan</a></div></header>
+<main>
+<div class="hero"><div class="wrap hero-grid"><div>
+<span class="pill"><span class="dot"></span> 2,418 attacks blocked in the last hour</span>
+<h1>Security your board<br>can <span class="chrome">actually read.</span></h1>
+<p class="lede">SecureVault guards your endpoints, email, identities and cloud — then proves it with one score, audit-ready evidence, and humans watching 24/7. No 40-tool sprawl. No fear theatre.</p>
+<div style="display:flex;gap:13px;flex-wrap:wrap"><a class="btn" href="#score" style="padding:15px 27px">Check your score — free</a><a class="btn ghost" href="#live" style="padding:15px 27px">Watch live defence</a></div>
+<div class="hero-proof"><div><b><span data-count="12400" data-suf="+">0</span></b><span>companies protected</span></div>
+<div><b><span data-count="11" data-suf=" min">0</span></b><span>median SOC response</span></div>
+<div><b>$0</b><span>ransom paid by customers, ever</span></div></div>
+</div>
+<div class="shield-card" id="score" aria-label="Interactive security score checker">
+<div class="shield-top"><svg class="shield" viewBox="0 0 92 104" role="img" aria-label="SecureVault shield"><defs><linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f7fb"/><stop offset=".5" stop-color="#9aa6ba"/><stop offset="1" stop-color="#dbe2ee"/></linearGradient></defs><path d="M46 3 84 16v34c0 26-16 42-38 51C24 92 8 76 8 50V16Z" fill="url(#chrome)"/><path d="M46 11 76 21v29c0 21-12.5 34.5-30 42C28.5 84.5 16 71 16 50V21Z" fill="#14161b"/><path id="shield-check" d="M31 52l10 10 20-22" fill="none" stroke="#4ade80" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><div><div class="score-lab">Your security score</div><div class="score-num"><span id="score-val">52</span><span style="font-size:22px;color:var(--muted)">/100</span></div><div id="score-verdict" style="color:#facc15;font-weight:800;font-size:14px">Fair — gaps an attacker would find</div></div>
+<div class="grade"><b id="score-grade">C</b>grade</div></div>
+<div class="meter" role="progressbar" aria-label="Security score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" id="score-meter"><i id="score-bar" style="width:52%"></i></div>
+<p style="color:var(--muted);font-size:13.5px;line-height:1.6;margin:16px 0 6px">Tick what your company already does — this is the same model our free scan uses:</p>
+<div class="check"><label><input type="checkbox" class="sec-check" data-pts="22" checked><span>Multi-factor authentication on all accounts<small>Stops 99.9% of credential attacks</small></span><span class="pts">+22</span></label><label><input type="checkbox" class="sec-check" data-pts="18" checked><span>Endpoint protection on every device<small>Laptops, servers and phones</small></span><span class="pts">+18</span></label><label><input type="checkbox" class="sec-check" data-pts="16" ><span>Automated patching within 72 hours<small>OS and critical apps, no reboot roulette</small></span><span class="pts">+16</span></label><label><input type="checkbox" class="sec-check" data-pts="18" ><span>Encrypted, tested backups (3-2-1)<small>Restore drill passed in the last 90 days</small></span><span class="pts">+18</span></label><label><input type="checkbox" class="sec-check" data-pts="12" checked><span>Phishing training for the whole team<small>Monthly simulations, gentle nudges</small></span><span class="pts">+12</span></label><label><input type="checkbox" class="sec-check" data-pts="14" ><span>Zero-trust access for remote work<small>Per-app access, device checks</small></span><span class="pts">+14</span></label></div>
+<button class="btn" id="scan-btn" style="width:100%;justify-content:center;margin-top:18px;padding:15px">Run my free full scan →</button>
+<p style="color:#5f6a7d;font-size:12px;text-align:center;margin:11px 0 0">Read-only · results in ~10 minutes · no sales call required</p>
+</div></div></div>
+<div class="trust"><div class="wrap"><div class="badge rv"><span class="ic" aria-hidden="true">🏆</span><span><b>SOC 2 Type II</b><small>Audited annually</small></span></div><div class="badge rv"><span class="ic" aria-hidden="true">🇪🇺</span><span><b>GDPR ready</b><small>EU data residency</small></span></div><div class="badge rv"><span class="ic" aria-hidden="true">💳</span><span><b>PCI DSS L1</b><small>Payments compliant</small></span></div><div class="badge rv"><span class="ic" aria-hidden="true">🏥</span><span><b>HIPAA aligned</b><small>Healthcare workloads</small></span></div><div class="badge rv"><span class="ic" aria-hidden="true">🔐</span><span><b>ISO 27001</b><small>Certified ISMS</small></span></div><div class="badge rv"><span class="ic" aria-hidden="true">⭐</span><span><b>4.9 / 5</b><small>6,214 verified reviews</small></span></div></div></div>
+<section><div class="wrap">
+<p class="kick rv">Threat landscape</p><h2 class="rv">Attackers automate.<br>So does your defence.</h2>
+<div class="stats">
+<div class="stat rv"><b><span data-count="38" data-suf="M">0</span></b><span>phishing emails detonated in our sandbox last month</span></div>
+<div class="stat rv"><b><span data-count="99.98" data-dec="2" data-suf="%">0</span></b><span>of ransomware attempts stopped before encryption</span></div>
+<div class="stat rv"><b><span data-count="4.4" data-dec="1" data-pre="$" data-suf="M">0</span></b><span>average breach cost our customers avoid (IBM 2026)</span></div>
+<div class="stat rv"><b><span data-count="63" data-suf="s">0</span></b><span>median time from detection to containment</span></div>
+</div></div></section>
+<section id="live" style="background:#0a0b0e;border-block:1px solid var(--line)"><div class="wrap"><div class="feed-wrap">
+<div><p class="kick rv">Live defence feed</p><h2 class="rv">Watch attacks die<br>in real time.</h2>
+<p class="sub rv">This is a live simulation of the SecureVault SOC stream across our customer base — credential stuffing, phishing lures, port scans — each one contained before it becomes your problem.</p>
+<p class="sub rv" style="margin-top:16px"><b style="color:#fff" id="blocked-count">2,418</b> attacks blocked this hour · <b style="color:var(--green2)">0</b> breaches</p></div>
+<div class="feed rv"><div class="feed-h"><span class="dot"></span> SOC stream — all customers<button id="feed-toggle" aria-pressed="false">⏸ Pause feed</button></div>
+<ul id="feed-list" aria-live="off"></ul></div>
+</div></div></section>
+<section id="platform"><div class="wrap">
+<p class="kick rv">The platform</p><h2 class="rv">Six layers. One console.<br>Zero shelfware.</h2>
+<div class="feats"><article class="feat rv"><div class="ic" aria-hidden="true">🛡</div><h3>Endpoint defence</h3><p>AI behavioural detection on every laptop and server. Ransomware is rolled back automatically, files restored to the minute before encryption.</p></article><article class="feat rv"><div class="ic" aria-hidden="true">🎣</div><h3>Phishing shield</h3><p>Every email link and attachment detonated in a sandbox first. Your team sees a warning before the click, not an incident after it.</p></article><article class="feat rv"><div class="ic" aria-hidden="true">🔑</div><h3>Identity & MFA</h3><p>Passwordless sign-in, hardware-key support and impossible-travel alerts across Google, Microsoft and 200+ apps.</p></article><article class="feat rv"><div class="ic" aria-hidden="true">☁</div><h3>Cloud posture</h3><p>Continuous scanning of AWS, Azure and GCP for public buckets, over-permissive roles and forgotten test servers.</p></article><article class="feat rv"><div class="ic" aria-hidden="true">💾</div><h3>Immutable backups</h3><p>Air-gapped, encrypted backups attackers cannot delete — with restore drills we run for you quarterly.</p></article><article class="feat rv"><div class="ic" aria-hidden="true">🚨</div><h3>24/7 human SOC</h3><p>Real analysts in three time zones watch your alerts around the clock. Median response: 11 minutes, day or night.</p></article></div>
+</div></section>
+<section id="pricing" style="background:#0a0b0e;border-block:1px solid var(--line)"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><p class="kick rv">Pricing</p><h2 class="rv">Less than one hour<br>of downtime.</h2></div>
+<div class="toggle" role="group" aria-label="Billing period"><button class="on" id="bill-m">Monthly</button><button id="bill-y">Yearly −20%</button></div></div>
+<div class="plans"><article class="plan  rv"><h3>Essential</h3><div class="amt">$<span class="amt-v" data-m="9">9</span><small>/user/mo</small></div><p style="color:var(--muted);margin:0;font-size:14px" class="bill-note">billed monthly</p><ul><li>Endpoint protection (5 devices/user)</li><li>Email phishing shield</li><li>MFA & password manager</li><li>Monthly security report</li></ul><button class="btn ghost plan-btn" data-plan="Essential" style="justify-content:center">Protect with Essential</button></article><article class="plan hot rv"><span class="tag">RECOMMENDED</span><h3>Professional</h3><div class="amt">$<span class="amt-v" data-m="19">19</span><small>/user/mo</small></div><p style="color:var(--muted);margin:0;font-size:14px" class="bill-note">billed monthly</p><ul><li>Everything in Essential</li><li>24/7 human SOC monitoring</li><li>Cloud posture scanning</li><li>Immutable backups (1 TB)</li><li>Compliance evidence pack</li></ul><button class="btn  plan-btn" data-plan="Professional" style="justify-content:center">Protect with Professional</button></article><article class="plan  rv"><h3>Enterprise</h3><div class="amt">$<span class="amt-v" data-m="39">39</span><small>/user/mo</small></div><p style="color:var(--muted);margin:0;font-size:14px" class="bill-note">billed monthly</p><ul><li>Everything in Professional</li><li>Dedicated security engineer</li><li>Custom retention & SIEM export</li><li>On-site incident response</li><li>99.99% response SLA</li></ul><button class="btn ghost plan-btn" data-plan="Enterprise" style="justify-content:center">Protect with Enterprise</button></article></div>
+<p style="color:#5f6a7d;font-size:13.5px;margin-top:20px">Per user, all devices included. Breach warranty up to $1M on Professional and Enterprise. Cancel anytime — your evidence pack exports with you.</p>
+</div></section>
+<section><div class="wrap quotes2">
+<article class="quote rv"><div style="color:#facc15;letter-spacing:2px" aria-label="5 out of 5 stars">★★★★★</div>
+<p>“Our insurer cut our cyber premium by 31% after seeing the SecureVault evidence pack. The score dashboard is the first security report our board actually opens.”</p>
+<footer><span class="ava">S</span><span><b>Sarah Lindqvist</b><small>CFO, Nordhaus Group · 340 staff</small></span></footer></article>
+<article class="quote rv"><div style="color:#facc15;letter-spacing:2px" aria-label="5 out of 5 stars">★★★★★</div>
+<p>“A phishing wave hit at 3 a.m. on a Sunday. By the time I woke up, the SOC had contained it, reset the two affected accounts, and left me a summary. That's the product.”</p>
+<footer><span class="ava">D</span><span><b>David Mensah</b><small>Head of IT, Fernway Health</small></span></footer></article>
+</div></section>
+<section id="faq" style="padding-top:6px"><div class="wrap" style="max-width:860px"><p class="kick rv">FAQ</p><h2 class="rv">Straight answers.</h2>
+<div class="faq"><button class="faq-q" aria-expanded="false">How long does deployment take?<span aria-hidden="true">+</span></button><div class="faq-a"><p>Most companies are fully covered within a day. Agents deploy via your existing MDM or a single installer link; email and identity connect with OAuth — no hardware, no network rewiring.</p></div></div><div class="faq"><button class="faq-q" aria-expanded="false">What does the free risk scan check?<span aria-hidden="true">+</span></button><div class="faq-a"><p>External attack surface, email authentication (SPF/DKIM/DMARC), leaked credentials for your domain, and cloud misconfigurations — read-only, with a prioritised fix list in about ten minutes.</p></div></div><div class="faq"><button class="faq-q" aria-expanded="false">Do you replace our antivirus and VPN?<span aria-hidden="true">+</span></button><div class="faq-a"><p>Yes. SecureVault includes next-gen endpoint protection and zero-trust access, so most customers retire two or three separate tools — and their invoices.</p></div></div><div class="faq"><button class="faq-q" aria-expanded="false">What is the breach warranty?<span aria-hidden="true">+</span></button><div class="faq-a"><p>If a covered attack succeeds while Professional or Enterprise protections are active, we cover incident response and recovery costs up to $1M. Terms are one page, in plain English.</p></div></div>
+<div class="band rv" style="margin-top:60px"><h2 style="margin-top:0">Find your gaps before<br>someone else does.</h2>
+<p class="sub" style="margin:0 auto 27px">Free scan, ten minutes, evidence you can show your board and your insurer.</p>
+<form data-toast="Scan queued — your report will land in your inbox within 10 minutes." style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><label for="em3" style="position:absolute;left:-9999px">Work email</label><input id="em3" type="email" required placeholder="you@company.com" style="padding:14px 18px;border-radius:11px;border:1px solid var(--line);background:#0a0b0e;color:#fff;min-width:min(320px,86vw);font:inherit"><button class="btn" type="submit" style="padding:14px 24px">Run free scan</button></form></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="#" style="color:var(--txt)"><i>⛨</i>SecureVault</a><p style="line-height:1.7;max-width:300px">Board-readable security for companies that can't afford a breach — or a 40-person security team.</p><p><span class="dot" style="display:inline-block"></span> All systems defending</p></div>
+<div><h4>Platform</h4><a href="#platform">Endpoint</a><a href="#platform">Email shield</a><a href="#live">Live SOC</a><a href="#pricing">Pricing</a></div>
+<div><h4>Trust</h4><a href="#score">Security score</a><a href="#faq">FAQ</a><a href="#">Trust centre</a><a href="#">Status</a></div>
+<div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Contact</a></div>
+</div><p style="border-top:1px solid var(--line);padding-top:20px;margin-top:34px">© 2026 SecureVault Inc. (fictional demo brand). Statistics are illustrative.</p></div></footer>
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+document.querySelectorAll('.faq-q').forEach(b=>b.addEventListener('click',()=>{const f=b.parentElement,o=f.classList.contains('open');document.querySelectorAll('.faq').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-q').setAttribute('aria-expanded','false')});if(!o){f.classList.add('open');b.setAttribute('aria-expanded','true')}}));
+document.querySelectorAll('form[data-toast]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();toast(f.dataset.toast);f.reset()}));
+const counters=document.querySelectorAll('[data-count]');
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const el=e.target,end=parseFloat(el.dataset.count),dec=parseInt(el.dataset.dec||0),pre=el.dataset.pre||'',suf=el.dataset.suf||'';let s=null;function step(ts){if(!s)s=ts;const p=Math.min((ts-s)/1500,1);el.textContent=pre+(end*(1-Math.pow(1-p,3))).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}),{threshold:.4});
+counters.forEach(el=>cio.observe(el));
+
+function updateScore(){let s=0;document.querySelectorAll('.sec-check').forEach(c=>{if(c.checked)s+=+c.dataset.pts});
+document.getElementById('score-val').textContent=s;document.getElementById('score-bar').style.width=s+'%';
+document.getElementById('score-meter').setAttribute('aria-valuenow',s);
+const g=s>=90?'A':s>=75?'B':s>=55?'C':s>=35?'D':'F';
+const v=s>=90?'Excellent — insurer-grade posture':s>=75?'Strong — a few gaps left to close':s>=55?'Fair — gaps an attacker would find':s>=35?'At risk — fix the basics this week':'Critical — start with MFA today';
+const col=s>=75?'#4ade80':s>=55?'#facc15':'#f87171';
+document.getElementById('score-grade').textContent=g;
+const vd=document.getElementById('score-verdict');vd.textContent=v;vd.style.color=col;
+document.getElementById('shield-check').setAttribute('stroke',col)}
+document.querySelectorAll('.sec-check').forEach(c=>c.addEventListener('change',updateScore));updateScore();
+document.getElementById('scan-btn').addEventListener('click',()=>toast('Full scan started for your domain — report in ~10 minutes.'));
+const EVENTS=[['BLOCKED','s-block','Credential stuffing · 1,204 attempts · login portal'],['BLOCKED','s-block','Phishing lure detonated in sandbox · “Invoice_8841.pdf”'],
+['WARN','s-warn','Impossible travel · Dhaka → Frankfurt in 22 min · MFA challenged'],['BLOCKED','s-block','Port scan from 185.220.x.x · auto-banned 24h'],
+['INFO','s-info','Patch window complete · 214 devices · 0 failures'],['BLOCKED','s-block','Ransomware behaviour · process killed, files rolled back'],
+['WARN','s-warn','Public S3 bucket detected · auto-remediated to private'],['BLOCKED','s-block','Malicious macro in .xlsm · quarantined before delivery'],
+['INFO','s-info','Backup restore drill passed · 38 min to full recovery'],['BLOCKED','s-block','Brute force on VPN gateway · rate-limited + geo-fenced']];
+let ei=0,blocked=2418,feedOn=true;
+const list=document.getElementById('feed-list');
+function pushEvent(){const e=EVENTS[ei%EVENTS.length];ei++;
+const now=new Date();const t=now.toTimeString().slice(0,8);
+const li=document.createElement('li');li.innerHTML='<time>'+t+'</time><span class="sev '+e[1]+'">'+e[0]+'</span><span>'+e[2]+'</span>';
+list.prepend(li);while(list.children.length>6)list.removeChild(list.lastChild);
+if(e[0]==='BLOCKED'){blocked+=Math.floor(3+Math.random()*14);document.getElementById('blocked-count').textContent=blocked.toLocaleString()}}
+for(let i=0;i<5;i++)pushEvent();
+setInterval(()=>{if(feedOn)pushEvent()},2600);
+document.getElementById('feed-toggle').addEventListener('click',e=>{feedOn=!feedOn;e.target.textContent=feedOn?'⏸ Pause feed':'▶ Resume feed';e.target.setAttribute('aria-pressed',String(!feedOn))});
+function billing(yearly){document.querySelectorAll('.amt-v').forEach(el=>el.textContent=yearly?(el.dataset.m*0.8).toFixed(2).replace(/\.00$/,''):el.dataset.m);
+document.querySelectorAll('.bill-note').forEach(el=>el.textContent=yearly?'per user/mo, billed yearly (−20%)':'billed monthly');
+document.getElementById('bill-m').classList.toggle('on',!yearly);document.getElementById('bill-y').classList.toggle('on',yearly)}
+document.getElementById('bill-m').addEventListener('click',()=>billing(false));
+document.getElementById('bill-y').addEventListener('click',()=>billing(true));
+document.querySelectorAll('.plan-btn').forEach(b=>b.addEventListener('click',()=>toast(b.dataset.plan+' selected — deployment link sent to your inbox.')));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

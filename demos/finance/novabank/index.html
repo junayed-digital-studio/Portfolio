@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NovaBank — Banking that pays you back</title><meta name="description" content="Fictional digital bank concept: split hero with a tilting CSS bank card, transparent rate cards, an interactive savings calculator comparing 4.60% vs the national average, and an app band with a phone mockup.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.disp{font-family:var(--disp);line-height:1.05;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--acc2)}
+.sec{padding:88px 0}.sec-head{max-width:720px;margin-bottom:42px}.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head h2{font-size:clamp(32px,4.4vw,52px);margin:14px 0 12px}
+.sec-head p{color:var(--mut);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--acc);color:#fff;font-weight:700;padding:15px 26px;border-radius:var(--btnr,14px);transition:.25s;box-shadow:0 12px 28px -10px var(--acc)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.light{background:#fff;color:var(--ink);box-shadow:none}
+.utility{background:var(--dark);color:rgba(255,255,255,.82);font-size:12.5px}
+.utility .wrap{display:flex;gap:24px;align-items:center;min-height:38px;flex-wrap:wrap}
+.utility b{color:#fff}.utility .sp{flex:1}.utility a:hover{color:#fff}
+header{position:sticky;top:0;z-index:70;background:var(--headbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:.25s}
+header.scrolled{box-shadow:0 14px 40px -18px rgba(0,0,0,.35)}
+.head{display:flex;align-items:center;gap:34px;padding:16px 0}
+.logo{font-family:var(--disp);font-size:27px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:19px;flex:none}
+.logo i{font-style:normal;color:var(--acc)}
+nav.main{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+nav.main a{position:relative;padding:6px 0;color:var(--mut)}nav.main a:hover{color:var(--ink)}
+nav.main a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2.5px;background:var(--acc2);transition:.3s}
+nav.main a:hover:after{width:100%}
+.head-cta{margin-left:8px;padding:12px 22px}
+.burger{display:none;margin-left:auto;font-size:24px;padding:8px}
+.proof{border-block:1px solid var(--line);background:var(--card)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:30px}
+.stat b{font-family:var(--disp);font-size:34px;display:block;letter-spacing:-.02em}
+.stat b em{font-style:normal;color:var(--acc)}
+.stat span{color:var(--mut);font-size:13.5px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 50px -24px rgba(0,0,0,.28);border-color:var(--acc)}
+.card .ic{width:52px;height:52px;border-radius:15px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:8px}.card p{color:var(--mut);font-size:15px}
+.stars{color:#f5a623;letter-spacing:2px;font-size:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.tcard p{font-size:16.5px;line-height:1.65}
+.twho{display:flex;gap:13px;align-items:center;margin-top:auto}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.twho b{display:block}.twho span{color:var(--mut);font-size:13px}
+.faq{max-width:820px;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:20px 24px;font-weight:700;font-size:16.5px}
+.faq-q .pl{color:var(--acc);font-size:22px;transition:.3s;flex:none}
+.faq-item.open .pl{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 24px 22px;color:var(--mut)}
+.cta-band{background:var(--dark);color:#fff;border-radius:32px;padding:64px;position:relative;overflow:hidden}
+.cta-band h2{font-size:clamp(30px,4vw,48px);max-width:640px;margin-bottom:14px}
+.cta-band p{color:rgba(255,255,255,.75);max-width:560px;margin-bottom:28px;font-size:17px}
+.news{display:flex;gap:10px;max-width:520px;flex-wrap:wrap}
+.news input{flex:1;min-width:220px;padding:15px 18px;border-radius:var(--btnr,14px);border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;outline:0}
+.news input::placeholder{color:rgba(255,255,255,.55)}
+footer{background:var(--dark);color:rgba(255,255,255,.72);margin-top:0}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding:70px 0 46px}
+.foot h4{color:#fff;font-size:15px;margin-bottom:18px;letter-spacing:.04em}
+.foot a{display:block;padding:5px 0;font-size:14.5px}.foot a:hover{color:#fff}
+.foot .logo{color:#fff;margin-bottom:16px}.foot p{font-size:14.5px;max-width:320px}
+.foot-bot{border-top:1px solid rgba(255,255,255,.14);padding:22px 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.foot-bot .sp{flex:1}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{padding:10px 20px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:var(--card);transition:.25s}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:15px 24px;border-radius:14px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 24px 50px -16px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.mbar{display:none}
+input,select,textarea{font:inherit}
+.field label{display:block;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:0;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--soft)}
+@media(max-width:1020px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}
+nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--headbg);flex-direction:column;padding:18px 28px 24px;gap:6px;border-bottom:1px solid var(--line)}
+nav.main.open{display:flex}.burger{display:block}.head-cta{display:none}
+.foot{grid-template-columns:1fr 1fr}.proof .wrap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.wrap{padding:0 18px}.sec{padding:60px 0}.grid3,.grid4{grid-template-columns:1fr}
+.cta-band{padding:38px 26px;border-radius:24px}.utility .hide-m{display:none}
+body{padding-bottom:72px}
+.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;background:var(--dark);color:#fff;border-radius:18px;padding:10px;gap:8px;box-shadow:0 22px 44px -14px rgba(0,0,0,.55)}
+.mbar a{flex:1;text-align:center;padding:11px 4px;border-radius:12px;font-weight:700;font-size:13.5px}
+.mbar a.primary{background:var(--acc);color:#fff}
+.foot{grid-template-columns:1fr;gap:28px;padding:50px 0 34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+
+:root{--bg:#fbfaff;--ink:#1b1035;--mut:#6a6285;--acc:#5b2ee5;--acc2:#12c48b;--soft:#efe9ff;--card:#fff;--line:#e7e1f7;--dark:#160b33;--headbg:rgba(255,255,255,.92);--disp:'Plus Jakarta Sans',Inter,sans-serif;--btnr:14px}
+.logo .mark{background:linear-gradient(135deg,var(--acc),#8b5cf6)}
+.hero{padding:78px 0 96px;overflow:hidden;background:radial-gradient(760px 520px at 92% 0%,#e6dcff,transparent 60%),radial-gradient(620px 460px at -6% 100%,#d8f6ea,transparent 55%),var(--bg)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center}
+.rate-pill{display:inline-flex;gap:9px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700;font-size:13.5px;box-shadow:0 12px 26px -16px rgba(27,16,53,.4)}
+.rate-pill b{color:var(--acc2)}
+.hero h1{font-size:clamp(44px,5.6vw,74px);font-weight:800;margin:24px 0 18px}
+.hero h1 .grad{background:linear-gradient(92deg,var(--acc),#9d5cff 55%,var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{font-size:18.5px;color:var(--mut);max-width:530px;margin-bottom:30px}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-proof{display:flex;gap:26px;flex-wrap:wrap;margin-top:36px;font-size:14px;font-weight:700}
+.hero-proof span{display:flex;gap:8px;align-items:center}.hero-proof i{color:var(--acc2);font-style:normal}
+.card-stage{position:relative;perspective:1200px;padding:26px 0 8px}
+.bank-card{position:relative;width:min(520px,100%);aspect-ratio:1.586;margin:0 auto;border-radius:28px;padding:34px 36px;color:#fff;
+ background:linear-gradient(130deg,#2a0f6e,#5b2ee5 48%,#8b5cf6 78%,#12c48b 135%);
+ box-shadow:0 50px 90px -34px rgba(43,15,110,.65);transform-style:preserve-3d;transition:transform .25s ease;overflow:hidden}
+.bank-card:before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;border:70px solid rgba(255,255,255,.09);right:-150px;top:-190px}
+.bank-card:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.24) 47%,transparent 60%);transform:translateX(-70%);transition:transform .8s ease}
+.card-stage:hover .bank-card:after{transform:translateX(70%)}
+.bc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.bc-logo{font-family:var(--disp);font-weight:800;font-size:23px;letter-spacing:-.02em}
+.bc-logo i{color:#5ff0c0;font-style:normal}
+.bc-chip{width:52px;height:38px;border-radius:8px;background:linear-gradient(135deg,#ffe9a8,#e8b64c);position:relative}
+.bc-chip:after{content:"";position:absolute;inset:9px 0;border-block:2px solid rgba(120,80,0,.45)}
+.bc-num{font-family:'Space Grotesk',monospace;font-size:clamp(19px,2.6vw,27px);letter-spacing:.14em;margin:44px 0 30px;position:relative;z-index:2}
+.bc-bot{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2}
+.bc-bot small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.65);margin-bottom:4px}
+.bc-bot b{font-size:16px;letter-spacing:.04em}
+.bc-waves{font-size:26px;transform:rotate(90deg);opacity:.9}
+.float-chip{position:absolute;background:#fff;border-radius:16px;box-shadow:0 26px 50px -20px rgba(27,16,53,.45);padding:14px 18px;display:flex;gap:12px;align-items:center;z-index:3;animation:floaty 5.5s ease-in-out infinite}
+.float-chip .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:19px;flex:none}
+.float-chip b{display:block;font-size:14.5px}.float-chip span{color:var(--mut);font-size:12px}
+.fc1{left:-8px;top:6px}.fc2{right:-4px;bottom:-6px;animation-delay:2s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.rate{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:28px;transition:.3s;position:relative}
+.rate:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 26px 48px -26px rgba(91,46,229,.5)}
+.rate .lbl{font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.rate .big{font-family:var(--disp);font-size:52px;font-weight:800;color:var(--acc);line-height:1.05;margin:10px 0 4px}
+.rate .big small{font-size:19px;color:var(--mut)}
+.rate p{color:var(--mut);font-size:14px}
+.rate .vs{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;font-weight:700}
+.rate .vs span{color:var(--acc2)}
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--dark);color:#fff;border-radius:32px;overflow:hidden}
+.calc-left{padding:56px}.calc-left h2{font-size:clamp(30px,3.8vw,46px);margin:14px 0 12px}
+.calc-left p{color:rgba(255,255,255,.72);font-size:16.5px;margin-bottom:34px}
+.slider-row{margin-bottom:30px}
+.slider-row .lab{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.slider-row .lab output{font-family:var(--disp);font-size:21px;color:#5ff0c0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--acc2) var(--fill,50%),rgba(255,255,255,.18) var(--fill,50%));outline:0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:7px solid var(--acc);cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:6px solid var(--acc);cursor:pointer}
+.calc-right{background:linear-gradient(160deg,#241055,#160b33);padding:56px;display:flex;flex-direction:column;justify-content:center;border-left:1px solid rgba(255,255,255,.1)}
+.calc-right .lbl{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.calc-out{font-family:var(--disp);font-size:clamp(48px,5.4vw,72px);font-weight:800;line-height:1.05;margin:10px 0 6px;color:#5ff0c0}
+.calc-detail{color:rgba(255,255,255,.78);font-size:15.5px;margin-bottom:26px}
+.calc-bars{display:grid;gap:14px;margin-bottom:32px}
+.cbar .lab{display:flex;justify-content:space-between;font-size:13.5px;font-weight:700;margin-bottom:7px}
+.cbar .track{height:12px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.cbar .fill{height:100%;border-radius:99px;transition:width .5s ease}
+.app-band{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.phone{width:min(330px,86%);margin:0 auto;background:#0d0721;border-radius:46px;padding:14px;box-shadow:0 50px 90px -36px rgba(22,11,51,.7);transform:rotate(2.5deg);transition:.4s}
+.phone:hover{transform:rotate(0)}
+.screen{background:linear-gradient(180deg,#1d0f45,#12082e);border-radius:36px;padding:28px 24px 32px;color:#fff;min-height:560px}
+.screen .hi{color:rgba(255,255,255,.65);font-size:13.5px}.screen .bal{font-family:var(--disp);font-size:42px;font-weight:800;margin:4px 0 2px}
+.screen .chg{color:#5ff0c0;font-weight:800;font-size:13.5px}
+.screen .actions{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}
+.screen .actions div{text-align:center;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.8)}
+.screen .actions i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 7px;border-radius:17px;background:rgba(255,255,255,.1);font-style:normal;font-size:21px}
+.tx{display:flex;gap:13px;align-items:center;padding:13px 0;border-top:1px solid rgba(255,255,255,.09)}
+.tx .ic{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.1);display:grid;place-items:center;flex:none}
+.tx b{display:block;font-size:14.5px}.tx span{color:rgba(255,255,255,.55);font-size:12px}
+.tx .amt{margin-left:auto;font-weight:800}.tx .amt.plus{color:#5ff0c0}
+.store-btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.store{background:var(--ink);color:#fff;border-radius:14px;padding:12px 22px;display:flex;gap:12px;align-items:center;font-weight:700;transition:.25s}
+.store:hover{transform:translateY(-2px)}.store small{display:block;font-size:11px;font-weight:600;opacity:.7}
+.split-img{width:100%;height:440px;object-fit:cover;border-radius:28px}
+@media(max-width:1020px){.hero-grid,.calc,.app-band{grid-template-columns:1fr}.rates{grid-template-columns:repeat(2,1fr)}.calc-right{border-left:0}}
+@media(max-width:640px){#lifeGrid{grid-template-columns:1fr!important}.rates{grid-template-columns:1fr}.calc-left,.calc-right{padding:36px 24px}.fc1{left:0}.bank-card{padding:26px 24px}}
+</style></head><body>
+
+<div class="utility"><div class="wrap"><span>🏦 <b>Licensed &amp; insured</b> up to $250,000</span><span class="hide-m">No monthly fees, ever</span><span class="sp"></span><a href="#app">Download app</a><span>Support <b>24/7 in-app</b></span></div></div><header><div class="wrap head">
+<a class="logo" href="#"><span class="mark">✦</span>Nova<i>Bank</i></a>
+<button class="burger" aria-label="Open menu">☰</button>
+<nav class="main"><a href="#rates">Accounts</a><a href="#calc">Savings</a><a href="#app">App</a><a href="#stories">Stories</a><a href="#faq">FAQ</a></nav>
+<a class="btn head-cta" href="#calc">Open free account</a></div></header>
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <span class="rate-pill">💚 Savings at <b>4.60% APY</b> · 11× the national average</span>
+  <h1>Banking that pays <span class="grad">you back.</span></h1>
+  <p class="hero-sub">No monthly fees, no minimums, no fine-print ambushes. Earn 4.60% on savings, get paid up to 2 days early, and talk to a human in under 3 minutes — day or night.</p>
+  <div class="hero-ctas"><a class="btn" href="#calc">Open free account →</a><a class="btn ghost" href="#rates">Compare rates</a></div>
+  <div class="hero-proof"><span><i>✓</i> 5-minute sign-up</span><span><i>✓</i> No credit check</span><span><i>✓</i> Cancel anytime</span></div>
+ </div>
+ <div class="card-stage" id="cardStage">
+  <div class="float-chip fc1"><span class="ic" style="background:#e2f8ee">💸</span><div><b>Payday arrived early</b><span>+$2,840.00 · 2 days ahead</span></div></div>
+  <div class="bank-card" id="bankCard" aria-label="NovaBank debit card preview">
+   <div class="bc-top"><span class="bc-logo">Nova<i>Bank</i></span><span class="bc-waves">)))</span></div>
+   <div class="bc-chip" style="margin-top:30px"></div>
+   <div class="bc-num">5312&nbsp;&nbsp;••••&nbsp;&nbsp;••••&nbsp;&nbsp;2049</div>
+   <div class="bc-bot"><div><small>Card holder</small><b>ALEX MORGAN</b></div>
+   <div><small>Expires</small><b>09 / 29</b></div><div><small>Balance</small><b>$12,408</b></div></div>
+  </div>
+  <div class="float-chip fc2"><span class="ic" style="background:#efe9ff">📈</span><div><b>Interest earned</b><span>+$47.18 this month</span></div></div>
+ </div>
+</div></section>
+<section class="proof"><div class="wrap"><div class="stat reveal"><b data-count="2.4" data-dec="1" data-suf="M" data-pre="">0</b><span>Customers banking with Nova</span></div><div class="stat reveal"><b data-count="4.6" data-dec="2" data-suf="%" data-pre="">0</b><span>Savings APY, no minimum</span></div><div class="stat reveal"><b data-count="0" data-dec="0" data-suf="" data-pre="">0</b><span>Monthly fees, forever</span></div><div class="stat reveal"><b data-count="4.8" data-dec="1" data-suf="" data-pre="">0</b><span>App rating · 412K reviews</span></div></div></section>
+<section class="sec" id="rates"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">Rates, in the open</span><h2>Numbers big banks hope you never compare</h2>
+ <p>Every rate below is the rate every customer gets — no teaser periods, no balance tiers, no “up to”.</p></div>
+ <div class="rates">
+  <article class="rate reveal"><div class="lbl">Savings APY</div><div class="big">4.60<small>%</small></div><p>On every dollar, from $1. Interest paid monthly.</p><div class="vs">National average 0.42% · <span>you earn 11× more</span></div></article>
+  <article class="rate reveal"><div class="lbl">Cashback</div><div class="big">2<small>%</small></div><p>On all card spending, uncapped. 5% at 40+ partners.</p><div class="vs">Typical debit card 0% · <span>≈ $384/yr back</span></div></article>
+  <article class="rate reveal"><div class="lbl">FX markup</div><div class="big">0<small>%</small></div><p>Real exchange rate in 150+ currencies, worldwide.</p><div class="vs">Big-bank markup ≈ 3% · <span>save $90 per $3,000</span></div></article>
+  <article class="rate reveal"><div class="lbl">Overdraft</div><div class="big">$0</div><p>We decline or cover small overdrafts free. No $35 surprises.</p><div class="vs">Industry average $26.61 · <span>you pay nothing</span></div></article>
+ </div>
+</div></section>
+<section class="sec" id="calc" style="padding-top:0"><div class="wrap">
+ <div class="calc reveal">
+  <div class="calc-left"><span class="eyebrow" style="color:#5ff0c0">Savings calculator</span>
+   <h2>See what 4.60% actually does</h2>
+   <p>Drag the sliders. We compound monthly and assume you never touch it — the boring way money grows.</p>
+   <div class="slider-row"><div class="lab"><label for="amt">Monthly deposit</label><output id="amtOut">$300</output></div>
+    <input type="range" id="amt" min="25" max="2000" step="25" value="300"></div>
+   <div class="slider-row"><div class="lab"><label for="yrs">For how long</label><output id="yrsOut">5 years</output></div>
+    <input type="range" id="yrs" min="1" max="20" step="1" value="5"></div>
+   <div class="slider-row" style="margin-bottom:0"><div class="lab"><label for="start">Starting balance</label><output id="startOut">$1,000</output></div>
+    <input type="range" id="start" min="0" max="25000" step="250" value="1000"></div>
+  </div>
+  <div class="calc-right">
+   <span class="lbl">You could have</span>
+   <div class="calc-out" id="calcOut">$21,940</div>
+   <p class="calc-detail" id="calcDetail"></p>
+   <div class="calc-bars">
+    <div class="cbar"><div class="lab"><span>NovaBank · 4.60%</span><span id="barNovaVal"></span></div>
+     <div class="track"><div class="fill" id="barNova" style="background:linear-gradient(90deg,#5b2ee5,#12c48b);width:100%"></div></div></div>
+    <div class="cbar"><div class="lab"><span>Average bank · 0.42%</span><span id="barAvgVal"></span></div>
+     <div class="track"><div class="fill" id="barAvg" style="background:rgba(255,255,255,.4);width:88%"></div></div></div>
+   </div>
+   <button class="btn" id="calcCta" style="align-self:flex-start;background:var(--acc2);color:#06281c;box-shadow:none">Start saving at 4.60% →</button>
+   <p style="color:rgba(255,255,255,.5);font-size:12.5px;margin-top:16px">Illustration only, not a guarantee. APY variable; rate as of Dec 2026.</p>
+  </div>
+ </div>
+</div></section>
+<section class="sec" id="app" style="background:#fff;border-block:1px solid var(--line)"><div class="wrap app-band">
+ <div class="reveal"><span class="eyebrow">The Nova app</span>
+  <h2 style="font-size:clamp(32px,4.2vw,50px);margin:14px 0 14px">Your whole bank, in your pocket — and actually pleasant</h2>
+  <p style="color:var(--mut);font-size:17px;margin-bottom:8px">Freeze your card, split a bill, set a savings goal, or message a human at 3 AM. 4.8 stars across 412,000 reviews, and we read every one.</p>
+  <div class="grid3" style="grid-template-columns:1fr 1fr;gap:16px;margin-top:26px">
+   <div class="card" style="padding:22px"><div class="ic">🎯</div><h3 style="font-size:17px">Round-up savings</h3><p>Spare change from every purchase, swept into 4.60% savings.</p></div>
+   <div class="card" style="padding:22px"><div class="ic">🧊</div><h3 style="font-size:17px">Instant freeze</h3><p>Lost card? Freeze in one tap, unfreeze when it turns up.</p></div>
+   <div class="card" style="padding:22px"><div class="ic">🌍</div><h3 style="font-size:17px">150+ currencies</h3><p>Hold, convert and spend at the real rate. No weekend markup.</p></div>
+   <div class="card" style="padding:22px"><div class="ic">💬</div><h3 style="font-size:17px">Humans, 24/7</h3><p>Median first reply: 2 minutes 41 seconds. Real people.</p></div>
+  </div>
+  <div class="store-btns">
+   <button class="store store-btn"><span style="font-size:24px"></span><span><small>Download on the</small>App Store</span></button>
+   <button class="store store-btn"><span style="font-size:22px">▶</span><span><small>Get it on</small>Google Play</span></button>
+  </div>
+ </div>
+ <div class="phone reveal"><div class="screen">
+  <div class="hi">Good evening, Alex 👋</div>
+  <div class="bal">$12,408.62</div><div class="chg">▲ $47.18 interest this month</div>
+  <div class="actions"><div><i>↗</i>Send</div><div><i>↙</i>Request</div><div><i>💳</i>Card</div><div><i>🎯</i>Goals</div></div>
+  <div class="tx"><span class="ic">💼</span><div><b>Salary — Brightline Ltd</b><span>Today · 2 days early</span></div><span class="amt plus">+$2,840</span></div>
+  <div class="tx"><span class="ic">☕</span><div><b>Blue Door Coffee</b><span>Today · 2% cashback</span></div><span class="amt">−$6.40</span></div>
+  <div class="tx"><span class="ic">🎯</span><div><b>Round-up → Japan trip</b><span>Goal 68% funded</span></div><span class="amt">−$0.60</span></div>
+  <div class="tx"><span class="ic">📈</span><div><b>Interest payout</b><span>1 Dec · 4.60% APY</span></div><span class="amt plus">+$47.18</span></div>
+  <div class="tx"><span class="ic">✈️</span><div><b>Airline tickets</b><span>28 Nov · 0% FX fee</span></div><span class="amt">−$412.00</span></div>
+ </div></div>
+</div></section>
+<section class="sec"><div class="wrap" style="display:grid;grid-template-columns:1fr 1fr;gap:24px" id="lifeGrid">
+ <img class="split-img reveal" src="assets/hero.jpg" alt="Customer using the NovaBank app at home">
+ <img class="split-img reveal" src="assets/couple.jpg" alt="Couple planning savings together on a tablet">
+</div></section>
+<section class="sec" id="stories"><div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow">Customer stories</span><h2>2.4 million people switched. Here's why.</h2><p>4.8 app rating · 412K reviews · 94% stay after year one</p></div>
+    <div class="grid3"><article class="tcard reveal"><div class="stars">★★★★★</div><p>“My old bank paid me $1.12 in interest last year. Nova paid $47 in November alone. I checked three times.”</p>
+        <div class="twho"><span class="avatar">DW</span><div><b>Dana Whitfield</b><span>Customer since 2023</span></div></div></article><article class="tcard reveal"><div class="stars">★★★★★</div><p>“Payday lands on Wednesday now instead of Friday. That two-day shift quietly ended my overdraft cycle.”</p>
+        <div class="twho"><span class="avatar">CO</span><div><b>Chris Okafor</b><span>Customer since 2024</span></div></div></article><article class="tcard reveal"><div class="stars">★★★★★</div><p>“Messaged support at 2 AM about a frozen card abroad. A human named Priya sorted it in four minutes.”</p>
+        <div class="twho"><span class="avatar">SM</span><div><b>Sofia Marino</b><span>Customer since 2022</span></div></div></article></div></div></section>
+<section class="sec" id="faq"><div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+    <div class="faq"><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Is NovaBank a real bank? Is my money safe?<span class="pl">+</span></button><div class="faq-a"><p>NovaBank is a licensed bank and deposits are insured up to $250,000 per customer. We hold reserves well above regulatory minimums and publish them quarterly.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How is the savings rate so much higher?<span class="pl">+</span></button><div class="faq-a"><p>No branches, no marble lobbies, no legacy systems. Our cost per account is roughly a tenth of a traditional bank's — we pass the difference to you as interest.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Are there really no fees?<span class="pl">+</span></button><div class="faq-a"><p>No monthly fee, no minimum balance, no overdraft fee, no FX markup, no ATM fees at 55,000+ machines. The full fee schedule fits on one page, and most of it says $0.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How fast can I open an account?<span class="pl">+</span></button><div class="faq-a"><p>About 5 minutes with a photo ID. Your virtual card works instantly; the physical card arrives in 3–5 days.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Can I keep my old bank too?<span class="pl">+</span></button><div class="faq-a"><p>Of course. Most customers start by moving savings for the rate, then salary for early payday. Closing the old account is optional.</p></div></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta-band reveal" style="background:linear-gradient(120deg,#160b33,#3d1a96)">
+ <span class="eyebrow" style="color:#5ff0c0">Money, explained</span>
+ <h2>One email a month that makes you richer.</h2>
+ <p>Rate changes, savings tactics and fee traps to avoid — written by humans, read in 3 minutes.</p>
+ <form class="news"><input type="email" placeholder="you@example.com" aria-label="Email address"><button class="btn light" type="submit">Subscribe free</button></form>
+</div></div></section>
+<footer><div class="wrap"><div class="foot">
+    <div><a class="logo" href="#"><span class="mark">✦</span>Nova<i>Bank</i></a><p>A digital-first bank with no branches and no monthly fees. Savings at 4.60% APY, insured to $250,000, support by humans around the clock.</p></div><div><h4>Accounts</h4><a href="#">Everyday account</a><a href="#">Savings 4.60%</a><a href="#">Joint accounts</a><a href="#">Under-18s</a><a href="#">Business</a></div><div><h4>Features</h4><a href="#">Early payday</a><a href="#">Cashback card</a><a href="#">Round-ups</a><a href="#">Multi-currency</a><a href="#">Goals</a></div><div><h4>Company</h4><a href="#">About</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Security</a><a href="#">Contact</a></div></div>
+    <div class="foot-bot"><span>© 2026 NovaBank (fictional demo). APY variable; illustration only.</span><span class="sp"></span>
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div></div></footer>
+<nav class="mbar" aria-label="Quick actions"><a href="#rates" class="">Rates</a><a href="#calc" class="">Calculator</a><a href="#app" class="">App</a><a href="#calc" class="primary">Open account</a></nav>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+addEventListener('scroll',()=>{$('header').classList.toggle('scrolled',scrollY>10)},{passive:true});
+const burger=$('.burger');if(burger)burger.onclick=()=>$('nav.main').classList.toggle('open');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+let toastT;function toast(m){const t=$('.toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3600)}
+$$('.faq-q').forEach(q=>q.onclick=()=>{const it=q.parentElement,a=$('.faq-a',it),open=it.classList.contains('open');
+$$('.faq-item.open').forEach(o=>{o.classList.remove('open');$('.faq-a',o).style.maxHeight=0});
+if(!open){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}});
+$$('.news').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=$('input',f).value.trim();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('Please enter a valid email address.');return}
+toast('You are in — check your inbox to confirm.');f.reset()});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const el=e.target,end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',pre=el.dataset.pre||'';
+const t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1400),v=end*(1-Math.pow(1-p,3));
+el.textContent=pre+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.4});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+
+// 3D card tilt
+const stage=$('#cardStage'),card=$('#bankCard');
+stage.addEventListener('mousemove',e=>{const r=stage.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+ card.style.transform=`rotateY(${x*16}deg) rotateX(${-y*13}deg) translateZ(8px)`});
+stage.addEventListener('mouseleave',()=>card.style.transform='');
+// savings calculator
+const fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
+function fv(pmt,years,start,apy){const r=apy/12,n=years*12;
+ return start*Math.pow(1+r,n)+pmt*((Math.pow(1+r,n)-1)/r)}
+function calc(){const amt=+$('#amt').value,yrs=+$('#yrs').value,start=+$('#start').value;
+ $('#amtOut').textContent=fmt(amt);$('#yrsOut').textContent=yrs+(yrs===1?' year':' years');$('#startOut').textContent=fmt(start);
+ [['#amt',25,2000],['#yrs',1,20],['#start',0,25000]].forEach(([s,lo,hi])=>{
+  const el=$(s);el.style.setProperty('--fill',((el.value-lo)/(hi-lo)*100)+'%')});
+ const nova=fv(amt,yrs,start,.046),avg=fv(amt,yrs,start,.0042),paid=start+amt*yrs*12;
+ $('#calcOut').textContent=fmt(nova);
+ $('#calcDetail').innerHTML=`You put in <b style="color:#fff">${fmt(paid)}</b> · interest adds <b style="color:#5ff0c0">${fmt(nova-paid)}</b> · that's <b style="color:#fff">${fmt(nova-avg)} more</b> than the average bank.`;
+ $('#barNovaVal').textContent=fmt(nova);$('#barAvgVal').textContent=fmt(avg);
+ $('#barAvg').style.width=(avg/nova*100)+'%'}
+['amt','yrs','start'].forEach(id=>$('#'+id).addEventListener('input',calc));calc();
+$('#calcCta').onclick=()=>toast('Account opening started — 5 minutes, photo ID only. Welcome to NovaBank ✦');
+$$('.store-btn').forEach(b=>b.onclick=()=>toast('Opening your app store… (demo link)'));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VoltEdge — Electronics Megastore & PC Builder</title><meta name="description" content="VoltEdge is a fictional dark-tech electronics megastore concept: spec-led cards, EMI and warranty badges, and an interactive PC-builder configurator.">
+<link href="assets/fonts.css" rel="stylesheet"><style>:root{--bg:#0b0e13;--surface:#141a22;--soft:#1b2431;--ink:#eef4f8;--mut:#93a5b5;--line:#24303f;--brand:#00c2e8;--brand2:#35d6f5;--accent:#ff5c39;--deep:#070a0e;--headbg:rgba(11,14,19,.94);--onbrand:#04222b;--utilink:#9fb6c6;--utilb:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--r:18px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.utility{background:var(--deep);color:var(--utilink);font-size:12.5px}.utility .wrap{display:flex;gap:22px;align-items:center;min-height:36px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.utility b{color:var(--utilb)}.utility .sp{flex:1}.utility a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:60;background:var(--headbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:.25s}
+header.scrolled{box-shadow:0 10px 34px rgba(0,0,0,.16)}
+.head{display:flex;align-items:center;gap:20px;padding:13px 0 11px;flex-wrap:wrap}
+.logo{font-family:"Space Grotesk",Inter,sans-serif;font-size:29px;font-weight:700;letter-spacing:-.04em;color:var(--ink);white-space:nowrap;line-height:1}
+.logo i{font-style:normal;color:var(--brand)}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.26em;font-weight:700;color:var(--mut);margin-top:3px;text-transform:uppercase}
+.deliver{font-size:12px;color:var(--mut);line-height:1.25;white-space:nowrap}.deliver b{display:block;font-size:13.5px;color:var(--ink)}
+.search{flex:1 1 0;min-width:0;display:flex;background:var(--surface);border:2px solid var(--brand);border-radius:14px;overflow:hidden;height:50px}
+.search input{flex:1;border:0;outline:0;padding:0 16px;font-size:15px;min-width:0;background:transparent;color:var(--ink)}
+.search button{background:var(--brand);color:var(--onbrand);font-weight:800;padding:0 22px;display:flex;align-items:center;gap:8px}.search button:hover{background:var(--brand2)}
+.hact{display:flex;gap:4px;margin-left:auto;flex:none}.logo{flex:none}.hbtn{position:relative;padding:8px 11px;border-radius:12px;font-size:12px;color:var(--mut);text-align:center;line-height:1.15}
+.hbtn b{display:block;font-size:13.5px;color:var(--ink)}.hbtn:hover{background:var(--soft)}
+.cartn{position:absolute;top:-8px;right:-6px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:20px;display:grid;place-items:center;padding:0 5px}
+.nav{border-top:1px solid var(--line)}.nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a,.nav button{padding:11px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;border-radius:8px}.nav a:hover,.nav button:hover{background:var(--soft);color:var(--brand)}
+.nav .hot{color:var(--accent)}.nav .all{background:var(--brand);color:var(--onbrand);margin:5px 6px 5px 0;padding:7px 14px;border-radius:20px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--brand);border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(38px,5.2vw,66px);line-height:.99;letter-spacing:-.045em;font-weight:800;margin:18px 0 15px}
+h1 em{font-style:normal;color:var(--brand)}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(27px,3.4vw,42px);letter-spacing:-.035em;line-height:1.05;font-weight:800}
+h2 em{font-style:normal;color:var(--brand)}
+.lead{font-size:16.5px;line-height:1.6;color:var(--mut);max-width:520px}.lead b{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:var(--onbrand);font-weight:800;padding:15px 25px;border-radius:14px;transition:.2s;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.cta:hover{transform:translateY(-2px);background:var(--brand2)}
+.cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+section{padding:52px 0 8px}.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head p{color:var(--mut);margin-top:8px;max-width:560px;line-height:1.55}
+.trust{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.trust div{padding:19px 22px;border-right:1px solid var(--line)}.trust div:last-child{border-right:0}
+.trust b{font-family:"Plus Jakarta Sans";font-size:21px;display:block;letter-spacing:-.02em}.trust span{font-size:12.5px;color:var(--mut);line-height:1.4;display:block;margin-top:3px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;border-radius:20px;overflow:hidden;min-height:190px;border:1px solid var(--line);text-align:left;padding:0;width:100%}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}.tile:hover img{transform:scale(1.06)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.68))}
+.tile .tc{position:absolute;z-index:2;left:18px;right:18px;bottom:15px;color:#fff}.tile h3{font-family:"Plus Jakarta Sans";font-size:20px;letter-spacing:-.02em}
+.tile p{font-size:12.5px;opacity:.88;margin-top:2px}.tile .go{position:absolute;z-index:2;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-weight:800}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.chip{padding:9px 16px;border-radius:30px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13.5px;transition:.18s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}.chip.on{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.resultline{font-size:13px;color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(0,0,0,.15);border-color:var(--brand)}
+.card .ph{position:relative;aspect-ratio:1/.82;overflow:hidden;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .ph img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;letter-spacing:.02em;z-index:2}
+.wish{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:17px;color:#888;z-index:2;transition:.2s}
+.wish.on{color:#e23a3a;transform:scale(1.12)}
+.card .bd{padding:16px 17px 17px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .cat{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.card h3{font-size:15.5px;line-height:1.35;letter-spacing:-.01em}
+.card .spec{font-size:12.5px;color:var(--mut);line-height:1.45}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:1px}.stars span{color:var(--mut);letter-spacing:0;font-size:12px}
+.pricerow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.price{font-family:"Plus Jakarta Sans";font-size:21px;font-weight:800;letter-spacing:-.02em}
+.old{color:var(--mut);text-decoration:line-through;font-size:13px}
+.off{background:var(--soft);color:var(--brand);font-size:11px;font-weight:800;padding:3px 8px;border-radius:12px}
+.note{font-size:11.5px;color:var(--mut)}
+.add{margin-top:10px;width:100%;background:var(--brand);color:var(--onbrand);font-weight:800;padding:12px;border-radius:12px;transition:.2s}
+.add:hover{background:var(--brand2)}.add:active{transform:scale(.98)}
+.stepper{display:flex;align-items:center;gap:0;margin-top:10px;border:2px solid var(--brand);border-radius:12px;overflow:hidden}
+.stepper button{width:44px;height:44px;font-size:19px;font-weight:800;color:var(--brand);background:var(--soft)}
+.stepper b{flex:1;text-align:center;font-size:14px}
+.band{border-radius:26px;padding:clamp(28px,4vw,52px);position:relative;overflow:hidden}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.review p{line-height:1.65;color:var(--mut);margin:12px 0 16px;font-size:14.5px}
+.who{display:flex;gap:12px;align-items:center}.ava{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;font-weight:800;flex:none}
+.who b{display:block;font-size:14px}.who span{font-size:12px;color:var(--mut)}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:start}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.acc button{width:100%;text-align:left;padding:17px 20px;font-weight:700;display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}.acc .ans p{padding:0 20px 18px;color:var(--mut);line-height:1.6;font-size:14px}
+.acc.open .ans{max-height:220px}.acc .pm{color:var(--brand);font-size:20px;line-height:1;flex:none}
+.news{border-radius:26px;background:var(--deep);color:#fff;padding:clamp(30px,4.5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.news p{color:var(--utilink);line-height:1.6;margin-top:10px}
+.newsform{display:flex;background:#fff;border-radius:14px;overflow:hidden;padding:5px}
+.newsform input{flex:1;border:0;outline:0;padding:0 14px;font-size:15px;min-width:0;color:#111}
+.newsform button{background:var(--brand);color:var(--onbrand);font-weight:800;padding:13px 20px;border-radius:10px}
+footer{margin-top:64px;background:var(--deep);color:var(--utilink)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px;padding:54px 0 38px}
+.foot h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.foot a{display:block;padding:5px 0;font-size:13.5px}.foot a:hover{color:#fff}
+.foot p{font-size:13.5px;line-height:1.65}.foot .logo{color:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pay span{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 90px;font-size:12.5px;display:flex;gap:16px;flex-wrap:wrap}
+.drawerwrap{position:fixed;inset:0;z-index:90;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:.3s}
+.drawer{position:absolute;top:0;right:0;height:100%;width:min(410px,92vw);background:var(--surface);color:var(--ink);transform:translateX(105%);transition:.35s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawerwrap.open{pointer-events:auto}.drawerwrap.open .scrim{opacity:1}.drawerwrap.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dhead h3{font-family:"Plus Jakarta Sans";font-size:20px}.dhead button{font-size:22px;width:38px;height:38px;border-radius:50%;background:var(--soft)}
+.shipbar{padding:16px 22px;border-bottom:1px solid var(--line);font-size:13px}.shipbar b{color:var(--brand)}
+.bar{height:8px;background:var(--soft);border-radius:10px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:10px;transition:width .4s}
+.ditems{flex:1;overflow-y:auto;padding:8px 22px}
+.ditem{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ditem img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex:none}
+.ditem h4{font-size:13.5px;line-height:1.35}.ditem .dp{font-weight:800;margin-top:3px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:7px}.qty button{width:26px;height:26px;border-radius:8px;background:var(--soft);font-weight:800}
+.rm{color:var(--accent);font-size:12px;font-weight:700;margin-top:5px}
+.dfoot{padding:19px 22px;border-top:1px solid var(--line)}.dfoot .row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--mut)}
+.dfoot .row.tot{font-size:17px;font-weight:800;color:var(--ink)}
+.checkout{width:100%;background:var(--brand);color:var(--onbrand);font-weight:800;padding:15px;border-radius:13px;margin-top:10px}
+.empty{text-align:center;color:var(--mut);padding:46px 10px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#141414;color:#fff;padding:13px 21px;border-radius:30px;font-weight:700;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mnav{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 42px rgba(0,0,0,.22);padding:8px}
+.mnav button,.mnav a{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--mut);padding:6px 2px;border-radius:13px}
+.mnav b{display:block;font-size:18px;color:var(--ink);line-height:1.2}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+.count{display:flex;gap:8px}.count div{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.3);border-radius:12px;min-width:58px;padding:8px 6px;text-align:center;color:#fff}
+.count b{font-family:"Space Grotesk";font-size:23px;display:block;line-height:1}.count span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+@media(max-width:1180px){.deliver{display:none}.search{min-width:150px}}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr 1fr}.reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .wrap{padding:0 16px}.deliver{display:none}.hbtn.hideM{display:none}.logo{font-size:21px}.hbtn{padding:8px 6px}
+ .search{order:3;flex-basis:100%}.head{gap:12px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:11px}.card .bd{padding:12px}.price{font-size:17px}.card h3{font-size:13.5px}
+ .trust{grid-template-columns:1fr 1fr}.trust div{border-bottom:1px solid var(--line)}
+ .tiles{grid-template-columns:1fr 1fr}.tile{min-height:150px}
+ .reviews{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.news{grid-template-columns:1fr}
+ .foot{grid-template-columns:1fr 1fr;padding-bottom:20px}section{padding:38px 0 4px}
+ .mnav{display:flex}.utility .hidem{display:none}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr}.tile{min-height:140px}}
+
+ .hero{display:grid;grid-template-columns:1.02fr 1fr;gap:34px;align-items:center;padding:44px 0 6px}
+ .heroimg{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);box-shadow:0 34px 80px rgba(0,194,232,.16)}
+ .heroimg img{width:100%;height:520px;object-fit:cover}
+ .fchip{position:absolute;background:rgba(10,16,22,.86);backdrop-filter:blur(8px);border:1px solid rgba(0,194,232,.45);color:#eaf7fb;border-radius:14px;padding:10px 14px;font-size:12px;line-height:1.35}
+ .fchip b{display:block;font-size:15px;color:#35d6f5;font-family:"Space Grotesk"}
+ .fc1{top:20px;left:20px}.fc2{bottom:96px;right:18px}.fc3{bottom:20px;left:20px}
+ .heroprice{position:absolute;right:18px;bottom:18px;background:#fff;color:#0b0e13;border-radius:16px;padding:13px 17px;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+ .heroprice small{color:#e23a3a;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px}
+ .heroprice b{font-family:"Plus Jakarta Sans";font-size:23px;display:block}.heroprice span{font-size:12px;color:#5b6b78}
+ .specstrip{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.specstrip span{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 13px;font-size:12.5px;font-weight:700}
+ .specstrip b{color:var(--brand)}
+ .builder{background:linear-gradient(135deg,#101823,#0b1220 60%,#06222e);border:1px solid #1e3a4a;border-radius:28px;padding:clamp(26px,4vw,48px);display:grid;grid-template-columns:1.5fr 1fr;gap:38px;color:#eaf4f9}
+ .brow{display:grid;grid-template-columns:110px 1fr;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.09)}
+ .brow label{font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#8fd8ec}
+ .brow select{width:100%;background:#16212e;color:#eef4f8;border:1.5px solid #2a3d4f;border-radius:12px;padding:13px 14px;font:600 14.5px Inter}
+ .bsummary{background:rgba(255,255,255,.05);border:1px solid rgba(0,194,232,.35);border-radius:20px;padding:24px;height:fit-content;position:sticky;top:130px}
+ .bsummary .row{display:flex;justify-content:space-between;padding:7px 0;font-size:14px;color:#a9bfce}.bsummary .row b{color:#fff}
+ .btotal{font-family:"Plus Jakarta Sans";font-size:40px;font-weight:800;letter-spacing:-.03em;color:#35d6f5;line-height:1.1}
+ .wattbar{height:9px;background:#1c2a38;border-radius:10px;overflow:hidden;margin:8px 0 4px}.wattbar i{display:block;height:100%;background:linear-gradient(90deg,#00c2e8,#7CFC9A);transition:width .4s}
+ .offerband{background:linear-gradient(100deg,#00a8cc,#006d8f 55%,#0b2a3a);color:#fff;display:grid;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center}
+ .offerband p{color:#d7f2fa;line-height:1.6;margin-top:10px;max-width:560px}
+ @media(max-width:900px){.hero{grid-template-columns:1fr}.heroimg img{height:340px}.builder{grid-template-columns:1fr}.bsummary{position:static}.offerband{grid-template-columns:1fr}}
+ @media(max-width:520px){.brow{grid-template-columns:1fr;gap:6px}.fc2{display:none}}
+ </style></head>
+<body>
+<div class="utility"><div class="wrap"><span>⚡ <b>Tech Fest:</b> up to 40% off + 0% EMI up to 24 months</span><span class="hidem">Free insured delivery over $99 · 30-day returns</span><span class="sp"></span><a href="#faq" class="hidem">Help centre</a><a href="#faq">☎ 1800-VOLT-EDGE</a></div></div>
+<header><div class="wrap"><div class="head">
+<a class="logo" href="#">Volt<i>Edge</i><small>Electronics Megastore</small></a>
+<div class="deliver">Deliver to<b>Austin 78701 ▾</b></div>
+<form class="search" id="searchform" role="search"><input id="searchinput" type="search" placeholder="Search laptops, GPUs, phones, specs…" aria-label="Search products"><button type="submit">⌕ <span>Search</span></button></form>
+<div class="hact"><button class="hbtn hideM" onclick="toast('Demo account — sign-in is disabled in this concept.')"><b>Account</b>Sign in</button>
+<button class="hbtn hideM" onclick="toast(wish.size?('♥ '+wish.size+' item(s) in your wishlist'):'Tap a heart on any product to save it.')"><b>Wishlist</b>Saved</button>
+<button class="hbtn" id="cartbtn"><b>Cart</b>View<span class="cartn" id="cartn">0</span></button></div>
+</div></div>
+<nav class="nav" aria-label="Categories"><div class="wrap"><button class="all" data-catlink="All">☰ All</button><button data-catlink="Laptops">Laptops</button><button data-catlink="Components">Components</button><button data-catlink="Audio">Audio</button><button data-catlink="Phones">Phones</button><button data-catlink="Gaming">Gaming</button><a class="hot" href="#offer">⚡ Tech Fest ends tonight</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div></nav>
+</header>
+<main class="wrap">
+
+ <div class="hero"><div>
+  <span class="eyebrow"><i></i>Tech Fest · 0% EMI up to 24 months</span>
+  <h1>Power you can <em>measure.</em><br>Prices you can’t ignore.</h1>
+  <p class="lead">Laptops, GPUs, phones and full custom PCs — every card shows the <b>real specs, EMI per month and warranty</b> up front. No fine-print games, no mystery models.</p>
+  <p style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px"><a class="cta" href="#shop">Shop Tech Fest →</a><a class="cta ghost" href="#builder">🛠 Build your PC</a></p>
+  <div class="specstrip"><span><b>4.8★</b> · 212k reviews</span><span><b>2-yr</b> warranty included</span><span><b>Same-day</b> dispatch before 4pm</span></div>
+ </div>
+ <div class="heroimg"><img src="assets/hero.jpg" alt="Matte-black gaming laptop with electric-cyan backlit keyboard beside a smartphone and earbuds">
+  <div class="fchip fc1"><b>RTX-class GPU</b>240 fps @ 1440p</div>
+  <div class="fchip fc2"><b>32GB DDR5</b>5600 MT/s · dual channel</div>
+  <div class="fchip fc3"><b>0% EMI</b>from $54/mo · 24 mo</div>
+  <div class="heroprice"><small>Tech Fest price</small><b>$1,299 <s style="font-size:14px;color:#93a5b5">$1,699</s></b><span>AeroBlade 16 · save $400 today</span></div>
+ </div></div>
+<div class="trust reveal"><div><b>212,400+</b><span>verified reviews · 4.8★ average</span></div><div><b>0% EMI</b><span>up to 24 months, instant approval</span></div><div><b>2-year warranty</b><span>on every laptop, PC & phone</span></div><div><b>48-hour</b><span>insured delivery, tracked live</span></div></div>
+<section class="reveal" id="cats"><div class="sec-head"><div><span class="eyebrow"><i></i>Shop by department</span><h2 style="margin-top:12px">Every watt, <em>sorted.</em></h2><p>Six departments, one promise: the spec sheet on the card is the spec sheet in the box. Tap a department to filter the shelf.</p></div></div>
+<div class="tiles"><button class="tile" data-catlink="Laptops"><img src="assets/p-laptop.jpg" alt="Laptops & PCs"><span class="go">→</span><span class="tc"><h3>Laptops & PCs</h3><p>From $549 · 0% EMI</p></span></button><button class="tile" data-catlink="Components"><img src="assets/p-gpu.jpg" alt="Components"><span class="go">→</span><span class="tc"><h3>Components</h3><p>GPUs, boards, cooling</p></span></button><button class="tile" data-catlink="Audio"><img src="assets/p-headphones.jpg" alt="Audio"><span class="go">→</span><span class="tc"><h3>Audio</h3><p>ANC headphones & buds</p></span></button><button class="tile" data-catlink="Gaming"><img src="assets/p-controller.jpg" alt="Gaming"><span class="go">→</span><span class="tc"><h3>Gaming</h3><p>Controllers, chairs, rigs</p></span></button></div></section>
+
+ <section class="reveal" id="builder"><div class="builder"><div>
+  <span class="eyebrow"><i></i>PC Builder Studio</span>
+  <h2 style="margin:14px 0 10px;color:#fff">Build it. <em style="color:#35d6f5">Price it.</em> We assemble it free.</h2>
+  <p style="color:#a9bfce;line-height:1.6;max-width:560px">Pick your parts — total, estimated wattage and 0% EMI update live. Every build ships stress-tested in 72 hours with a 3-year parts-and-labour warranty.</p>
+  <div style="margin-top:14px">
+   <div class="brow"><label for="b-cpu">CPU</label><select id="b-cpu" class="bpart">
+     <option value="289" data-w="105">Core i5-class 14-core — $289</option><option value="419" data-w="125" selected>Core i7-class 20-core — $419</option><option value="589" data-w="170">Core i9-class 24-core — $589</option></select></div>
+   <div class="brow"><label for="b-gpu">Graphics</label><select id="b-gpu" class="bpart">
+     <option value="329" data-w="160">RTX-class 8GB — $329</option><option value="549" data-w="220" selected>RTX-class 12GB — $549</option><option value="999" data-w="320">RTX-class 16GB flagship — $999</option></select></div>
+   <div class="brow"><label for="b-ram">Memory</label><select id="b-ram" class="bpart">
+     <option value="89" data-w="8">16GB DDR5 5600 — $89</option><option value="159" data-w="12" selected>32GB DDR5 5600 — $159</option><option value="299" data-w="16">64GB DDR5 6000 — $299</option></select></div>
+   <div class="brow"><label for="b-ssd">Storage</label><select id="b-ssd" class="bpart">
+     <option value="79" data-w="6">1TB NVMe Gen4 — $79</option><option value="139" data-w="8" selected>2TB NVMe Gen4 — $139</option><option value="269" data-w="10">4TB NVMe Gen5 — $269</option></select></div>
+   <div class="brow"><label for="b-psu">Power</label><select id="b-psu" class="bpart">
+     <option value="89" data-w="0">650W Gold modular — $89</option><option value="129" data-w="0" selected>850W Gold modular — $129</option><option value="189" data-w="0">1000W Platinum — $189</option></select></div>
+  </div></div>
+  <div class="bsummary"><span class="eyebrow"><i></i>Your build</span>
+   <div class="btotal" id="b-total" style="margin-top:14px">$1,395</div>
+   <div class="row"><span>0% EMI · 24 months</span><b id="b-emi">$59/mo</b></div>
+   <div class="row"><span>Assembly + stress test</span><b style="color:#7CFC9A">FREE</b></div>
+   <div class="row"><span>Warranty</span><b>3 years, parts + labour</b></div>
+   <div class="row" style="margin-top:10px"><span>Estimated draw</span><b id="b-watt">465W</b></div>
+   <div class="wattbar"><i id="b-wattbar" style="width:55%"></i></div>
+   <p class="note" id="b-wattnote" style="color:#8fd8ec">Comfortable headroom on your PSU.</p>
+   <button class="cta" id="b-add" style="width:100%;justify-content:center;margin-top:18px">Add this build to cart →</button>
+   <p class="note" style="text-align:center;margin-top:10px;color:#8aa2b3">Ships in 72h · cable-managed · BIOS updated</p>
+  </div></div></section>
+<section class="reveal" id="shop"><div class="sec-head"><div><span class="eyebrow"><i></i>Tech Fest shelf</span><h2 style="margin-top:12px">Spec-led. <em>Wallet-friendly.</em></h2><p>Ratings with counts, EMI broken down monthly, warranty on every card. Search by spec — try “240Hz” or “ANC”.</p></div>
+<span class="resultline" id="resultline"></span></div>
+<div class="chips"><button class="chip on" data-cat="All">All</button><button class="chip" data-cat="Laptops">Laptops</button><button class="chip" data-cat="Components">Components</button><button class="chip" data-cat="Audio">Audio</button><button class="chip" data-cat="Phones">Phones</button><button class="chip" data-cat="Gaming">Gaming</button></div><div class="grid" id="grid"></div></section>
+
+<section class="reveal" id="offer"><div class="band offerband"><div><span class="eyebrow"><i></i>Ends midnight</span>
+  <h2 style="margin-top:14px;color:#fff">Tech Fest: extra $75 off orders over $750</h2>
+  <p>Use code <b style="color:#fff">VOLT75</b> at checkout — stacks with 0% EMI and free insured delivery. When the timer hits zero, prices go back up. No extensions, we checked with the boss.</p>
+  <p style="margin-top:20px"><a class="cta" href="#shop" style="background:#fff;color:#065a73">Grab the deal →</a></p></div>
+  <div><p style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-bottom:12px">Offer ends in</p><div class="count" data-countdown></div>
+  <p style="margin-top:16px;font-size:13.5px">🔥 3,214 orders placed today · 96% dispatched same day</p></div></div></section>
+<section class="reveal" id="reviews"><div class="sec-head"><div><span class="eyebrow"><i></i>Verified buyers</span><h2 style="margin-top:12px">212,400 reviews. <em>4.8 stars.</em></h2><p>Real orders, real spec sheets, real warranty claims honoured in a median of 3 days.</p></div></div>
+<div class="reviews"><article class="review"><div class="stars">★★★★★</div><p>“Built my PC in the configurator on Monday night, it arrived Thursday cable-managed like a showpiece. The wattage estimate was spot on.”</p><div class="who"><span class="ava">M</span><div><b>Marcus T.</b><span>Verified build · Austin</span></div></div></article><article class="review"><div class="stars">★★★★★</div><p>“The EMI maths is right on the card — no checkout surprises. My AeroBlade runs everything at 1440p and the 2-year warranty sold it.”</p><div class="who"><span class="ava">P</span><div><b>Priya S.</b><span>Verified order · Seattle</span></div></div></article><article class="review"><div class="stars">★★★★★</div><p>“GPU died after 14 months. VoltEdge shipped a replacement before I even returned the old one. That's how you keep a customer.”</p><div class="who"><span class="ava">D</span><div><b>Diego R.</b><span>Warranty claim · Miami</span></div></div></article></div></section>
+<section class="reveal" id="faq"><div class="faq"><div><span class="eyebrow"><i></i>Good to know</span><h2 style="margin:12px 0 10px">Before you <em>power up</em></h2><p class="lead">EMI, warranty and delivery — the three questions every VoltEdge buyer asks, answered straight.</p>
+<p style="margin-top:18px"><a class="cta ghost" href="#shop">Browse the shop →</a></p></div><div><div class="acc"><button aria-expanded="false">How does 0% EMI actually work?<span class="pm">+</span></button><div class="ans"><p>Pick 6, 12 or 24 months at checkout. Approval is instant for most cards, the monthly figure on each product card is exactly what you pay, and there are no processing fees — ever.</p></div></div><div class="acc"><button aria-expanded="false">What does the 2-year warranty cover?<span class="pm">+</span></button><div class="ans"><p>Parts and labour on laptops, phones and PCs, including battery defects below 80% health. Claims are approved in a median of 3 days and we cover return shipping.</p></div></div><div class="acc"><button aria-expanded="false">How fast is delivery, really?<span class="pm">+</span></button><div class="ans"><p>Orders before 4pm dispatch the same day. Standard insured delivery is 48 hours and free over $99; PC builds ship in 72 hours after a full stress test.</p></div></div><div class="acc"><button aria-expanded="false">Can I return opened electronics?<span class="pm">+</span></button><div class="ans"><p>Yes — 30 days, opened or not, full refund. Laptops and phones just need to be factory-reset; we email you a prepaid label.</p></div></div></div></div></section>
+<section class="reveal"><div class="news"><div><h2>Price drops, first. <em style='color:#35d6f5'>Spam, never.</em></h2><p>One email a week: restocks, GPU price moves and members-only codes. Join 480,000 tech hunters.</p></div>
+<form class="newsform" id="newsform"><input id="newsemail" type="email" placeholder="you@example.com" aria-label="Email address"><button type="submit">Join free</button></form></div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+<div><a class="logo" href="#">Volt<i>Edge</i></a><p style="margin-top:14px">VoltEdge is a fictional electronics megastore concept — spec-led cards, honest EMI and a PC builder that does the maths for you.</p><div class="pay"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>PayPal</span><span>0% EMI</span><span>Apple Pay</span></div></div>
+<div><h4>Shop</h4><a href="#shop">Laptops & PCs</a><a href="#shop">Components</a><a href="#shop">Phones</a><a href="#shop">Audio</a><a href="#shop">Gaming</a></div><div><h4>Services</h4><a href="#shop">PC Builder Studio</a><a href="#shop">Trade-in</a><a href="#shop">Repairs</a><a href="#shop">Business sales</a><a href="#shop">Student discount</a></div><div><h4>Support</h4><a href="#shop">Track order</a><a href="#shop">Warranty claim</a><a href="#shop">Returns</a><a href="#shop">EMI help</a><a href="#shop">Store locator</a></div>
+<div><h4>Get in touch</h4><p>☎ 1800-VOLT-EDGE (24/7)<br>✉ support@voltedge.example<br>📍 400 Circuit Ave, Austin TX<br><br>Open daily 8am–11pm</p></div>
+</div><div class="copy"><span>© 2026 VoltEdge — fictional concept demo. No real orders, prices or brands.</span><span>Privacy</span><span>Terms</span><span>☎ 1800-VOLT-EDGE</span></div></div></footer>
+<div class="drawerwrap" id="drawerwrap"><div class="scrim" id="scrim"></div><aside class="drawer" aria-label="Shopping cart">
+<div class="dhead"><h3 id="dtitle">Your cart</h3><button id="dclose" aria-label="Close cart">×</button></div>
+<div class="shipbar"><span id="shipmsg"></span><div class="bar"><i id="shipbar" style="width:0%"></i></div></div>
+<div class="ditems" id="ditems"></div>
+<div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal"></span></div>
+<div class="row"><span>Delivery</span><span id="deliv"></span></div>
+<div class="row tot"><span>Total</span><span id="grand"></span></div>
+<button class="checkout" id="checkout">Checkout securely →</button>
+<p class="note" style="text-align:center;margin-top:10px">0% EMI available · 2-year VoltEdge warranty included</p></div></aside></div>
+<div class="toast" id="toast" role="status"></div>
+<nav class="mnav" aria-label="Mobile"><a href="#"><b>⌂</b>Home</a><a href="#cats"><b>▦</b>Browse</a><a href="#shop"><b>⌕</b>Search</a><button id="mcart"><b>🛒</b>Cart (<span id="mcartn">0</span>)</button></nav>
+<script>
+const PRODUCTS=[{"img": "p-laptop.jpg", "cat": "Laptops", "name": "AeroBlade 16 Gaming Laptop", "spec": "16\" 240Hz QHD \u00b7 RTX-class 8GB \u00b7 32GB DDR5 \u00b7 1TB NVMe", "price": 1299, "old": 1699, "rating": 4.8, "reviews": 12480, "note": "$54/mo \u00d7 24 \u00b7 2-yr warranty \u00b7 free sleeve", "badge": "\u221224% TODAY"}, {"img": "p-gpu.jpg", "cat": "Components", "name": "Vortex RTX-Class Graphics Card 12GB", "spec": "12GB GDDR6X \u00b7 dual-fan vapour chamber \u00b7 2.6 GHz boost", "price": 549, "old": 699, "rating": 4.9, "reviews": 8214, "note": "$46/mo \u00d7 12 \u00b7 3-yr warranty \u00b7 in stock", "badge": "BEST SELLER"}, {"img": "p-headphones.jpg", "cat": "Audio", "name": "SonicShield ANC Headphones", "spec": "Adaptive ANC \u221242dB \u00b7 60h battery \u00b7 multipoint BT 5.3", "price": 189, "old": 279, "rating": 4.7, "reviews": 21306, "note": "$16/mo \u00d7 12 \u00b7 2-yr warranty", "badge": "\u221232%"}, {"img": "p-keyboard.jpg", "cat": "Gaming", "name": "KeyForge 75 Mechanical Keyboard", "spec": "Hot-swap switches \u00b7 PBT keycaps \u00b7 tri-mode connect", "price": 119, "old": 159, "rating": 4.8, "reviews": 6942, "note": "$10/mo \u00d7 12 \u00b7 2-yr warranty", "badge": ""}, {"img": "p-monitor.jpg", "cat": "Components", "name": "UltraView 34\" Curved Monitor", "spec": "UWQHD 165Hz \u00b7 1ms \u00b7 98% DCI-P3 \u00b7 USB-C 90W", "price": 429, "old": 599, "rating": 4.7, "reviews": 4518, "note": "$36/mo \u00d7 12 \u00b7 3-yr panel warranty", "badge": "\u221228%"}, {"img": "p-phone.jpg", "cat": "Phones", "name": "Nova X5 Flagship Phone 256GB", "spec": "6.7\" 120Hz AMOLED \u00b7 200MP OIS \u00b7 5,400mAh \u00b7 80W", "price": 799, "old": 949, "rating": 4.8, "reviews": 15930, "note": "$34/mo \u00d7 24 \u00b7 2-yr warranty \u00b7 free case", "badge": ""}, {"img": "p-watch.jpg", "cat": "Phones", "name": "PulseFit Watch Series 9", "spec": "ECG + SpO2 \u00b7 dual-band GPS \u00b7 14-day battery", "price": 249, "old": 329, "rating": 4.6, "reviews": 9875, "note": "$21/mo \u00d7 12 \u00b7 2-yr warranty", "badge": ""}, {"img": "p-drone.jpg", "cat": "Gaming", "name": "SkyHawk 4K Camera Drone", "spec": "4K/60 HDR \u00b7 34-min flight \u00b7 10km range \u00b7 <249g", "price": 649, "old": 799, "rating": 4.8, "reviews": 3321, "note": "$55/mo \u00d7 12 \u00b7 crash cover included", "badge": "NEW"}, {"img": "p-controller.jpg", "cat": "Gaming", "name": "ProPad Elite Wireless Controller", "spec": "Hall-effect sticks \u00b7 40h battery \u00b7 remappable back paddles", "price": 89, "old": 129, "rating": 4.9, "reviews": 18244, "note": "$8/mo \u00d7 12 \u00b7 2-yr warranty", "badge": "\u221231%"}];
+const CUR="$",DEC=true,FREESHIP=99,DELIVFEE=9.99,
+CARTWORD="cart",ADDLABEL="Add to cart",
+SAVEWORD="Save",STEPPER=false;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>CUR+(DEC?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(n).toLocaleString('en-IN'));
+let cart={},wish=new Set(),activeCat='All',query='';
+function stars(r){let s='';for(let i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return s}
+function renderProducts(){
+  const list=PRODUCTS.filter(p=>(activeCat==='All'||p.cat===activeCat)&&(p.name+' '+p.cat+' '+p.spec).toLowerCase().includes(query));
+  $('#grid').innerHTML=list.length?list.map(p=>{const i=PRODUCTS.indexOf(p),off=p.old?Math.round((1-p.price/p.old)*100):0,q=cart[i]||0;
+   return `<article class="card"><div class="ph">${p.badge?`<span class="badge">${p.badge}</span>`:''}<button class="wish ${wish.has(i)?'on':''}" data-wish="${i}" aria-label="Save ${p.name} to wishlist">${wish.has(i)?'♥':'♡'}</button><img src="assets/${p.img}" alt="${p.name}" loading="lazy"></div>
+   <div class="bd"><span class="cat">${p.cat}</span><h3>${p.name}</h3><p class="spec">${p.spec}</p>
+   <div class="stars">${stars(p.rating)} <span>${p.rating} (${p.reviews.toLocaleString()})</span></div>
+   <div class="pricerow"><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span><span class="off">${SAVEWORD} ${fmt(p.old-p.price)}</span>`:''}</div>
+   <p class="note">${p.note}</p>
+   ${STEPPER&&q?`<div class="stepper"><button data-dec="${i}" aria-label="Remove one">−</button><b>${q} in basket</b><button data-inc="${i}" aria-label="Add one">+</button></div>`
+   :`<button class="add" data-add="${i}">${ADDLABEL}</button>`}</div></article>`}).join('')
+  :`<p class="empty" style="grid-column:1/-1">No matches for “${query}” in ${activeCat}. Try another search or category.</p>`;
+  $('#resultline').textContent=list.length+' of '+PRODUCTS.length+' products'+(activeCat!=='All'?' in '+activeCat:'')+(query?' matching “'+query+'”':'');
+  bindCards();
+}
+function bindCards(){
+  $$('[data-add]').forEach(b=>b.onclick=()=>addCart(+b.dataset.add,1));
+  $$('[data-inc]').forEach(b=>b.onclick=()=>addCart(+b.dataset.inc,1,true));
+  $$('[data-dec]').forEach(b=>b.onclick=()=>addCart(+b.dataset.dec,-1,true));
+  $$('[data-wish]').forEach(b=>b.onclick=()=>{const i=+b.dataset.wish;wish.has(i)?wish.delete(i):wish.add(i);
+    toast(wish.has(i)?'♥ Saved to wishlist':'Removed from wishlist');renderProducts();});
+}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){return Object.entries(cart).reduce((a,[i,q])=>a+PRODUCTS[i].price*q,0)}
+function addCart(i,d,quiet){
+  cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];
+  renderCart();if(STEPPER)renderProducts();
+  if(d>0&&!quiet)toast('✓ Added — '+PRODUCTS[i].name);
+  const n=$('#cartn');n.textContent=cartCount();n.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300});
+}
+function renderCart(){
+  const items=Object.entries(cart),tot=cartTotal();
+  $('#cartn').textContent=cartCount();const mn=$('#mcartn');if(mn)mn.textContent=cartCount();
+  $('#dtitle').textContent='Your '+CARTWORD+' ('+cartCount()+')';
+  const pct=Math.min(100,tot/FREESHIP*100);
+  $('#shipmsg').innerHTML=tot>=FREESHIP?'<b>🎉 You unlocked FREE delivery</b>':`Add <b>${fmt(FREESHIP-tot)}</b> more for FREE delivery`;
+  $('#shipbar').style.width=pct+'%';
+  $('#ditems').innerHTML=items.length?items.map(([i,q])=>{const p=PRODUCTS[i];return `<div class="ditem"><img src="assets/${p.img}" alt="${p.name}"><div style="flex:1"><h4>${p.name}</h4><div class="dp">${fmt(p.price*q)}</div>
+    <div class="qty"><button data-ddec="${i}" aria-label="Decrease quantity">−</button><b>${q}</b><button data-dinc="${i}" aria-label="Increase quantity">+</button></div>
+    <button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('')
+   :`<p class="empty">Your ${CARTWORD} is empty.<br>Browse the shelves and add something you love.</p>`;
+  $('#subtotal').textContent=fmt(tot);
+  $('#deliv').textContent=tot===0?fmt(0):(tot>=FREESHIP?'FREE':fmt(DELIVFEE));
+  $('#grand').textContent=fmt(tot+(tot&&tot<FREESHIP?DELIVFEE:0));
+  $$('[data-dinc]').forEach(b=>b.onclick=()=>addCart(+b.dataset.dinc,1,true));
+  $$('[data-ddec]').forEach(b=>b.onclick=()=>addCart(+b.dataset.ddec,-1,true));
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{delete cart[+b.dataset.rm];renderCart();if(STEPPER)renderProducts();});
+}
+function openCart(){$('#drawerwrap').classList.add('open');document.body.style.overflow='hidden'}
+function closeCart(){$('#drawerwrap').classList.remove('open');document.body.style.overflow=''}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function setCat(c){activeCat=c;$$('.chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===c));renderProducts();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProducts();renderCart();
+  $$('.chip').forEach(ch=>ch.onclick=()=>setCat(ch.dataset.cat));
+  $$('[data-catlink]').forEach(b=>b.onclick=()=>setCat(b.dataset.catlink));
+  const si=$('#searchinput');
+  si.addEventListener('input',()=>{query=si.value.trim().toLowerCase();renderProducts();});
+  $('#searchform').addEventListener('submit',e=>{e.preventDefault();query=si.value.trim().toLowerCase();renderProducts();
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});toast(query?'Showing results for “'+si.value.trim()+'”':'Showing all products');});
+  $('#cartbtn').onclick=openCart;const mc=$('#mcart');if(mc)mc.onclick=openCart;
+  $('#dclose').onclick=closeCart;$('#scrim').onclick=closeCart;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+  $('#checkout').onclick=()=>toast(cartCount()?('Demo checkout — '+cartCount()+' item(s), total '+$('#grand').textContent+'. No real order placed.'):'Your '+CARTWORD+' is empty — add something first.');
+  $$('.acc>button').forEach(b=>b.onclick=()=>{const a=b.parentElement,o=a.classList.contains('open');
+    $$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('.pm').textContent='+'});
+    if(!o){a.classList.add('open');b.querySelector('.pm').textContent='−'}});
+  const nf=$('#newsform');if(nf)nf.addEventListener('submit',e=>{e.preventDefault();const v=$('#newsemail').value.trim();
+    toast(v.includes('@')?'🎉 Welcome aboard — check '+v+' for your offer.':'Please enter a valid email address.');if(v.includes('@'))nf.reset();});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.reveal').forEach(el=>io.observe(el));
+  addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>10),{passive:true});
+  const cd=$('[data-countdown]');
+  if(cd){const tick=()=>{const now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-now)/1000));
+    const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
+    cd.innerHTML=`<div><b>${h}</b><span>Hours</span></div><div><b>${m}</b><span>Mins</span></div><div><b>${x}</b><span>Secs</span></div>`;};
+    tick();setInterval(tick,1000);}
+  if(window.EXTRA_INIT)EXTRA_INIT();
+});
+
+
+ window.EXTRA_INIT=function(){
+  const parts=$$('.bpart');
+  function calc(){let t=0,w=90;parts.forEach(s=>{t+=+s.value;w+=+s.selectedOptions[0].dataset.w});
+   const psu=+$('#b-psu').value===89?650:(+$('#b-psu').value===129?850:1000);
+   $('#b-total').textContent=fmt(t);$('#b-emi').textContent=fmt(Math.ceil(t/24))+'/mo';
+   $('#b-watt').textContent=w+'W of '+psu+'W';
+   $('#b-wattbar').style.width=Math.min(100,w/psu*100)+'%';
+   $('#b-wattnote').textContent=w>psu*.85?'⚠ Tight — step up the PSU for safe headroom.':'Comfortable headroom on your PSU.';
+   return t;}
+  parts.forEach(s=>s.onchange=calc);calc();
+  $('#b-add').onclick=()=>{const t=calc();
+   PRODUCTS.push({img:'p-gpu.jpg',cat:'Custom PC',name:'Custom PC Build ('+$('#b-cpu').selectedOptions[0].text.split(' —')[0]+' + '+$('#b-gpu').selectedOptions[0].text.split(' —')[0]+')',spec:'Assembled & stress-tested',price:t,old:0,rating:5,reviews:1,note:'',badge:''});
+   addCart(PRODUCTS.length-1,1,true);toast('🛠 Build added — '+fmt(t)+' · '+fmt(Math.ceil(t/24))+'/mo × 24');openCart();};
+ };
+ 
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

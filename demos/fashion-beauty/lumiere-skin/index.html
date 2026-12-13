@@ -1,0 +1,371 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumière Skin — Glow, Bottled Gently | Skincare</title><meta name="description" content="Lumière Skin is a fictional skincare DTC concept: pastel botanical formulas, an ingredient bento, an AM/PM routine builder and a working cart.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#fdf8f2;color:#3d2f2a;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--blush:#f3d9cf;--blush2:#e8b4a0;--cream:#fdf8f2;--sage:#9db29a;--sage2:#5f7a5c;--ink:#3d2f2a;--mut:#8a766c;--line:#efdfd2;--serif:"Serif Display",Georgia,serif;--disp:"Plus Jakarta Sans",Inter,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--sage2);outline-offset:3px}
+.wrap{max-width:1340px;margin:0 auto;padding:0 36px}
+.announce{background:var(--sage2);color:#fff;text-align:center;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:10px 14px}
+header{position:sticky;top:0;z-index:60;background:rgba(253,248,242,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:36px;height:72px}
+.logo{font-family:var(--serif);font-size:30px;font-weight:600}.logo em{color:var(--blush2);font-style:italic}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.42em;text-transform:uppercase;color:var(--mut);margin-top:-4px}
+nav{display:flex;gap:30px;font-size:13.5px;font-weight:600}nav a:hover{color:var(--sage2)}
+.hact{margin-left:auto;display:flex;gap:10px;align-items:center}
+.pillbtn{position:relative;background:var(--ink);color:#fff;font-weight:700;padding:12px 22px;border-radius:30px;font-size:13px}.pillbtn:hover{background:var(--sage2)}
+.count{position:absolute;top:-7px;right:-3px;background:var(--blush2);color:#fff;font-size:11px;font-weight:800;min-width:21px;height:21px;border-radius:20px;display:grid;place-items:center;border:2px solid var(--cream)}
+/* split hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 88% 8%,#f7e3d8,transparent 60%),radial-gradient(700px 500px at 4% 92%,#e4ecdf,transparent 60%),var(--cream)}
+.hero-grid>*{min-width:0}.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:30px;align-items:center;padding:76px 0 84px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:8px 16px;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sage2)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--blush2)}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(46px,6.6vw,96px);line-height:1.0;letter-spacing:-.01em;margin:26px 0 22px}
+h1 em{font-style:italic;color:var(--blush2)}h1 .sage{color:var(--sage2);font-style:italic}
+.hero-copy p.lead{font-size:17.5px;line-height:1.7;color:var(--mut);max-width:500px}.hero-copy p.lead b{color:var(--ink)}
+.cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:17px 30px;border-radius:40px;transition:.25s}
+.btn:hover{background:var(--sage2);transform:translateY(-2px)}.btn.soft{background:#fff;color:var(--ink);border:1px solid var(--line)}.btn.soft:hover{border-color:var(--blush2);background:#fff}
+.hero-proof{display:flex;gap:34px;margin-top:44px;flex-wrap:wrap}.hero-proof b{font-family:var(--serif);font-size:29px;display:block}.hero-proof span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.hero-media{position:relative}
+.hero-media .arch{border-radius:320px 320px 28px 28px;overflow:hidden;border:6px solid #fff;box-shadow:0 40px 80px rgba(160,110,85,.28)}
+.hero-media .arch img{width:100%;height:640px;object-fit:cover}
+.float-card{position:absolute;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;padding:15px 18px;box-shadow:0 18px 40px rgba(120,85,60,.18)}
+.float-card small{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.float-card b{font-family:var(--serif);font-size:22px;display:block;margin-top:2px}
+.fc1{left:-34px;bottom:96px}.fc2{right:-14px;top:88px}.fc2 b{color:var(--sage2)}
+.trust{border-block:1px solid var(--line);background:#fff}.trust .wrap{display:flex;justify-content:space-between;gap:20px;padding-top:20px;padding-bottom:20px;flex-wrap:wrap}
+.trust span{font-size:13px;font-weight:600;color:var(--mut)}.trust b{color:var(--ink)}
+section{padding:104px 0}.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;margin-bottom:50px}
+.sec-head h2{font-family:var(--serif);font-weight:500;font-size:clamp(42px,5vw,68px);line-height:1.04;margin-top:18px}.sec-head h2 em{font-style:italic;color:var(--blush2)}
+.sec-head p{max-width:390px;color:var(--mut);line-height:1.7}
+.kick{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;font-weight:700;color:var(--sage2)}
+/* ingredient bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:18px}
+.tile{border-radius:24px;padding:28px;position:relative;overflow:hidden;text-align:left;transition:.3s;border:1px solid var(--line);background:#fff;width:100%}
+.tile:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(140,100,75,.16)}
+.tile.on{outline:2.5px solid var(--sage2);outline-offset:-2.5px}
+.tile small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+.tile h3{font-family:var(--serif);font-size:31px;font-weight:600;margin:8px 0 6px}
+.tile p{color:var(--mut);font-size:13.5px;line-height:1.6;max-width:300px}
+.tile .pct{position:absolute;right:22px;bottom:14px;font-family:var(--serif);font-size:52px;font-style:italic;color:var(--blush2)}
+.t-wide{grid-column:span 2}.t-tall{grid-row:span 2;padding:0}.t-tall img{width:100%;height:100%;object-fit:cover}
+.t-blush{background:linear-gradient(140deg,#f9e7dc,#f3d9cf)}.t-sage{background:linear-gradient(140deg,#e7efe2,#cfdec9)}.t-sage .pct{color:var(--sage2)}
+.t-cream{background:linear-gradient(140deg,#fff,#fbf0e2)}
+.ing-detail{margin-top:20px;background:var(--ink);color:#f6e9de;border-radius:24px;padding:34px 40px;display:flex;justify-content:space-between;gap:34px;align-items:center;flex-wrap:wrap}
+.ing-detail h3{font-family:var(--serif);font-size:34px;font-weight:500}.ing-detail h3 em{color:var(--blush2)}
+.ing-detail p{color:#cdb8aa;line-height:1.7;max-width:640px;margin-top:8px}
+.ing-detail .stat{text-align:center}.ing-detail .stat b{font-family:var(--serif);font-size:46px;display:block;color:#fff}.ing-detail .stat span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#cdb8aa}
+/* routine builder */
+.routine{background:linear-gradient(180deg,#f7ecdf,#fdf8f2);border-block:1px solid var(--line)}
+.tabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:40px;padding:5px;margin-bottom:38px}
+.tabs button{padding:13px 34px;border-radius:30px;font-weight:800;font-size:14px;color:var(--mut)}.tabs button.on{background:var(--ink);color:#fff}
+.routine-grid{display:grid;grid-template-columns:1.55fr .85fr;gap:34px;align-items:start}
+.steps{display:grid;gap:16px}
+.step{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+.step-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+.step-num{width:42px;height:42px;border-radius:50%;background:var(--blush);display:grid;place-items:center;font-family:var(--serif);font-size:20px;font-weight:600;flex:none}
+.step-head h3{font-family:var(--disp);font-size:18px;font-weight:800}.step-head p{color:var(--mut);font-size:13px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{border:1.5px solid var(--line);border-radius:16px;padding:15px 17px;text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center;transition:.2s;background:#fff;width:100%}
+.opt:hover{border-color:var(--blush2)}.opt.on{border-color:var(--sage2);background:#f2f7ef;box-shadow:inset 0 0 0 1px var(--sage2)}
+.opt b{font-size:14.5px;display:block}.opt small{color:var(--mut);font-size:12.5px}.opt .pr{font-family:var(--serif);font-size:21px;font-weight:600;white-space:nowrap}
+.summary{background:var(--ink);color:#f6e9de;border-radius:26px;padding:36px;position:sticky;top:104px}
+.summary h3{font-family:var(--serif);font-size:32px;font-weight:500}.summary h3 em{color:var(--blush2)}
+.sum-lines{margin:24px 0;display:grid;gap:0}.sum-lines div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgba(246,233,222,.16);font-size:14px}
+.sum-lines span{color:#cdb8aa}.sum-total{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px}
+.sum-total b{font-family:var(--serif);font-size:40px;color:#fff}.sum-total s{color:#a98f7f}
+.save-badge{display:inline-block;background:var(--sage);color:#20301e;font-weight:800;font-size:12px;padding:6px 12px;border-radius:20px;margin-bottom:20px}
+.summary .btn{width:100%;justify-content:center;background:var(--blush2);color:#fff}.summary .btn:hover{background:#d99a82}
+.summary p.note{color:#cdb8aa;font-size:13px;line-height:1.65;margin-top:16px;text-align:center}
+/* shop */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}.chip{border:1px solid var(--line);background:#fff;padding:11px 21px;border-radius:30px;font-weight:700;font-size:13px}
+.chip.on,.chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.resultline{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.3s}.card:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(140,100,75,.17)}
+.card .ph{position:relative;aspect-ratio:1;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s}.card:hover .ph img{transform:scale(1.07)}
+.tag{position:absolute;top:14px;left:14px;background:#fff;border:1px solid var(--line);font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:7px 11px;border-radius:20px;z-index:2;color:var(--sage2)}
+.wish{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:16px;z-index:2}.wish.on{color:#c25e4a}
+.card .bd{padding:20px}.card small{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--sage2);font-weight:700}
+.card h3{font-family:var(--serif);font-size:25px;font-weight:600;margin:5px 0 3px}
+.stars{color:#d99a5b;font-size:13px}.stars span{color:var(--mut)}
+.price{display:flex;gap:9px;align-items:baseline;margin:10px 0 15px}.price b{font-size:19px}.price s{color:var(--mut)}
+.add{width:100%;background:var(--ink);color:#fff;padding:14px;border-radius:30px;font-weight:700;font-size:13.5px}.add:hover{background:var(--sage2)}
+/* results */
+.results{display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:30px;overflow:hidden;border:1px solid var(--line);background:#fff}
+.results .im{min-height:500px}.results .im img{width:100%;height:100%;object-fit:cover}
+.results .tx{padding:64px 58px;display:flex;flex-direction:column;justify-content:center}
+.results h2{font-family:var(--serif);font-weight:500;font-size:52px;line-height:1.05;margin:16px 0}.results h2 em{font-style:italic;color:var(--blush2)}
+.results p{color:var(--mut);line-height:1.75;max-width:460px}
+.bars{margin-top:34px;display:grid;gap:18px}.bar-row{font-size:13.5px;font-weight:600}
+.bar-row .track{height:9px;background:#f3e7da;border-radius:10px;margin-top:8px;overflow:hidden}.bar-row .track i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--blush2),var(--sage));width:0;transition:width 1.4s ease}
+.bar-row b{float:right;font-family:var(--serif);font-size:19px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.quote{background:#fff;border:1px solid var(--line);border-radius:24px;padding:36px}
+.quote .stars{font-size:16px}.quote p{font-family:var(--serif);font-size:24px;line-height:1.35;font-style:italic;margin:16px 0 22px}
+.quote footer{color:var(--mut);font-size:13px}.quote footer b{color:var(--ink);display:block}
+.faq{max-width:860px;margin:0 auto}.acc{border-top:1px solid var(--line)}.acc:last-child{border-bottom:1px solid var(--line)}
+.acc button{width:100%;display:flex;justify-content:space-between;gap:18px;text-align:left;padding:24px 4px;font-family:var(--serif);font-size:25px;font-weight:500}
+.acc .panel{max-height:0;overflow:hidden;transition:max-height .4s}.acc .panel p{color:var(--mut);line-height:1.75;padding:0 4px 26px;max-width:680px}
+.news{text-align:center;background:radial-gradient(700px 380px at 50% 0,#f7e3d8,transparent 70%)}
+.news h2{font-family:var(--serif);font-weight:500;font-size:clamp(40px,5vw,64px)}.news h2 em{font-style:italic;color:var(--blush2)}
+.news p{color:var(--mut);margin:16px auto 30px;max-width:480px;line-height:1.7}
+.news form{display:flex;max-width:530px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:40px;padding:5px}
+.news input{flex:1;border:0;outline:0;padding:13px 20px;font:inherit;min-width:0;background:transparent}
+.news form button{background:var(--ink);color:#fff;font-weight:700;padding:0 28px;border-radius:30px}
+.msg{margin-top:15px;font-weight:600;color:var(--sage2);min-height:20px}
+footer.site{border-top:1px solid var(--line);background:#fff;padding:74px 0 0}.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:42px;padding-bottom:54px}
+.fgrid h4{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--sage2);margin-bottom:18px}
+.fgrid a{display:block;color:var(--mut);padding:6px 0;font-size:14px}.fgrid a:hover{color:var(--ink)}
+.fgrid p{color:var(--mut);line-height:1.75;max-width:320px;margin-top:14px}
+.fbot{border-top:1px solid var(--line);padding:22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--mut);font-size:12.5px}
+.scrim{position:fixed;inset:0;background:rgba(61,47,42,.5);opacity:0;pointer-events:none;transition:.3s;z-index:80}.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100dvh;width:min(430px,92vw);background:var(--cream);z-index:90;transform:translateX(105%);transition:transform .45s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;border-left:1px solid var(--line)}
+.drawer.open{transform:none}.drawer header{position:static;background:none;border-bottom:1px solid var(--line);padding:22px 26px;display:flex;justify-content:space-between;align-items:center}
+.drawer h3{font-family:var(--serif);font-size:29px;font-weight:500}.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;background:#fff}
+.ship{padding:18px 26px;border-bottom:1px solid var(--line);font-size:13.5px;color:var(--mut)}.ship b{color:var(--ink)}
+.bar{height:8px;background:#f3e7da;border-radius:10px;margin-top:11px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blush2),var(--sage));width:0;transition:width .5s}
+.items{flex:1;overflow:auto;padding:8px 26px}.citem{display:flex;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}.citem img{width:72px;height:72px;object-fit:cover;border-radius:14px}
+.citem h4{font-family:var(--serif);font-size:20px}.citem p{color:var(--mut);font-size:13px;margin:3px 0}
+.qty{display:inline-flex;border:1px solid var(--line);border-radius:20px;margin-top:7px;background:#fff}.qty button{width:29px;height:29px;font-weight:700}.qty span{width:30px;display:grid;place-items:center}
+.rm{color:var(--mut);font-size:12px;text-decoration:underline;margin-left:11px}.empty{color:var(--mut);text-align:center;padding:56px 8px;line-height:1.7}
+.dfoot{padding:22px 26px;border-top:1px solid var(--line);background:#fff}.dfoot .row{display:flex;justify-content:space-between;margin-bottom:7px;color:var(--mut)}
+.dfoot .row.total{color:var(--ink);font-size:19px;font-weight:800;margin:13px 0}
+.checkout{width:100%;background:var(--ink);color:#fff;padding:17px;border-radius:30px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--ink);color:#fff;padding:15px 24px;border-radius:30px;font-weight:600;font-size:14px;z-index:120;transition:.4s;max-width:92vw;text-align:center;box-shadow:0 20px 44px rgba(61,47,42,.35)}.toast.show{transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .85s,transform .85s}.reveal.in{opacity:1;transform:none}
+.mnav{display:none}
+@media(max-width:1020px){.hero-grid{grid-template-columns:1fr}.hero-media .arch img{height:520px}.bento{grid-template-columns:repeat(2,1fr)}.routine-grid,.results{grid-template-columns:1fr}.summary{position:static}.grid{grid-template-columns:repeat(2,1fr)}.proof{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}nav{display:none}.fc1{left:12px}.fc2{right:12px}}
+@media(max-width:640px){.wrap{padding:0 20px}.hero-grid{padding-top:48px;padding-bottom:60px}.hero-media .arch img{height:440px}section{padding:72px 0}.sec-head{flex-direction:column;align-items:flex-start}.opts{grid-template-columns:1fr}.bento{grid-auto-rows:170px}.t-wide{grid-column:span 2}.results .tx{padding:42px 26px}.results h2{font-size:40px}.ing-detail{padding:28px 24px}
+.mnav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:70;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:9px 8px calc(9px + env(safe-area-inset-bottom))}.mnav a,.mnav button{flex:1;text-align:center;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:700}.mnav b{display:block;font-size:18px;color:var(--ink)}body{padding-bottom:64px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.bento{grid-template-columns:1fr}.t-wide{grid-column:span 1}}
+</style></head><body>
+<div class="announce">Free shipping over $60 · 90-day glow guarantee, empty bottle and all</div>
+<header><div class="wrap head"><a class="logo" href="#">Lumière <em>Skin</em><small>Paris · Seoul · Dhaka</small></a>
+<nav aria-label="Primary"><a href="#ingredients">Ingredients</a><a href="#routine">Routine Builder</a><a href="#shop">Shop</a><a href="#results">Results</a></nav>
+<div class="hact"><button class="pillbtn" id="bagBtn">Bag<span class="count" id="bagCount">0</span></button></div></div></header>
+
+<main>
+<div class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><span class="eyebrow"><i></i>Dermatologist formulated</span>
+<h1>Glow,<br>bottled <em>gently.</em></h1>
+<p class="lead">Clinical actives at honest percentages, cushioned in botanicals your skin actually enjoys. <b>Four steps, twice a day,</b> and a mirror that starts agreeing with you.</p>
+<div class="cta-row"><a class="btn" href="#routine">Build my routine →</a><a class="btn soft" href="#shop">Shop bestsellers</a></div>
+<div class="hero-proof"><div><b>4.9★</b><span>18,240 reviews</span></div><div><b>92%</b><span>Saw glow in 14 days*</span></div><div><b>0</b><span>Fragrance · Dyes</span></div></div>
+</div>
+<div class="hero-media"><div class="arch"><img src="assets/hero.jpg" alt="Lumière Skin serum and cream in blush and cream tones with sage leaves"></div>
+<div class="float-card fc1"><small>Step 03 · Treat</small><b>Vit C 15% Serum</b></div>
+<div class="float-card fc2"><small>Clinical result</small><b>+41% radiance*</b></div>
+</div></div></div>
+
+<div class="trust"><div class="wrap">
+<span><b>Vegan</b> &amp; cruelty-free</span><span><b>pH 5.5</b> barrier-first</span><span><b>90-day</b> glow guarantee</span><span><b>Carbon-neutral</b> delivery</span><span><b>Refill</b> pouches −30%</span>
+</div></div>
+
+<section id="ingredients"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kick">Inside the bottle</p><h2>Actives with<br><em>receipts.</em></h2></div>
+<p>Every percentage printed on the front, not buried in a PDF. Tap an ingredient to see what it does and the evidence behind it.</p></div>
+<div class="bento">
+<button class="tile t-blush t-wide reveal on" data-ing="0"><small>Brighten</small><h3>Vitamin C</h3><p>Stabilised 3-O-ethyl ascorbic acid — brightening without the sting of pure L-ascorbic.</p><span class="pct">15%</span></button>
+<div class="tile t-tall reveal"><img src="assets/p5.jpg" alt="Rose quartz and sage leaves beside pastel skincare bottles"></div>
+<button class="tile t-sage reveal" data-ing="1"><small>Calm</small><h3>Niacinamide</h3><p>Redness, pores, uneven tone.</p><span class="pct">5%</span></button>
+<button class="tile t-cream reveal" data-ing="2"><small>Hydrate</small><h3>Hyaluronic ×5</h3><p>Five molecular weights.</p><span class="pct">2%</span></button>
+<button class="tile t-sage reveal" data-ing="3"><small>Renew</small><h3>Retinal</h3><p>11× faster than retinol.</p><span class="pct">0.1%</span></button>
+<button class="tile t-blush reveal" data-ing="4"><small>Barrier</small><h3>Ceramides</h3><p>NP, AP and EOP trio.</p><span class="pct">3×</span></button>
+<button class="tile t-cream t-wide reveal" data-ing="5"><small>Soothe</small><h3>Centella &amp; Panthenol</h3><p>The cushion around every active — why sensitive skin can finally use the strong stuff.</p><span class="pct">B5</span></button>
+</div>
+<div class="ing-detail reveal" id="ingDetail"></div>
+</div></section>
+
+<section class="routine" id="routine"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kick">Routine Builder</p><h2>Your AM &amp; PM,<br><em>sorted in a minute.</em></h2></div>
+<p>Switch between morning and evening, pick one product per step, and add the whole ritual as a bundle — 15% kinder than buying separately.</p></div>
+<div class="tabs" role="tablist" aria-label="Routine time">
+<button class="on" data-routine="am" role="tab" aria-selected="true">☀ Morning</button>
+<button data-routine="pm" role="tab" aria-selected="false">☾ Evening</button></div>
+<div class="routine-grid">
+<div class="steps" id="steps"></div>
+<aside class="summary reveal"><h3>Your <em id="sumMode">morning</em> ritual</h3>
+<div class="sum-lines" id="sumLines"></div>
+<div class="sum-total"><span>Bundle total</span><span><s id="sumWas"></s> <b id="sumTotal"></b></span></div>
+<span class="save-badge" id="saveBadge"></span>
+<button class="btn" id="addBundle">Add ritual to bag</button>
+<p class="note">Free shipping over $60 · Pause or cancel refills anytime · 90-day glow guarantee</p></aside>
+</div></div></section>
+
+<section id="shop"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kick">Shop Lumière</p><h2>The shelf,<br><em>edited down.</em></h2></div>
+<p>Eight formulas. No filler launches, no 14-step nonsense. Filter by what your skin is asking for today.</p></div>
+<div class="filters" role="group" aria-label="Filter products">
+<button class="chip on" data-filter="all">All</button><button class="chip" data-filter="brighten">Brighten</button>
+<button class="chip" data-filter="hydrate">Hydrate</button><button class="chip" data-filter="calm">Calm &amp; Barrier</button></div>
+<p class="resultline" id="resultLine"></p><div class="grid" id="grid"></div>
+</div></section>
+
+<section id="results" style="padding-top:10px"><div class="wrap">
+<div class="results reveal"><div class="im"><img src="assets/p4.jpg" alt="Woman with glowing skin applying Lumière cream"></div>
+<div class="tx"><p class="kick">28-day clinical study</p><h2>Measured,<br>not <em>manifested.</em></h2>
+<p>112 participants, ages 25–54, using the AM/PM ritual twice daily. Instrument-measured hydration and radiance, plus self-assessment at day 28.</p>
+<div class="bars">
+<div class="bar-row">Brighter, more even tone <b>92%</b><div class="track"><i data-w="92"></i></div></div>
+<div class="bar-row">Deeper hydration (corneometry) <b>+41%</b><div class="track"><i data-w="82"></i></div></div>
+<div class="bar-row">Less visible redness <b>87%</b><div class="track"><i data-w="87"></i></div></div>
+<div class="bar-row">Would repurchase <b>94%</b><div class="track"><i data-w="94"></i></div></div>
+</div><p style="font-size:12px;margin-top:20px">*Independent study, fictional concept data shown for design purposes.</p>
+</div></div></div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kick">From the bathroom shelf</p><h2>Skin that<br><em>wrote back.</em></h2></div><p>4.9 average across 18,240 verified reviews.</p></div>
+<div class="proof">
+<article class="quote reveal"><div class="stars">★★★★★</div><p>“Three weeks in, my foundation started sitting better than my primer ever made it.”</p><footer><b>Priya S. — Dhaka</b>Vit C Serum · Verified buyer</footer></article>
+<article class="quote reveal"><div class="stars">★★★★★</div><p>“Retinal that didn’t wreck my barrier. I checked the percentage twice — it’s real.”</p><footer><b>Élise M. — Lyon</b>Retinal Night Cream · Verified buyer</footer></article>
+<article class="quote reveal"><div class="stars">★★★★★</div><p>“The routine builder ended my 11-product chaos. Four steps, skin calm, shelf tidy.”</p><footer><b>Hanul K. — Seoul</b>AM Ritual Bundle · Verified buyer</footer></article>
+</div></div></section>
+
+<section id="faq" style="padding-top:10px"><div class="wrap">
+<div class="sec-head reveal" style="justify-content:center;text-align:center"><div><p class="kick">Good questions</p><h2>Before the <em>first drop</em></h2></div></div>
+<div class="faq">
+<div class="acc"><button aria-expanded="false">Can sensitive skin use the Vitamin C?<span>+</span></button><div class="panel"><p>Yes — we use 3-O-ethyl ascorbic acid at 15%, a stabilised derivative that brightens without the low-pH sting of pure L-ascorbic acid, cushioned with panthenol and centella. Patch test first if your barrier is compromised.</p></div></div>
+<div class="acc"><button aria-expanded="false">How does the 90-day glow guarantee work?<span>+</span></button><div class="panel"><p>Use the full bottle for up to 90 days. If your skin doesn’t visibly glow more, return it — empty is fine — for a full refund. Fewer than 2% of customers ever do.</p></div></div>
+<div class="acc"><button aria-expanded="false">When do I use retinal?<span>+</span></button><div class="panel"><p>Evenings only, pea-sized, after serum and before moisturiser. Start twice a week for two weeks, then build to nightly. Always follow with SPF the next morning.</p></div></div>
+<div class="acc"><button aria-expanded="false">Refills and subscriptions?<span>+</span></button><div class="panel"><p>Refill pouches cost 30% less and use 78% less plastic. Subscribe for an extra 10% off, pause or cancel in two taps — no retention maze, we promise.</p></div></div>
+</div></div></section>
+
+<section class="news"><div class="wrap reveal"><p class="kick">The Glow Letter</p><h2>15% off your <em>first ritual</em></h2>
+<p>One thoughtful email a week: ingredient deep-dives, routine tweaks by season, early access to limited batches.</p>
+<form id="newsForm"><label for="newsEmail" style="position:absolute;left:-9999px">Email address</label><input id="newsEmail" type="email" placeholder="your@email.com" autocomplete="email"><button type="submit">Claim 15%</button></form>
+<p class="msg" id="newsMsg" role="status"></p></div></section>
+</main>
+
+<footer class="site"><div class="wrap"><div class="fgrid">
+<div><a class="logo" href="#">Lumière <em>Skin</em></a><p>A fictional skincare DTC concept. Clinical actives at honest percentages, cushioned in botanicals.</p></div>
+<div><h4>Shop</h4><a href="#shop">Brighten</a><a href="#shop">Hydrate</a><a href="#shop">Calm &amp; Barrier</a><a href="#routine">Bundles</a></div>
+<div><h4>Learn</h4><a href="#ingredients">Ingredient glossary</a><a href="#results">Clinical results</a><a href="#routine">Routine builder</a><a href="#faq">Sensitive skin guide</a></div>
+<div><h4>Care</h4><a href="#faq">90-day guarantee</a><a href="#faq">Refills −30%</a><a href="#faq">Shipping</a><a href="#faq">Skin quiz</a></div>
+</div><div class="fbot"><span>© 2026 Lumière Skin — concept demo, not a real store.</span><span>Vegan · Cruelty-free · Fragrance-free</span><span>Visa · Mastercard · Apple Pay</span></div></div></footer>
+
+<nav class="mnav" aria-label="Mobile"><a href="#ingredients"><b>❀</b>Actives</a><a href="#routine"><b>☀</b>Routine</a><a href="#shop"><b>✦</b>Shop</a><button id="mBag"><b>♡</b>Bag</button></nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag"><header><h3>Your bag <span id="drawerCount"></span></h3><button class="iconbtn" id="closeDrawer" aria-label="Close bag">✕</button></header>
+<div class="ship" id="shipMsg"></div><div class="items" id="items"></div>
+<div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal">$0</span></div><div class="row"><span>Shipping</span><span id="delivery">—</span></div>
+<div class="row total"><span>Total</span><span id="total">$0</span></div><button class="checkout" id="checkout">Checkout securely</button></div></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const INGREDIENTS=[
+{name:"Vitamin C",pct:"15%",stat:"+41%",statLabel:"radiance in 28 days",text:"3-O-ethyl ascorbic acid at a true 15% — the brightening power of vitamin C without the acidic sting, so it layers happily under SPF every single morning."},
+{name:"Niacinamide",pct:"5%",stat:"−32%",statLabel:"visible redness",text:"The diplomat of skincare: calms redness, refines the look of pores and evens tone. 5% is the evidence-backed sweet spot — more is just marketing."},
+{name:"Hyaluronic ×5",pct:"2%",stat:"+58%",statLabel:"hydration, 1 hour",text:"Five molecular weights hydrate every layer, from surface film to deeper reservoir, instead of sitting on top like a single-weight formula."},
+{name:"Retinal",pct:"0.1%",stat:"11×",statLabel:"faster than retinol",text:"One conversion step from retinoic acid, so it works up to 11× faster than retinol — encapsulated to keep irritation near zero."},
+{name:"Ceramide Trio",pct:"3×",stat:"−47%",statLabel:"water loss (TEWL)",text:"NP, AP and EOP ceramides in skin-identical ratio rebuild the mortar between your skin cells — the barrier everything else depends on."},
+{name:"Centella + B5",pct:"B5",stat:"94%",statLabel:"reported calmer skin",text:"Centella asiatica and panthenol cushion every active in the line. This is why sensitive skin can finally use clinical percentages."}];
+const $=s=>document.querySelector(s),money=n=>"$"+n.toLocaleString();
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function showIng(i){const g=INGREDIENTS[i];
+ $("#ingDetail").innerHTML=`<div><h3>${g.name} <em>${g.pct}</em></h3><p>${g.text}</p></div>
+ <div class="stat"><b>${g.stat}</b><span>${g.statLabel}</span></div>`}
+document.querySelectorAll("[data-ing]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-ing]").forEach(x=>x.classList.toggle("on",x===b));showIng(+b.dataset.ing)});
+showIng(0);
+/* routine builder */
+const ROUTINES={
+am:{label:"morning",steps:[
+ {title:"Cleanse",hint:"60 seconds, lukewarm water",opts:[{name:"Cloud Milk Cleanser",note:"Oat + ceramides · 150ml",price:24,img:"assets/p3.jpg"},{name:"Gel-to-Foam Cleanser",note:"Green tea · 150ml",price:22,img:"assets/p8.jpg"}]},
+ {title:"Treat",hint:"Press, don’t rub — 3 drops",opts:[{name:"Vit C 15% Serum",note:"Brighten + defend · 30ml",price:46,img:"assets/p1.jpg"},{name:"Niacinamide 5% Serum",note:"Calm + even tone · 30ml",price:38,img:"assets/p5.jpg"}]},
+ {title:"Moisturise",hint:"While skin is still damp",opts:[{name:"Whipped Ceramide Cream",note:"Barrier repair · 50ml",price:42,img:"assets/p2.jpg"},{name:"Water-Gel Moisturiser",note:"Oil-free · 50ml",price:36,img:"assets/p8.jpg"}]},
+ {title:"Protect",hint:"Two finger-lengths, every day",opts:[{name:"Invisible SPF 50",note:"No white cast · 50ml",price:28,img:"assets/p3.jpg"},{name:"Tinted SPF 40",note:"Sheer glow tint · 50ml",price:30,img:"assets/p7.jpg"}]}]},
+pm:{label:"evening",steps:[
+ {title:"Double Cleanse",hint:"Oil first, then milk",opts:[{name:"Botanical Cleansing Oil",note:"Melts SPF + makeup · 150ml",price:26,img:"assets/p6.jpg"},{name:"Cloud Milk Cleanser",note:"Oat + ceramides · 150ml",price:24,img:"assets/p3.jpg"}]},
+ {title:"Treat",hint:"Pea-sized, 2×/week to start",opts:[{name:"Retinal 0.1% Night Cream",note:"Renew while you sleep · 30ml",price:54,img:"assets/p2.jpg"},{name:"PHA Gentle Exfoliant",note:"Sensitive-safe glow · 100ml",price:32,img:"assets/p7.jpg"}]},
+ {title:"Nourish",hint:"Seal it all in",opts:[{name:"Golden Renewal Oil",note:"Squalane + rosehip · 30ml",price:44,img:"assets/p6.jpg"},{name:"Hyaluronic ×5 Serum",note:"Deep hydration · 30ml",price:40,img:"assets/p1.jpg"}]},
+ {title:"Recover",hint:"The overnight blanket",opts:[{name:"Overnight Barrier Mask",note:"Ceramides + centella · 75ml",price:48,img:"assets/p7.jpg"},{name:"Whipped Ceramide Cream",note:"Barrier repair · 50ml",price:42,img:"assets/p2.jpg"}]}]}};
+let mode="am",picks={am:[0,0,0,0],pm:[0,0,0,0]};
+function renderRoutine(){
+ const r=ROUTINES[mode];
+ $("#steps").innerHTML=r.steps.map((s,i)=>`<div class="step"><div class="step-head"><span class="step-num">${i+1}</span>
+  <div><h3>${s.title}</h3><p>${s.hint}</p></div></div>
+  <div class="opts">${s.opts.map((o,j)=>`<button class="opt ${picks[mode][i]===j?"on":""}" data-pick="${i}:${j}" aria-pressed="${picks[mode][i]===j}">
+   <span><b>${o.name}</b><small>${o.note}</small></span><span class="pr">${money(o.price)}</span></button>`).join("")}</div></div>`).join("");
+ const chosen=r.steps.map((s,i)=>s.opts[picks[mode][i]]);
+ const sub=chosen.reduce((a,o)=>a+o.price,0),total=Math.round(sub*.85);
+ $("#sumMode").textContent=r.label;
+ $("#sumLines").innerHTML=chosen.map((o,i)=>`<div><span>${i+1}. ${r.steps[i].title}</span><b>${money(o.price)}</b></div>`).join("");
+ $("#sumWas").textContent=money(sub);$("#sumTotal").textContent=money(total);
+ $("#saveBadge").textContent="Bundle saves "+money(sub-total)+" (15%)";
+}
+document.querySelectorAll("[data-routine]").forEach(b=>b.onclick=()=>{mode=b.dataset.routine;
+ document.querySelectorAll("[data-routine]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-selected",x===b)});renderRoutine()});
+$("#steps").addEventListener("click",e=>{const b=e.target.closest("[data-pick]");if(!b)return;
+ const[i,j]=b.dataset.pick.split(":").map(Number);picks[mode][i]=j;renderRoutine()});
+renderRoutine();
+/* shop + cart */
+const PRODUCTS=[
+{id:1,name:"Vit C 15% Serum",cat:"brighten",catLabel:"Brighten",price:46,was:58,rating:"4.9",reviews:5210,img:"assets/p1.jpg",tag:"Bestseller"},
+{id:2,name:"Whipped Ceramide Cream",cat:"calm",catLabel:"Calm & Barrier",price:42,was:null,rating:"4.9",reviews:4102,img:"assets/p2.jpg",tag:"Barrier hero"},
+{id:3,name:"Cloud Milk Cleanser",cat:"calm",catLabel:"Calm & Barrier",price:24,was:30,rating:"4.8",reviews:3318,img:"assets/p3.jpg",tag:"-20%"},
+{id:4,name:"Glow Ritual Duo",cat:"brighten",catLabel:"Brighten",price:78,was:96,rating:"4.9",reviews:1944,img:"assets/p4.jpg",tag:"Save $18"},
+{id:5,name:"Niacinamide 5% Serum",cat:"calm",catLabel:"Calm & Barrier",price:38,was:null,rating:"4.8",reviews:2876,img:"assets/p5.jpg",tag:"Sensitive-safe"},
+{id:6,name:"Golden Renewal Oil",cat:"hydrate",catLabel:"Hydrate",price:44,was:52,rating:"4.7",reviews:1653,img:"assets/p6.jpg",tag:"-15%"},
+{id:7,name:"Overnight Barrier Mask",cat:"hydrate",catLabel:"Hydrate",price:48,was:null,rating:"4.9",reviews:2210,img:"assets/p7.jpg",tag:"New"},
+{id:8,name:"The Full Shelf Set",cat:"hydrate",catLabel:"Hydrate",price:132,was:168,rating:"5.0",reviews:987,img:"assets/p8.jpg",tag:"Save $36"}];
+let cart=[],wishlist=new Set();
+function render(filter="all"){
+ const list=PRODUCTS.filter(p=>filter==="all"||p.cat===filter);
+ $("#resultLine").textContent=list.length+" formulas"+(filter==="all"?" on the edited shelf":" for this concern")+" — 90-day glow guarantee on every one.";
+ $("#grid").innerHTML=list.map(p=>`<article class="card"><div class="ph"><span class="tag">${p.tag}</span>
+ <button class="wish ${wishlist.has(p.id)?"on":""}" data-wish="${p.id}" aria-label="Wishlist ${p.name}">${wishlist.has(p.id)?"♥":"♡"}</button>
+ <img src="${p.img}" alt="${p.name}" loading="lazy"></div><div class="bd"><small>${p.catLabel}</small><h3>${p.name}</h3>
+ <div class="stars">★★★★★ <span>${p.rating} (${p.reviews.toLocaleString()})</span></div>
+ <div class="price"><b>${money(p.price)}</b>${p.was?`<s>${money(p.was)}</s>`:""}</div>
+ <button class="add" data-add="${p.id}">Add to bag</button></div></article>`).join("");
+}
+render();
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-filter]").forEach(x=>x.classList.remove("on"));b.classList.add("on");render(b.dataset.filter)});
+$("#grid").addEventListener("click",e=>{const ad=e.target.closest("[data-add]"),wi=e.target.closest("[data-wish]");
+ if(wi){const id=+wi.dataset.wish;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);wi.textContent=wishlist.has(id)?"♥":"♡";wi.classList.toggle("on",wishlist.has(id));toast(wishlist.has(id)?"Saved to wishlist":"Removed from wishlist")}
+ if(ad){const p=PRODUCTS.find(x=>x.id==ad.dataset.add);addToCart({key:"p"+p.id,name:p.name,price:p.price,img:p.img,note:p.catLabel})}});
+$("#addBundle").onclick=()=>{
+ const r=ROUTINES[mode],chosen=r.steps.map((s,i)=>s.opts[picks[mode][i]]);
+ const sub=chosen.reduce((a,o)=>a+o.price,0),total=Math.round(sub*.85);
+ addToCart({key:"bundle-"+mode+"-"+picks[mode].join(""),name:(mode==="am"?"Morning":"Evening")+" Ritual Bundle (4 steps)",price:total,img:chosen[1].img,note:"Bundle −15% · was "+money(sub)})};
+function addToCart(item){const f=cart.find(i=>i.key===item.key);f?f.qty++:cart.push({...item,qty:1});
+ updateCart();toast(item.name+" added to your bag");openDrawer()}
+function updateCart(){
+ const n=cart.reduce((a,i)=>a+i.qty,0),sub=cart.reduce((a,i)=>a+i.qty*i.price,0);
+ $("#bagCount").textContent=n;$("#drawerCount").textContent=n?"("+n+")":"";
+ const left=Math.max(0,60-sub);
+ $("#shipMsg").innerHTML=cart.length?(left?`Add <b>${money(left)}</b> more for free shipping`:`<b>Free shipping unlocked</b> — glow incoming`)+`<div class="bar"><i style="width:${Math.min(100,sub/60*100)}%"></i></div>`:"Free shipping on orders over $60.";
+ $("#items").innerHTML=cart.length?cart.map(i=>`<div class="citem"><img src="${i.img}" alt="${i.name}"><div><h4>${i.name}</h4><p>${i.note} · ${money(i.price)}</p>
+ <span class="qty"><button data-dec="${i.key}" aria-label="Decrease quantity">−</button><span>${i.qty}</span><button data-inc="${i.key}" aria-label="Increase quantity">+</button></span>
+ <button class="rm" data-rm="${i.key}">Remove</button></div></div>`).join(""):`<div class="empty">Your bag is empty.<br>Your skin is patiently waiting.</div>`;
+ const del=cart.length?(sub>=60?0:6):0;
+ $("#subtotal").textContent=money(sub);$("#delivery").textContent=cart.length?(del?money(del):"Free"):"—";$("#total").textContent=money(sub+del);
+}
+$("#items").addEventListener("click",e=>{const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rm=e.target.closest("[data-rm]");
+ if(inc)cart.find(i=>i.key===inc.dataset.inc).qty++;
+ if(dec){const i=cart.find(i=>i.key===dec.dataset.dec);i.qty--;if(i.qty<1)cart=cart.filter(x=>x!==i)}
+ if(rm)cart=cart.filter(i=>i.key!==rm.dataset.rm);if(inc||dec||rm)updateCart()});
+function openDrawer(){$("#drawer").classList.add("open");$("#scrim").classList.add("open")}
+function closeDrawer(){$("#drawer").classList.remove("open");$("#scrim").classList.remove("open")}
+$("#bagBtn").onclick=openDrawer;$("#mBag").onclick=openDrawer;$("#closeDrawer").onclick=closeDrawer;$("#scrim").onclick=closeDrawer;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeDrawer()});
+$("#checkout").onclick=()=>toast(cart.length?"Demo checkout — no real order placed. Glow on.":"Your bag is empty — build a ritual first.");
+updateCart();
+document.querySelectorAll(".acc button").forEach(b=>b.onclick=()=>{const p=b.nextElementSibling,open=b.getAttribute("aria-expanded")==="true";
+ document.querySelectorAll(".acc button").forEach(x=>{x.setAttribute("aria-expanded","false");x.nextElementSibling.style.maxHeight=0;x.querySelector("span").textContent="+"});
+ if(!open){b.setAttribute("aria-expanded","true");p.style.maxHeight=p.scrollHeight+"px";b.querySelector("span").textContent="−"}});
+$("#newsForm").onsubmit=e=>{e.preventDefault();const v=$("#newsEmail").value.trim();
+ $("#newsMsg").textContent=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)?"Welcome to the Glow Letter — your 15% code is on its way.":"Please enter a valid email address.";
+ if($("#newsMsg").textContent.startsWith("Welcome"))$("#newsEmail").value=""};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");
+ x.target.querySelectorAll("[data-w]").forEach(b=>b.style.width=b.dataset.w+"%")}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

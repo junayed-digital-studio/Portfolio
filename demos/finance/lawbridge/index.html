@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LawBridge — When the stakes are everything</title><meta name="description" content="Fictional law firm concept: museumcore serif editorial hero, navy and brass on ivory, practice-area accordion with fees, attorney profiles, and a consultation form with inline validation.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.55}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}::selection{background:var(--acc);color:#fff}
+:focus-visible{outline:3px solid var(--acc2);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 28px}
+h1,h2,h3,.disp{font-family:var(--disp);line-height:1.05;letter-spacing:-.02em}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.eyebrow:before{content:"";width:26px;height:2px;background:var(--acc2)}
+.sec{padding:88px 0}.sec-head{max-width:720px;margin-bottom:42px}.sec-head.center{margin-inline:auto;text-align:center}
+.sec-head.center .eyebrow{justify-content:center}
+.sec-head h2{font-size:clamp(32px,4.4vw,52px);margin:14px 0 12px}
+.sec-head p{color:var(--mut);font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--acc);color:#fff;font-weight:700;padding:15px 26px;border-radius:var(--btnr,14px);transition:.25s;box-shadow:0 12px 28px -10px var(--acc)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+.btn.light{background:#fff;color:var(--ink);box-shadow:none}
+.utility{background:var(--dark);color:rgba(255,255,255,.82);font-size:12.5px}
+.utility .wrap{display:flex;gap:24px;align-items:center;min-height:38px;flex-wrap:wrap}
+.utility b{color:#fff}.utility .sp{flex:1}.utility a:hover{color:#fff}
+header{position:sticky;top:0;z-index:70;background:var(--headbg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:.25s}
+header.scrolled{box-shadow:0 14px 40px -18px rgba(0,0,0,.35)}
+.head{display:flex;align-items:center;gap:34px;padding:16px 0}
+.logo{font-family:var(--disp);font-size:27px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;display:flex;align-items:center;gap:10px}
+.logo .mark{width:38px;height:38px;border-radius:11px;background:var(--acc);color:#fff;display:grid;place-items:center;font-size:19px;flex:none}
+.logo i{font-style:normal;color:var(--acc)}
+nav.main{display:flex;gap:26px;margin-left:auto;font-weight:600;font-size:15px}
+nav.main a{position:relative;padding:6px 0;color:var(--mut)}nav.main a:hover{color:var(--ink)}
+nav.main a:after{content:"";position:absolute;left:0;bottom:0;width:0;height:2.5px;background:var(--acc2);transition:.3s}
+nav.main a:hover:after{width:100%}
+.head-cta{margin-left:8px;padding:12px 22px}
+.burger{display:none;margin-left:auto;font-size:24px;padding:8px}
+.proof{border-block:1px solid var(--line);background:var(--card)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-block:30px}
+.stat b{font-family:var(--disp);font-size:34px;display:block;letter-spacing:-.02em}
+.stat b em{font-style:normal;color:var(--acc)}
+.stat span{color:var(--mut);font-size:13.5px;font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 26px 50px -24px rgba(0,0,0,.28);border-color:var(--acc)}
+.card .ic{width:52px;height:52px;border-radius:15px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:24px;margin-bottom:18px}
+.card h3{font-size:20px;margin-bottom:8px}.card p{color:var(--mut);font-size:15px}
+.stars{color:#f5a623;letter-spacing:2px;font-size:14px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.tcard p{font-size:16.5px;line-height:1.65}
+.twho{display:flex;gap:13px;align-items:center;margin-top:auto}
+.avatar{width:48px;height:48px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.twho b{display:block}.twho span{color:var(--mut);font-size:13px}
+.faq{max-width:820px;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;background:var(--card);overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;padding:20px 24px;font-weight:700;font-size:16.5px}
+.faq-q .pl{color:var(--acc);font-size:22px;transition:.3s;flex:none}
+.faq-item.open .pl{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding:0 24px 22px;color:var(--mut)}
+.cta-band{background:var(--dark);color:#fff;border-radius:32px;padding:64px;position:relative;overflow:hidden}
+.cta-band h2{font-size:clamp(30px,4vw,48px);max-width:640px;margin-bottom:14px}
+.cta-band p{color:rgba(255,255,255,.75);max-width:560px;margin-bottom:28px;font-size:17px}
+.news{display:flex;gap:10px;max-width:520px;flex-wrap:wrap}
+.news input{flex:1;min-width:220px;padding:15px 18px;border-radius:var(--btnr,14px);border:1.5px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:inherit;outline:0}
+.news input::placeholder{color:rgba(255,255,255,.55)}
+footer{background:var(--dark);color:rgba(255,255,255,.72);margin-top:0}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding:70px 0 46px}
+.foot h4{color:#fff;font-size:15px;margin-bottom:18px;letter-spacing:.04em}
+.foot a{display:block;padding:5px 0;font-size:14.5px}.foot a:hover{color:#fff}
+.foot .logo{color:#fff;margin-bottom:16px}.foot p{font-size:14.5px;max-width:320px}
+.foot-bot{border-top:1px solid rgba(255,255,255,.14);padding:22px 0;display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.foot-bot .sp{flex:1}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.chip{padding:10px 20px;border-radius:99px;border:1.5px solid var(--line);font-weight:700;font-size:14px;background:var(--card);transition:.25s}
+.chip:hover{border-color:var(--acc);color:var(--acc)}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:15px 24px;border-radius:14px;font-weight:700;z-index:200;opacity:0;pointer-events:none;transition:.35s;box-shadow:0 24px 50px -16px rgba(0,0,0,.5);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.mbar{display:none}
+input,select,textarea{font:inherit}
+.field label{display:block;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;padding:14px 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);outline:0;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--soft)}
+@media(max-width:1020px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(2,1fr)}
+nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--headbg);flex-direction:column;padding:18px 28px 24px;gap:6px;border-bottom:1px solid var(--line)}
+nav.main.open{display:flex}.burger{display:block}.head-cta{display:none}
+.foot{grid-template-columns:1fr 1fr}.proof .wrap{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.wrap{padding:0 18px}.sec{padding:60px 0}.grid3,.grid4{grid-template-columns:1fr}
+.cta-band{padding:38px 26px;border-radius:24px}.utility .hide-m{display:none}
+body{padding-bottom:72px}
+.mbar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:90;background:var(--dark);color:#fff;border-radius:18px;padding:10px;gap:8px;box-shadow:0 22px 44px -14px rgba(0,0,0,.55)}
+.mbar a{flex:1;text-align:center;padding:11px 4px;border-radius:12px;font-weight:700;font-size:13.5px}
+.mbar a.primary{background:var(--acc);color:#fff}
+.foot{grid-template-columns:1fr;gap:28px;padding:50px 0 34px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+
+
+:root{--bg:#f7f2e7;--ink:#14213d;--mut:#5d6474;--acc:#14213d;--acc2:#b08d3e;--soft:#efe6d2;--card:#fffdf7;--line:#e0d5bd;--dark:#0d1730;--headbg:rgba(247,242,231,.95);--disp:Georgia,'Noto Serif Display','Times New Roman',serif;--btnr:4px}
+body{font-size:16.5px}
+.logo{font-family:var(--disp);font-weight:700;letter-spacing:.01em}
+.logo .mark{background:var(--dark);color:#d9b96a;border-radius:4px;font-family:var(--disp)}
+.logo i{color:var(--acc2)}
+.btn{background:var(--dark);box-shadow:0 14px 30px -14px rgba(13,23,48,.6);letter-spacing:.02em}
+.btn:hover{background:#1d2c52}
+.eyebrow{color:var(--acc2)} .eyebrow:before{background:var(--acc2)}
+.sec-head h2{font-weight:600}
+.masthead{border-bottom:3px double var(--acc2);background:var(--bg)}
+.masthead .wrap{display:flex;justify-content:space-between;gap:18px;padding-block:12px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mut);flex-wrap:wrap}
+.hero{padding:64px 0 0;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:start}
+.hero .kicker{display:flex;align-items:center;gap:16px;font-size:12.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--acc2)}
+.hero .kicker:after{content:"";flex:1;height:1px;background:var(--line)}
+.hero h1{font-size:clamp(46px,5.8vw,82px);font-weight:600;line-height:1.02;margin:26px 0 24px}
+.hero h1 em{color:var(--acc2);font-style:italic}
+.hero .lede{font-size:20px;line-height:1.65;color:#39415a;max-width:600px}
+.hero .lede:first-letter{font-family:var(--disp);font-size:64px;line-height:.85;float:left;padding:6px 12px 0 0;color:var(--acc2)}
+.byline{display:flex;gap:18px;align-items:center;margin:34px 0;padding-block:18px;border-block:1px solid var(--line);font-size:14px;color:var(--mut);flex-wrap:wrap}
+.byline b{color:var(--ink)}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero-figure{position:relative}
+.hero-figure img{width:100%;height:640px;object-fit:cover;border-radius:6px;box-shadow:0 44px 80px -36px rgba(13,23,48,.55)}
+.hero-figure figcaption{font-size:13px;color:var(--mut);font-style:italic;padding:14px 4px 0;border-bottom:1px solid var(--line);padding-bottom:14px}
+.hero-figure .frame{position:absolute;inset:-16px auto auto -16px;width:120px;height:120px;border-top:3px solid var(--acc2);border-left:3px solid var(--acc2)}
+.verdict{position:absolute;left:-38px;bottom:74px;background:var(--dark);color:#f3ead2;border-radius:6px;padding:22px 26px;box-shadow:0 30px 56px -22px rgba(13,23,48,.7);max-width:290px}
+.verdict .amt{font-family:var(--disp);font-size:36px;color:#d9b96a;line-height:1}
+.verdict p{font-size:13.5px;color:rgba(243,234,210,.78);margin-top:7px}
+.proof{background:var(--dark);border:0;color:#f3ead2}
+.proof .stat b{color:#fff}.proof .stat b em{color:#d9b96a}.proof .stat span{color:rgba(243,234,210,.65)}
+.practice{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.practice-sticky{position:sticky;top:110px}
+.practice-sticky img{width:100%;height:340px;object-fit:cover;border-radius:6px;margin-top:28px}
+.acc-item{border-top:1px solid var(--line)}
+.acc-item:last-child{border-bottom:1px solid var(--line)}
+.acc-q{width:100%;display:flex;align-items:baseline;gap:20px;text-align:left;padding:26px 6px;transition:.2s}
+.acc-q:hover{padding-left:14px}
+.acc-q .no{font-family:var(--disp);color:var(--acc2);font-size:15px;font-weight:700}
+.acc-q h3{font-size:clamp(22px,2.6vw,30px);font-weight:600;flex:1}
+.acc-q .pl{font-size:26px;color:var(--acc2);transition:.3s}
+.acc-item.open .pl{transform:rotate(45deg)}
+.acc-a{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-a .inner{padding:0 6px 30px 52px;color:var(--mut);max-width:640px}
+.acc-a .inner p{margin-bottom:16px;font-size:16.5px;line-height:1.7}
+.acc-a .tags{display:flex;gap:9px;flex-wrap:wrap}
+.acc-a .tags span{border:1px solid var(--line);background:var(--card);padding:6px 14px;border-radius:99px;font-size:13px;font-weight:700;color:var(--ink)}
+.acc-a .fee{margin-top:16px;font-weight:800;color:var(--ink);font-size:14.5px}
+.acc-a .fee span{color:var(--acc2)}
+.attorneys{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.attorney{background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:.3s}
+.attorney:hover{transform:translateY(-6px);box-shadow:0 32px 58px -28px rgba(13,23,48,.45)}
+.attorney img{width:100%;height:360px;object-fit:cover;object-position:top;filter:sepia(.18)}
+.attorney .bd{padding:26px 28px 28px;border-top:3px solid var(--acc2)}
+.attorney h3{font-size:24px;font-weight:600}
+.attorney .role{color:var(--acc2);font-weight:800;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 12px}
+.attorney p{color:var(--mut);font-size:15px;line-height:1.65}
+.attorney .cred{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;font-weight:700;display:flex;justify-content:space-between}
+.quote-band{background:var(--dark);color:#f3ead2;border-radius:8px;padding:70px 64px;text-align:center;position:relative;overflow:hidden}
+.quote-band:before{content:"“";position:absolute;font-family:var(--disp);font-size:340px;color:rgba(217,185,106,.14);top:-70px;left:26px;line-height:1}
+.quote-band blockquote{font-family:var(--disp);font-size:clamp(26px,3.6vw,42px);line-height:1.35;font-style:italic;max-width:860px;margin:0 auto 26px;position:relative}
+.quote-band cite{font-style:normal;font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:#d9b96a}
+.consult{display:grid;grid-template-columns:.9fr 1.1fr;gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--card)}
+.consult-left{background:var(--dark);color:#f3ead2;padding:56px}
+.consult-left h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;margin:14px 0 14px;color:#fff}
+.consult-left p{color:rgba(243,234,210,.74);font-size:16.5px;line-height:1.7;margin-bottom:30px}
+.consult-left .steps{display:grid;gap:20px}
+.consult-left .steps div{display:flex;gap:16px}
+.consult-left .steps b.n{font-family:var(--disp);color:#d9b96a;font-size:22px}
+.consult-left .steps b{display:block;color:#fff}
+.consult-left .steps span{color:rgba(243,234,210,.7);font-size:14.5px}
+.consult-form{padding:56px}
+.consult-form .row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.consult-form .field{margin-bottom:20px}
+.field .err{display:none;color:#b3261e;font-size:13px;font-weight:700;margin-top:7px}
+.field.invalid input,.field.invalid select,.field.invalid textarea{border-color:#b3261e;background:#fdf1f0}
+.field.invalid .err{display:block}
+.field.valid input,.field.valid select,.field.valid textarea{border-color:#2e7d4f}
+.form-msg{display:none;margin-top:20px;border-radius:6px;padding:18px 20px;font-weight:600;line-height:1.6}
+.form-msg.ok{display:block;background:#e9f5ec;border:1.5px solid #9fd3ae;color:#14532d}
+.form-msg.bad{display:block;background:#fdf1f0;border:1.5px solid #f0b3ae;color:#7a1a14}
+.confid{font-size:13px;color:var(--mut);margin-top:16px;display:flex;gap:9px}
+.tcard{border-radius:6px}.faq-item{border-radius:6px;background:var(--card)}
+.avatar{background:var(--dark);color:#d9b96a;font-family:var(--disp)}
+@media(max-width:1020px){.hero-grid,.practice,.consult{grid-template-columns:1fr}.attorneys{grid-template-columns:1fr 1fr}.practice-sticky{position:static}.verdict{left:14px}}
+@media(max-width:640px){.attorneys{grid-template-columns:1fr}.consult-left,.consult-form{padding:36px 24px}.consult-form .row2{grid-template-columns:1fr}.quote-band{padding:48px 26px}.hero-figure img{height:440px}.acc-a .inner{padding-left:6px}}
+</style></head><body>
+
+<div class="masthead"><div class="wrap"><span>Est. 1962 · Chambers Row</span><span class="hide-m" style="display:none"></span>
+<span>Vol. LXIV — Counsel &amp; Advocacy</span><span>Consultations Mon–Sat</span></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#"><span class="mark">§</span>Law<i>Bridge</i></a>
+<button class="burger" aria-label="Open menu">☰</button>
+<nav class="main"><a href="#practice">Practice areas</a><a href="#attorneys">Attorneys</a><a href="#stories">Results</a><a href="#faq">FAQ</a></nav>
+<a class="btn head-cta" href="#consult">Book consultation</a></div></header>
+<section class="hero"><div class="wrap hero-grid">
+ <div>
+  <div class="kicker">The LawBridge Review · Since 1962</div>
+  <h1>When the stakes are <em>everything,</em> experience is the argument.</h1>
+  <p class="lede">For sixty-four years, families and founders have crossed our threshold at the hardest moments of their lives — a company to sell, a marriage to end, an estate to settle. We bring partner-level counsel, fixed fees agreed in writing, and a record of $2.1 billion recovered and protected for clients.</p>
+  <div class="byline"><span>By <b>The Partners of LawBridge</b></span><span>·</span><span>42 attorneys</span><span>·</span><span>3 offices</span><span>·</span><span>Response within one business day</span></div>
+  <div class="hero-ctas"><a class="btn" href="#consult">Request a consultation →</a><a class="btn ghost" href="#practice">Explore practice areas</a></div>
+ </div>
+ <figure class="hero-figure"><span class="frame"></span>
+  <img src="assets/library.jpg" alt="The LawBridge law library with arched windows and marble columns">
+  <div class="verdict"><div class="amt">$48.6M</div><p>Recovered for clients in the last 12 months alone — our strongest year on record.</p></div>
+  <figcaption>The reading room at Chambers Row, home to 40,000 volumes and three generations of precedent.</figcaption>
+ </figure>
+</div></section>
+<div style="height:70px"></div>
+<section class="proof"><div class="wrap"><div class="stat reveal"><b data-count="64" data-dec="0" data-suf=" yrs" data-pre="">0</b><span>Of counsel & advocacy</span></div><div class="stat reveal"><b data-count="2.1" data-dec="1" data-suf="B" data-pre="$">0</b><span>Recovered & protected for clients</span></div><div class="stat reveal"><b data-count="87" data-dec="0" data-suf="%" data-pre="">0</b><span>Cases won or settled favourably</span></div><div class="stat reveal"><b data-count="42" data-dec="0" data-suf="" data-pre="">0</b><span>Attorneys across 3 offices</span></div></div></section>
+<section class="sec" id="practice"><div class="wrap practice">
+ <div class="practice-sticky reveal"><span class="eyebrow">Practice areas</span>
+  <h2 style="font-size:clamp(32px,4.2vw,50px);font-weight:600;margin:14px 0 14px">Six disciplines, one standard: partner-led.</h2>
+  <p style="color:var(--mut);font-size:17px;line-height:1.7">Open a practice area to see what we do, what it costs, and how we charge — before you ever pick up the phone. No hourly-meter anxiety, no junior hand-offs.</p>
+  <img src="assets/scales.jpg" alt="Brass scales of justice on a dark wood desk">
+ </div>
+ <div><div class="acc-item reveal"><button class="acc-q" aria-expanded="false">
+      <span class="no">01</span><h3>Corporate & Commercial</h3><span class="pl">+</span></button>
+      <div class="acc-a"><div class="inner"><p>Company formation, shareholder agreements, M&A and the contracts in between. We have closed 340+ transactions, from seed rounds to nine-figure exits — always with the fee agreed before the meter starts.</p>
+      <div class="tags"><span>M&A</span><span>Shareholder disputes</span><span>Commercial contracts</span><span>Employment</span></div>
+      <p class="fee">Fixed-fee from $1,450 · Partner-led · <span><a href="#consult">Book a consultation →</a></span></p></div></div></div><div class="acc-item reveal"><button class="acc-q" aria-expanded="false">
+      <span class="no">02</span><h3>Property & Conveyancing</h3><span class="pl">+</span></button>
+      <div class="acc-a"><div class="inner"><p>Residential and commercial purchases, leases and development work. Average completion in 6.2 weeks — two weeks faster than the national norm — with a named solicitor, not a call centre.</p>
+      <div class="tags"><span>Purchases & sales</span><span>Commercial leases</span><span>Development</span><span>Landlord & tenant</span></div>
+      <p class="fee">Fixed-fee from $890 · No completion, no fee · <span><a href="#consult">Book a consultation →</a></span></p></div></div></div><div class="acc-item reveal"><button class="acc-q" aria-expanded="false">
+      <span class="no">03</span><h3>Family & Divorce</h3><span class="pl">+</span></button>
+      <div class="acc-a"><div class="inner"><p>Divorce, children arrangements and financial settlements handled with discretion and steel in equal measure. Mediation-first where it serves you; courtroom-ready where it does not.</p>
+      <div class="tags"><span>Divorce</span><span>Child arrangements</span><span>Financial settlements</span><span>Prenuptial agreements</span></div>
+      <p class="fee">First consultation free · Fixed-fee stages · <span><a href="#consult">Book a consultation →</a></span></p></div></div></div><div class="acc-item reveal"><button class="acc-q" aria-expanded="false">
+      <span class="no">04</span><h3>Litigation & Disputes</h3><span class="pl">+</span></button>
+      <div class="acc-a"><div class="inner"><p>Contract disputes, debt recovery and professional negligence. We win or settle favourably in 87% of cases — and we will tell you plainly when yours is not one to fight.</p>
+      <div class="tags"><span>Contract disputes</span><span>Debt recovery</span><span>Negligence</span><span>Injunctions</span></div>
+      <p class="fee">Case assessment $150, credited to fees · <span><a href="#consult">Book a consultation →</a></span></p></div></div></div><div class="acc-item reveal"><button class="acc-q" aria-expanded="false">
+      <span class="no">05</span><h3>Wills, Trusts & Estates</h3><span class="pl">+</span></button>
+      <div class="acc-a"><div class="inner"><p>Wills drafted by solicitors (not templates), lasting powers of attorney, trusts and probate. Most wills completed within two weeks, home visits available.</p>
+      <div class="tags"><span>Wills</span><span>Probate</span><span>Trusts</span><span>Powers of attorney</span></div>
+      <p class="fee">Simple will from $295 · Mirror wills $445 · <span><a href="#consult">Book a consultation →</a></span></p></div></div></div><div class="acc-item reveal"><button class="acc-q" aria-expanded="false">
+      <span class="no">06</span><h3>Employment Law</h3><span class="pl">+</span></button>
+      <div class="acc-a"><div class="inner"><p>For employers: contracts, handbooks, restructures. For employees: settlement agreements reviewed within 48 hours, usually at no cost to you.</p>
+      <div class="tags"><span>Settlement agreements</span><span>Tribunals</span><span>Contracts & policies</span><span>Redundancy</span></div>
+      <p class="fee">Settlement review often employer-paid · <span><a href="#consult">Book a consultation →</a></span></p></div></div></div></div>
+</div></section>
+<section class="sec" id="attorneys" style="background:#fffdf7;border-block:1px solid var(--line)"><div class="wrap">
+ <div class="sec-head reveal"><span class="eyebrow">The attorneys</span><h2>Names clients ask for</h2>
+ <p>Every matter is led by a partner with at least fifteen years at the bar. These are three of them.</p></div>
+ <div class="attorneys">
+  <article class="attorney reveal"><img src="assets/att1.jpg" alt="Portrait of James Hartley, senior partner"><div class="bd">
+   <h3>James Hartley</h3><div class="role">Senior Partner · Litigation</div>
+   <p>Thirty-one years, 200+ trials, and a reputation opposing counsel describe as “unreasonably prepared”. Leads our disputes practice.</p>
+   <div class="cred"><span>Called to the bar 1994</span><span>87% favourable</span></div></div></article>
+  <article class="attorney reveal"><img src="assets/att2.jpg" alt="Portrait of Amara Osei, partner"><div class="bd">
+   <h3>Amara Osei</h3><div class="role">Partner · Corporate &amp; M&amp;A</div>
+   <p>Closed $900M+ in transactions for founders and family businesses. Famous for term sheets clients can actually read.</p>
+   <div class="cred"><span>Called to the bar 2007</span><span>340+ deals closed</span></div></div></article>
+  <article class="attorney reveal"><img src="assets/att3.jpg" alt="Portrait of Thomas Reed, partner"><div class="bd">
+   <h3>Thomas Reed</h3><div class="role">Partner · Family &amp; Estates</div>
+   <p>Guides families through divorce and inheritance with discretion and uncommon calm. Accredited mediator.</p>
+   <div class="cred"><span>Called to the bar 2009</span><span>1,100+ families advised</span></div></div></article>
+ </div>
+</div></section>
+<section class="sec"><div class="wrap"><div class="quote-band reveal">
+ <blockquote>They told me the fee before they told me the strategy. Then they recovered more than my previous firm said was possible.</blockquote>
+ <cite>— Former client, commercial dispute settled 2025</cite>
+</div></div></section>
+<section class="sec" id="consult" style="padding-top:0"><div class="wrap">
+ <div class="consult reveal">
+  <div class="consult-left"><span class="eyebrow" style="color:#d9b96a">Confidential consultation</span>
+   <h2>Tell us what you are facing.</h2>
+   <p>Thirty minutes with a partner, a clear view of your options, and a fixed fee in writing — before you commit to anything.</p>
+   <div class="steps">
+    <div><b class="n">I.</b><div><b>You write, we read</b><span>A partner — not a bot — reviews every enquiry.</span></div></div>
+    <div><b class="n">II.</b><div><b>We reply within one business day</b><span>With honest first impressions and next steps.</span></div></div>
+    <div><b class="n">III.</b><div><b>You decide, informed</b><span>Fixed fee agreed in writing before work begins.</span></div></div>
+   </div>
+  </div>
+  <form class="consult-form" id="consultForm" novalidate>
+   <div class="row2">
+    <div class="field"><label for="cName">Full name</label><input id="cName" type="text" placeholder="e.g. Eleanor Vance" autocomplete="name">
+     <span class="err">Please tell us your name.</span></div>
+    <div class="field"><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="you@example.com" autocomplete="email">
+     <span class="err">Please enter a valid email address.</span></div>
+   </div>
+   <div class="row2">
+    <div class="field"><label for="cPhone">Phone (optional)</label><input id="cPhone" type="tel" placeholder="+1 555 000 1234" autocomplete="tel">
+     <span class="err">That phone number looks incomplete.</span></div>
+    <div class="field"><label for="cArea">Practice area</label><select id="cArea">
+     <option value="">Select an area…</option><option>Corporate &amp; Commercial</option><option>Property &amp; Conveyancing</option>
+     <option>Family &amp; Divorce</option><option>Litigation &amp; Disputes</option><option>Wills, Trusts &amp; Estates</option><option>Employment Law</option><option>Not sure yet</option></select>
+     <span class="err">Please choose a practice area.</span></div>
+   </div>
+   <div class="field"><label for="cMsg">Briefly, what happened?</label>
+    <textarea id="cMsg" rows="4" placeholder="A few sentences is plenty. Dates, amounts and deadlines help us help you faster."></textarea>
+    <span class="err">Please add a brief summary (at least 20 characters).</span></div>
+   <button class="btn" type="submit" style="width:100%;justify-content:center;padding:17px">Request my consultation →</button>
+   <div class="form-msg" id="formMsg" role="status"></div>
+   <p class="confid">🔒 <span>Everything you share is confidential and covered by legal privilege from your first message. We never share your details.</span></p>
+  </form>
+ </div>
+</div></section>
+<section class="sec" id="stories"><div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow">Client accounts</span><h2>Trusted at the turning points</h2><p>4.9 average · 1,860 client reviews · 78% arrive by referral</p></div>
+    <div class="grid3"><article class="tcard reveal"><div class="stars">★★★★★</div><p>“Sold my company through Amara's team. Every fee agreed upfront, every deadline met, and the final price beat the first offer by 18%.”</p>
+        <div class="twho"><span class="avatar">ME</span><div><b>Margaret Ellison</b><span>Founder, exited 2025</span></div></div></article><article class="tcard reveal"><div class="stars">★★★★★</div><p>“Thomas handled my divorce and my father's estate in the same year. Steady, discreet, and fierce when it mattered.”</p>
+        <div class="twho"><span class="avatar">RC</span><div><b>Robert Chen</b><span>Family & estates client</span></div></div></article><article class="tcard reveal"><div class="stars">★★★★★</div><p>“Our completion took five weeks while friends elsewhere waited three months. A named solicitor who answered her own phone.”</p>
+        <div class="twho"><span class="avatar">PW</span><div><b>Priya & Tom Walker</b><span>Property clients</span></div></div></article></div></div></section>
+<section class="sec" id="faq"><div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow">FAQ</span><h2>Questions, answered</h2></div>
+    <div class="faq"><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How much will my case cost?<span class="pl">+</span></button><div class="faq-a"><p>You will know before we start. Most work is fixed-fee or fixed by stage, agreed in writing after your consultation. Where hourly billing is unavoidable, we cap it and report against the cap monthly.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Is the first consultation really free?<span class="pl">+</span></button><div class="faq-a"><p>Family matters: yes, 30 minutes with a partner. Other areas: a fixed assessment fee (e.g. $150 for litigation) that is credited in full if you instruct us.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Who will actually handle my matter?<span class="pl">+</span></button><div class="faq-a"><p>A named partner leads every matter, supported by associates. You will always know who to call — and they answer.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">How quickly will you respond?<span class="pl">+</span></button><div class="faq-a"><p>Enquiries are reviewed by a partner and answered within one business day. Urgent matters (injunctions, deadlines within 7 days) — call us and say so.</p></div></div><div class="faq-item reveal"><button class="faq-q" aria-expanded="false">Is what I share confidential?<span class="pl">+</span></button><div class="faq-a"><p>Completely. Communications with us are covered by legal privilege from your first message, whether or not you become a client.</p></div></div></div></div></section>
+<section class="sec" style="padding-top:0"><div class="wrap"><div class="cta-band reveal" style="background:var(--dark);border-radius:8px">
+ <span class="eyebrow" style="color:#d9b96a">The Chambers Letter</span>
+ <h2 style="font-weight:600">Law that affects you, explained quarterly.</h2>
+ <p>Tax changes, property rules, employment updates — four considered letters a year, written by partners.</p>
+ <form class="news"><input type="email" placeholder="you@example.com" aria-label="Email address"><button class="btn light" type="submit">Subscribe</button></form>
+</div></div></section>
+<footer><div class="wrap"><div class="foot">
+    <div><a class="logo" href="#"><span class="mark">§</span>Law<i>Bridge</i></a><p>Counsel and advocacy since 1962. Chambers Row, with offices in the capital and the north. Partner-led, fixed-fee, confidential.</p></div><div><h4>Practice</h4><a href="#">Corporate</a><a href="#">Property</a><a href="#">Family</a><a href="#">Litigation</a><a href="#">Estates</a></div><div><h4>Firm</h4><a href="#">Attorneys</a><a href="#">Our history</a><a href="#">Careers</a><a href="#">Pro bono</a><a href="#">Press</a></div><div><h4>Clients</h4><a href="#">Book consultation</a><a href="#">Client portal</a><a href="#">Fees explained</a><a href="#">Complaints</a><a href="#">Contact</a></div></div>
+    <div class="foot-bot"><span>© 2026 LawBridge LLP (fictional demo). Not legal advice.</span><span class="sp"></span>
+    <a href="#">Privacy</a><a href="#">Terms</a><a href="#">Accessibility</a></div></div></footer>
+<nav class="mbar" aria-label="Quick actions"><a href="#practice" class="">Practice</a><a href="#attorneys" class="">Attorneys</a><a href="#faq" class="">FAQ</a><a href="#consult" class="primary">Consultation</a></nav>
+
+<div class="toast" role="status" aria-live="polite"></div>
+<script>
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+addEventListener('scroll',()=>{$('header').classList.toggle('scrolled',scrollY>10)},{passive:true});
+const burger=$('.burger');if(burger)burger.onclick=()=>$('nav.main').classList.toggle('open');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+let toastT;function toast(m){const t=$('.toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3600)}
+$$('.faq-q').forEach(q=>q.onclick=()=>{const it=q.parentElement,a=$('.faq-a',it),open=it.classList.contains('open');
+$$('.faq-item.open').forEach(o=>{o.classList.remove('open');$('.faq-a',o).style.maxHeight=0});
+if(!open){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px'}});
+$$('.news').forEach(f=>f.onsubmit=e=>{e.preventDefault();const v=$('input',f).value.trim();
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){toast('Please enter a valid email address.');return}
+toast('You are in — check your inbox to confirm.');f.reset()});
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+const el=e.target,end=parseFloat(el.dataset.count),dec=+(el.dataset.dec||0),suf=el.dataset.suf||'',pre=el.dataset.pre||'';
+const t0=performance.now();(function tick(t){const p=Math.min(1,(t-t0)/1400),v=end*(1-Math.pow(1-p,3));
+el.textContent=pre+v.toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
+if(p<1)requestAnimationFrame(tick)})(t0)}),{threshold:.4});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+
+// practice accordion (first open)
+$$('.acc-q').forEach((q,i)=>{const item=q.parentElement,a=$('.acc-a',item);
+ if(i===0){item.classList.add('open');requestAnimationFrame(()=>a.style.maxHeight=a.scrollHeight+'px')}
+ q.onclick=()=>{const open=item.classList.contains('open');
+  $$('.acc-item.open').forEach(o=>{o.classList.remove('open');$('.acc-a',o).style.maxHeight=0;
+   $('.acc-q',o).setAttribute('aria-expanded','false')});
+  if(!open){item.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';
+   q.setAttribute('aria-expanded','true')}}});
+// consultation form validation
+const form=$('#consultForm'),msg=$('#formMsg');
+const rules={
+ cName:v=>v.trim().length>=2,
+ cEmail:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v.trim()),
+ cPhone:v=>v.trim()===''||v.replace(/\D/g,'').length>=7,
+ cArea:v=>v!=='',
+ cMsg:v=>v.trim().length>=20};
+function check(id){const el=$('#'+id),f=el.closest('.field'),ok=rules[id](el.value);
+ f.classList.toggle('invalid',!ok);f.classList.toggle('valid',ok);return ok}
+Object.keys(rules).forEach(id=>{const el=$('#'+id);
+ el.addEventListener('blur',()=>{if(el.value)check(id)});
+ el.addEventListener('input',()=>{if(el.closest('.field').classList.contains('invalid'))check(id)})});
+form.onsubmit=e=>{e.preventDefault();
+ const results=Object.keys(rules).map(check);
+ if(results.includes(false)){const n=results.filter(r=>!r).length;
+  msg.className='form-msg bad';
+  msg.textContent=`⚠ Please complete ${n} field${n>1?'s':''} highlighted above — then we can give your matter the attention it deserves.`;
+  $('.field.invalid input,.field.invalid select,.field.invalid textarea').focus();return}
+ const name=$('#cName').value.trim().split(' ')[0],area=$('#cArea').value;
+ msg.className='form-msg ok';
+ msg.innerHTML=`✓ <b>Thank you, ${name}.</b> Your ${area} enquiry is with a partner now. Expect a confidential reply within one business day — reference <b>LB-${Math.floor(1000+Math.random()*9000)}</b>.`;
+ toast('Consultation requested ✓');form.querySelectorAll('input,textarea').forEach(el=>el.value='');
+ $('#cArea').value='';$$('.field').forEach(f=>f.classList.remove('valid'))};
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

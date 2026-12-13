@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arif Rahman — Photographer</title><meta name="description" content="Arif Rahman is a fictional editorial photographer concept: full-bleed gallery hero, filterable portfolio with lightbox, commissions, pricing and booking inquiry form.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#0a0908;color:#f3ede2;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--amber:#e8a33d;--amber2:#c97f1e;--cream:#f3ede2;--mut:#a89e8d;--line:rgba(243,237,226,.16);--card:#141210}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}img{display:block;max-width:100%}:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 34px}
+header{position:fixed;top:0;left:0;right:0;z-index:60;transition:.3s}header.sc{background:rgba(10,9,8,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:36px;height:76px}.logo{font-family:Fraunces,serif;font-size:24px;font-weight:600;letter-spacing:.01em}.logo i{color:var(--amber);font-style:normal}.logo small{display:block;font-family:Inter;font-size:9.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--mut);margin-top:1px}
+nav.main{display:flex;gap:30px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}nav.main a{opacity:.85}nav.main a:hover{opacity:1;color:var(--amber)}.head .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--amber);color:#1c1206;font-weight:700;padding:13px 24px;border-radius:99px;font-size:14px;transition:.2s}.btn:hover{background:#f2b556;transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--cream);border:1px solid rgba(243,237,226,.4)}.btn.ghost:hover{border-color:var(--amber);color:var(--amber)}
+.burger{display:none;font-size:24px}
+/* FULL-BLEED HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
+.hero .bg{position:absolute;inset:0}.hero .bg img{width:100%;height:100%;object-fit:cover;animation:slowzoom 22s ease-in-out infinite alternate}
+@keyframes slowzoom{from{transform:scale(1)}to{transform:scale(1.09)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.55),transparent 34%,transparent 46%,rgba(10,9,8,.92) 92%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:150px 0 46px}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:14px}.kicker:before{content:"";width:44px;height:1px;background:var(--amber)}
+h1{font-family:Fraunces,serif;font-weight:400;font-size:clamp(52px,8.4vw,124px);line-height:.96;letter-spacing:-.015em;margin:20px 0 8px}h1 em{font-style:italic;color:var(--amber)}
+.hero-sub{display:flex;gap:40px;align-items:flex-end;flex-wrap:wrap;margin-top:22px}
+.hero-sub p{max-width:520px;font-size:17.5px;line-height:1.65;color:#ddd3c0}.hero-sub p b{color:#fff}
+.herocta{display:flex;gap:14px;flex-wrap:wrap}
+.caption{position:absolute;right:34px;bottom:150px;z-index:2;text-align:right;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,237,226,.75);writing-mode:vertical-rl}
+.herostats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);margin-top:44px}
+.herostats div{padding:22px 26px 6px 0}.herostats b{font-family:Fraunces,serif;font-size:36px;font-weight:600;display:block}.herostats b em{color:var(--amber);font-style:normal}.herostats span{font-size:12.5px;color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
+.marquee{border-block:1px solid var(--line);padding:18px 0;overflow:hidden;white-space:nowrap;background:#0d0b09}
+.marquee .track{display:inline-block;animation:mq 30s linear infinite;font-family:Fraunces,serif;font-size:21px;font-style:italic;color:#cbbfa6}
+.marquee span{margin:0 26px}.marquee b{color:var(--amber);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:92px 0}.sec-head{display:flex;align-items:flex-end;gap:34px;flex-wrap:wrap;margin-bottom:40px}
+.sec-head h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(36px,4.6vw,60px);line-height:1.04;letter-spacing:-.01em;margin-top:16px}.sec-head h2 em{font-style:italic;color:var(--amber)}
+.sec-head p{color:var(--mut);line-height:1.7;max-width:440px;margin-left:auto}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}.chip{padding:11px 20px;border-radius:99px;border:1px solid var(--line);font-weight:600;font-size:13.5px;letter-spacing:.06em;transition:.2s}.chip:hover{border-color:var(--amber);color:var(--amber)}.chip.on{background:var(--amber);color:#1c1206;border-color:var(--amber)}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.gitem{position:relative;border-radius:6px;overflow:hidden;cursor:pointer;background:var(--card);text-align:left;padding:0;width:100%}
+.gitem img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/5;transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s;filter:saturate(.92)}
+.gitem.tall img{aspect-ratio:4/5.4}.gitem.wide{grid-column:span 2}.gitem.wide img{aspect-ratio:16/9.4}
+.gitem:hover img{transform:scale(1.06);filter:saturate(1.08)}
+.gitem .cap{position:absolute;left:0;right:0;bottom:0;padding:52px 22px 18px;background:linear-gradient(transparent,rgba(5,4,3,.88));display:flex;align-items:flex-end;gap:14px}
+.gitem .cap small{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);font-weight:700;display:block;margin-bottom:5px}
+.gitem .cap h3{font-family:Fraunces,serif;font-weight:500;font-size:23px;line-height:1.15}
+.gitem .no{font-family:Fraunces,serif;font-style:italic;color:rgba(243,237,226,.65);margin-left:auto;font-size:17px;white-space:nowrap}
+.gitem .zoom{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(10,9,8,.55);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:17px;opacity:0;transform:scale(.8);transition:.3s}
+.gitem:hover .zoom{opacity:1;transform:scale(1)}.gitem.hide{display:none}
+.about{display:grid;grid-template-columns:1fr 1.15fr;gap:64px;align-items:center}
+.about .ph{position:relative}.about .ph img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.about .ph figcaption{position:absolute;left:-14px;bottom:28px;background:var(--amber);color:#1c1206;font-weight:700;font-size:13.5px;padding:12px 18px;border-radius:4px;transform:rotate(-2deg)}
+.about h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,52px);line-height:1.08;margin:16px 0 20px}.about h2 em{font-style:italic;color:var(--amber)}
+.about p{color:#cfc4ae;line-height:1.8;font-size:16.5px;margin-bottom:18px}.about p b{color:#fff}
+.sig{font-family:Fraunces,serif;font-style:italic;font-size:30px;color:var(--amber);margin-top:8px}
+.creds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}.creds div{border:1px solid var(--line);border-radius:8px;padding:18px}.creds b{font-family:Fraunces,serif;font-size:21px;display:block;margin-bottom:4px}.creds span{color:var(--mut);font-size:13px;line-height:1.5}
+.comms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.comm{border:1px solid var(--line);border-radius:10px;padding:34px 30px;background:var(--card);transition:.25s;display:flex;flex-direction:column}
+.comm:hover{border-color:rgba(232,163,61,.55);transform:translateY(-5px)}
+.comm .no{font-family:Fraunces,serif;font-style:italic;color:var(--amber);font-size:18px}
+.comm h3{font-family:Fraunces,serif;font-weight:500;font-size:28px;margin:14px 0 12px}.comm p{color:var(--mut);line-height:1.7;font-size:15px}
+.comm ul{list-style:none;margin:22px 0 28px;display:grid;gap:11px;font-size:14.5px}.comm li:before{content:"—";color:var(--amber);margin-right:10px}
+.comm .price{margin-top:auto;display:flex;align-items:baseline;gap:10px;border-top:1px solid var(--line);padding-top:20px}
+.comm .price b{font-family:Fraunces,serif;font-size:32px}.comm .price span{color:var(--mut);font-size:13px}
+.comm .btn{margin-top:18px;justify-content:center}
+.quote-band{background:#100d0a;border-block:1px solid var(--line);padding:84px 0;text-align:center}
+.quote-band blockquote{font-family:Fraunces,serif;font-size:clamp(26px,3.6vw,42px);line-height:1.35;font-weight:400;max-width:900px;margin:0 auto}
+.quote-band blockquote em{color:var(--amber);font-style:italic}
+.quote-band cite{display:block;margin-top:26px;font-family:Inter;font-style:normal;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.press{display:flex;justify-content:center;gap:54px;flex-wrap:wrap;margin-top:48px;font-family:Fraunces,serif;font-size:20px;color:#7d7260}
+.book{display:grid;grid-template-columns:1fr 1.25fr;gap:64px}
+.book h2{font-family:Fraunces,serif;font-weight:400;font-size:clamp(34px,4vw,54px);line-height:1.06;margin:16px 0 18px}.book h2 em{font-style:italic;color:var(--amber)}
+.book .intro{color:var(--mut);line-height:1.75;max-width:440px}
+.avail{margin-top:34px;border:1px solid var(--line);border-radius:10px;padding:22px}
+.avail h4{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber);margin-bottom:16px}
+.avail li{list-style:none;display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid var(--line);font-size:14.5px}
+.avail li b{font-weight:600}.open{color:#7bc47f;font-weight:700}.few{color:var(--amber);font-weight:700}.full{color:#8a7f6d;text-decoration:line-through}
+form.inq{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:36px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin-bottom:18px}
+label{display:block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:9px}
+input,select,textarea{width:100%;background:#0d0b09;border:1px solid var(--line);border-radius:8px;color:var(--cream);padding:14px 16px;font:inherit;font-size:15px;outline:0;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--amber)}textarea{resize:vertical;min-height:104px}
+.seg{display:flex;gap:9px;flex-wrap:wrap}.seg button{padding:10px 17px;border:1px solid var(--line);border-radius:99px;font-weight:600;font-size:13.5px;transition:.2s}.seg button.on{background:var(--amber);color:#1c1206;border-color:var(--amber)}
+#inqmsg{margin-top:16px;font-weight:600;min-height:24px;line-height:1.5}
+footer{border-top:1px solid var(--line);padding:64px 0 0;background:#080706}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;padding-bottom:48px}
+footer h4{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+footer li{list-style:none;margin-bottom:12px;color:var(--mut);font-size:14.5px}footer a:hover{color:var(--amber)}
+.fbrand p{color:var(--mut);line-height:1.75;margin-top:16px;max-width:340px;font-size:14.5px}
+.fbot{border-top:1px solid var(--line);padding:22px 0;display:flex;gap:20px;flex-wrap:wrap;font-size:13px;color:#7d7260}
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(5,4,3,.96);display:none;align-items:center;justify-content:center;flex-direction:column;padding:28px}
+.lb.open{display:flex}.lb img{max-width:min(1060px,94vw);max-height:76vh;object-fit:contain;border-radius:6px;box-shadow:0 40px 100px rgba(0,0,0,.7)}
+.lb .lbcap{margin-top:22px;text-align:center}.lb .lbcap small{color:var(--amber);letter-spacing:.24em;text-transform:uppercase;font-size:11.5px;font-weight:700}
+.lb .lbcap h3{font-family:Fraunces,serif;font-weight:500;font-size:30px;margin-top:6px}.lb .lbcap p{color:var(--mut);margin-top:6px;font-size:14.5px}
+.lb button.navb{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:1px solid var(--line);font-size:21px;background:rgba(20,18,16,.7);transition:.2s}
+.lb button.navb:hover{background:var(--amber);color:#1c1206}.lb .prev{left:26px}.lb .next{right:26px}
+.lb .close{position:absolute;top:24px;right:28px;font-size:30px;width:52px;height:52px}.lb .count{position:absolute;top:38px;left:34px;font-family:Fraunces,serif;font-style:italic;color:var(--mut);font-size:17px}
+.reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--amber);color:#1c1206;padding:15px 26px;border-radius:99px;font-weight:700;z-index:120;transition:.35s;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:1020px){.gallery{grid-template-columns:1fr 1fr}.about,.book{grid-template-columns:1fr;gap:44px}.comms{grid-template-columns:1fr}.herostats{grid-template-columns:1fr 1fr}.caption{display:none}nav.main{display:none}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.wrap{padding:0 20px}.head .btn{display:none}.burger{display:block}
+nav.main.open{display:flex;position:absolute;top:76px;left:0;right:0;background:rgba(10,9,8,.97);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--line)}
+.gallery{grid-template-columns:1fr}.gitem.wide{grid-column:auto}.gitem.wide img{aspect-ratio:4/5}.frow{grid-template-columns:1fr}form.inq{padding:26px 20px}.lb button.navb{width:44px;height:44px}.lb .prev{left:10px}.lb .next{right:10px}.fgrid{grid-template-columns:1fr}section{padding:64px 0}}
+</style></head><body>
+<header id="hdr"><div class="wrap head"><a class="logo" href="#">Arif Rahman<i>.</i><small>Photographer</small></a>
+<nav class="main" id="nav"><a href="#work">Work</a><a href="#about">About</a><a href="#commissions">Commissions</a><a href="#book">Book</a></nav><span class="sp"></span>
+<a class="btn" href="#book">Check availability</a><button class="burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<div class="hero"><div class="bg"><img src="assets/mountain.jpg" alt="Misty mountain ridge at dawn, photographed by Arif Rahman"></div><div class="shade"></div>
+<p class="caption">Sajek Valley — 05:47, first light</p>
+<div class="wrap hero-in">
+<p class="kicker">Editorial · Weddings · Travel</p>
+<h1>Light, held<br>for a <em>heartbeat.</em></h1>
+<div class="hero-sub"><p>I photograph people and places the way memory keeps them — <b>warm, unposed, a little imperfect.</b> Based in Dhaka, commissioned worldwide since 2014.</p>
+<div class="herocta"><a class="btn" href="#work">View the portfolio ↓</a><a class="btn ghost" href="#book">Book a shoot</a></div></div>
+<div class="herostats">
+<div><b>11<em> yrs</em></b><span>Behind the lens</span></div>
+<div><b>480<em>+</em></b><span>Commissions delivered</span></div>
+<div><b>23</b><span>Countries photographed</span></div>
+<div><b>4.97<em>★</em></b><span>From 316 client reviews</span></div>
+</div></div></div>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="mq"></div></div>
+
+<section id="work"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Selected work 2019—2026</p><h2>Frames that<br><em>stayed with me.</em></h2></div>
+<p>Nine favourites from the archive. Filter by discipline, then click any frame to view it full-screen — arrow keys work too.</p></div>
+<div class="chips" role="group" aria-label="Filter gallery">
+<button class="chip on" data-f="all">All frames</button><button class="chip" data-f="travel">Travel</button><button class="chip" data-f="portrait">Portraits</button><button class="chip" data-f="wedding">Weddings</button><button class="chip" data-f="street">Street &amp; places</button></div>
+<div class="gallery" id="gallery"></div>
+<p id="gcount" style="margin-top:22px;color:var(--mut);font-size:14px"></p>
+</div></section>
+
+<section id="about" style="padding-top:8px"><div class="wrap about">
+<figure class="ph reveal"><img src="assets/fisherman.jpg" alt="Elderly fisherman portrait in warm window light"><figcaption>“The Ferryman” — IPA Portrait of the Year, 2024</figcaption></figure>
+<div class="reveal"><p class="kicker">About Arif</p><h2>A camera is just<br>an excuse to <em>stay longer.</em></h2>
+<p>I started with a borrowed film camera on the Buriganga riverbank, photographing boatmen who had no reason to trust me — except that I kept coming back. Eleven years on, that is still the whole method: <b>arrive early, stay late, earn the frame.</b></p>
+<p>My editorial work has run in travel and culture magazines across Asia and Europe, and my wedding commissions are deliberately few — <b>twenty a year, never two in one weekend</b> — so each story gets a photographer who is actually present.</p>
+<p class="sig">— Arif Rahman</p>
+<div class="creds">
+<div><b>IPA 2024</b><span>Portrait of the Year, professional category</span></div>
+<div><b>NatGeo Traveller</b><span>6 published features since 2021</span></div>
+<div><b>20 / year</b><span>Wedding commissions, capped by choice</span></div>
+<div><b>72 hours</b><span>Preview gallery after every shoot</span></div>
+</div></div></div></section>
+
+<section id="commissions" style="padding-top:8px"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Commissions</p><h2>Three ways<br>to <em>work together.</em></h2></div>
+<p>Transparent starting prices, no “DM for rates”. Travel within Dhaka included; destination work quoted at cost.</p></div>
+<div class="comms">
+<div class="comm reveal"><span class="no">No. 01</span><h3>Portrait session</h3><p>For founders, artists and anyone tired of stiff headshots. One location, golden hour, zero posing drills.</p>
+<ul><li>90-minute session</li><li>25 retouched frames</li><li>Online gallery in 72 hours</li><li>Print release included</li></ul>
+<div class="price"><b>$180</b><span>starting at</span></div><button class="btn ghost bookbtn" data-type="Portrait session">Book portraits</button></div>
+<div class="comm reveal"><span class="no">No. 02</span><h3>Wedding story</h3><p>Full-day documentary coverage — the nerves, the noise, the quiet minute nobody else saw. Two photographers.</p>
+<ul><li>Up to 10 hours, 2 shooters</li><li>500+ edited frames</li><li>Fine-art album, 40 pages</li><li>Engagement mini-session</li></ul>
+<div class="price"><b>$1,450</b><span>starting at</span></div><button class="btn bookbtn" data-type="Wedding story">Check your date</button></div>
+<div class="comm reveal"><span class="no">No. 03</span><h3>Editorial &amp; brand</h3><p>Features, campaigns and annual reports shot with a documentary eye. Half-day and multi-day rates.</p>
+<ul><li>Creative direction included</li><li>Same-week selects</li><li>Full usage licensing</li><li>Assistant &amp; lighting kit</li></ul>
+<div class="price"><b>$650</b><span>per day, from</span></div><button class="btn ghost bookbtn" data-type="Editorial & brand">Brief a project</button></div>
+</div></div></section>
+
+<div class="quote-band"><div class="wrap reveal">
+<blockquote>“Arif didn't photograph our wedding. He photographed <em>the feeling of being there</em> — we cry at the album every single time.”</blockquote>
+<cite>Nusrat &amp; Tanvir — married in Cox's Bazar, 2025</cite>
+<div class="press"><span>NatGeo Traveller</span><span>Condé Nast Traveler</span><span>IPA Awards</span><span>Lonely Planet</span><span>Smith Journal</span></div>
+</div></div>
+
+<section id="book"><div class="wrap book">
+<div class="reveal"><p class="kicker">Booking inquiry</p><h2>Tell me about<br>your <em>day.</em></h2>
+<p class="intro">Share a few details and I will reply personally within 48 hours with availability, a full price list and a short call to talk it through. No obligation, no newsletter ambush.</p>
+<div class="avail"><h4>2026 availability</h4><ul>
+<li><b>January</b><span class="few">2 dates left</span></li>
+<li><b>February</b><span class="full">Fully booked</span></li>
+<li><b>March</b><span class="open">Open</span></li>
+<li><b>April</b><span class="open">Open</span></li>
+<li><b>May</b><span class="few">3 dates left</span></li></ul></div></div>
+<form class="inq reveal" id="inqform">
+<div class="field"><label>Shoot type</label><div class="seg" id="typeseg">
+<button type="button" class="on">Wedding story</button><button type="button">Portrait session</button><button type="button">Editorial &amp; brand</button><button type="button">Something else</button></div></div>
+<div class="frow">
+<div class="field"><label for="nm">Your name</label><input id="nm" placeholder="e.g. Nusrat Jahan" autocomplete="name"></div>
+<div class="field"><label for="em">Email</label><input id="em" type="email" placeholder="you@example.com" autocomplete="email"></div></div>
+<div class="frow">
+<div class="field"><label for="dt">Preferred date</label><input id="dt" type="date"></div>
+<div class="field"><label for="loc">Location</label><input id="loc" placeholder="City / venue"></div></div>
+<div class="field"><label for="msg">About the shoot</label><textarea id="msg" placeholder="The story, the people, the feeling you want to keep…"></textarea></div>
+<button class="btn" type="submit" style="width:100%;justify-content:center;padding:16px">Send inquiry →</button>
+<p id="inqmsg" role="status"></p>
+</form></div></section>
+
+<footer><div class="wrap"><div class="fgrid">
+<div class="fbrand"><a class="logo" href="#">Arif Rahman<i>.</i><small>Photographer</small></a>
+<p>A fictional photographer portfolio concept. Editorial, wedding and travel photography from Dhaka to the world.</p></div>
+<div><h4>Explore</h4><ul><li><a href="#work">Portfolio</a></li><li><a href="#about">About</a></li><li><a href="#commissions">Commissions</a></li><li><a href="#book">Book a shoot</a></li></ul></div>
+<div><h4>Studio</h4><ul><li>hello@arifrahman.example</li><li>+880 1XXX-XXXXXX</li><li>Dhanmondi, Dhaka</li><li>By appointment only</li></ul></div>
+</div><div class="fbot"><span>© 2026 Arif Rahman (fictional concept demo)</span><span>All frames AI-generated for this concept</span><span style="margin-left:auto">Shot on patience, mostly.</span></div></div></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+<span class="count" id="lbcount"></span><button class="close" id="lbclose" aria-label="Close">×</button>
+<button class="navb prev" id="lbprev" aria-label="Previous photo">←</button>
+<img id="lbimg" src="" alt="">
+<button class="navb next" id="lbnext" aria-label="Next photo">→</button>
+<div class="lbcap"><small id="lbcat"></small><h3 id="lbtitle"></h3><p id="lbdesc"></p></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+addEventListener('scroll',()=>$('#hdr').classList.toggle('sc',scrollY>40),{passive:true});
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
+const mq=['Weddings','Editorial','Travel','Portraits','Documentary','Brand stories'];
+$('#mq').innerHTML=(mq.concat(mq)).map(w=>`<span>${w} <b>✦</b></span>`).join('');
+const PHOTOS=[
+['mountain','travel','Travel · Sajek Valley','First Light Over the Ridge','Dawn breaking over layered ridges, shot at 05:47 after a night in a hilltop tent.','wide'],
+['fisherman','portrait','Portrait · Barisal','The Ferryman','Forty years on the same river crossing. IPA Portrait of the Year, 2024.','tall'],
+['wedding','wedding','Wedding · Cox’s Bazar','Vows at Golden Hour','The sun dropped exactly as they said yes. No second takes exist.',''],
+['street','street','Street · Dhaka','Monsoon Neon','Rain, rickshaws and a city that glows when it pours.',''],
+['desert','travel','Travel · Thar Desert','One Walker','A single figure measuring the dunes at first light.',''],
+['portrait','portrait','Portrait · Studio','Freckles & Window Light','Natural light only — one window, one reflector, no retouching of skin.','tall'],
+['boats','travel','Travel · Meghna River','The Fleet Comes Home','Fishing boats returning under a copper sky.','wide'],
+['stairs','street','Places · Copenhagen','Spiral','Architecture as abstract — looking up, holding breath.',''],
+['horses','travel','Travel · Cappadocia','Dust & Thunder','Wild horses at golden hour, shot from the dust they kicked up.','']];
+$('#gallery').innerHTML=PHOTOS.map((p,i)=>`<button class="gitem ${p[5]}" data-cat="${p[1]}" data-i="${i}" aria-label="View ${p[3]} full screen">
+<img src="assets/${p[0]}.jpg" alt="${p[3]} — ${p[4]}" loading="lazy"><span class="zoom">⤢</span>
+<span class="cap"><span><small>${p[2]}</small><h3>${p[3]}</h3></span><span class="no">№ ${String(i+1).padStart(2,'0')}</span></span></button>`).join('');
+let visible=PHOTOS.map((_,i)=>i);
+function setCount(){$('#gcount').innerHTML=`Showing <b style="color:var(--cream)">${visible.length}</b> of ${PHOTOS.length} frames — click any frame for full-screen view.`}
+setCount();
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+visible=[];$$('.gitem').forEach(g=>{const show=c.dataset.f==='all'||g.dataset.cat===c.dataset.f;g.classList.toggle('hide',!show);if(show)visible.push(+g.dataset.i)});setCount()});
+/* lightbox */
+let cur=0;
+function openLb(i){cur=i;const p=PHOTOS[i];$('#lbimg').src=`assets/${p[0]}.jpg`;$('#lbimg').alt=p[3];
+$('#lbcat').textContent=p[2];$('#lbtitle').textContent=p[3];$('#lbdesc').textContent=p[4];
+$('#lbcount').textContent=`${visible.indexOf(i)+1} / ${visible.length}`;
+$('#lb').classList.add('open');document.body.style.overflow='hidden'}
+function closeLb(){$('#lb').classList.remove('open');document.body.style.overflow=''}
+function step(d){const pos=visible.indexOf(cur);openLb(visible[(pos+d+visible.length)%visible.length])}
+$$('.gitem').forEach(g=>g.onclick=()=>openLb(+g.dataset.i));
+$('#lbclose').onclick=closeLb;$('#lbprev').onclick=()=>step(-1);$('#lbnext').onclick=()=>step(1);
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')closeLb()});
+addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;
+if(e.key==='Escape')closeLb();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+/* booking */
+let shootType='Wedding story';
+$$('#typeseg button').forEach(b=>b.onclick=()=>{$$('#typeseg button').forEach(x=>x.classList.remove('on'));b.classList.add('on');shootType=b.textContent});
+$$('.bookbtn').forEach(b=>b.onclick=()=>{const t=b.dataset.type;
+$$('#typeseg button').forEach(x=>x.classList.toggle('on',x.textContent===t));shootType=t;
+document.querySelector('#book').scrollIntoView({behavior:'smooth'});toast(`${t} selected — tell me about your day below`)});
+$('#inqform').onsubmit=e=>{e.preventDefault();
+const nm=$('#nm').value.trim(),em=$('#em').value.trim(),dt=$('#dt').value;
+if(!nm||!em.includes('@')){$('#inqmsg').textContent='Please add your name and a valid email so I can reply.';return}
+const when=dt?` for ${new Date(dt+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}`:'';
+$('#inqmsg').innerHTML=`<span style="color:var(--amber)">✓ Thank you, ${nm.split(' ')[0]}.</span> Your ${shootType.toLowerCase()} inquiry${when} is in — expect a personal reply at ${em} within 48 hours.`;
+toast('✓ Inquiry sent — reply within 48 hours')};
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

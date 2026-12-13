@@ -1,0 +1,329 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BurgerBarn — Big barn flavour, honest prices</title><meta name="description" content="BurgerBarn is a fictional fast-food chain concept: split hero, combo deals, menu cards with working cart drawer, sticky order bar and location strip.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+html{overflow-x:clip}*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:"Nunito Sans",system-ui,sans-serif;background:#fff8ec;color:#2b1608;-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:0}
+:root{--red:#d92b1f;--red2:#b51e14;--mustard:#f2a007;--cream:#fff8ec;--ink:#2b1608;--mut:#7a5c44;--line:#f0dfc2;--green:#1d8a4e}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}img{display:block;max-width:100%}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 30px}
+.top{background:var(--ink);color:#ffd9a8;font-size:13px;font-weight:700}.top .wrap{display:flex;gap:22px;align-items:center;height:38px}.top b{color:#fff}.top .sp{flex:1}
+header{position:sticky;top:0;z-index:60;background:rgba(255,248,236,.94);backdrop-filter:blur(12px);border-bottom:2px solid var(--line)}
+.head{display:flex;align-items:center;gap:34px;height:78px}
+.logo{font-family:Archivo;font-weight:900;font-size:29px;letter-spacing:-.03em;text-transform:uppercase}.logo i{font-style:normal;color:var(--red)}
+.logo .barn{display:inline-grid;place-items:center;width:42px;height:42px;background:var(--red);color:#fff;border-radius:12px 12px 4px 4px;font-size:21px;margin-right:10px;vertical-align:-9px;clip-path:polygon(0 22%,50% 0,100% 22%,100% 100%,0 100%)}
+nav.main{display:flex;gap:30px;font-weight:800;font-size:15px}nav.main a:hover{color:var(--red)}.head .sp{flex:1}
+.cartbtn{position:relative;display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;font-weight:800;padding:13px 22px;border-radius:99px;font-size:14.5px;transition:.2s}
+.cartbtn:hover{background:var(--red);transform:translateY(-2px)}
+.cartn{background:var(--mustard);color:var(--ink);min-width:24px;height:24px;border-radius:99px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.burger{display:none;font-size:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;font-weight:800;padding:16px 30px;border-radius:99px;font-size:16px;transition:.2s;box-shadow:0 14px 30px rgba(217,43,31,.32)}
+.btn:hover{background:var(--red2);transform:translateY(-2px)}
+.btn.cream{background:#fff;color:var(--ink);box-shadow:0 10px 24px rgba(43,22,8,.14)}.btn.cream:hover{color:var(--red)}
+/* SPLIT HERO */
+.hero{position:relative;overflow:hidden;background:radial-gradient(720px 520px at 88% 30%,#ffe3ae,transparent 65%),radial-gradient(520px 400px at -8% 90%,#ffd9d2,transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:36px;align-items:center;padding:66px 0 74px}
+.deal-pill{display:inline-flex;align-items:center;gap:10px;background:#fff;border:2px dashed var(--red);color:var(--red);font-weight:800;font-size:13.5px;padding:10px 18px;border-radius:99px;transform:rotate(-1.5deg)}
+h1{font-family:Archivo;font-weight:900;font-size:clamp(52px,6.8vw,96px);line-height:.94;letter-spacing:-.03em;text-transform:uppercase;margin:24px 0 20px}
+h1 .red{color:var(--red)}h1 .hl{background:linear-gradient(transparent 60%,#ffd23e 60%);padding:0 8px}
+.lede{font-size:19px;line-height:1.62;color:#5c4028;max-width:540px}.lede b{color:var(--ink)}
+.herocta{display:flex;gap:15px;margin:32px 0 26px;flex-wrap:wrap}
+.trust{display:flex;gap:26px;flex-wrap:wrap;font-weight:800;font-size:14.5px}
+.trust span{display:flex;align-items:center;gap:8px}.trust b{color:var(--red)}
+.hero-img{position:relative}
+.hero-img .main{width:100%;aspect-ratio:1/1.02;object-fit:cover;border-radius:34px;border:4px solid #fff;box-shadow:0 40px 80px rgba(120,50,10,.28);transform:rotate(1.6deg)}
+.price-burst{position:absolute;top:-24px;right:6px;width:132px;height:132px;background:var(--mustard);color:var(--ink);display:grid;place-items:center;text-align:center;transform:rotate(10deg);clip-path:polygon(50% 0,61% 12%,76% 5%,81% 20%,96% 20%,93% 36%,100% 48%,90% 58%,97% 72%,83% 76%,84% 92%,68% 87%,58% 100%,47% 89%,32% 97%,27% 82%,11% 84%,14% 68%,0 57%,11% 46%,4% 31%,19% 27%,21% 11%,36% 17%)}
+.price-burst div{font-family:Archivo;font-weight:900;line-height:1}.price-burst small{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+.price-burst b{font-size:31px}
+.float-card{position:absolute;left:-22px;bottom:38px;background:#fff;border-radius:18px;box-shadow:0 24px 50px rgba(120,50,10,.25);padding:16px 20px;display:flex;gap:14px;align-items:center;animation:bob 3.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-9px)}}
+.float-card .ic{width:48px;height:48px;border-radius:14px;background:#ffe9e5;display:grid;place-items:center;font-size:24px}
+.float-card b{display:block;font-size:15.5px}.float-card small{color:var(--mut);font-weight:700}
+.stars{color:var(--mustard);letter-spacing:2px}
+/* marquee */
+.strip{background:var(--red);color:#fff;transform:rotate(-1.1deg) scale(1.02);padding:14px 0;overflow:hidden;white-space:nowrap}
+.strip .track{display:inline-block;animation:mq 24s linear infinite;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:16px;letter-spacing:.05em}
+.strip span{margin:0 24px}.strip b{color:#ffd23e}@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:84px 0}.sec-head{display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap;margin-bottom:42px}
+.kicker{font-family:Archivo;font-weight:800;font-size:12.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--red)}
+.sec-head h2{font-family:Archivo;font-weight:900;font-size:clamp(38px,4.8vw,60px);line-height:.98;letter-spacing:-.025em;text-transform:uppercase;margin-top:14px}
+.sec-head h2 .red{color:var(--red)}.sec-head p{color:var(--mut);line-height:1.7;max-width:430px;margin-left:auto;font-size:16px;font-weight:600}
+/* combos */
+.combos{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.combo{position:relative;border-radius:26px;overflow:hidden;background:var(--ink);color:#fff;min-height:380px;display:flex;align-items:flex-end;transition:.3s}
+.combo:hover{transform:translateY(-6px);box-shadow:0 34px 64px rgba(43,22,8,.35)}
+.combo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:transform .6s}
+.combo:hover img{transform:scale(1.07)}
+.combo .shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(30,12,2,.94) 8%,transparent 58%)}
+.combo .body{position:relative;padding:28px;width:100%}
+.combo .save{position:absolute;top:20px;left:20px;background:var(--mustard);color:var(--ink);font-family:Archivo;font-weight:900;font-size:13px;padding:8px 15px;border-radius:99px;transform:rotate(-3deg)}
+.combo h3{font-family:Archivo;font-weight:900;font-size:29px;text-transform:uppercase;line-height:1.05}
+.combo p{color:#f3ddc2;line-height:1.55;margin:10px 0 18px;font-weight:600;font-size:15px}
+.combo .row{display:flex;align-items:center;gap:16px}
+.combo .price{font-family:Archivo;font-weight:900;font-size:32px}.combo .was{color:#c9a582;text-decoration:line-through;font-weight:800}
+.addbtn{margin-left:auto;background:var(--red);color:#fff;font-weight:800;padding:13px 22px;border-radius:99px;transition:.2s}
+.addbtn:hover{background:#fff;color:var(--red)}
+/* menu */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:32px}
+.chip{padding:12px 22px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:800;font-size:14.5px;transition:.2s}
+.chip:hover{border-color:var(--red);color:var(--red)}.chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.item{background:#fff;border:2px solid var(--line);border-radius:24px;overflow:hidden;transition:.28s;display:flex;flex-direction:column}
+.item:hover{transform:translateY(-6px);box-shadow:0 28px 52px rgba(120,50,10,.18);border-color:#f5cf9a}
+.item .ph{position:relative;overflow:hidden}.item img{width:100%;aspect-ratio:4/3.1;object-fit:cover;transition:transform .55s}
+.item:hover img{transform:scale(1.08)}
+.item .tag{position:absolute;top:14px;left:14px;background:#fff;color:var(--red);font-size:11.5px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.item .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.item h3{font-family:Archivo;font-weight:800;font-size:20px;line-height:1.15}
+.item .meta{display:flex;gap:12px;color:var(--mut);font-weight:700;font-size:13px;margin:8px 0 10px}
+.item p{color:var(--mut);line-height:1.55;font-size:14.5px;font-weight:600}
+.item .row{display:flex;align-items:center;margin-top:auto;padding-top:18px}
+.item .price{font-family:Archivo;font-weight:900;font-size:25px}
+.item .add{margin-left:auto;background:var(--red);color:#fff;font-weight:800;padding:11px 19px;border-radius:99px;transition:.2s}
+.item .add:hover{background:var(--ink)}.item.hide{display:none}
+/* app / locations */
+.appband{background:var(--ink);color:#fff;border-radius:34px;margin:0 18px;padding:70px 0;position:relative;overflow:hidden}
+.appband .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center}
+.appband h2{font-family:Archivo;font-weight:900;font-size:clamp(36px,4.6vw,58px);line-height:1;text-transform:uppercase}
+.appband h2 .y{color:#ffd23e}.appband p{color:#e8cfb2;line-height:1.72;margin:20px 0 30px;font-size:17px;max-width:520px}
+.perks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.perk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:22px}
+.perk .ic{font-size:27px;margin-bottom:12px}.perk b{display:block;font-size:16.5px;margin-bottom:5px}.perk span{color:#d8bfa3;font-size:14px;line-height:1.55;font-weight:600}
+.locations{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.loc{background:#fff;border:2px solid var(--line);border-radius:22px;padding:26px;transition:.25s;text-align:left;width:100%}
+.loc:hover{border-color:var(--red);transform:translateY(-4px)}
+.loc .pin{width:48px;height:48px;border-radius:15px;background:#ffe9e5;display:grid;place-items:center;font-size:23px;margin-bottom:16px}
+.loc h3{font-family:Archivo;font-weight:800;font-size:20px;margin-bottom:6px}
+.loc p{color:var(--mut);font-weight:600;line-height:1.55;font-size:14.5px}
+.loc .open{margin-top:14px;font-weight:900;font-size:13.5px;color:var(--green)}
+.loc .open.late{color:var(--mustard)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.review{background:#fff;border:2px solid var(--line);border-radius:24px;padding:30px}
+.review p{font-size:16.5px;line-height:1.65;font-weight:600;margin:16px 0 22px}
+.who{display:flex;gap:13px;align-items:center}.who i{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:900;font-style:normal}
+.who b{display:block}.who small{color:var(--mut);font-weight:700}
+footer{background:#1d0e04;color:#d8bfa3;padding:68px 0 110px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:46px;padding-bottom:48px}
+footer h4{color:#fff;font-family:Archivo;font-weight:800;text-transform:uppercase;font-size:14px;letter-spacing:.12em;margin-bottom:19px}
+footer li{list-style:none;margin-bottom:12px;font-size:15px;font-weight:600}footer a:hover{color:#ffd23e}
+.fbrand p{line-height:1.72;margin-top:17px;max-width:340px;font-weight:600}
+.fbot{border-top:1px solid rgba(255,255,255,.14);padding-top:24px;display:flex;gap:20px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+/* sticky order bar */
+.orderbar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:rgba(29,14,4,.96);backdrop-filter:blur(12px);color:#fff;transform:translateY(110%);transition:.4s cubic-bezier(.2,.8,.2,1)}
+.orderbar.show{transform:none}
+.orderbar .wrap{display:flex;align-items:center;gap:20px;height:78px}
+.orderbar .sum b{font-family:Archivo;font-size:21px;display:block;line-height:1.1}
+.orderbar .sum span{color:#e8cfb2;font-size:13px;font-weight:700}
+.orderbar .sp{flex:1}
+.freebar{flex:1;max-width:340px}.freebar small{font-weight:700;color:#e8cfb2;display:block;margin-bottom:7px}
+.freebar .track{height:9px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.freebar .fill{height:100%;background:linear-gradient(90deg,var(--mustard),#ffd23e);border-radius:99px;transition:width .4s;width:0}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(29,14,4,.55);backdrop-filter:blur(3px);z-index:80;opacity:0;pointer-events:none;transition:.3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(430px,94vw);background:#fff8ec;z-index:85;transform:translateX(105%);transition:.42s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 70px rgba(43,22,8,.35)}
+.drawer{visibility:hidden}.drawer.open{transform:none;visibility:visible}
+.drawer .dhead{display:flex;align-items:center;gap:14px;padding:24px 26px;border-bottom:2px solid var(--line)}
+.drawer .dhead h3{font-family:Archivo;font-weight:900;font-size:24px;text-transform:uppercase}
+.drawer .close{margin-left:auto;width:42px;height:42px;border-radius:50%;background:#fff;border:2px solid var(--line);font-size:19px}
+.ditems{flex:1;overflow-y:auto;padding:20px 26px;display:grid;gap:16px;align-content:start}
+.ditem{display:flex;gap:15px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px;align-items:center}
+.ditem img{width:68px;height:68px;border-radius:13px;object-fit:cover}
+.ditem b{display:block;font-size:15.5px;line-height:1.25}.ditem small{color:var(--mut);font-weight:700}
+.qty{margin-left:auto;display:flex;align-items:center;gap:10px}
+.qty button{width:32px;height:32px;border-radius:50%;background:var(--cream);border:2px solid var(--line);font-weight:900}
+.qty b{min-width:18px;text-align:center}
+.dempty{text-align:center;color:var(--mut);font-weight:700;padding:56px 20px;line-height:1.7}
+.dempty .big{font-size:52px;display:block;margin-bottom:14px}
+.dfoot{border-top:2px solid var(--line);padding:22px 26px 28px;background:#fff}
+.drow{display:flex;justify-content:space-between;font-weight:700;color:var(--mut);margin-bottom:9px}
+.drow.total{color:var(--ink);font-family:Archivo;font-weight:900;font-size:21px;margin:14px 0 18px}
+.dfoot .btn{width:100%;justify-content:center}
+.reveal{opacity:0;transform:translateY(28px);transition:.7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:96px;left:50%;transform:translate(-50%,90px);background:var(--ink);color:#fff;padding:15px 26px;border-radius:99px;font-weight:800;z-index:95;transition:.35s;max-width:92vw;text-align:center;box-shadow:0 20px 44px rgba(43,22,8,.35)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:1080px){.hero-grid{grid-template-columns:1fr}.hero-img{max-width:560px}.menu{grid-template-columns:1fr 1fr}.combos,.reviews{grid-template-columns:1fr 1fr}.locations{grid-template-columns:1fr 1fr}.appband .grid{grid-template-columns:1fr}nav.main{display:none}.fgrid{grid-template-columns:1fr 1fr}.freebar{display:none}}
+@media(max-width:640px){.wrap{padding:0 20px}.head .cartbtn span.lbl{display:none}.burger{display:block}
+nav.main.open{display:flex;position:absolute;top:78px;left:0;right:0;background:var(--cream);flex-direction:column;padding:22px 24px;gap:18px;border-bottom:2px solid var(--line)}
+.menu,.combos,.reviews,.locations,.perks{grid-template-columns:1fr}.float-card{left:8px}.price-burst{width:108px;height:108px}
+.top .hide{display:none}.appband{margin:0 10px}.fgrid{grid-template-columns:1fr}section{padding:62px 0}}
+</style></head><body>
+<div class="top"><div class="wrap"><span>🔥 <b>2-for-1 Tuesdays</b> on all barn classics</span><span class="hide">Free delivery over $25</span><span class="sp"></span><span class="hide">Open till <b>2 AM</b> Fri–Sat</span></div></div>
+<header><div class="wrap head"><a class="logo" href="#"><span class="barn">🍔</span>Burger<i>Barn</i></a>
+<nav class="main" id="nav"><a href="#combos">Combos</a><a href="#menu">Menu</a><a href="#locations">Locations</a><a href="#reviews">Reviews</a></nav><span class="sp"></span>
+<button class="cartbtn" id="opencart">🛒 <span class="lbl">Your order</span> <span class="cartn" id="cartn">0</span></button>
+<button class="burger" id="burger" aria-label="Menu">☰</button></div></header>
+
+<div class="hero"><div class="wrap hero-grid">
+<div>
+<span class="deal-pill">★ Barn Stack Combo — save $6.50 today</span>
+<h1>Big barn<br><span class="red">flavour.</span><br><span class="hl">Honest prices.</span></h1>
+<p class="lede">Smashed-to-order patties, buns baked in-store every morning and fries cut from real potatoes. <b>Ready in 8 minutes</b> or your next shake is on us.</p>
+<div class="herocta"><a class="btn" href="#menu">Order now →</a><a class="btn cream" href="#combos">See combo deals</a></div>
+<div class="trust"><span>⭐ <b>4.8</b> · 18,400 reviews</span><span>🛵 <b>25 min</b> avg delivery</span><span>🥩 <b>100%</b> fresh, never frozen</span></div>
+</div>
+<div class="hero-img">
+<img class="main" src="assets/double.jpg" alt="Towering double cheeseburger with melting cheese">
+<div class="price-burst"><div><small>Double stack</small><b>$8.99</b><small>was $11.49</small></div></div>
+<div class="float-card"><span class="ic">🛵</span><div><b>Delivered in 25 min</b><small><span class="stars">★★★★★</span> 4.9 delivery rating</small></div></div>
+</div></div></div>
+
+<div style="overflow:hidden;padding:12px 0;margin:-12px 0"><div class="strip" aria-hidden="true"><div class="track" id="strip"></div></div></div>
+
+<section id="combos"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Combo deals</p><h2>Feed the<br><span class="red">whole barn.</span></h2></div>
+<p>Bundles built for sharing (or not — we don't judge). Every combo includes fries and a drink, every day.</p></div>
+<div class="combos" id="combogrid"></div>
+</div></section>
+
+<section id="menu" style="padding-top:8px"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">The menu</p><h2>Pick your<br><span class="red">poison.</span></h2></div>
+<p>Smashed, stacked or crispy — tap Add and watch your order build below. Free delivery unlocks at $25.</p></div>
+<div class="chips" role="group" aria-label="Filter menu">
+<button class="chip on" data-f="all">Everything</button><button class="chip" data-f="burgers">Burgers</button><button class="chip" data-f="sides">Sides</button><button class="chip" data-f="shakes">Shakes &amp; more</button></div>
+<div class="menu" id="menugrid"></div>
+</div></section>
+
+<div class="appband"><div class="wrap grid">
+<div class="reveal"><p class="kicker" style="color:#ffd23e">Barn Rewards</p>
+<h2>Every 6th burger<br>is <span class="y">on us.</span></h2>
+<p>Join free in the app: earn a stamp on every burger, unlock secret-menu drops and skip the queue with order-ahead pickup.</p>
+<button class="btn" id="joinbtn">Join Barn Rewards — free</button></div>
+<div class="perks">
+<div class="perk reveal"><div class="ic">🎟️</div><b>Stamp card, digitised</b><span>6 stamps = a free classic burger, no paper to lose.</span></div>
+<div class="perk reveal"><div class="ic">⚡</div><b>Skip the queue</b><span>Order ahead, walk in, grab and go. Ready in 8 minutes.</span></div>
+<div class="perk reveal"><div class="ic">🎂</div><b>Birthday shake</b><span>A free shake on your big day, every year you stay.</span></div>
+<div class="perk reveal"><div class="ic">🔓</div><b>Secret menu</b><span>Members-only stacks drop on the first Friday monthly.</span></div>
+</div></div></div>
+
+<section id="locations"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Find a barn</p><h2>42 barns<br><span class="red">&amp; counting.</span></h2></div>
+<p>Tap a location to set it as your pickup barn — opening hours and kitchen status update live.</p></div>
+<div class="locations" id="locgrid"></div>
+</div></section>
+
+<section id="reviews" style="padding-top:8px"><div class="wrap">
+<div class="sec-head reveal"><div><p class="kicker">Barn talk</p><h2>18,400 reviews.<br><span class="red">4.8 stars.</span></h2></div></div>
+<div class="reviews">
+<div class="review reveal"><span class="stars">★★★★★</span><p>“The double stack tastes like a steakhouse burger at drive-thru prices. I plan my route home past a Barn now.”</p><div class="who"><i style="background:#d92b1f">JT</i><div><b>Jamal T.</b><small>Regular since 2019</small></div></div></div>
+<div class="review reveal"><span class="stars">★★★★★</span><p>“Ordered for the whole office — 14 combos, hot, correct, 22 minutes. The loaded fries disappeared in seconds.”</p><div class="who"><i style="background:#f2a007">PS</i><div><b>Priya S.</b><small>Office lunch hero</small></div></div></div>
+<div class="review reveal"><span class="stars">★★★★★</span><p>“Crispy chicken with actual crunch and a shake thick enough to stand a straw in. This is how fast food should be.”</p><div class="who"><i style="background:#1d8a4e">MK</i><div><b>Marta K.</b><small>Food blogger, 90k followers</small></div></div></div>
+</div></div></section>
+
+<footer><div class="wrap"><div class="fgrid">
+<div class="fbrand"><a class="logo" href="#" style="color:#fff"><span class="barn">🍔</span>Burger<i>Barn</i></a>
+<p>A fictional fast-food chain concept. Smashed-to-order burgers, in-store baked buns and honest prices since 2012.</p></div>
+<div><h4>Menu</h4><ul><li><a href="#combos">Combo deals</a></li><li><a href="#menu">Burgers</a></li><li><a href="#menu">Sides</a></li><li><a href="#menu">Shakes</a></li></ul></div>
+<div><h4>Company</h4><ul><li><a href="#locations">Locations</a></li><li><a href="#reviews">Reviews</a></li><li>Franchising</li><li>Careers</li></ul></div>
+<div><h4>Help</h4><ul><li>hello@burgerbarn.example</li><li>1-800-BARN-000</li><li>Allergen guide</li><li>Nutrition calculator</li></ul></div>
+</div><div class="fbot"><span>© 2026 BurgerBarn (fictional concept demo)</span><span>Privacy</span><span>Terms</span><span style="margin-left:auto">Ready in 8 minutes or the shake's on us 🥤</span></div></div></footer>
+
+<div class="orderbar" id="orderbar"><div class="wrap">
+<div class="sum"><b id="obtotal">$0.00</b><span id="obcount">0 items</span></div>
+<div class="freebar"><small id="freemsg">Add $25.00 for free delivery</small><div class="track"><div class="fill" id="freefill"></div></div></div>
+<span class="sp"></span>
+<button class="btn" id="obbtn">View order →</button></div></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order">
+<div class="dhead"><h3>Your order</h3><span class="cartn" id="dcartn">0</span><button class="close" id="closedrawer" aria-label="Close order">×</button></div>
+<div class="ditems" id="ditems"></div>
+<div class="dfoot">
+<div class="drow"><span>Subtotal</span><span id="dsub">$0.00</span></div>
+<div class="drow"><span>Delivery</span><span id="ddel">$2.99</span></div>
+<div class="drow total"><span>Total</span><span id="dtotal">$0.00</span></div>
+<button class="btn" id="checkout">Checkout →</button>
+<p id="checkoutmsg" style="margin-top:14px;font-weight:700;min-height:20px;text-align:center"></p>
+</div></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$('#burger').onclick=()=>$('#nav').classList.toggle('open');
+$$('#nav a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3200)}
+const strip=['Smashed to order','Buns baked daily','2-for-1 Tuesdays','Free delivery $25+','Open till 2 AM weekends'];
+$('#strip').innerHTML=(strip.concat(strip)).map(w=>`<span>${w} <b>★</b></span>`).join('');
+const COMBOS=[
+['combo','Barn Stack Combo','Double stack + loaded fries + large shake. The full barn experience.',13.99,20.49,'SAVE $6.50'],
+['bacon','Duo Date Night','Two bacon stacks, onion rings to share, two shakes. Romance, barn-style.',19.99,26.98,'SAVE $6.99'],
+['nuggets','Family Barn Box','4 classics, 20 nuggets, 2 large fries, 4 drinks. Feeds the whole crew.',29.99,41.96,'SAVE $11.97']];
+$('#combogrid').innerHTML=COMBOS.map((c,i)=>`<article class="combo reveal">
+<img src="assets/${c[0]}.jpg" alt="${c[1]}"><div class="shade"></div><span class="save">${c[5]}</span>
+<div class="body"><h3>${c[1]}</h3><p>${c[2]}</p><div class="row">
+<span class="price">$${c[3].toFixed(2)}</span><span class="was">$${c[4].toFixed(2)}</span>
+<button class="addbtn" data-add="combo${i}">Add combo +</button></div></div></article>`).join('');
+const MENU=[
+['double','burgers','Bestseller','Double Barn Stack','Two smashed patties, double cheese, barn sauce, pickles.',8.99,4.9,820],
+['chicken','burgers','Crispy','Crispy Chicken Barn','Buttermilk chicken, honey slaw, brioche bun.',7.49,4.8,640],
+['bacon','burgers','Smoky','Bacon Smoke Stack','Smoked bacon, cheddar, BBQ barn sauce, crispy onions.',9.49,4.9,910],
+['veggie','burgers','Veggie','Garden Barn Burger','Grilled halloumi & mushroom, avocado, herb mayo.',7.99,4.7,540],
+['fries','sides','Loaded','Loaded Barn Fries','Cheese sauce, bacon bits, jalapeño, spring onion.',4.99,4.8,610],
+['rings','sides','Classic','Golden Onion Rings','Beer-battered, smoked paprika salt, ranch dip.',3.99,4.7,420],
+['nuggets','sides','Shareable','Barn Nuggets ×10','Hand-breaded chicken, three dips of your choice.',5.49,4.8,480],
+['shake','shakes','Thick-spun','Salted Caramel Shake','Thick-spun vanilla, salted caramel, whipped top.',4.49,4.9,560]];
+$('#menugrid').innerHTML=MENU.map((m,i)=>`<article class="item reveal" data-cat="${m[1]}">
+<div class="ph"><img src="assets/${m[0]}.jpg" alt="${m[3]}" loading="lazy"><span class="tag">${m[2]}</span></div>
+<div class="body"><h3>${m[3]}</h3><div class="meta"><span>★ ${m[6]}</span><span>${m[7]} kcal</span></div>
+<p>${m[4]}</p><div class="row"><span class="price">$${m[5].toFixed(2)}</span>
+<button class="add" data-add="menu${i}">Add +</button></div></div></article>`).join('');
+$$('.chip').forEach(c=>c.onclick=()=>{$$('.chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+$$('.item').forEach(it=>it.classList.toggle('hide',c.dataset.f!=='all'&&it.dataset.cat!==c.dataset.f))});
+/* cart */
+const CATALOG={};
+COMBOS.forEach((c,i)=>CATALOG['combo'+i]={name:c[1],price:c[3],img:c[0]});
+MENU.forEach((m,i)=>CATALOG['menu'+i]={name:m[3],price:m[5],img:m[0]});
+const cart={};const money=n=>'$'+n.toFixed(2);
+function cartTotals(){let n=0,sub=0;for(const k in cart){n+=cart[k];sub+=cart[k]*CATALOG[k].price}return{n,sub}}
+function renderCart(){const{n,sub}=cartTotals();
+$('#cartn').textContent=n;$('#dcartn').textContent=n;
+$('#orderbar').classList.toggle('show',n>0);
+$('#obtotal').textContent=money(sub);$('#obcount').textContent=`${n} item${n===1?'':'s'} in your order`;
+const left=Math.max(0,25-sub);
+$('#freemsg').textContent=left>0?`Add ${money(left)} more for free delivery`:'🎉 Free delivery unlocked!';
+$('#freefill').style.width=Math.min(100,sub/25*100)+'%';
+const del=n===0?0:(sub>=25?0:2.99);
+$('#dsub').textContent=money(sub);$('#ddel').textContent=n===0?'—':(del===0?'FREE':money(del));
+$('#dtotal').textContent=money(sub+del);
+const keys=Object.keys(cart);
+$('#ditems').innerHTML=keys.length?keys.map(k=>`<div class="ditem">
+<img src="assets/${CATALOG[k].img}.jpg" alt="${CATALOG[k].name}">
+<div><b>${CATALOG[k].name}</b><small>${money(CATALOG[k].price)} each</small></div>
+<div class="qty"><button data-dec="${k}" aria-label="Remove one">−</button><b>${cart[k]}</b><button data-inc="${k}" aria-label="Add one">+</button></div></div>`).join('')
+:`<div class="dempty"><span class="big">🍔</span>Your tray is empty.<br>Add something tasty from the menu.</div>`;
+$$('[data-inc]').forEach(b=>b.onclick=()=>{cart[b.dataset.inc]++;renderCart()});
+$$('[data-dec]').forEach(b=>b.onclick=()=>{const k=b.dataset.dec;cart[k]--;if(cart[k]<=0)delete cart[k];renderCart()})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(!b)return;
+const k=b.dataset.add;cart[k]=(cart[k]||0)+1;renderCart();
+toast(`✓ ${CATALOG[k].name} added — ${money(cartTotals().sub)} so far`)});
+function openDrawer(o){$('#drawer').classList.toggle('open',o);$('#scrim').classList.toggle('open',o);
+document.body.style.overflow=o?'hidden':''}
+$('#opencart').onclick=()=>openDrawer(true);$('#obbtn').onclick=()=>openDrawer(true);
+$('#closedrawer').onclick=()=>openDrawer(false);$('#scrim').onclick=()=>openDrawer(false);
+addEventListener('keydown',e=>{if(e.key==='Escape')openDrawer(false)});
+$('#checkout').onclick=()=>{const{n,sub}=cartTotals();
+if(n===0){$('#checkoutmsg').textContent='Your tray is empty — add a burger first.';return}
+const del=sub>=25?0:2.99;
+$('#checkoutmsg').innerHTML=`<span style="color:var(--green)">✓ Order confirmed!</span> ${n} items, ${money(sub+del)} total — ready for pickup in ~8 minutes.`;
+toast('✓ Order confirmed — see you at the counter')};
+renderCart();
+/* locations */
+const LOCS=[
+['Downtown Barn','214 Main Street','Open now · till 11 PM',''],
+['Riverside Barn','8 Riverwalk Parade','Open now · till 2 AM',''],
+['University Barn','Campus Gate 3, College Rd','Kitchen closes 10:30 PM','late'],
+['Airport Road Barn','Unit 5, Airport Retail Park','Open now · 24 hours','']];
+$('#locgrid').innerHTML=LOCS.map((l,i)=>`<button class="loc reveal" data-loc="${l[0]}">
+<span class="pin">📍</span><h3>${l[0]}</h3><p>${l[1]}</p><p class="open ${l[3]}">● ${l[2]}</p></button>`).join('');
+$$('.loc').forEach(b=>b.onclick=()=>toast(`📍 Pickup set to ${b.dataset.loc} — ready in ~8 minutes`));
+$('#joinbtn').onclick=()=>toast('🎟️ Welcome to Barn Rewards — your first stamp is on us!');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.13});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

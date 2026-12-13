@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PetParadise — Happy Pets, Delivered on Schedule</title><meta name="description" content="PetParadise is a fictional pet supplies store concept: friendly rounded design, pet-type routing, an autoship subscription band, and product cards with cart, in mint, peach and deep teal.">
+<link href="assets/fonts.css" rel="stylesheet"><style>:root{--bg:#f4fbf6;--surface:#ffffff;--soft:#e2f3e8;--ink:#123b3a;--mut:#5d7a76;--line:#d3ead9;--brand:#0d7377;--brand2:#095c5f;--accent:#f08a4b;--deep:#0b3538;--headbg:rgba(244,251,246,.95);--onbrand:#ffffff;--utilink:#a8d8d2;--utilb:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--r:18px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.utility{background:var(--deep);color:var(--utilink);font-size:12.5px}.utility .wrap{display:flex;gap:22px;align-items:center;min-height:36px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.utility b{color:var(--utilb)}.utility .sp{flex:1}.utility a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:60;background:var(--headbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:.25s}
+header.scrolled{box-shadow:0 10px 34px rgba(0,0,0,.16)}
+.head{display:flex;align-items:center;gap:20px;padding:13px 0 11px;flex-wrap:wrap}
+.logo{font-family:"Space Grotesk",Inter,sans-serif;font-size:29px;font-weight:700;letter-spacing:-.04em;color:var(--ink);white-space:nowrap;line-height:1}
+.logo i{font-style:normal;color:var(--brand)}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.26em;font-weight:700;color:var(--mut);margin-top:3px;text-transform:uppercase}
+.deliver{font-size:12px;color:var(--mut);line-height:1.25;white-space:nowrap}.deliver b{display:block;font-size:13.5px;color:var(--ink)}
+.search{flex:1 1 0;min-width:0;display:flex;background:var(--surface);border:2px solid var(--brand);border-radius:14px;overflow:hidden;height:50px}
+.search input{flex:1;border:0;outline:0;padding:0 16px;font-size:15px;min-width:0;background:transparent;color:var(--ink)}
+.search button{background:var(--brand);color:var(--onbrand);font-weight:800;padding:0 22px;display:flex;align-items:center;gap:8px}.search button:hover{background:var(--brand2)}
+.hact{display:flex;gap:4px;margin-left:auto;flex:none}.logo{flex:none}.hbtn{position:relative;padding:8px 11px;border-radius:12px;font-size:12px;color:var(--mut);text-align:center;line-height:1.15}
+.hbtn b{display:block;font-size:13.5px;color:var(--ink)}.hbtn:hover{background:var(--soft)}
+.cartn{position:absolute;top:-8px;right:-6px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:20px;display:grid;place-items:center;padding:0 5px}
+.nav{border-top:1px solid var(--line)}.nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a,.nav button{padding:11px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;border-radius:8px}.nav a:hover,.nav button:hover{background:var(--soft);color:var(--brand)}
+.nav .hot{color:var(--accent)}.nav .all{background:var(--brand);color:var(--onbrand);margin:5px 6px 5px 0;padding:7px 14px;border-radius:20px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--brand);border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(38px,5.2vw,66px);line-height:.99;letter-spacing:-.045em;font-weight:800;margin:18px 0 15px}
+h1 em{font-style:normal;color:var(--brand)}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(27px,3.4vw,42px);letter-spacing:-.035em;line-height:1.05;font-weight:800}
+h2 em{font-style:normal;color:var(--brand)}
+.lead{font-size:16.5px;line-height:1.6;color:var(--mut);max-width:520px}.lead b{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:var(--onbrand);font-weight:800;padding:15px 25px;border-radius:14px;transition:.2s;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.cta:hover{transform:translateY(-2px);background:var(--brand2)}
+.cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+section{padding:52px 0 8px}.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head p{color:var(--mut);margin-top:8px;max-width:560px;line-height:1.55}
+.trust{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.trust div{padding:19px 22px;border-right:1px solid var(--line)}.trust div:last-child{border-right:0}
+.trust b{font-family:"Plus Jakarta Sans";font-size:21px;display:block;letter-spacing:-.02em}.trust span{font-size:12.5px;color:var(--mut);line-height:1.4;display:block;margin-top:3px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;border-radius:20px;overflow:hidden;min-height:190px;border:1px solid var(--line);text-align:left;padding:0;width:100%}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}.tile:hover img{transform:scale(1.06)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.68))}
+.tile .tc{position:absolute;z-index:2;left:18px;right:18px;bottom:15px;color:#fff}.tile h3{font-family:"Plus Jakarta Sans";font-size:20px;letter-spacing:-.02em}
+.tile p{font-size:12.5px;opacity:.88;margin-top:2px}.tile .go{position:absolute;z-index:2;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-weight:800}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.chip{padding:9px 16px;border-radius:30px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13.5px;transition:.18s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}.chip.on{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.resultline{font-size:13px;color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(0,0,0,.15);border-color:var(--brand)}
+.card .ph{position:relative;aspect-ratio:1/.82;overflow:hidden;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .ph img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;letter-spacing:.02em;z-index:2}
+.wish{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:17px;color:#888;z-index:2;transition:.2s}
+.wish.on{color:#e23a3a;transform:scale(1.12)}
+.card .bd{padding:16px 17px 17px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .cat{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.card h3{font-size:15.5px;line-height:1.35;letter-spacing:-.01em}
+.card .spec{font-size:12.5px;color:var(--mut);line-height:1.45}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:1px}.stars span{color:var(--mut);letter-spacing:0;font-size:12px}
+.pricerow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.price{font-family:"Plus Jakarta Sans";font-size:21px;font-weight:800;letter-spacing:-.02em}
+.old{color:var(--mut);text-decoration:line-through;font-size:13px}
+.off{background:var(--soft);color:var(--brand);font-size:11px;font-weight:800;padding:3px 8px;border-radius:12px}
+.note{font-size:11.5px;color:var(--mut)}
+.add{margin-top:10px;width:100%;background:var(--brand);color:var(--onbrand);font-weight:800;padding:12px;border-radius:12px;transition:.2s}
+.add:hover{background:var(--brand2)}.add:active{transform:scale(.98)}
+.stepper{display:flex;align-items:center;gap:0;margin-top:10px;border:2px solid var(--brand);border-radius:12px;overflow:hidden}
+.stepper button{width:44px;height:44px;font-size:19px;font-weight:800;color:var(--brand);background:var(--soft)}
+.stepper b{flex:1;text-align:center;font-size:14px}
+.band{border-radius:26px;padding:clamp(28px,4vw,52px);position:relative;overflow:hidden}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.review p{line-height:1.65;color:var(--mut);margin:12px 0 16px;font-size:14.5px}
+.who{display:flex;gap:12px;align-items:center}.ava{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;font-weight:800;flex:none}
+.who b{display:block;font-size:14px}.who span{font-size:12px;color:var(--mut)}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:start}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.acc button{width:100%;text-align:left;padding:17px 20px;font-weight:700;display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}.acc .ans p{padding:0 20px 18px;color:var(--mut);line-height:1.6;font-size:14px}
+.acc.open .ans{max-height:220px}.acc .pm{color:var(--brand);font-size:20px;line-height:1;flex:none}
+.news{border-radius:26px;background:var(--deep);color:#fff;padding:clamp(30px,4.5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.news p{color:var(--utilink);line-height:1.6;margin-top:10px}
+.newsform{display:flex;background:#fff;border-radius:14px;overflow:hidden;padding:5px}
+.newsform input{flex:1;border:0;outline:0;padding:0 14px;font-size:15px;min-width:0;color:#111}
+.newsform button{background:var(--brand);color:var(--onbrand);font-weight:800;padding:13px 20px;border-radius:10px}
+footer{margin-top:64px;background:var(--deep);color:var(--utilink)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px;padding:54px 0 38px}
+.foot h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.foot a{display:block;padding:5px 0;font-size:13.5px}.foot a:hover{color:#fff}
+.foot p{font-size:13.5px;line-height:1.65}.foot .logo{color:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pay span{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 90px;font-size:12.5px;display:flex;gap:16px;flex-wrap:wrap}
+.drawerwrap{position:fixed;inset:0;z-index:90;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:.3s}
+.drawer{position:absolute;top:0;right:0;height:100%;width:min(410px,92vw);background:var(--surface);color:var(--ink);transform:translateX(105%);transition:.35s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawerwrap.open{pointer-events:auto}.drawerwrap.open .scrim{opacity:1}.drawerwrap.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dhead h3{font-family:"Plus Jakarta Sans";font-size:20px}.dhead button{font-size:22px;width:38px;height:38px;border-radius:50%;background:var(--soft)}
+.shipbar{padding:16px 22px;border-bottom:1px solid var(--line);font-size:13px}.shipbar b{color:var(--brand)}
+.bar{height:8px;background:var(--soft);border-radius:10px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:10px;transition:width .4s}
+.ditems{flex:1;overflow-y:auto;padding:8px 22px}
+.ditem{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ditem img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex:none}
+.ditem h4{font-size:13.5px;line-height:1.35}.ditem .dp{font-weight:800;margin-top:3px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:7px}.qty button{width:26px;height:26px;border-radius:8px;background:var(--soft);font-weight:800}
+.rm{color:var(--accent);font-size:12px;font-weight:700;margin-top:5px}
+.dfoot{padding:19px 22px;border-top:1px solid var(--line)}.dfoot .row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--mut)}
+.dfoot .row.tot{font-size:17px;font-weight:800;color:var(--ink)}
+.checkout{width:100%;background:var(--brand);color:var(--onbrand);font-weight:800;padding:15px;border-radius:13px;margin-top:10px}
+.empty{text-align:center;color:var(--mut);padding:46px 10px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#141414;color:#fff;padding:13px 21px;border-radius:30px;font-weight:700;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mnav{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 42px rgba(0,0,0,.22);padding:8px}
+.mnav button,.mnav a{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--mut);padding:6px 2px;border-radius:13px}
+.mnav b{display:block;font-size:18px;color:var(--ink);line-height:1.2}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+.count{display:flex;gap:8px}.count div{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.3);border-radius:12px;min-width:58px;padding:8px 6px;text-align:center;color:#fff}
+.count b{font-family:"Space Grotesk";font-size:23px;display:block;line-height:1}.count span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+@media(max-width:1180px){.deliver{display:none}.search{min-width:150px}}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr 1fr}.reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .wrap{padding:0 16px}.deliver{display:none}.hbtn.hideM{display:none}.logo{font-size:21px}.hbtn{padding:8px 6px}
+ .search{order:3;flex-basis:100%}.head{gap:12px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:11px}.card .bd{padding:12px}.price{font-size:17px}.card h3{font-size:13.5px}
+ .trust{grid-template-columns:1fr 1fr}.trust div{border-bottom:1px solid var(--line)}
+ .tiles{grid-template-columns:1fr 1fr}.tile{min-height:150px}
+ .reviews{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.news{grid-template-columns:1fr}
+ .foot{grid-template-columns:1fr 1fr;padding-bottom:20px}section{padding:38px 0 4px}
+ .mnav{display:flex}.utility .hidem{display:none}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr}.tile{min-height:140px}}
+
+ .bento{display:grid;grid-template-columns:1.7fr 1fr 1fr;grid-template-rows:repeat(2,252px);gap:16px;padding-top:24px}
+ .bcell{border-radius:26px;overflow:hidden;position:relative;border:1px solid var(--line)}
+ .bmain{grid-row:span 2}.bmain>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .bmain:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,251,246,.95) 6%,rgba(244,251,246,.45) 48%,transparent 75%)}
+ .bcopy{position:relative;z-index:2;padding:36px 38px;max-width:480px}
+ .bcopy h1{font-size:clamp(34px,4vw,52px)}
+ .bstat{background:linear-gradient(140deg,#ffe3cf,#ffd3ae);padding:24px;display:flex;flex-direction:column;justify-content:center}
+ .bstat b{font-family:"Plus Jakarta Sans";font-size:38px;letter-spacing:-.03em;color:#8a4a17;line-height:1}
+ .bstat span{font-size:13px;color:#7a5a3d;line-height:1.5;margin-top:7px}
+ .bauto{background:var(--brand);color:#e6f7f5;padding:24px;display:flex;flex-direction:column;justify-content:center}
+ .bauto h3{font-family:"Plus Jakarta Sans";font-size:21px;letter-spacing:-.02em;color:#fff}
+ .bauto p{font-size:13px;line-height:1.55;color:#bfe6e2;margin:7px 0 14px}
+ .bvet{background:#fff;padding:24px;display:flex;flex-direction:column;justify-content:center}
+ .bvet h3{font-family:"Plus Jakarta Sans";font-size:19px;letter-spacing:-.02em}
+ .bvet p{font-size:13px;color:var(--mut);line-height:1.55;margin-top:7px}
+ .bdeal{background:linear-gradient(140deg,#d9f2e2,#bde8cc);padding:24px;display:flex;flex-direction:column;justify-content:center}
+ .bdeal h3{font-family:"Plus Jakarta Sans";font-size:21px;letter-spacing:-.02em;color:#14532d}
+ .bdeal p{font-size:13px;color:#3d6b4d;line-height:1.55;margin:7px 0 13px}
+ .card,.tile,.review,.acc{border-radius:24px}.add{border-radius:30px}.chip{border-radius:30px}
+ .autoship{background:linear-gradient(120deg,#0b3538,#0d5c5f 60%,#12808a);color:#e6f7f5;border-radius:28px;padding:clamp(26px,4vw,46px);display:grid;grid-template-columns:1.15fr 1fr;gap:38px}
+ .autoship p{color:#a8d8d2;line-height:1.65;margin-top:10px;max-width:520px}
+ .planner{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:24px}
+ .planner label{font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#8fd8d2;display:block;margin:14px 0 8px}
+ .planner label:first-child{margin-top:0}
+ .planner select{width:100%;background:#fff;color:#123b3a;border:0;border-radius:13px;padding:13px 14px;font:600 14.5px Inter}
+ .freq{display:flex;gap:8px;flex-wrap:wrap}
+ .freq button{border:2px solid rgba(255,255,255,.4);color:#e6f7f5;font-weight:700;padding:9px 15px;border-radius:30px}
+ .freq button.on{background:#ffb37a;color:#5c3410;border-color:#ffb37a}
+ .planout{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+ .planout div{background:rgba(255,255,255,.1);border-radius:15px;padding:14px 17px;flex:1;min-width:130px}
+ .planout b{font-family:"Plus Jakarta Sans";font-size:24px;color:#fff;display:block}
+ .planout span{font-size:11.5px;color:#a8d8d2}
+ .offerband{background:linear-gradient(100deg,#f6a05c,#f08a4b 55%,#e56f35);color:#fff;display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}
+ .offerband p{color:#ffe8d9;line-height:1.6;margin-top:10px;max-width:560px}
+ @media(max-width:1020px){.bento{grid-template-columns:1fr 1fr;grid-template-rows:420px 200px 200px}.bmain{grid-column:span 2;grid-row:auto}}
+ @media(max-width:760px){.autoship,.offerband{grid-template-columns:1fr}.bento{grid-template-columns:1fr;grid-template-rows:440px 170px 190px 170px 190px}.bmain{grid-column:auto}.bcopy{padding:28px 24px}}
+ </style></head>
+<body>
+<div class="utility"><div class="wrap"><span>🐾 <b>Autoship &amp; save 15%</b> on food, litter &amp; treats — pause anytime</span><span class="hidem">Free delivery over $49 · vet chat 7 days</span><span class="sp"></span><a href="#faq" class="hidem">Help centre</a><a href="#faq">☎ 1800-PET-PARA</a></div></div>
+<header><div class="wrap"><div class="head">
+<a class="logo" href="#">Pet<i>Paradise</i><small>Pet Supplies & Care</small></a>
+<div class="deliver">Deliver to<b>Home · Birch Ln 3 ▾</b></div>
+<form class="search" id="searchform" role="search"><input id="searchinput" type="search" placeholder="Search dog food, cat trees, aquariums…" aria-label="Search products"><button type="submit">⌕ <span>Search</span></button></form>
+<div class="hact"><button class="hbtn hideM" onclick="toast('Demo account — sign-in is disabled in this concept.')"><b>Account</b>Sign in</button>
+<button class="hbtn hideM" onclick="toast(wish.size?('♥ '+wish.size+' item(s) in your wishlist'):'Tap a heart on any product to save it.')"><b>Wishlist</b>Saved</button>
+<button class="hbtn" id="cartbtn"><b>Cart</b>View<span class="cartn" id="cartn">0</span></button></div>
+</div></div>
+<nav class="nav" aria-label="Categories"><div class="wrap"><button class="all" data-catlink="All">☰ All</button><button data-catlink="Dogs">Dogs</button><button data-catlink="Cats">Cats</button><button data-catlink="Fish">Fish</button><button data-catlink="Small Pets">Small Pets</button><a class="hot" href="#offer">🐾 Autoship −15%</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div></nav>
+</header>
+<main class="wrap">
+
+ <div class="bento">
+  <div class="bcell bmain"><img src="assets/hero.jpg" alt="Golden retriever puppy and orange tabby cat sitting together beside bowls, toys and a pet bed">
+   <div class="bcopy"><span class="eyebrow"><i></i>Autoship &amp; save 15%</span>
+    <h1>Happy pets. <em>Zero</em> empty-bowl emergencies.</h1>
+    <p class="lead">Food, litter, toys and care for <b>dogs, cats, fish and small pets</b> — delivered on your schedule, priced like we love them too.</p>
+    <p style="display:flex;gap:11px;flex-wrap:wrap;margin-top:22px"><a class="cta" href="#shop">Shop by pet →</a><a class="cta ghost" href="#autoship" style="background:#fff">🐾 Plan autoship</a></p></div></div>
+  <div class="bcell bstat"><b>4.9★</b><span>from 88,400 pet parents — and an estimated 121,000 very good boys and girls</span></div>
+  <div class="bcell bauto"><h3>Never run out again</h3><p>Autoship food &amp; litter every 2–8 weeks. Save 15%, pause anytime, skip a box in one tap.</p>
+   <p style="margin:0"><a href="#autoship" style="font-weight:800;color:#ffb37a">Calculate my savings →</a></p></div>
+  <div class="bcell bvet"><h3>🩺 Free vet chat, 7 days</h3><p>Licensed vets answer in ~4 minutes: food transitions, itchy ears, 2am worries.</p></div>
+  <div class="bcell bdeal"><h3>New pet? −25% starter kits</h3><p>Puppy, kitten and first-aquarium kits with everything the first month needs.</p>
+   <p style="margin:0"><button data-catlink="Dogs" style="font-weight:800;color:#14532d">Shop starter kits →</button></p></div>
+ </div>
+<div class="trust reveal"><div><b>88,400+</b><span>pet parents · 4.9★ average</span></div><div><b>15% autoship saving</b><span>pause, skip or cancel anytime</span></div><div><b>Free vet chat</b><span>licensed vets, 7 days a week</span></div><div><b>365-day returns</b><span>even if the bowl is half-eaten*</span></div></div>
+<section class="reveal" id="cats"><div class="sec-head"><div><span class="eyebrow"><i></i>Shop by pet</span><h2 style="margin-top:12px">Who are we <em>spoiling</em> today?</h2><p>Tap a pet to filter the shelf. Every product is vet-reviewed for safety and labelled by life stage.</p></div></div>
+<div class="tiles"><button class="tile" data-catlink="Dogs"><img src="assets/p-dogfood.jpg" alt="Dogs"><span class="go">→</span><span class="tc"><h3>Dogs</h3><p>Food, beds & adventure gear</p></span></button><button class="tile" data-catlink="Cats"><img src="assets/p-scratcher.jpg" alt="Cats"><span class="go">→</span><span class="tc"><h3>Cats</h3><p>Trees, fountains & catnip</p></span></button><button class="tile" data-catlink="Fish"><img src="assets/p-aquarium.jpg" alt="Fish"><span class="go">→</span><span class="tc"><h3>Fish</h3><p>Aquariums & water care</p></span></button><button class="tile" data-catlink="Small Pets"><img src="assets/p-habitat.jpg" alt="Small Pets"><span class="go">→</span><span class="tc"><h3>Small Pets</h3><p>Habitats, hay & hideouts</p></span></button></div></section>
+
+ <section class="reveal" id="autoship"><div class="autoship"><div>
+  <span class="eyebrow" style="background:rgba(255,255,255,.12);color:#ffd9b8;border-color:rgba(255,255,255,.3)"><i></i>Autoship planner</span>
+  <h2 style="margin:14px 0 4px;color:#fff">Set it. Save 15%. <em style="color:#ffb37a">Forget it.</em></h2>
+  <p>Pick a staple and a rhythm — we show the per-delivery price and what a year of never-running-out actually saves. Pause, skip or cancel in one tap, forever.</p>
+  <p style="margin-top:18px;font-size:13.5px">🐾 41,000 active autoships · reminder 3 days before every box</p></div>
+  <div class="planner">
+   <label for="plan-product">Staple</label>
+   <select id="plan-product">
+    <option value="54.99" data-i="0">WildCatch Salmon Dog Food 12kg — $54.99</option>
+    <option value="39.99" data-i="7">PureFlow Fountain + filters — $39.99</option>
+    <option value="14.99" data-i="8">Farmhouse Training Treats 500g — $14.99</option>
+    <option value="119.99" data-i="1">CloudNine Cat Tree (one-off, still −15%) — $119.99</option>
+   </select>
+   <label>Deliver every</label>
+   <div class="freq" id="plan-freq">
+    <button data-w="2">2 weeks</button><button data-w="4" class="on">4 weeks</button>
+    <button data-w="6">6 weeks</button><button data-w="8">8 weeks</button>
+   </div>
+   <div class="planout">
+    <div><b id="plan-price">$46.74</b><span>per delivery (−15%)</span></div>
+    <div><b id="plan-year">$107</b><span>saved per year</span></div>
+    <div><b id="plan-boxes">13</b><span>boxes a year</span></div>
+   </div>
+   <button class="cta" id="plan-add" style="width:100%;justify-content:center;margin-top:20px;background:#ffb37a;color:#5c3410">Start autoship →</button>
+  </div></div></section>
+<section class="reveal" id="shop"><div class="sec-head"><div><span class="eyebrow"><i></i>The happy shelf</span><h2 style="margin-top:12px">Vet-reviewed. <em>Pet-approved.</em></h2><p>Autoship price on every staple, life-stage labelling, and ratings from verified pet parents.</p></div>
+<span class="resultline" id="resultline"></span></div>
+<div class="chips"><button class="chip on" data-cat="All">All</button><button class="chip" data-cat="Dogs">Dogs</button><button class="chip" data-cat="Cats">Cats</button><button class="chip" data-cat="Fish">Fish</button><button class="chip" data-cat="Small Pets">Small Pets</button></div><div class="grid" id="grid"></div></section>
+
+<section class="reveal" id="offer"><div class="band offerband"><div><span class="eyebrow"><i></i>New-pet week</span>
+  <h2 style="margin-top:14px;color:#fff">Starter kits −25%, first vet chat free</h2>
+  <p>Puppy, kitten, first aquarium or new hamster — kits built by vets for the first 30 days, with a free check-in chat at week two.</p>
+  <p style="margin-top:20px"><a class="cta" href="#shop" style="background:#fff;color:#c25a24">Shop starter kits →</a></p></div>
+  <div><p style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-bottom:12px">Offer ends in</p><div class="count" data-countdown></div>
+  <p style="margin-top:16px;font-size:13.5px">🐶 2,318 new pets welcomed this month</p></div></div></section>
+<section class="reveal" id="reviews"><div class="sec-head"><div><span class="eyebrow"><i></i>From the pet parents</span><h2 style="margin-top:12px">88,400 households. <em>4.9 stars.</em></h2><p>Reviewed by the humans; approved, daily and loudly, by the pets.</p></div></div>
+<div class="reviews"><article class="review"><div class="stars">★★★★★</div><p>“Autoship means the 12kg bag just appears before we run out. The 15% saving paid for his birthday bed.”</p><div class="who"><span class="ava">L</span><div><b>Laura M.</b><span>Biscuit the Labrador · autoship 2 yrs</span></div></div></article><article class="review"><div class="stars">★★★★★</div><p>“Vet chat at 11pm talked me through a food transition. Four minutes to a real vet — I nearly cried.”</p><div class="who"><span class="ava">D</span><div><b>Devon A.</b><span>Miso the cat · vet chat</span></div></div></article><article class="review"><div class="stars">★★★★★</div><p>“OrthoRest bed, day one: our 11-year-old collie slept through the night for the first time in months.”</p><div class="who"><span class="ava">R</span><div><b>Ruth & Tom</b><span>Pepper the collie · OrthoRest</span></div></div></article></div></section>
+<section class="reveal" id="faq"><div class="faq"><div><span class="eyebrow"><i></i>Good to know</span><h2 style="margin:12px 0 10px">Before the <em>first box</em></h2><p class="lead">Autoship, returns and vet chat — the fine print, in friendly print.</p>
+<p style="margin-top:18px"><a class="cta ghost" href="#shop">Browse the shop →</a></p></div><div><div class="acc"><button aria-expanded="false">How flexible is autoship, really?<span class="pm">+</span></button><div class="ans"><p>Pause, skip, swap flavours or cancel in one tap — no calls, no retention scripts. We remind you 3 days before each box ships.</p></div></div><div class="acc"><button aria-expanded="false">What is the 365-day return promise?<span class="pm">+</span></button><div class="ans"><p>If your pet won't eat it, sleep on it or play with it within a year, we refund or replace it — opened food included. Donations go to local shelters.</p></div></div><div class="acc"><button aria-expanded="false">Who staffs the vet chat?<span class="pm">+</span></button><div class="ans"><p>Licensed veterinarians and vet nurses, 7am–11pm daily. Average first response is about 4 minutes; emergencies are triaged to your local clinic.</p></div></div><div class="acc"><button aria-expanded="false">How fast is delivery?<span class="pm">+</span></button><div class="ans"><p>Free over $49, next-day in most postcodes. Autoship boxes are scheduled to land 2 days before you'd run out.</p></div></div></div></div></section>
+<section class="reveal"><div class="news"><div><h2>Treats for your inbox, <em style='color:#ffb37a'>not your spam folder.</em></h2><p>Monthly: seasonal care tips by pet type, early access to new brands, and a birthday treat for your pet.</p></div>
+<form class="newsform" id="newsform"><input id="newsemail" type="email" placeholder="you@example.com" aria-label="Email address"><button type="submit">Join the pack</button></form></div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+<div><a class="logo" href="#">Pet<i>Paradise</i></a><p style="margin-top:14px">PetParadise is a fictional pet supplies concept — pastel friendly design, pet-first routing and an autoship planner with honest maths.</p><div class="pay"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>PayPal</span><span>Klarna</span><span>Apple Pay</span></div></div>
+<div><h4>Shop by pet</h4><a href="#shop">Dogs</a><a href="#shop">Cats</a><a href="#shop">Fish</a><a href="#shop">Small pets</a><a href="#shop">Birds & reptiles</a></div><div><h4>Services</h4><a href="#shop">Autoship −15%</a><a href="#shop">Free vet chat</a><a href="#shop">Starter kits</a><a href="#shop">Grooming booking</a><a href="#shop">Pet insurance</a></div><div><h4>Support</h4><a href="#shop">Delivery</a><a href="#shop">365-day returns</a><a href="#shop">Size exchange</a><a href="#shop">Shelter donations</a><a href="#shop">Contact us</a></div>
+<div><h4>Get in touch</h4><p>☎ 1800-PET-PARA (7 days)<br>✉ hello@petparadise.example<br>📍 21 Meadow Lane, Denver CO<br><br>Vet chat daily 7am–11pm</p></div>
+</div><div class="copy"><span>© 2026 PetParadise — fictional concept demo. No real orders, prices or brands.</span><span>Privacy</span><span>Terms</span><span>☎ 1800-PET-PARA</span></div></div></footer>
+<div class="drawerwrap" id="drawerwrap"><div class="scrim" id="scrim"></div><aside class="drawer" aria-label="Shopping cart">
+<div class="dhead"><h3 id="dtitle">Your cart</h3><button id="dclose" aria-label="Close cart">×</button></div>
+<div class="shipbar"><span id="shipmsg"></span><div class="bar"><i id="shipbar" style="width:0%"></i></div></div>
+<div class="ditems" id="ditems"></div>
+<div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal"></span></div>
+<div class="row"><span>Delivery</span><span id="deliv"></span></div>
+<div class="row tot"><span>Total</span><span id="grand"></span></div>
+<button class="checkout" id="checkout">Checkout securely →</button>
+<p class="note" style="text-align:center;margin-top:10px">Autoship saves 15% · pause or cancel anytime</p></div></aside></div>
+<div class="toast" id="toast" role="status"></div>
+<nav class="mnav" aria-label="Mobile"><a href="#"><b>⌂</b>Home</a><a href="#cats"><b>▦</b>Browse</a><a href="#shop"><b>⌕</b>Search</a><button id="mcart"><b>🛒</b>Cart (<span id="mcartn">0</span>)</button></nav>
+<script>
+const PRODUCTS=[{"img": "p-dogfood.jpg", "cat": "Dogs", "name": "WildCatch Salmon Dog Food 12kg", "spec": "Grain-free \u00b7 38% protein \u00b7 all life stages \u00b7 $4.58/kg", "price": 54.99, "old": 64.99, "rating": 4.8, "reviews": 14230, "note": "Autoship $46.74 \u00b7 save 15%", "badge": "AUTOSHIP \u221215%"}, {"img": "p-scratcher.jpg", "cat": "Cats", "name": "CloudNine Cat Tree, 145cm", "spec": "Sisal posts \u00b7 3 perches \u00b7 anti-tip base \u00b7 washable pads", "price": 119.99, "old": 149.99, "rating": 4.9, "reviews": 6214, "note": "Free delivery \u00b7 30-min assembly", "badge": ""}, {"img": "p-bed.jpg", "cat": "Dogs", "name": "OrthoRest Calming Dog Bed, Large", "spec": "Memory foam \u00b7 washable cover \u00b7 joint support", "price": 69.99, "old": 89.99, "rating": 4.9, "reviews": 9874, "note": "365-day returns \u00b7 vet recommended", "badge": "BESTSELLER"}, {"img": "p-wand.jpg", "cat": "Cats", "name": "FeatherChase Interactive Wand", "spec": "Replaceable feathers \u00b7 90cm flexi-rod \u00b7 catnip included", "price": 12.99, "old": 16.99, "rating": 4.7, "reviews": 11240, "note": "Autoship treats from $8.49", "badge": ""}, {"img": "p-aquarium.jpg", "cat": "Fish", "name": "AquaStart 60L Aquarium Kit", "spec": "LED light \u00b7 quiet filter \u00b7 heater \u00b7 plants included", "price": 149.99, "old": 189.99, "rating": 4.8, "reviews": 3418, "note": "Free water-test kit \u00b7 setup guide", "badge": ""}, {"img": "p-habitat.jpg", "cat": "Small Pets", "name": "MeadowHome Small-Pet Habitat", "spec": "100\u00d750cm \u00b7 deep bedding tray \u00b7 chew-proof bars", "price": 84.99, "old": 104.99, "rating": 4.7, "reviews": 2210, "note": "Hay & hideout bundle \u221220%", "badge": ""}, {"img": "p-harness.jpg", "cat": "Dogs", "name": "TrailBuddy No-Pull Harness + Leash", "spec": "Padded chest \u00b7 reflective \u00b7 4 sizes \u00b7 lifetime stitch warranty", "price": 34.99, "old": 44.99, "rating": 4.8, "reviews": 7654, "note": "Free size exchange, always", "badge": ""}, {"img": "p-fountain.jpg", "cat": "Cats", "name": "PureFlow Cat Water Fountain 2.4L", "spec": "Whisper-quiet \u00b7 carbon filter \u00b7 encourages drinking", "price": 39.99, "old": 52.99, "rating": 4.8, "reviews": 8932, "note": "Autoship filters $6.79 \u00b7 save 15%", "badge": "\u221224%"}, {"img": "p-treats.jpg", "cat": "Dogs", "name": "Farmhouse Training Treats 500g", "spec": "Single-protein \u00b7 3 kcal per treat \u00b7 resealable jar", "price": 14.99, "old": 18.99, "rating": 4.9, "reviews": 13560, "note": "Autoship $12.74 \u00b7 save 15%", "badge": ""}];
+const CUR="$",DEC=true,FREESHIP=49,DELIVFEE=5.99,
+CARTWORD="cart",ADDLABEL="Add to cart",
+SAVEWORD="Save",STEPPER=false;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>CUR+(DEC?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(n).toLocaleString('en-IN'));
+let cart={},wish=new Set(),activeCat='All',query='';
+function stars(r){let s='';for(let i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return s}
+function renderProducts(){
+  const list=PRODUCTS.filter(p=>(activeCat==='All'||p.cat===activeCat)&&(p.name+' '+p.cat+' '+p.spec).toLowerCase().includes(query));
+  $('#grid').innerHTML=list.length?list.map(p=>{const i=PRODUCTS.indexOf(p),off=p.old?Math.round((1-p.price/p.old)*100):0,q=cart[i]||0;
+   return `<article class="card"><div class="ph">${p.badge?`<span class="badge">${p.badge}</span>`:''}<button class="wish ${wish.has(i)?'on':''}" data-wish="${i}" aria-label="Save ${p.name} to wishlist">${wish.has(i)?'♥':'♡'}</button><img src="assets/${p.img}" alt="${p.name}" loading="lazy"></div>
+   <div class="bd"><span class="cat">${p.cat}</span><h3>${p.name}</h3><p class="spec">${p.spec}</p>
+   <div class="stars">${stars(p.rating)} <span>${p.rating} (${p.reviews.toLocaleString()})</span></div>
+   <div class="pricerow"><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span><span class="off">${SAVEWORD} ${fmt(p.old-p.price)}</span>`:''}</div>
+   <p class="note">${p.note}</p>
+   ${STEPPER&&q?`<div class="stepper"><button data-dec="${i}" aria-label="Remove one">−</button><b>${q} in basket</b><button data-inc="${i}" aria-label="Add one">+</button></div>`
+   :`<button class="add" data-add="${i}">${ADDLABEL}</button>`}</div></article>`}).join('')
+  :`<p class="empty" style="grid-column:1/-1">No matches for “${query}” in ${activeCat}. Try another search or category.</p>`;
+  $('#resultline').textContent=list.length+' of '+PRODUCTS.length+' products'+(activeCat!=='All'?' in '+activeCat:'')+(query?' matching “'+query+'”':'');
+  bindCards();
+}
+function bindCards(){
+  $$('[data-add]').forEach(b=>b.onclick=()=>addCart(+b.dataset.add,1));
+  $$('[data-inc]').forEach(b=>b.onclick=()=>addCart(+b.dataset.inc,1,true));
+  $$('[data-dec]').forEach(b=>b.onclick=()=>addCart(+b.dataset.dec,-1,true));
+  $$('[data-wish]').forEach(b=>b.onclick=()=>{const i=+b.dataset.wish;wish.has(i)?wish.delete(i):wish.add(i);
+    toast(wish.has(i)?'♥ Saved to wishlist':'Removed from wishlist');renderProducts();});
+}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){return Object.entries(cart).reduce((a,[i,q])=>a+PRODUCTS[i].price*q,0)}
+function addCart(i,d,quiet){
+  cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];
+  renderCart();if(STEPPER)renderProducts();
+  if(d>0&&!quiet)toast('✓ Added — '+PRODUCTS[i].name);
+  const n=$('#cartn');n.textContent=cartCount();n.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300});
+}
+function renderCart(){
+  const items=Object.entries(cart),tot=cartTotal();
+  $('#cartn').textContent=cartCount();const mn=$('#mcartn');if(mn)mn.textContent=cartCount();
+  $('#dtitle').textContent='Your '+CARTWORD+' ('+cartCount()+')';
+  const pct=Math.min(100,tot/FREESHIP*100);
+  $('#shipmsg').innerHTML=tot>=FREESHIP?'<b>🎉 You unlocked FREE delivery</b>':`Add <b>${fmt(FREESHIP-tot)}</b> more for FREE delivery`;
+  $('#shipbar').style.width=pct+'%';
+  $('#ditems').innerHTML=items.length?items.map(([i,q])=>{const p=PRODUCTS[i];return `<div class="ditem"><img src="assets/${p.img}" alt="${p.name}"><div style="flex:1"><h4>${p.name}</h4><div class="dp">${fmt(p.price*q)}</div>
+    <div class="qty"><button data-ddec="${i}" aria-label="Decrease quantity">−</button><b>${q}</b><button data-dinc="${i}" aria-label="Increase quantity">+</button></div>
+    <button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('')
+   :`<p class="empty">Your ${CARTWORD} is empty.<br>Browse the shelves and add something you love.</p>`;
+  $('#subtotal').textContent=fmt(tot);
+  $('#deliv').textContent=tot===0?fmt(0):(tot>=FREESHIP?'FREE':fmt(DELIVFEE));
+  $('#grand').textContent=fmt(tot+(tot&&tot<FREESHIP?DELIVFEE:0));
+  $$('[data-dinc]').forEach(b=>b.onclick=()=>addCart(+b.dataset.dinc,1,true));
+  $$('[data-ddec]').forEach(b=>b.onclick=()=>addCart(+b.dataset.ddec,-1,true));
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{delete cart[+b.dataset.rm];renderCart();if(STEPPER)renderProducts();});
+}
+function openCart(){$('#drawerwrap').classList.add('open');document.body.style.overflow='hidden'}
+function closeCart(){$('#drawerwrap').classList.remove('open');document.body.style.overflow=''}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function setCat(c){activeCat=c;$$('.chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===c));renderProducts();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProducts();renderCart();
+  $$('.chip').forEach(ch=>ch.onclick=()=>setCat(ch.dataset.cat));
+  $$('[data-catlink]').forEach(b=>b.onclick=()=>setCat(b.dataset.catlink));
+  const si=$('#searchinput');
+  si.addEventListener('input',()=>{query=si.value.trim().toLowerCase();renderProducts();});
+  $('#searchform').addEventListener('submit',e=>{e.preventDefault();query=si.value.trim().toLowerCase();renderProducts();
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});toast(query?'Showing results for “'+si.value.trim()+'”':'Showing all products');});
+  $('#cartbtn').onclick=openCart;const mc=$('#mcart');if(mc)mc.onclick=openCart;
+  $('#dclose').onclick=closeCart;$('#scrim').onclick=closeCart;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+  $('#checkout').onclick=()=>toast(cartCount()?('Demo checkout — '+cartCount()+' item(s), total '+$('#grand').textContent+'. No real order placed.'):'Your '+CARTWORD+' is empty — add something first.');
+  $$('.acc>button').forEach(b=>b.onclick=()=>{const a=b.parentElement,o=a.classList.contains('open');
+    $$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('.pm').textContent='+'});
+    if(!o){a.classList.add('open');b.querySelector('.pm').textContent='−'}});
+  const nf=$('#newsform');if(nf)nf.addEventListener('submit',e=>{e.preventDefault();const v=$('#newsemail').value.trim();
+    toast(v.includes('@')?'🎉 Welcome aboard — check '+v+' for your offer.':'Please enter a valid email address.');if(v.includes('@'))nf.reset();});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.reveal').forEach(el=>io.observe(el));
+  addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>10),{passive:true});
+  const cd=$('[data-countdown]');
+  if(cd){const tick=()=>{const now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-now)/1000));
+    const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
+    cd.innerHTML=`<div><b>${h}</b><span>Hours</span></div><div><b>${m}</b><span>Mins</span></div><div><b>${x}</b><span>Secs</span></div>`;};
+    tick();setInterval(tick,1000);}
+  if(window.EXTRA_INIT)EXTRA_INIT();
+});
+
+
+ window.EXTRA_INIT=function(){
+  let weeks=4;
+  function calc(){const sel=$('#plan-product'),price=+sel.value,boxes=Math.round(52/weeks);
+   $('#plan-price').textContent=fmt(price*.85);
+   $('#plan-year').textContent=fmt(price*.15*boxes);
+   $('#plan-boxes').textContent=boxes;}
+  $('#plan-product').onchange=calc;
+  $$('#plan-freq button').forEach(b=>b.onclick=()=>{$$('#plan-freq button').forEach(x=>x.classList.remove('on'));
+   b.classList.add('on');weeks=+b.dataset.w;calc();});
+  calc();
+  $('#plan-add').onclick=()=>{const i=+$('#plan-product').selectedOptions[0].dataset.i;
+   addCart(i,1,true);toast('🐾 Autoship started — every '+weeks+' weeks at '+fmt(+$('#plan-product').value*.85)+'. Pause anytime.');openCart();};
+ };
+ 
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

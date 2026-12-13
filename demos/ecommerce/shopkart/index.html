@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ShopKart — Everything you love, delivered fast</title>
+<meta name="description" content="ShopKart is a fictional global marketplace concept: electronics, home, fashion and beauty with 2-day delivery, 30-day returns and buyer protection.">
+
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#f6f5f1;color:#17172e;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--ind:#2b2a8f;--ind2:#1b1a5e;--deep:#12113f;--amber:#f59e0b;--amber2:#ffb020;--ink:#17172e;--mut:#68687d;--line:#e7e4da;--card:#fff;--green:#0e8a5f;--red:#e23a3a;--r:18px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}img{display:block;max-width:100%}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.utility{background:var(--deep);color:#cfcfff;font-size:12.5px}.utility .wrap{display:flex;gap:22px;align-items:center;height:36px}.utility b{color:#fff}.utility .sp{flex:1}.utility a:hover{color:#fff}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);transition:.25s;border-bottom:1px solid var(--line)}
+header.scrolled{box-shadow:0 10px 34px rgba(18,17,63,.14)}
+.head{display:flex;align-items:center;gap:22px;padding:14px 0 12px}
+.logo{font-family:"Space Grotesk",Inter,sans-serif;font-size:30px;font-weight:700;letter-spacing:-.04em;color:var(--ind2);white-space:nowrap}.logo i{font-style:normal;color:var(--amber)}.logo small{display:block;font-family:Inter;font-size:9.5px;letter-spacing:.24em;font-weight:700;color:var(--mut);margin-top:-3px}
+.deliver{font-size:12px;color:var(--mut);line-height:1.25;white-space:nowrap}.deliver b{display:block;font-size:13.5px;color:var(--ink)}
+.search{flex:1;display:flex;background:#fff;border:2px solid var(--ind);border-radius:14px;overflow:hidden;height:50px;box-shadow:0 4px 16px rgba(43,42,143,.10)}
+.search select{border:0;background:#efeeff;padding:0 10px;font:600 13px Inter;color:var(--ind2);outline:0;border-right:1px solid #dddafc;max-width:132px}
+.search input{flex:1;border:0;outline:0;padding:0 16px;font-size:15px;min-width:0}
+.search button{background:var(--amber);color:#241600;font-weight:800;padding:0 24px;display:flex;align-items:center;gap:8px}.search button:hover{background:var(--amber2)}
+.hact{display:flex;gap:6px}.hbtn{position:relative;padding:8px 11px;border-radius:12px;font-size:12px;color:var(--mut);text-align:center;line-height:1.15}.hbtn b{display:block;font-size:13.5px;color:var(--ink)}.hbtn:hover{background:#efeeff}
+.cartn{position:absolute;top:0;right:2px;background:var(--red);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:20px;display:grid;place-items:center;padding:0 5px}
+.nav{border-top:1px solid #f0eee6}.nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a{padding:11px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;border-radius:8px}.nav a:hover{background:#efeeff;color:var(--ind)}.nav a.hot{color:var(--red)}.nav .all{background:var(--ind);color:#fff;margin:5px 6px 5px 0;padding:7px 14px;border-radius:20px}
+.hero{padding:22px 0 8px}.hero-grid{display:grid;grid-template-columns:1fr 300px;gap:18px}
+.hero-main{position:relative;border-radius:26px;overflow:hidden;min-height:470px;background:var(--deep);color:#fff}
+.hero-main>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center right}.hero-main:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,9,45,.72),rgba(10,9,45,.25) 52%,transparent 72%)}
+.hero-copy{position:relative;z-index:2;padding:52px 54px;max-width:560px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.25);padding:7px 12px;border-radius:30px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--amber2)}
+h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:64px;line-height:.98;letter-spacing:-.045em;font-weight:800;margin:20px 0 16px}h1 em{font-style:normal;color:var(--amber2)}
+.hero-copy p{font-size:17px;line-height:1.55;color:#dcdcf5;max-width:440px}.hero-copy p b{color:#fff}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--amber);color:#241600;font-weight:800;padding:16px 26px;border-radius:14px;margin-top:26px;box-shadow:0 12px 28px rgba(245,158,11,.35)}.cta:hover{transform:translateY(-2px);background:var(--amber2)}
+.hero-proof{display:flex;gap:18px;margin-top:24px;font-size:13px;color:#cfcfff}.hero-proof b{color:#fff}
+.deal-float{position:absolute;z-index:3;right:28px;bottom:28px;background:rgba(255,255,255,.96);color:var(--ink);border-radius:16px;padding:14px 16px;width:230px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.deal-float small{color:var(--red);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:11px}.deal-float h3{font-size:15px;margin:4px 0}.deal-float .pr{font-size:20px;font-weight:800;color:var(--ind)}.deal-float s{color:var(--mut);font-size:13px}.deal-float span{background:#ffe9e9;color:var(--red);font-weight:800;font-size:12px;padding:3px 7px;border-radius:20px}
+.side{display:grid;gap:18px}.mini{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;overflow:hidden;position:relative}
+.mini.amber{background:linear-gradient(135deg,#fff3d6,#ffe3a3);border-color:#f3d48a}.mini.ind{background:linear-gradient(135deg,var(--ind),var(--deep));color:#fff;border:0}
+.mini small{font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:11px;color:var(--red)}.mini.ind small{color:var(--amber2)}
+.mini h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:24px;letter-spacing:-.03em;line-height:1.1;margin:8px 0}.mini p{font-size:13.5px;color:var(--mut);line-height:1.5}.mini.ind p{color:#cfcfff}
+.mini a{font-weight:800;font-size:13.5px;color:var(--ind);display:inline-block;margin-top:12px}.mini.ind a{color:var(--amber2)}
+.mini img{width:92px;height:92px;object-fit:cover;border-radius:14px;float:right;margin-left:12px}
+.trust{margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr)}
+.trust div{padding:20px 24px;display:flex;gap:14px;align-items:center}.trust div+div{border-left:1px solid var(--line)}
+.ic{width:46px;height:46px;flex:0 0 46px;border-radius:14px;background:#efeeff;color:var(--ind);display:grid;place-items:center;font-size:21px}
+.trust b{display:block;font-size:15px}.trust span{font-size:13px;color:var(--mut)}
+section{padding:44px 0 8px}.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+.kicker{color:var(--ind);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:38px;letter-spacing:-.04em;line-height:1.05;margin-top:6px}
+.sec-head p{color:var(--mut);max-width:460px;line-height:1.55}.link{font-weight:800;color:var(--ind);white-space:nowrap}
+.chips{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}
+.chip{padding:10px 16px;border:1.5px solid #d9d6c9;background:#fff;border-radius:30px;font-weight:700;font-size:13.5px}.chip:hover{border-color:var(--ind);color:var(--ind)}.chip.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;border-radius:22px;overflow:hidden;height:270px;color:#fff;cursor:pointer}.tile img{width:100%;height:100%;object-fit:cover;transition:.5s}.tile:hover img{transform:scale(1.06)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(10,9,45,.82))}
+.tile div{position:absolute;z-index:2;left:20px;right:20px;bottom:18px}.tile h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:25px;letter-spacing:-.03em}.tile p{font-size:13px;color:#e3e3ff;margin:4px 0 10px}.tile span{background:#fff;color:var(--ind2);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:20px}
+.deals{background:linear-gradient(120deg,#1b1a5e,#3b2a8f 55%,#7c2d12);border-radius:28px;padding:30px;color:#fff;overflow:hidden;position:relative}
+.deals:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.38),transparent 65%);right:-120px;top:-220px}
+.deals-head{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:22px;flex-wrap:wrap}
+.deals h2{color:#fff}.deals .kicker{color:var(--amber2)}.deals-head p{color:#d6d6ff;margin-top:6px}
+.timer{display:flex;gap:8px;align-items:center}.timer span{background:#fff;color:var(--deep);font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;font-size:24px;padding:10px 12px;border-radius:12px;min-width:58px;text-align:center}.timer small{display:block;font-family:Inter;font-size:9px;letter-spacing:.14em;color:var(--mut)}
+.deal-row{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.deal{background:#fff;color:var(--ink);border-radius:18px;padding:12px;transition:.25s}.deal:hover{transform:translateY(-5px)}
+.deal img{width:100%;aspect-ratio:1.15;object-fit:cover;border-radius:12px}.deal h3{font-size:14px;margin:11px 0 5px;line-height:1.35;min-height:38px}
+.deal .pr{font-weight:800;font-size:18px}.deal s{color:var(--mut);font-size:13px}.off{background:#ffe9e9;color:var(--red);font-weight:800;font-size:12px;padding:3px 7px;border-radius:16px}
+.bar{height:7px;background:#f0e6d2;border-radius:10px;margin:11px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--amber),var(--red));border-radius:10px}
+.claimed{font-size:12px;color:var(--mut)}.claimed b{color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;position:relative}.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(18,17,63,.13);border-color:#cfcdf5}
+.pimg{position:relative;aspect-ratio:4/5;overflow:hidden;background:#efede6}.pimg img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .pimg img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;font-weight:800;font-size:12px;padding:6px 9px;border-radius:20px;z-index:2}
+.heart{position:absolute;top:10px;right:10px;z-index:2;width:38px;height:38px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,.14);color:#777}.heart.on{color:var(--red)}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(18,17,63,.92);color:#fff;font-weight:700;padding:11px;border-radius:12px;opacity:0;transform:translateY(8px);transition:.25s;z-index:2}.card:hover .quick{opacity:1;transform:none}
+.pbody{padding:16px}.brand{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ind)}
+.pbody h3{font-size:16px;line-height:1.35;margin:5px 0 4px;min-height:43px}.benefit{font-size:13px;color:var(--mut);line-height:1.45;min-height:38px}
+.stars{color:var(--amber);font-size:14px;margin:9px 0}.stars b{color:var(--ink)}.stars span{color:var(--mut)}
+.price{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.price b{font-size:23px;letter-spacing:-.03em}.price s{color:var(--mut)}.price em{font-style:normal;color:var(--green);font-weight:800;font-size:13px}
+.dots{display:flex;gap:6px;margin:11px 0}.dots i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #ddd}
+.delivery{font-size:12.5px;color:var(--mut)}.delivery b{color:var(--green)}
+.add{width:100%;margin-top:13px;background:var(--ind);color:#fff;font-weight:800;padding:13px;border-radius:12px}.add:hover{background:var(--amber);color:#241600}
+.empty{display:none;background:#fff;border:1.5px dashed #cfcaba;border-radius:20px;padding:44px;text-align:center;color:var(--mut)}.empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
+.result{font-size:13.5px;color:var(--mut);margin:-6px 0 14px}.result b{color:var(--ind)}
+.goals{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
+.goal{border-radius:22px;padding:26px;min-height:210px;position:relative;overflow:hidden;cursor:pointer}
+.goal h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:27px;letter-spacing:-.035em;line-height:1.1;max-width:280px}.goal p{color:inherit;opacity:.78;margin:10px 0 16px;line-height:1.5;font-size:14px;max-width:320px}.goal span{font-weight:800}
+.g1{background:#e9e8ff;color:var(--ind2)}.g2{background:#fff0d2;color:#5b3700}.g3{background:#dff5ea;color:#064e3b}
+.goal .big{position:absolute;right:14px;bottom:-18px;font-family:"Space Grotesk",Inter,sans-serif;font-size:118px;font-weight:700;opacity:.13;line-height:1}
+.brands{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}.brands span{background:#fff;border:1px solid var(--line);padding:13px 20px;border-radius:14px;font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;letter-spacing:.04em;color:#45455e}
+.spot{position:relative;border-radius:28px;overflow:hidden;background:var(--deep);color:#fff;min-height:440px;display:flex;align-items:center}
+.spot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.spot-copy{position:relative;z-index:2;padding:54px;max-width:600px}.spot .kicker{color:var(--amber2)}.spot h2{font-size:52px;color:#fff}.spot p{color:#dcdcf5;line-height:1.6;margin:16px 0 4px;max-width:470px}
+.spec{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}.spec div{background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);border-radius:14px;padding:13px 16px}.spec b{display:block;font-size:19px}.spec span{font-size:12px;color:#cfcfff}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px}.rev .stars{margin:0 0 12px}.rev p{line-height:1.65;color:#3c3c52}.who{display:flex;gap:12px;align-items:center;margin-top:18px}
+.who .ava{color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;background:var(--ind)}.who b{display:block;font-size:14px}.who span{font-size:12.5px;color:var(--mut)}
+.app{margin-top:44px;background:linear-gradient(120deg,var(--amber),#ffcf5c);border-radius:28px;padding:42px 48px;display:flex;justify-content:space-between;gap:28px;align-items:center;color:#2a1a00;overflow:hidden;position:relative}
+.app h2{font-size:40px}.app p{margin-top:10px;line-height:1.55;max-width:560px;color:#5b4300}
+.store{display:flex;gap:12px;flex-wrap:wrap}.store button{background:#17172e;color:#fff;border-radius:14px;padding:13px 20px;text-align:left;line-height:1.2}.store small{display:block;font-size:11px;opacity:.75}.store b{font-size:16px}
+footer{margin-top:56px;background:var(--deep);color:#c9c9ef}
+.foot{display:grid;grid-template-columns:1.5fr repeat(4,1fr);gap:34px;padding:56px 0 38px}
+footer .logo{color:#fff}footer p{font-size:14px;line-height:1.65;margin-top:14px;max-width:300px}
+footer h4{color:#fff;font-size:14px;margin-bottom:15px}footer li{list-style:none;margin:10px 0;font-size:13.5px}footer li a:hover{color:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.pay span{border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:800;color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding:20px 0 28px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12.5px}
+.drawer{position:fixed;inset:0;z-index:90;pointer-events:none}.scrim{position:absolute;inset:0;background:rgba(10,9,45,.55);opacity:0;transition:.3s}
+.panel{position:absolute;right:0;top:0;height:100%;width:min(410px,92vw);background:#fff;transform:translateX(105%);transition:.35s;padding:26px;display:flex;flex-direction:column}
+.drawer.open{pointer-events:auto}.drawer.open .scrim{opacity:1}.drawer.open .panel{transform:none}
+.panel h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:26px;letter-spacing:-.03em}.panel .x{position:absolute;right:20px;top:20px;font-size:24px}
+.ship{margin:20px 0;background:#efeeff;border-radius:14px;padding:14px;font-size:13.5px}.ship .bar{background:#d9d7ff}.ship .bar i{background:var(--ind)}
+.items{flex:1;overflow:auto}.item{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.item img{width:62px;height:72px;object-fit:cover;border-radius:10px}.item b{font-size:14px;line-height:1.35}.item span{display:block;color:var(--mut);font-size:13px;margin-top:4px}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:18px 0}.checkout{background:var(--amber);font-weight:800;padding:16px;border-radius:14px;width:100%}
+.toast{visibility:hidden;position:fixed;left:50%;bottom:28px;transform:translate(-50%,90px);background:var(--deep);color:#fff;padding:15px 20px;border-radius:14px;z-index:100;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.28);transition:.35s;max-width:92vw;text-align:center}.toast.show{visibility:visible;transform:translate(-50%,0)}
+.bottomnav{display:none}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+@media(max-width:1020px){.hero-grid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr}.grid{grid-template-columns:repeat(3,1fr)}.deal-row{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.trust{grid-template-columns:repeat(2,1fr)}.trust div{border-top:1px solid var(--line)}.deliver{display:none}.foot{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:680px){.wrap{padding:0 16px}.utility .hide,.hact .hide{display:none}.utility .wrap{gap:14px}.head{gap:12px;flex-wrap:wrap}.logo{font-size:26px}.search{order:3;flex-basis:100%}.search select{display:none}.hbtn{padding:6px}.hero{padding-top:14px}.hero-main{min-height:0;display:flex;flex-direction:column}.hero-main>img{object-position:68% center}.hero-copy{padding:34px 24px}h1{font-size:44px}.deal-float{position:relative;left:auto;right:auto;bottom:auto;margin:6px 16px 18px;width:auto}.hero-proof{display:none}.utility a[href="#"]{display:none}.side{grid-template-columns:1fr}.trust{grid-template-columns:1fr 1fr}.trust div{padding:16px}.ic{display:none}h2{font-size:31px}.sec-head{display:block}.sec-head p{margin-top:8px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{height:205px}.tile h3{font-size:20px}.deals{padding:22px 16px}.deal-row{display:flex;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}.deal{min-width:205px;scroll-snap-align:start}.grid{grid-template-columns:1fr 1fr;gap:11px}.pbody{padding:12px}.pbody h3{font-size:14px;min-height:40px}.benefit{display:none}.price b{font-size:19px}.goals,.reviews{grid-template-columns:1fr}.spot-copy{padding:36px 24px}.spot h2{font-size:38px}.app{padding:32px 24px;display:block}.store{margin-top:22px}.foot{grid-template-columns:1fr 1fr;padding-bottom:90px}body{padding-bottom:68px}
+.bottomnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:70;background:#fff;border-top:1px solid var(--line);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+.bottomnav button{font-size:11px;color:var(--mut);font-weight:700}.bottomnav b{display:block;font-size:19px;color:var(--ind);margin-bottom:2px}}
+</style></head><body>
+<div class="utility"><div class="wrap"><span>Deliver to <b>New York 10001</b></span><span class="sp"></span><a class="hide" href="#deals">Today’s Deals</a><a class="hide" href="#best">Best Sellers</a><a href="#">Sell on ShopKart</a><a class="hide" href="#">Help Centre</a><span><b>EN</b> · USD $</span></div></div>
+<header id="header"><div class="wrap"><div class="head">
+<a class="logo" href="#">shop<i>kart</i><small>EVERYTHING · EVERYWHERE</small></a>
+<div class="deliver">Deliver to<b>⌖ New York 10001</b></div>
+<form class="search" id="searchForm"><select id="catSelect" aria-label="Category"><option value="all">All</option><option>Electronics</option><option>Home</option><option>Fashion</option><option>Beauty</option></select><input id="searchInput" type="search" placeholder="Search headphones, sneakers, skincare and more…" aria-label="Search products"><button type="submit">⌕ <span>Search</span></button></form>
+<div class="hact"><button class="hbtn hide"><span>Hello, Alex</span><b>Account</b></button><button class="hbtn hide"><span>Returns</span><b>&amp; Orders</b></button><button class="hbtn" id="cartBtn" aria-label="Open cart"><span style="font-size:21px">🛒</span><b>Cart</b><span class="cartn" id="cartCount">0</span></button></div>
+</div></div>
+<nav class="nav"><div class="wrap"><a class="all" href="#categories">☰ All categories</a><a class="hot" href="#deals">Flash Deals</a><a href="#best">Best Sellers</a><a href="#categories">Electronics</a><a href="#categories">Home &amp; Kitchen</a><a href="#categories">Fashion</a><a href="#categories">Beauty</a><a href="#spotlight">New Launches</a><a href="#reviews">Customer Stories</a></div></nav>
+</header>
+
+<main class="wrap">
+<div class="hero"><div class="hero-grid">
+<div class="hero-main"><img src="assets/hero.jpg" alt="Floating headphones, smartwatch and sneaker on indigo">
+<div class="hero-copy"><span class="eyebrow"><i></i> The Global Sale · Up to 60% off</span><h1>Everything you love. <em>Delivered fast.</em></h1>
+<p>Over <b>12 million products</b> from trusted sellers — with honest prices, real reviews and delivery in as little as <b>2 days</b>.</p>
+<a class="cta" href="#deals">Shop today’s deals →</a>
+<div class="hero-proof"><span>★ <b>4.8/5</b> rating</span><span><b>1.2M</b> reviews</span><span><b>30-day</b> returns</span></div></div>
+<div class="deal-float"><small>Deal of the day</small><h3>Aurora X9 Noise-Cancelling Headphones</h3><span class="pr">$129</span> <s>$249</s> <span>−48%</span></div>
+</div>
+<aside class="side">
+<div class="mini amber"><img src="assets/p-watch.jpg" alt="Smartwatch"><small>Ends tonight</small><h3>Smartwatches from $79</h3><p>Health tracking, 14-day battery and straps in 12 colours.</p><a href="#best">Shop watches →</a></div>
+<div class="mini ind"><img src="assets/p-sneakers.jpg" alt="Sneakers"><small>Just landed</small><h3>New-season sneakers</h3><p>214 new styles from independent labels, sizes US 5–14.</p><a href="#best">Explore new arrivals →</a></div>
+</aside></div>
+<div class="trust reveal">
+<div><span class="ic">🚚</span><p><b>2-day delivery</b><span>Free over $35, tracked live</span></p></div>
+<div><span class="ic">↩</span><p><b>30-day returns</b><span>No questions, prepaid label</span></p></div>
+<div><span class="ic">★</span><p><b>4.8/5 from 1.2M reviews</b><span>Verified purchases only</span></p></div>
+<div><span class="ic">🛡</span><p><b>Buyer protection</b><span>Full refund if it’s not right</span></p></div>
+</div></div>
+
+<section id="categories" class="reveal"><div class="sec-head"><div><span class="kicker">Start here</span><h2>Shop by category</h2></div><p>Two quick ways in: tap a popular search, or browse the four departments shoppers open most.</p></div>
+<div class="chips" id="chips"></div>
+<div class="tiles">
+<article class="tile" data-cat="Electronics"><img src="assets/cat-electronics.jpg" alt="Electronics"><div><h3>Electronics</h3><p>Phones, audio &amp; smart home · from $19</p><span>Shop now →</span></div></article>
+<article class="tile" data-cat="Home"><img src="assets/cat-home.jpg" alt="Home and living"><div><h3>Home &amp; Living</h3><p>Furniture, lighting &amp; kitchen · from $12</p><span>Shop now →</span></div></article>
+<article class="tile" data-cat="Fashion"><img src="assets/cat-fashion.jpg" alt="Fashion"><div><h3>Fashion</h3><p>New-season essentials · from $9</p><span>Shop now →</span></div></article>
+<article class="tile" data-cat="Beauty"><img src="assets/cat-beauty.jpg" alt="Beauty"><div><h3>Beauty</h3><p>Skincare &amp; fragrance · from $8</p><span>Shop now →</span></div></article>
+</div></section>
+
+<section id="deals" class="reveal"><div class="deals">
+<div class="deals-head"><div><span class="kicker">Flash deals</span><h2>Today only. When they’re gone, they’re gone.</h2><p>Prices refresh at midnight. Claimed bars update as shoppers check out.</p></div>
+<div class="timer" aria-label="Countdown timer"><span id="th">07<small>HOURS</small></span><b>:</b><span id="tm">42<small>MINS</small></span><b>:</b><span id="ts">18<small>SECS</small></span></div></div>
+<div class="deal-row" id="dealRow"></div></div></section>
+
+<section id="best" class="reveal"><div class="sec-head"><div><span class="kicker">Best sellers</span><h2>Loved, rated &amp; ready to ship</h2></div><a class="link" href="#best" id="resetLink">View all 12M products →</a></div>
+<div class="chips" id="filterChips"></div><p class="result" id="resultCount"></p>
+<div class="grid" id="productGrid"></div>
+<div class="empty" id="empty"><b>No matches found</b>Try “headphones”, “lamp” or clear the category filter.</div>
+</section>
+
+<section class="reveal"><div class="sec-head"><div><span class="kicker">Shop by goal</span><h2>Start with what you’re solving</h2></div></div>
+<div class="goals">
+<article class="goal g1" data-goal="Electronics"><span class="big">01</span><h3>Upgrade my desk setup</h3><p>Audio, lighting and carry gear that make long workdays feel shorter.</p><span>Build my setup →</span></article>
+<article class="goal g2" data-goal="Beauty"><span class="big">02</span><h3>Glow up in 30 days</h3><p>Dermatologist-reviewed skincare routines, bundled by skin type.</p><span>Find my routine →</span></article>
+<article class="goal g3" data-goal="Fashion"><span class="big">03</span><h3>Refresh my wardrobe</h3><p>Everyday staples with free size exchanges and honest fit reviews.</p><span>Shop essentials →</span></article>
+</div>
+<div class="brands"><span>NOVA SOUND</span><span>ATELIER K</span><span>LUMEN LIVING</span><span>VELA SKIN</span><span>STRIDE LAB</span><span>ORO &amp; CO.</span><span>FIELDNOTE</span></div>
+</section>
+
+<section id="spotlight" class="reveal"><div class="spot"><img src="assets/spotlight.jpg" alt="Premium electronics on dark indigo">
+<div class="spot-copy"><span class="kicker">Electronics spotlight</span><h2>The new connected kit, without the markup.</h2>
+<p>Flagship-grade phones, earbuds and wearables from independent makers — every device covered by a 2-year warranty and 30-day home trial.</p>
+<a class="cta" href="#best">Explore electronics →</a>
+<div class="spec"><div><b>48h</b><span>Fastest delivery</span></div><div><b>2 years</b><span>Warranty included</span></div><div><b>0% APR</b><span>12-month instalments</span></div></div>
+</div></div></section>
+
+<section id="reviews" class="reveal"><div class="sec-head"><div><span class="kicker">Customer stories</span><h2>4.8 out of 5, from 1.2 million reviews</h2></div><p>Every review below is tied to a verified ShopKart order.</p></div>
+<div class="reviews">
+<article class="rev"><div class="stars">★★★★★ <b>5.0</b></div><p>“Ordered headphones on Tuesday morning, wearing them Thursday. The price comparison and claimed-deal bar made it easy to decide in minutes.”</p><div class="who"><span class="ava">SM</span><p><b>Sofia M.</b><span>Verified buyer · Madrid</span></p></div></article>
+<article class="rev"><div class="stars">★★★★★ <b>5.0</b></div><p>“Wrong shoe size, zero drama. The exchange label was in my inbox before I’d even closed the app, and the new pair arrived in three days.”</p><div class="who"><span class="ava" style="background:#b45309">DO</span><p><b>Daniel O.</b><span>Verified buyer · Toronto</span></p></div></article>
+<article class="rev"><div class="stars">★★★★☆ <b>4.0</b></div><p>“I compare everything before buying. ShopKart is the first marketplace where ratings, delivery dates and total price are all on the card.”</p><div class="who"><span class="ava" style="background:#0e8a5f">AK</span><p><b>Aisha K.</b><span>Verified buyer · Dubai</span></p></div></article>
+</div>
+<div class="app"><div><span class="kicker" style="color:#7c4a03">ShopKart app</span><h2>Deals drop first in the app.</h2><p>Price-drop alerts, live order tracking and one-tap reordering. Join 8.4 million shoppers who never miss a flash deal.</p></div>
+<div class="store"><button><small>Download on the</small><b> App Store</b></button><button><small>Get it on</small><b>Google Play</b></button></div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><div class="foot">
+<div><a class="logo" href="#">shop<i>kart</i></a><p>The fictional global marketplace concept — premium-clean commerce with honest prices, real reviews and delivery you can plan around.</p><div class="pay"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span><span>Google Pay</span></div></div>
+<div><h4>Shop</h4><ul><li><a href="#deals">Flash Deals</a></li><li><a href="#best">Best Sellers</a></li><li><a href="#categories">Electronics</a></li><li><a href="#categories">Home &amp; Living</a></li><li><a href="#categories">Fashion</a></li></ul></div>
+<div><h4>Your account</h4><ul><li><a href="#">Orders</a></li><li><a href="#">Wishlist</a></li><li><a href="#">Addresses</a></li><li><a href="#">Payment methods</a></li><li><a href="#">ShopKart Plus</a></li></ul></div>
+<div><h4>Help</h4><ul><li><a href="#">Track your order</a></li><li><a href="#">Returns &amp; refunds</a></li><li><a href="#">Shipping rates</a></li><li><a href="#">Buyer protection</a></li><li><a href="#">Contact us</a></li></ul></div>
+<div><h4>Sell &amp; grow</h4><ul><li><a href="#">Sell on ShopKart</a></li><li><a href="#">Seller centre</a></li><li><a href="#">Advertise</a></li><li><a href="#">Affiliates</a></li><li><a href="#">Careers</a></li></ul></div>
+</div><div class="copy"><span>© 2026 ShopKart Inc. — fictional concept demo. No real orders are processed.</span><span>Privacy · Terms · Cookies · Accessibility</span></div></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true"><div class="scrim" id="scrim"></div><aside class="panel"><button class="x" id="closeDrawer" aria-label="Close cart">×</button><h3>Your cart <span id="drawerCount"></span></h3>
+<div class="ship"><span id="shipMsg">Add $35 for free 2-day delivery</span><div class="bar"><i id="shipBar" style="width:0%"></i></div></div>
+<div class="items" id="cartItems"><p style="color:var(--mut);padding:18px 0">Your cart is empty. Tap Quick Add on any product to see it here.</p></div>
+<div class="total"><span>Subtotal</span><span id="cartTotal">$0.00</span></div><button class="checkout" id="checkoutBtn">Checkout securely →</button></aside></div>
+<div class="toast" id="toast"></div>
+<nav class="bottomnav"><button onclick="scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Home</button><button onclick="document.querySelector('#categories').scrollIntoView({behavior:'smooth'})"><b>▦</b>Categories</button><button onclick="document.querySelector('#deals').scrollIntoView({behavior:'smooth'})"><b>%</b>Deals</button><button id="mobileCart"><b>🛒</b>Cart</button><button><b>◉</b>Account</button></nav>
+
+<script>
+const products=[
+{id:1,name:"Aurora X9 Noise-Cancelling Headphones",brand:"Nova Sound",cat:"Electronics",benefit:"40-hour battery, adaptive ANC and plush memory-foam cups.",price:129,was:249,rating:4.8,reviews:"48,213",img:"assets/p-headphones.jpg",colors:["#2b2a8f","#17172e","#e8e2d4"],delivery:"FREE delivery Thu, Dec 18"},
+{id:2,name:"Pulse S2 Smartwatch with Amber Strap",brand:"Pulse",cat:"Electronics",benefit:"Sleep, heart-rate and workout tracking with 14-day battery.",price:119,was:199,rating:4.7,reviews:"31,904",img:"assets/p-watch.jpg",colors:["#f59e0b","#17172e","#0e8a5f"],delivery:"FREE delivery Thu, Dec 18"},
+{id:3,name:"Court Classic Leather Sneakers",brand:"Stride Lab",cat:"Fashion",benefit:"Full-grain leather, cushioned sole and all-day arch support.",price:84,was:140,rating:4.9,reviews:"22,517",img:"assets/p-sneakers.jpg",colors:["#ffffff","#2b2a8f","#b45309"],delivery:"FREE delivery Fri, Dec 19"},
+{id:4,name:"Vela Renewal Vitamin C Serum 30ml",brand:"Vela Skin",cat:"Beauty",benefit:"15% vitamin C for visible glow in 14 days, fragrance-free.",price:24,was:42,rating:4.6,reviews:"67,330",img:"assets/p-serum.jpg",colors:["#f3c96b","#ffffff"],delivery:"FREE delivery Thu, Dec 18"},
+{id:5,name:"Halo Architect Desk Lamp",brand:"Lumen Living",cat:"Home",benefit:"Warm-to-cool dimming, USB-C charging and a weighted steel base.",price:49,was:89,rating:4.8,reviews:"18,442",img:"assets/p-lamp.jpg",colors:["#17172e","#ffffff","#b45309"],delivery:"FREE delivery Fri, Dec 19"},
+{id:6,name:"Voyager 25L Everyday Backpack",brand:"Fieldnote",cat:"Fashion",benefit:"Padded 16-inch laptop sleeve, water-repellent recycled canvas.",price:59,was:110,rating:4.7,reviews:"15,208",img:"assets/p-backpack.jpg",colors:["#1e3a5f","#17172e","#6b7280"],delivery:"FREE delivery Thu, Dec 18"},
+{id:7,name:"Solstice Polarised Sunglasses",brand:"Atelier K",cat:"Fashion",benefit:"Hand-polished acetate frames with UV400 polarised lenses.",price:39,was:75,rating:4.5,reviews:"9,876",img:"assets/p-sunglasses.jpg",colors:["#7c4a1e","#17172e"],delivery:"FREE delivery Sat, Dec 20"},
+{id:8,name:"Echo Room 360° Smart Speaker",brand:"Nova Sound",cat:"Electronics",benefit:"Room-filling 360° audio with voice control and multi-room pairing.",price:69,was:129,rating:4.8,reviews:"54,119",img:"assets/p-speaker.jpg",colors:["#4b5563","#17172e","#e8e2d4"],delivery:"FREE delivery Thu, Dec 18"}];
+const deals=[
+{name:"Aurora X9 Headphones",price:129,was:249,img:"assets/p-headphones.jpg",claimed:82},
+{name:"Pulse S2 Smartwatch",price:119,was:199,img:"assets/p-watch.jpg",claimed:64},
+{name:"Oro Amber Eau de Parfum 50ml",price:58,was:120,img:"assets/p-perfume.jpg",claimed:91},
+{name:"Court Classic Sneakers",price:84,was:140,img:"assets/p-sneakers.jpg",claimed:47},
+{name:"Echo Room Smart Speaker",price:69,was:129,img:"assets/p-speaker.jpg",claimed:73}];
+const cats=["All","Electronics","Home","Fashion","Beauty"];
+let activeCat="All",query="",cart=[],wishlist=new Set();
+const $=s=>document.querySelector(s),money=n=>"$"+n.toFixed(n%1?2:0);
+function stars(r){const f=Math.round(r);return "★".repeat(f)+"☆".repeat(5-f)}
+function renderChips(){
+ $("#chips").innerHTML=cats.concat(["Under $50","Top rated","New arrivals"]).map(c=>`<button class="chip ${c===activeCat?'on':''}" data-chip="${c}">${c==="All"?"✦ All departments":c}</button>`).join("");
+ $("#filterChips").innerHTML=cats.map(c=>`<button class="chip ${c===activeCat?'on':''}" data-chip="${c}">${c}</button>`).join("");
+ document.querySelectorAll("[data-chip]").forEach(b=>b.onclick=()=>{const c=b.dataset.chip;activeCat=cats.includes(c)?c:"All";if(c==="Under $50")query="";renderAll();document.querySelector("#best").scrollIntoView({behavior:"smooth"})});
+}
+function filtered(){return products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&((p.name+" "+p.brand+" "+p.cat+" "+p.benefit).toLowerCase().includes(query.toLowerCase())))}
+function renderProducts(){
+ const list=filtered();
+ $("#resultCount").innerHTML=query||activeCat!=="All"?`Showing <b>${list.length}</b> of ${products.length} best sellers${query?` for “${query}”`:""}${activeCat!=="All"?` in ${activeCat}`:""}`:`Showing <b>${list.length}</b> best sellers · updated hourly`;
+ $("#empty").style.display=list.length?"none":"block";
+ $("#productGrid").innerHTML=list.map(p=>{const off=Math.round((1-p.price/p.was)*100);return `<article class="card">
+ <div class="pimg"><span class="badge">−${off}% today</span><button class="heart ${wishlist.has(p.id)?'on':''}" data-heart="${p.id}" aria-label="Add to wishlist">${wishlist.has(p.id)?"♥":"♡"}</button>
+ <img src="${p.img}" alt="${p.name}"><button class="quick" data-add="${p.id}">Quick view · ${money(p.price)}</button></div>
+ <div class="pbody"><span class="brand">${p.brand} · ${p.cat}</span><h3>${p.name}</h3><p class="benefit">${p.benefit}</p>
+ <div class="stars">${stars(p.rating)} <b>${p.rating}</b> <span>(${p.reviews})</span></div>
+ <div class="price"><b>${money(p.price)}</b><s>${money(p.was)}</s><em>Save ${off}%</em></div>
+ <div class="dots">${p.colors.map(c=>`<i style="background:${c}"></i>`).join("")}</div>
+ <p class="delivery"><b>${p.delivery}</b> · 30-day returns</p>
+ <button class="add" data-add="${p.id}">Quick Add to Cart</button></div></article>`}).join("");
+ document.querySelectorAll("[data-add]").forEach(b=>b.onclick=()=>addToCart(+b.dataset.add));
+ document.querySelectorAll("[data-heart]").forEach(b=>b.onclick=()=>{const id=+b.dataset.heart;wishlist.has(id)?wishlist.delete(id):wishlist.add(id);toast(wishlist.has(id)?"Saved to your wishlist ♥":"Removed from wishlist");renderProducts()});
+}
+function renderDeals(){$("#dealRow").innerHTML=deals.map(d=>{const off=Math.round((1-d.price/d.was)*100);return `<article class="deal"><img src="${d.img}" alt="${d.name}"><h3>${d.name}</h3><span class="pr">${money(d.price)}</span> <s>${money(d.was)}</s> <span class="off">−${off}%</span><div class="bar"><i style="width:${d.claimed}%"></i></div><p class="claimed"><b>${d.claimed}% claimed</b> · hurry, selling fast</p></article>`}).join("")}
+function renderAll(){renderChips();renderProducts()}
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600)}
+function addToCart(id){const p=products.find(x=>x.id===id);cart.push(p);updateCart();toast(`✓ ${p.name} added to cart`)}
+function updateCart(){
+ $("#cartCount").textContent=cart.length;$("#drawerCount").textContent=cart.length?`(${cart.length})`:"";
+ const total=cart.reduce((s,p)=>s+p.price,0);$("#cartTotal").textContent="$"+total.toFixed(2);
+ $("#shipBar").style.width=Math.min(100,total/35*100)+"%";
+ $("#shipMsg").innerHTML=total>=35?"🎉 You’ve unlocked <b>FREE 2-day delivery</b>":`Add <b>$${(35-total).toFixed(2)}</b> more for free 2-day delivery`;
+ $("#cartItems").innerHTML=cart.length?cart.map((p,i)=>`<div class="item"><img src="${p.img}" alt=""><div style="flex:1"><b>${p.name}</b><span>${p.brand} · ${money(p.price)}</span></div><button data-remove="${i}" aria-label="Remove">×</button></div>`).join(""):`<p style="color:var(--mut);padding:18px 0">Your cart is empty. Tap Quick Add on any product to see it here.</p>`;
+ document.querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{cart.splice(+b.dataset.remove,1);updateCart()});
+}
+function openCart(){$("#drawer").classList.add("open");$("#drawer").setAttribute("aria-hidden","false")}
+function closeCart(){$("#drawer").classList.remove("open");$("#drawer").setAttribute("aria-hidden","true")}
+$("#cartBtn").onclick=openCart;$("#mobileCart").onclick=openCart;$("#closeDrawer").onclick=closeCart;$("#scrim").onclick=closeCart;
+$("#checkoutBtn").onclick=()=>toast(cart.length?"Demo checkout — no real order placed. Thanks for exploring ShopKart!":"Your cart is empty — add a best seller first.");
+$("#searchInput").addEventListener("input",e=>{query=e.target.value.trim();renderProducts()});
+$("#catSelect").addEventListener("change",e=>{activeCat=e.target.value==="all"?"All":e.target.value;renderAll()});
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();document.querySelector("#best").scrollIntoView({behavior:"smooth"});toast(query?`Showing results for “${query}”`:"Showing all best sellers")});
+document.querySelectorAll(".tile,.goal").forEach(el=>el.onclick=()=>{activeCat=el.dataset.cat||el.dataset.goal;renderAll();document.querySelector("#best").scrollIntoView({behavior:"smooth"})});
+$("#resetLink").onclick=e=>{e.preventDefault();activeCat="All";query="";$("#searchInput").value="";renderAll()};
+addEventListener("scroll",()=>$("#header").classList.toggle("scrolled",scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.08});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+function tick(){const now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-now)/1000));
+ const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ $("#th").innerHTML=String(h).padStart(2,"0")+"<small>HOURS</small>";$("#tm").innerHTML=String(m).padStart(2,"0")+"<small>MINS</small>";$("#ts").innerHTML=String(sec).padStart(2,"0")+"<small>SECS</small>"}
+tick();setInterval(tick,1000);
+renderDeals();renderAll();updateCart();
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

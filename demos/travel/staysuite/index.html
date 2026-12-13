@@ -1,0 +1,298 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StaySuite — Hotels that remember how you like your pillows</title>
+<meta name="description" content="StaySuite is a fictional hotel-booking concept: member prices 18% lower, free cancellation, and rooms filtered by the things you actually care about.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#faf7f1;color:#33262e;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--ivory:#faf7f1;--plum:#3d1d3a;--plum2:#5a2d54;--plumsoft:#f3e9f1;--gold:#b98a2f;--gold2:#d9b45c;--ink:#33262e;--mut:#85707c;--line:#eadfd8;--green:#1e7d5a}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serif{font-family:Georgia,'Times New Roman',serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 26px}
+.topbar{background:var(--plum);color:#dcc7da;font-size:12.5px}.topbar .wrap{display:flex;gap:20px;align-items:center;height:37px}.topbar b{color:var(--gold2)}.topbar .sp{flex:1}.topbar a:hover{color:#fff}
+header{position:sticky;top:0;z-index:60;background:rgba(250,247,241,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:26px;padding:16px 0}
+.logo{font-family:Georgia,serif;font-size:29px;font-weight:700;color:var(--plum);letter-spacing:-.01em}.logo i{font-style:italic;color:var(--gold)}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.34em;font-weight:800;color:var(--mut)}
+nav.main{display:flex;gap:4px;margin-left:8px}nav.main a{padding:9px 13px;border-radius:10px;font-weight:600;font-size:14.5px}nav.main a:hover{background:var(--plumsoft);color:var(--plum)}
+.head .sp{flex:1}.member-note{font-size:12.5px;color:var(--mut);text-align:right;line-height:1.25}.member-note b{display:block;color:var(--plum);font-size:14px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--plum);color:#fff;font-weight:800;padding:13px 25px;border-radius:40px;transition:.2s;box-shadow:0 12px 28px rgba(61,29,58,.3)}.btn:hover{background:var(--plum2);transform:translateY(-1px)}
+.btn.gold{background:linear-gradient(120deg,var(--gold),var(--gold2));color:#2e2005;box-shadow:0 12px 28px rgba(185,138,47,.4)}
+.btn.line{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 1.5px var(--line)}
+.hero{position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0}.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 46%}
+.hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(250,247,241,.97) 0%,rgba(250,247,241,.86) 44%,rgba(250,247,241,.12) 74%),linear-gradient(0deg,var(--ivory),transparent 24%)}
+.hero-in{position:relative;z-index:2;padding:66px 0 44px}
+.eyebrow{display:inline-flex;gap:9px;align-items:center;background:#fff;border:1px solid var(--line);font-weight:700;font-size:12.5px;padding:8px 16px;border-radius:30px;color:var(--plum);box-shadow:0 8px 22px rgba(61,29,58,.08)}
+.eyebrow .st{color:var(--gold)}
+h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(44px,5.8vw,76px);line-height:1.04;letter-spacing:-.02em;color:var(--plum);max-width:660px;margin:22px 0 16px}
+h1 em{font-style:italic;color:var(--gold)}
+.hero p.sub{font-size:18px;line-height:1.6;color:#5c4654;max-width:520px}
+.bookcard{position:relative;z-index:3;background:#fff;border-radius:26px;box-shadow:0 34px 74px rgba(61,29,58,.2);border:1px solid #f0e6dc;padding:24px;margin-top:40px}
+.book-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.book-top h2{font-family:Georgia,serif;font-size:23px;font-weight:600;color:var(--plum)}
+.toggle{display:flex;align-items:center;gap:11px;margin-left:auto;background:var(--plumsoft);border-radius:40px;padding:7px 8px 7px 18px}
+.toggle span{font-size:13.5px;font-weight:800;color:var(--plum)}.toggle span small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
+.switch{width:56px;height:32px;border-radius:30px;background:#d8c6d4;position:relative;transition:.25s;flex:none}
+.switch:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.switch.on{background:var(--gold)}.switch.on:after{left:28px}
+.fields{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr auto;gap:11px;margin-top:18px}
+.field{background:#fdfaf6;border:1.5px solid var(--line);border-radius:16px;padding:10px 15px;transition:.15s}
+.field:focus-within{border-color:var(--gold);background:#fff;box-shadow:0 0 0 4px #f6ecd4}
+.field label{display:block;font-size:10.5px;letter-spacing:.15em;font-weight:800;color:var(--mut);text-transform:uppercase}
+.field input,.field select{border:0;background:none;outline:0;font:700 16px Inter;color:var(--plum);width:100%;padding:3px 0 1px}
+.field small{font-size:12px;color:var(--mut)}
+.searchbtn{background:var(--plum);color:#fff;border-radius:16px;padding:0 32px;font-weight:800;font-size:16px}.searchbtn:hover{background:var(--gold);color:#2e2005}
+.book-note{margin-top:14px;font-size:13px;color:var(--mut);display:flex;gap:18px;flex-wrap:wrap}.book-note b{color:var(--green)}
+section{padding:78px 0 6px}.sec-head{display:flex;align-items:end;gap:22px;margin-bottom:28px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.24em;font-weight:800;color:var(--gold);text-transform:uppercase}
+h2.big{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,4vw,48px);letter-spacing:-.02em;line-height:1.08;margin-top:10px;color:var(--plum)}
+h2.big em{font-style:italic;color:var(--gold)}
+.sec-head p{color:var(--mut);max-width:440px;line-height:1.6}.sec-head .sp{flex:1}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.chip{padding:9px 18px;border-radius:30px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:13.5px;color:var(--mut);transition:.18s}
+.chip:hover{border-color:var(--gold);color:var(--plum)}.chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
+.filters select{margin-left:auto;border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;font:700 13.5px Inter;color:var(--plum);background:#fff}
+.result-note{font-size:14px;color:var(--mut);margin-bottom:20px}.result-note b{color:var(--plum)}
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.room{background:#fff;border-radius:24px;overflow:hidden;border:1px solid var(--line);transition:.25s;display:flex;flex-direction:column}
+.room:hover{transform:translateY(-6px);box-shadow:0 30px 56px rgba(61,29,58,.17)}
+.room .ph{height:222px;position:relative;overflow:hidden}.room .ph img{width:100%;height:100%;object-fit:cover;transition:.55s}.room:hover .ph img{transform:scale(1.07)}
+.rate{position:absolute;top:15px;left:15px;background:rgba(61,29,58,.92);color:#fff;font-weight:800;font-size:12.5px;padding:7px 13px;border-radius:30px}.rate i{font-style:normal;color:var(--gold2)}
+.heart{position:absolute;top:13px;right:13px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.94);font-size:18px;color:var(--plum);z-index:2}.heart.on{color:#c0392b}
+.room .bd{padding:22px;display:flex;flex-direction:column;flex:1}
+.room .where{font-size:11.5px;letter-spacing:.17em;font-weight:800;color:var(--gold);text-transform:uppercase}
+.room h3{font-family:Georgia,serif;font-size:24px;font-weight:600;color:var(--plum);margin:7px 0 8px;line-height:1.18}
+.room .desc{color:var(--mut);font-size:14.5px;line-height:1.6;flex:1}
+.amen{display:flex;gap:6px;flex-wrap:wrap;margin:15px 0}.amen span{font-size:11.5px;font-weight:700;background:var(--plumsoft);color:var(--plum2);padding:5px 11px;border-radius:20px}
+.room .row{display:flex;align-items:end;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:16px}
+.was{text-decoration:line-through;color:var(--mut);font-size:13.5px}.amt{font-family:Georgia,serif;font-size:31px;font-weight:700;color:var(--plum)}
+.per{font-size:12.5px;color:var(--mut)}.member-tag{font-size:11px;font-weight:800;color:var(--gold);letter-spacing:.06em;text-transform:uppercase}
+.room .go{background:var(--plum);color:#fff;font-weight:800;padding:12px 20px;border-radius:30px}.room .go:hover{background:var(--gold);color:#2e2005}
+.total-line{font-size:12.5px;color:var(--mut);margin-top:9px}.total-line b{color:var(--green)}
+.empty{grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--mut);background:#fff;border:1.5px dashed var(--line);border-radius:24px}
+.exp{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.expcard{position:relative;border-radius:26px;overflow:hidden;min-height:380px;color:#fff}
+.expcard img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.6s}.expcard:hover img{transform:scale(1.06)}
+.expcard:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(43,18,41,.88),transparent 58%)}
+.expcard .bd{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:26px}
+.expcard h3{font-family:Georgia,serif;font-size:26px;font-weight:600}.expcard p{color:#e8d8e6;font-size:14px;line-height:1.6;margin:8px 0 14px}
+.expcard .price-chip{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(6px);padding:7px 14px;border-radius:30px;font-weight:800;font-size:13px}
+.member{background:linear-gradient(125deg,var(--plum),var(--plum2) 70%);border-radius:30px;color:#f2e4f0;padding:50px;display:grid;grid-template-columns:1.25fr 1fr;gap:42px;align-items:center;position:relative;overflow:hidden}
+.member:after{content:"✦";position:absolute;right:30px;top:2px;font-size:130px;color:rgba(217,180,92,.14)}
+.member h2.big{color:#fff}.member p{color:#d8bed4;line-height:1.65;margin:14px 0 24px;max-width:500px}
+.perks{display:grid;gap:12px;position:relative;z-index:2}
+.perk{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:17px 20px;display:flex;gap:14px;align-items:center}
+.perk .ic{font-size:23px}.perk b{color:#fff;display:block}.perk span{font-size:13.5px;color:#d8bed4}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rev{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.stars{color:var(--gold);letter-spacing:3px}.rev p{font-family:Georgia,serif;font-style:italic;font-size:17px;line-height:1.6;color:#4a3644;margin:15px 0 20px}
+.who{display:flex;gap:12px;align-items:center}.ava{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--plum2)}
+.who b{display:block;color:var(--plum)}.who span{font-size:12.5px;color:var(--mut)}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:start}
+.acc{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.acc button{width:100%;text-align:left;padding:19px 22px;font-weight:800;display:flex;justify-content:space-between;gap:14px;font-size:15.5px;color:var(--plum)}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .35s}.acc .ans p{padding:0 22px 20px;color:var(--mut);line-height:1.65;font-size:14.5px}
+.acc.open .ans{max-height:230px}.acc .chev{color:var(--gold);transition:.3s}.acc.open .chev{transform:rotate(180deg)}
+footer{background:var(--plum);color:#c9a9c6;margin-top:88px;padding:62px 0 0}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:44px}
+footer h4{color:#fff;margin-bottom:16px;font-size:15px}footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
+footer .logo{color:#fff}.fbot{border-top:1px solid rgba(255,255,255,.14);padding:20px 0;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}.fbot .sp{flex:1}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s ease}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:var(--plum);color:#fff;padding:15px 24px;border-radius:16px;font-weight:700;z-index:120;transition:.4s;box-shadow:0 24px 50px rgba(0,0,0,.3);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}.modal .bg{position:absolute;inset:0;background:rgba(43,18,41,.62);backdrop-filter:blur(5px)}
+.sheet{position:relative;background:var(--ivory);border-radius:28px;max-width:640px;width:100%;max-height:90vh;overflow:auto;animation:up .4s ease}
+@keyframes up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.sheet .ph{height:230px;position:relative}.sheet .ph img{width:100%;height:100%;object-fit:cover}
+.sheet .x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.95);font-size:18px;font-weight:800;z-index:2}
+.sheet .bd{padding:28px 32px 32px}.sheet h3{font-family:Georgia,serif;font-size:30px;font-weight:600;color:var(--plum);margin:6px 0 6px}
+.bill{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:20px 0}
+.bill div{display:flex;justify-content:space-between;padding:7px 0;font-size:14.5px;color:#5c4654}
+.bill .tot{border-top:1.5px dashed var(--line);margin-top:8px;padding-top:14px;font-weight:800;color:var(--plum);font-size:17px}
+.bill .save{color:var(--green);font-weight:700}
+.mbar{display:none}
+@media(max-width:1020px){nav.main,.member-note{display:none}.rooms,.exp,.reviews{grid-template-columns:repeat(2,1fr)}.fields{grid-template-columns:1fr 1fr}.searchbtn{grid-column:1/-1;padding:16px}.member,.faq{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{padding:0 18px}.hero-in{padding-top:42px}.fields{grid-template-columns:1fr}.rooms,.exp,.reviews{grid-template-columns:1fr}.member{padding:32px 22px}.toggle{margin-left:0}.sheet .bd{padding:24px 20px}body{padding-bottom:66px}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.mbar a{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}.mbar a b{display:block;font-size:19px}.mbar a.on{color:var(--gold)}}
+</style></head><body>
+<div class="topbar"><div class="wrap"><span>✦ Members save <b>18% tonight</b> — join free in 30 seconds</span><span class="sp"></span><a href="#rooms">Rooms</a><a href="#member">Membership</a><a href="#faq">Help</a></div></div>
+<header><div class="wrap head">
+<a class="logo" href="#">Stay<i>Suite</i><small>HOTELS &amp; RESORTS</small></a>
+<nav class="main"><a href="#rooms">Rooms</a><a href="#experiences">Experiences</a><a href="#member">Membership</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></nav>
+<span class="sp"></span><div class="member-note">Suite Circle member<b>Gold · 8,240 points</b></div>
+<button class="btn line" onclick="toast('Welcome back — Gold member prices are already applied ✦')">Sign in</button>
+</div></header>
+
+<div class="hero"><div class="hero-bg"><img src="assets/hero.jpg" alt="Resort infinity pool overlooking the ocean at sunset"></div>
+<div class="wrap hero-in">
+<span class="eyebrow"><span class="st">★★★★★</span> 9.2 guest rating · 214 hotels in 38 cities</span>
+<h1>Sleep somewhere <em>worth waking up in.</em></h1>
+<p class="sub">Boutique hotels and quiet resorts, booked in two minutes with free cancellation and member prices that are actually lower.</p>
+
+<div class="bookcard" id="book">
+<div class="book-top"><h2>Find your stay</h2>
+<div class="toggle"><span>Member prices<small id="memberState">On — saving 18%</small></span>
+<button class="switch on" id="memberSwitch" role="switch" aria-checked="true" aria-label="Toggle member prices"></button></div></div>
+<div class="fields">
+<div class="field"><label for="dest">Destination</label><input id="dest" value="Cox's Bazar" list="dests"><small>Beachfront &amp; city stays</small></div>
+<div class="field"><label for="cin">Check-in</label><input id="cin" type="date" value="2026-12-24"><small id="cinSub">Thursday</small></div>
+<div class="field"><label for="cout">Check-out</label><input id="cout" type="date" value="2026-12-27"><small id="coutSub">3 nights</small></div>
+<div class="field"><label for="guests">Guests · Rooms</label><select id="guests"><option>1 guest · 1 room</option><option selected>2 guests · 1 room</option><option>2 guests, 1 child · 1 room</option><option>4 guests · 2 rooms</option></select><small>Breakfast included</small></div>
+<button class="searchbtn" id="searchBtn">Search stays</button>
+</div>
+<datalist id="dests"><option value="Cox's Bazar"><option value="Dhaka"><option value="Sylhet"><option value="Saint Martin"><option value="Bangkok"><option value="Bali"></datalist>
+<div class="book-note"><span>✓ <b>Free cancellation</b> until 48h before check-in</span><span>✓ No prepayment needed</span><span>✓ Best-rate promise — find it cheaper, we refund double</span></div>
+</div></div></div>
+
+<section id="rooms"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Available stays</span><h2 class="big">Rooms for <em id="roomsFor">Cox's Bazar</em></h2></div><span class="sp"></span><p>Every rate includes breakfast, taxes and free cancellation. Toggle member prices above and watch the numbers behave.</p></div>
+<div class="filters" id="filters">
+<button class="chip on" data-f="all">All stays</button><button class="chip" data-f="pool">Pool</button><button class="chip" data-f="spa">Spa</button><button class="chip" data-f="beach">Beachfront</button><button class="chip" data-f="family">Family</button><button class="chip" data-f="work">Work-friendly</button>
+<select id="sortSel" aria-label="Sort rooms"><option value="rec">Recommended</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option><option value="rate">Top rated</option></select>
+</div>
+<p class="result-note" id="resultNote"></p>
+<div class="rooms" id="roomGrid"></div>
+</div></section>
+
+<section id="experiences"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Experiences</span><h2 class="big">The stay is <em>only the start</em></h2></div></div>
+<div class="exp">
+<div class="expcard reveal"><img src="assets/r-spa.jpg" alt="Serene spa interior with stone bath and candles"><div class="bd"><h3>The Quiet Spa</h3><p>Stone baths, 90-minute rituals and a strict no-phone policy. Book with your room and save 25%.</p><span class="price-chip">From $34 · members $26</span></div></div>
+<div class="expcard reveal"><img src="assets/r-breakfast.jpg" alt="Hotel breakfast tray with croissants and coffee by a window"><div class="bd"><h3>Breakfast, in bed</h3><p>Order by 10pm, wake to croissants and proper coffee at your door. Included with every Suite Circle rate.</p><span class="price-chip">Included · worth $18/day</span></div></div>
+<div class="expcard reveal"><img src="assets/r-lobby.jpg" alt="Grand hotel lobby with marble columns"><div class="bd"><h3>The Lobby Library</h3><p>4,000 books, a fireplace, and afternoon tea that guests plan their days around. Open to residents only.</p><span class="price-chip">Tea daily · 4–6pm</span></div></div>
+</div></div></section>
+
+<section id="member"><div class="wrap"><div class="member reveal">
+<div><span class="kicker" style="color:var(--gold2)">Suite Circle</span><h2 class="big">Membership that pays for itself <em>tonight.</em></h2>
+<p>Free to join, 18% off every rate from your first booking, and points that turn into free nights faster than you'd expect. No annual fee, no blackout dates, no points expiring while you sleep.</p>
+<button class="btn gold" onclick="toast('Welcome to Suite Circle — 500 bonus points added ✦')">Join free · get 500 points</button></div>
+<div class="perks">
+<div class="perk"><span class="ic">✦</span><div><b>18% member prices</b><span>Applied instantly, on every room, every night</span></div></div>
+<div class="perk"><span class="ic">🛎️</span><div><b>Late checkout, always</b><span>2pm checkout guaranteed for Gold members</span></div></div>
+<div class="perk"><span class="ic">🌙</span><div><b>1 free night per 8</b><span>Points never expire while you stay once a year</span></div></div>
+<div class="perk"><span class="ic">🥐</span><div><b>Breakfast in bed</b><span>Included on member rates at 214 hotels</span></div></div>
+</div></div></div></section>
+
+<section id="reviews"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Guest reviews</span><h2 class="big">9.2 out of 10, <em>61,000 stays</em></h2></div></div>
+<div class="reviews">
+<div class="rev reveal"><div class="stars">★★★★★</div><p>“The member price was genuinely lower than every other site — I checked three. Then they remembered I like a high floor and firm pillows from a stay two years ago.”</p><div class="who"><div class="ava">FA</div><div><b>Farhana Ahmed</b><span>Sea Pearl Suite · Cox's Bazar</span></div></div></div>
+<div class="rev reveal"><div class="stars">★★★★★</div><p>“Cancelled at 9pm the night before a family emergency. Full refund by morning, and a kind email instead of a policy lecture. This is my hotel site for life now.”</p><div class="who"><div class="ava" style="background:var(--gold)">MR</div><div><b>Marcus Reid</b><span>The Plum House · Dhaka</span></div></div></div>
+<div class="rev reveal"><div class="stars">★★★★★</div><p>“Breakfast in bed, spa at dusk, checkout at two. Our anniversary felt like a film set. The villa pool at sunrise is now my phone wallpaper and my personality.”</p><div class="who"><div class="ava" style="background:var(--green)">SL</div><div><b>Shirin &amp; Leo</b><span>Garden Villa · Sylhet</span></div></div></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap"><div class="faq">
+<div class="reveal"><span class="kicker">Good to know</span><h2 class="big">Before you check in</h2><p style="color:var(--mut);line-height:1.65;margin-top:14px">Concierge replies in under 10 minutes, in English and Bangla, at any hour.</p><button class="btn line" style="margin-top:20px" onclick="toast('Concierge connected — average reply 6 minutes 🛎️')">Ask the concierge</button></div>
+<div id="faqList"></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="#">Stay<i>Suite</i></a><p style="margin-top:16px;line-height:1.65;font-size:14px">A fictional hotel-booking concept about member prices that mean something and cancellation policies with a heart.</p></div>
+<div><h4>Stays</h4><a href="#rooms">Cox's Bazar</a><a href="#rooms">Dhaka</a><a href="#rooms">Sylhet</a><a href="#rooms">Saint Martin</a><a href="#rooms">Bangkok</a></div>
+<div><h4>Company</h4><a href="#">About</a><a href="#">List your hotel</a><a href="#">Careers</a><a href="#">Press</a><a href="#">Sustainability</a></div>
+<div><h4>Support</h4><a href="#faq">FAQ</a><a href="#">Cancellation policy</a><a href="#">Best-rate promise</a><a href="#">Gift stays</a><a href="#">Accessibility</a></div>
+<div><h4>Concierge</h4><a href="#">24/7 chat — under 10 min</a><a href="#">+880 9612-345678</a><a href="#">stay@staysuite.example</a><a href="#">Dhaka · Bangkok · Bali</a></div>
+</div>
+<div class="fbot"><span>© 2026 StaySuite (concept demo)</span><span class="sp"></span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+</div></footer>
+
+<nav class="mbar"><a href="#book" class="on"><b>🛏️</b>Book</a><a href="#rooms"><b>✦</b>Rooms</a><a href="#experiences"><b>🌿</b>Spa</a><a href="#member"><b>⭐</b>Circle</a><a href="#faq"><b>💬</b>Help</a></nav>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+<div class="bg" onclick="closeModal()"></div>
+<div class="sheet"><div class="ph"><img id="mImg" src="" alt=""><button class="x" onclick="closeModal()" aria-label="Close">✕</button></div>
+<div class="bd"><span class="kicker" id="mWhere"></span><h3 id="mTitle"></h3><p id="mMeta" style="color:var(--mut)"></p>
+<div class="bill" id="mBill"></div>
+<button class="btn gold" id="confirmBtn" style="width:100%;justify-content:center;padding:16px">Confirm booking — pay at hotel</button>
+<p style="font-size:13px;color:var(--mut);margin-top:13px;text-align:center">Free cancellation until 48 hours before check-in · no card charged today</p>
+</div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+
+const rooms=[
+ {id:0,img:'assets/r-suite.jpg',alt:'Elegant hotel bedroom with ivory linen and plum cushions',where:"Cox's Bazar · Marine Drive",name:'Sea Pearl Suite',desc:'Corner suite with a wraparound balcony, deep soaking tub and sunrise straight into bed.',price:142,rating:9.4,reviews:1284,tags:['pool','beach','spa'],amen:['Ocean view','Soaking tub','Breakfast','Fast Wi-Fi']},
+ {id:1,img:'assets/r-villa.jpg',alt:'Private villa terrace with plunge pool and tropical garden',where:'Sylhet · Tea Garden Road',name:'Garden Villa & Plunge Pool',desc:'Your own villa in the tea gardens: private plunge pool, outdoor shower, hammock deck.',price:188,rating:9.6,reviews:862,tags:['pool','spa','family'],amen:['Private pool','Garden','Breakfast','Kitchenette']},
+ {id:2,img:'assets/r-boutique.jpg',alt:'Boutique hotel room with arched window and city view',where:'Dhaka · Gulshan',name:'The Plum House Room',desc:'Arched windows over the lake, a reading chair with your name on it, quiet above the city.',price:96,rating:9.1,reviews:2031,tags:['work','spa'],amen:['Lake view','Work desk','Gym','Breakfast']},
+ {id:3,img:'assets/r-rooftop.jpg',alt:'Rooftop pool with skyline behind at blue hour',where:'Dhaka · Banani',name:'Skyline Rooftop Residence',desc:'Top-floor residence with access to the rooftop pool deck and sunset lounge.',price:124,rating:9.0,reviews:1497,tags:['pool','work'],amen:['Rooftop pool','Skyline view','Work desk','Lounge']},
+ {id:4,img:'assets/r-beach.jpg',alt:'Beach resort cabanas and palm trees on white sand',where:'Saint Martin · West Beach',name:'Palm Cabana Family Stay',desc:'Two connecting cabanas on the sand, kids stay free, hammocks between every palm.',price:118,rating:9.3,reviews:975,tags:['beach','family','pool'],amen:['Beachfront','Kids free','Breakfast','Snorkel gear']},
+ {id:5,img:'assets/r-lobby.jpg',alt:'Grand hotel lobby with marble columns and golden light',where:"Cox's Bazar · Kolatoli",name:'Heritage Grand Deluxe',desc:'Marble, brass and old-school service. Afternoon tea in the lobby library included.',price:109,rating:8.9,reviews:2640,tags:['family','work','spa'],amen:['Afternoon tea','Spa access','Gym','Breakfast']}];
+let member=true,filter='all',wish=new Set();
+const days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function nights(){const a=new Date($('#cin').value),b=new Date($('#cout').value);const n=Math.round((b-a)/864e5);return n>0?n:1}
+function syncDates(){const a=new Date($('#cin').value),b=new Date($('#cout').value);
+ if(!isNaN(a))$('#cinSub').textContent=days[a.getDay()];
+ if(!isNaN(b))$('#coutSub').textContent=nights()+(nights()===1?' night':' nights')+' · '+days[b.getDay()]}
+function price(r){return member?Math.round(r.price*.82):r.price}
+function render(){
+ let list=rooms.filter(r=>filter==='all'||r.tags.includes(filter));
+ const s=$('#sortSel').value;
+ if(s==='low')list.sort((a,b)=>price(a)-price(b));
+ if(s==='high')list.sort((a,b)=>price(b)-price(a));
+ if(s==='rate')list.sort((a,b)=>b.rating-a.rating);
+ const n=nights();
+ $('#resultNote').innerHTML=`<b>${list.length} stays</b> · ${n} night${n>1?'s':''} · ${$('#guests').value} · ${member?'member prices applied (18% off)':'standard prices — members save 18%'}`;
+ $('#roomGrid').innerHTML=list.length?list.map(r=>`<article class="room">
+  <div class="ph"><span class="rate"><i>★</i> ${r.rating.toFixed(1)} · ${r.reviews.toLocaleString()} reviews</span>
+  <button class="heart ${wish.has(r.id)?'on':''}" data-id="${r.id}" aria-label="Save ${r.name}">${wish.has(r.id)?'♥':'♡'}</button>
+  <img src="${r.img}" alt="${r.alt}" loading="lazy"></div>
+  <div class="bd"><span class="where">${r.where}</span><h3>${r.name}</h3><p class="desc">${r.desc}</p>
+  <div class="amen">${r.amen.map(a=>`<span>${a}</span>`).join('')}</div>
+  <div class="row"><div>${member?`<span class="member-tag">Member price</span><br><span class="was">$${r.price}</span> `:''}<span class="amt">$${price(r)}</span> <span class="per">/ night</span></div>
+  <button class="go" data-book="${r.id}">Reserve</button></div>
+  <p class="total-line">$${(price(r)*n).toLocaleString()} for ${n} night${n>1?'s':''} · <b>free cancellation</b> · breakfast included</p>
+  </div></article>`).join('')
+ :`<div class="empty"><p style="font-size:34px">🛏️</p><p style="margin-top:10px">No stays match that filter for these dates.<br>Try “All stays” — or ask the concierge, they love a challenge.</p></div>`;
+ $$('.heart').forEach(h=>h.onclick=()=>{const id=+h.dataset.id;wish.has(id)?wish.delete(id):wish.add(id);h.classList.toggle('on');h.textContent=wish.has(id)?'♥':'♡';toast(wish.has(id)?'Saved to your wishlist ♥':'Removed from wishlist')});
+ $$('[data-book]').forEach(b=>b.onclick=()=>openRoom(+b.dataset.book));
+}
+$('#memberSwitch').onclick=()=>{member=!member;const sw=$('#memberSwitch');sw.classList.toggle('on',member);sw.setAttribute('aria-checked',member);
+ $('#memberState').textContent=member?'On — saving 18%':'Off — standard prices';render();
+ toast(member?'Member prices on — 18% saved on every room ✦':'Member prices off — standard rates shown')};
+$$('#filters .chip').forEach(c=>c.onclick=()=>{$$('#filters .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');filter=c.dataset.f;render()});
+$('#sortSel').onchange=render;$('#cin').onchange=()=>{syncDates();render()};$('#cout').onchange=()=>{syncDates();render()};$('#guests').onchange=render;
+$('#searchBtn').onclick=()=>{
+ if(!$('#dest').value.trim()){toast('Where to? Tell us a destination first 🛏️');return}
+ if(new Date($('#cout').value)<=new Date($('#cin').value)){toast('Check-out must be after check-in — even we cannot bend time');return}
+ $('#roomsFor').textContent=$('#dest').value.trim();render();
+ document.querySelector('#rooms').scrollIntoView({behavior:'smooth'});
+ toast(`Stays in ${$('#dest').value.trim()} · ${nights()} nights · ${member?'member prices applied ✦':'standard prices'}`)};
+syncDates();render();
+
+/* booking modal */
+let cur=null;
+function openRoom(id){cur=rooms[id];const n=nights(),p=price(cur);
+ $('#mImg').src=cur.img;$('#mImg').alt=cur.alt;$('#mWhere').textContent=cur.where;$('#mTitle').textContent=cur.name;
+ $('#mMeta').textContent=`★ ${cur.rating.toFixed(1)} (${cur.reviews.toLocaleString()} reviews) · ${$('#cin').value} → ${$('#cout').value} · ${$('#guests').value}`;
+ $('#mBill').innerHTML=`
+  <div><span>$${p} × ${n} night${n>1?'s':''}${member?' (member rate)':''}</span><span>$${(p*n).toLocaleString()}</span></div>
+  ${member?`<div class="save"><span>Suite Circle saving (18%)</span><span>−$${((cur.price-p)*n).toLocaleString()}</span></div>`:''}
+  <div><span>Breakfast in bed</span><span class="save">Included</span></div>
+  <div><span>Taxes &amp; fees</span><span class="save">Included</span></div>
+  <div class="tot"><span>Total due at hotel</span><span>$${(p*n).toLocaleString()}</span></div>`;
+ $('#modal').classList.add('show');document.body.style.overflow='hidden'}
+function closeModal(){$('#modal').classList.remove('show');document.body.style.overflow=''}
+$('#confirmBtn').onclick=()=>{closeModal();toast(`Booked: ${cur.name} for ${nights()} nights — confirmation sent, pay at the hotel 🛎️`)};
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* faq */
+const faqs=[['How does the member price work?','Join Suite Circle free (30 seconds, no card) and 18% comes off every rate immediately — including tonight. The toggle at the top of this page shows exactly what members pay versus standard rates.'],
+['What is the cancellation policy?','Free cancellation until 48 hours before check-in on every rate, member or not. Cancel in two taps from your confirmation email; refunds land within 3–5 business days. No phone call required, ever.'],
+['Do I pay now or at the hotel?','At the hotel. We hold your room with no prepayment and no card charge. If your plans change, cancel free up to 48 hours before arrival.'],
+['What is the best-rate promise?','Find the same room, same dates, cheaper anywhere within 24 hours of booking and we refund double the difference. We can offer this because member prices are genuinely the lowest.'],
+['Can I request early check-in or a high floor?','Yes — add requests during booking and the hotel confirms by message before arrival. Gold members get guaranteed 2pm late checkout and priority on room preferences.']];
+$('#faqList').innerHTML=faqs.map(f=>`<div class="acc"><button aria-expanded="false">${f[0]}<span class="chev">▾</span></button><div class="ans"><p>${f[1]}</p></div></div>`).join('');
+$$('.acc button').forEach(b=>b.onclick=()=>{const a=b.parentElement,open=a.classList.contains('open');$$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!open){a.classList.add('open');b.setAttribute('aria-expanded','true')}});
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

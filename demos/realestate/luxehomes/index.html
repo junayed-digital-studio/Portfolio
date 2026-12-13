@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LuxeHomes — Private Residences, Quietly Extraordinary</title><meta name="description" content="Dark luxury real estate concept: editorial serif hero, cinematic showcase, featured listings, private viewing modal.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Jost,sans-serif;background:#17100b;color:#ece1cf;line-height:1.65;overflow-x:hidden}
+:root{--esp:#17100b;--esp2:#221710;--champ:#c9a45c;--champ2:#e6cd93;--ivory:#f4ecdc;--mut:#a8977d;--line:#3a2b1c}
+img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--champ);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}h1,h2,h3,.serif{font-family:"Cormorant Garamond",serif}
+header{position:sticky;top:0;z-index:50;background:rgba(23,16,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px}
+.nav nav{display:flex;gap:34px}.nav nav a{color:#cfc0a6;text-decoration:none;font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:500}.nav nav a:hover{color:var(--champ2)}
+.logo{text-align:center;font-family:"Cormorant Garamond",serif;font-size:29px;letter-spacing:.14em;color:var(--ivory)}
+.logo span{color:var(--champ)}.logo small{display:block;font-family:Jost;font-size:9px;letter-spacing:.52em;color:var(--mut);text-transform:uppercase;margin-top:-4px}
+.nav .right{display:flex;justify-content:flex-end}
+.btn{background:var(--champ);color:#1d1305;border:0;padding:14px 30px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px;transition:.3s;display:inline-block;text-decoration:none}
+.btn:hover{background:var(--ivory);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--ivory);border:1px solid #6b5636}.btn.ghost:hover{border-color:var(--champ);color:var(--champ2)}
+/* centred editorial hero */
+.hero{padding:84px 0 0;text-align:center;position:relative}
+.hero .rule{display:flex;align-items:center;justify-content:center;gap:18px;color:var(--champ);font-size:11.5px;letter-spacing:.42em;text-transform:uppercase}
+.hero .rule::before,.hero .rule::after{content:"";height:1px;width:72px;background:linear-gradient(90deg,transparent,var(--champ))}
+.hero .rule::after{background:linear-gradient(90deg,var(--champ),transparent)}
+h1{font-size:clamp(54px,7.4vw,108px);font-weight:500;line-height:1.02;margin:30px auto 24px;max-width:980px;color:var(--ivory)}
+h1 em{color:var(--champ2)}
+.hero p.lede{max-width:620px;margin:auto;color:var(--mut);font-size:17px}
+.hero-cta{display:flex;gap:14px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+.hero-img{margin-top:60px;position:relative}
+.hero-img .frame{aspect-ratio:21/9.5;overflow:hidden}.hero-img img{transform:scale(1.02);transition:transform 2.4s}.hero-img:hover img{transform:scale(1.08)}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,16,11,.25),transparent 35%,rgba(23,16,11,.72))}
+.hero-cap{position:absolute;z-index:2;left:0;right:0;bottom:30px;display:flex;justify-content:space-between;align-items:end;padding:0 40px;text-align:left;gap:20px;flex-wrap:wrap}
+.hero-cap h3{font-size:34px;font-weight:500;color:#fff;line-height:1.1}.hero-cap p{color:#e2d4b8;font-size:13.5px;letter-spacing:.14em;text-transform:uppercase}
+.hero-cap .price{font-family:"Cormorant Garamond",serif;font-size:38px;color:var(--champ2)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:34px 20px;text-align:center;border-right:1px solid var(--line)}.stats div:last-child{border-right:0}
+.stats b{font-family:"Cormorant Garamond",serif;font-size:42px;font-weight:500;color:var(--ivory);display:block;line-height:1}
+.stats span{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
+section{padding:96px 0}.sec-head{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:48px}
+h2{font-size:clamp(40px,4.8vw,64px);font-weight:500;line-height:1.08;color:var(--ivory)}h2 em{color:var(--champ2)}
+.eyebrow{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--champ);margin-bottom:16px}
+.sec-head p{max-width:390px;color:var(--mut)}
+/* cinematic showcase */
+.showcase{display:grid;grid-template-columns:1.65fr .85fr;gap:22px}
+.stage{position:relative;border-radius:4px;overflow:hidden;aspect-ratio:16/10.5;background:var(--esp2)}
+.stage img{position:absolute;inset:0;opacity:0;transition:opacity .9s,transform 6s;transform:scale(1.06)}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(15,9,5,.82))}
+.stage-cap{position:absolute;z-index:2;left:34px;right:34px;bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap}
+.stage-cap h3{font-size:38px;font-weight:500;color:#fff;line-height:1.1}.stage-cap p{color:#e2d4b8;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
+.stage-cap .price{font-family:"Cormorant Garamond",serif;font-size:34px;color:var(--champ2)}
+.thumbs{display:grid;gap:16px}
+.thumb{position:relative;border:1px solid var(--line);padding:0;background:var(--esp2);overflow:hidden;text-align:left;min-height:0;transition:.3s}
+.thumb img{position:absolute;inset:0;opacity:.55;transition:.4s}.thumb:hover img,.thumb.on img{opacity:.92}
+.thumb.on{border-color:var(--champ)}
+.thumb .in{position:relative;z-index:1;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;height:100%;min-height:118px}
+.thumb b{font-family:"Cormorant Garamond",serif;font-size:23px;font-weight:600;color:#fff;line-height:1.15}
+.thumb small{color:#e2d4b8;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px}
+/* listings */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
+.chip{border:1px solid var(--line);background:transparent;color:#cfc0a6;padding:11px 24px;letter-spacing:.16em;text-transform:uppercase;font-size:11.5px;font-weight:500;transition:.25s}
+.chip:hover{border-color:var(--champ)}.chip.on{background:var(--champ);color:#1d1305;border-color:var(--champ);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--esp2);border:1px solid var(--line);overflow:hidden;transition:.35s}.card:hover{transform:translateY(-6px);border-color:#6b5636}
+.card .ph{aspect-ratio:16/10.5;position:relative;overflow:hidden}.card .ph img{transition:transform .8s}.card:hover .ph img{transform:scale(1.07)}
+.card .tag{position:absolute;top:14px;left:14px;background:rgba(23,16,11,.82);border:1px solid rgba(201,164,92,.6);color:var(--champ2);font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:7px 13px}
+.card .bd{padding:26px}.card .loc{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--champ)}
+.card h3{font-size:29px;font-weight:600;color:var(--ivory);margin:6px 0 4px;line-height:1.15}
+.card p{font-size:14px;color:var(--mut)}
+.specs{display:flex;gap:18px;border-top:1px solid var(--line);margin-top:18px;padding-top:16px;font-size:13px;color:#cfc0a6;flex-wrap:wrap;letter-spacing:.04em}
+.card .foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px}
+.price{font-family:"Cormorant Garamond",serif;font-size:27px;color:var(--champ2);line-height:1}.price small{display:block;font-family:Jost;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);margin-top:4px}
+.viewbtn{background:none;border:1px solid #6b5636;color:var(--ivory);padding:11px 20px;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:600;transition:.25s}
+.viewbtn:hover{background:var(--champ);color:#1d1305;border-color:var(--champ)}
+/* editorial split */
+.editorial{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.editorial .ph{aspect-ratio:4/5;overflow:hidden;position:relative}
+.editorial .ph::after{content:"";position:absolute;inset:16px;border:1px solid rgba(230,205,147,.55);pointer-events:none}
+.editorial blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(28px,3.2vw,40px);font-style:italic;line-height:1.3;color:var(--ivory);margin:22px 0}
+.editorial p{color:var(--mut)}
+.sign{margin-top:28px;display:flex;gap:16px;align-items:center}.sign i{width:52px;height:52px;border-radius:50%;border:1px solid var(--champ);display:grid;place-items:center;font-style:normal;font-family:"Cormorant Garamond",serif;font-size:20px;color:var(--champ2)}
+.sign small{color:var(--mut);display:block}
+/* testi faq */
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.tcard{border:1px solid var(--line);background:var(--esp2);padding:34px}.stars{color:var(--champ);letter-spacing:4px}
+.tcard p{font-family:"Cormorant Garamond",serif;font-size:22px;font-style:italic;line-height:1.45;color:var(--ivory);margin:18px 0}
+.tcard small{color:var(--mut);letter-spacing:.14em;text-transform:uppercase;font-size:11px}.tcard b{display:block;color:var(--champ2);font-weight:500}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}.acc{border-top:1px solid var(--line)}
+.acc .item button{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:21px 4px;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;display:flex;justify-content:space-between;gap:18px;color:var(--ivory)}
+.acc .a{display:none;padding:0 4px 21px;color:var(--mut);font-size:14.5px}.acc .item.open .a{display:block}.pl{color:var(--champ);transition:.25s}.acc .item.open .pl{transform:rotate(45deg)}
+.cta{border:1px solid #6b5636;background:linear-gradient(130deg,#2a1c10,#17100b);padding:60px;text-align:center}
+.cta h2{max-width:680px;margin:auto}.cta p{color:var(--mut);max-width:520px;margin:18px auto 32px}
+footer{border-top:1px solid var(--line);padding:72px 0 104px;color:var(--mut)}footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}footer .cols>*{min-width:0}footer a{overflow-wrap:anywhere}
+footer h5{color:var(--champ2);font-size:11px;letter-spacing:.32em;text-transform:uppercase;margin-bottom:18px;font-weight:600}
+footer a{display:block;color:var(--mut);text-decoration:none;margin-bottom:11px;font-size:14px}footer a:hover{color:var(--ivory)}
+.fine{border-top:1px solid var(--line);margin-top:50px;padding-top:22px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+/* modal */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(10,6,3,.82);backdrop-filter:blur(6px);display:none;place-items:center;padding:22px}
+.modal.open{display:grid}
+.modal-card{background:#20150d;border:1px solid #6b5636;max-width:560px;width:100%;padding:44px;position:relative;max-height:92vh;overflow:auto}
+.modal-card h3{font-size:36px;font-weight:500;color:var(--ivory);line-height:1.15}
+.modal-card .sub{color:var(--mut);font-size:14.5px;margin:10px 0 26px}
+.modal .x{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ivory);font-size:16px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.fgrid label{font-size:10.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--champ);display:block}
+.fgrid input,.fgrid select{width:100%;margin-top:7px;background:#17100b;border:1px solid var(--line);color:var(--ivory);padding:13px 14px;font:inherit;font-size:14.5px}
+.fgrid .full{grid-column:1/-1}
+.formmsg{display:none;margin-top:20px;border-left:3px solid var(--champ);background:rgba(201,164,92,.1);padding:15px 18px;font-size:14.5px;color:#e8dcc0}
+.formmsg.show{display:block}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:var(--ivory);color:#241a05;padding:13px 26px;font-size:14px;font-weight:600;z-index:110;opacity:0;pointer-events:none;transition:.3s;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mbar{display:none}.reveal{opacity:0;transform:translateY(28px);transition:.8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:960px){.nav{grid-template-columns:auto 1fr}.nav nav{display:none}.logo{text-align:left}.hero-img .frame{aspect-ratio:4/3}
+.showcase,.editorial,.faq{grid-template-columns:1fr}.grid,.tgrid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:1fr 1fr}.stats div{border-bottom:1px solid var(--line)}
+section{padding:64px 0}footer .cols{grid-template-columns:1fr 1fr}.cta{padding:40px 24px}.modal-card{padding:34px 24px}.hero-cap{padding:0 22px}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(23,16,11,.97);border-top:1px solid var(--line);padding:11px 14px calc(11px + env(safe-area-inset-bottom));gap:9px}
+.mbar a,.mbar button{flex:1;text-align:center;color:var(--ivory);text-decoration:none;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;padding:13px;border:1px solid #6b5636;background:none}
+.mbar button{background:var(--champ);color:#1d1305;border-color:var(--champ)}}
+@media(max-width:600px){.grid,.tgrid,.fgrid{grid-template-columns:1fr}}
+</style></head><body>
+<header><div class="wrap nav">
+<nav><a href="#showcase">Showcase</a><a href="#collection">Collection</a><a href="#house">The House</a></nav>
+<div class="logo">LUXE<span>HOMES</span><small>Private Residences</small></div>
+<div class="right"><button class="btn ghost" data-open-modal style="padding:11px 22px">Private viewing</button></div>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div class="rule">Est. 2008 · By introduction &amp; appointment</div>
+<h1>Homes that whisper,<br><em>never shout.</em></h1>
+<p class="lede">LuxeHomes represents a small collection of exceptional residences — each privately vetted, each shown by appointment only, each unlike anything on the open market.</p>
+<div class="hero-cta"><a class="btn" href="#collection">View the collection</a><button class="btn ghost" data-open-modal>Request a private viewing</button></div>
+<div class="hero-img"><div class="frame"><img src="assets/mansion.jpg" alt="Luxury mansion at dusk with glowing windows and pool reflection"></div>
+<div class="hero-cap"><div><p>Residence of the season</p><h3>The Ashcombe Estate</h3></div><span class="price">$8.4M</span></div></div>
+<div class="stats">
+<div><b>$2.1B</b><span>Private sales placed</span></div><div><b>140+</b><span>Off-market residences</span></div>
+<div><b>17 yrs</b><span>Discreet representation</span></div><div><b>96%</b><span>Sold before public listing</span></div>
+</div></div></div>
+
+<section id="showcase"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Cinematic showcase</div><h2>Three residences,<br><em>one quiet standard</em></h2></div>
+<p>Select a residence to view it on the main stage. Full films and floor plans are shared after introduction.</p></div>
+<div class="showcase reveal">
+<div class="stage" id="stage">
+<div class="stage-cap"><div><p id="stageLoc"></p><h3 id="stageName"></h3></div><span class="price" id="stagePrice"></span></div>
+</div>
+<div class="thumbs" id="thumbs"></div>
+</div></div></section>
+
+<section id="collection" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">Featured listings</div><h2>The current <em>collection</em></h2></div>
+<p>Six residences presently available for private viewing. Prices guide only — terms by negotiation.</p></div>
+<div class="chips" id="typeChips"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<section id="house" style="padding-top:0"><div class="wrap editorial">
+<div class="ph reveal"><img src="assets/living.jpg" alt="Opulent dark luxury living room with champagne accents"></div>
+<div class="reveal"><div class="eyebrow">The house</div>
+<blockquote>“Luxury is not marble. It is the silence a well-made house keeps around your life.”</blockquote>
+<p>Founded by former architect Eleanor Vane, LuxeHomes handles fewer than forty residences a year — deliberately. Each is walked, measured and understood before a single photograph is taken, and most change hands without ever reaching a portal.</p>
+<div class="sign"><i>EV</i><span><b style="color:var(--ivory)">Eleanor Vane</b><small>Founder &amp; principal broker</small></span></div></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="eyebrow">In confidence</div><h2>Words from <em>closed doors</em></h2></div><p>Names withheld, as always.</p></div>
+<div class="tgrid">
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“They found us a house that was never for sale, at a price that was never advertised.”</p><b>Private buyer</b><small>Mayfair penthouse · $6.2M</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Three viewings, three serious buyers, one quiet signature. No portals, no press.”</p><b>Private seller</b><small>Country estate · $11M</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Eleanor talked us out of two houses before showing us the right one. That is the service.”</p><b>Private buyer</b><small>Lakeside villa · $4.8M</small></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap faq">
+<div class="reveal"><div class="eyebrow">Discretion, detailed</div><h2>Questions,<br><em>answered privately</em></h2></div>
+<div class="acc reveal" id="acc"></div></div>
+<div class="wrap" style="margin-top:70px"><div class="cta reveal">
+<div class="eyebrow">Private viewings</div><h2>See it as it deserves to be seen — <em>alone, unhurried</em></h2>
+<p>Champagne on arrival, the house to yourselves for one hour, and an advisor who knows every cornice.</p>
+<button class="btn" data-open-modal>Request a private viewing</button></div></div>
+</section>
+
+<footer><div class="wrap"><div class="cols">
+<div><div class="serif" style="font-size:30px;color:var(--ivory)">LUXE<span style="color:var(--champ)">HOMES</span></div>
+<p style="margin-top:13px;font-size:14px;max-width:310px">A private brokerage for exceptional residences. London · Geneva · Dubai.</p></div>
+<div><h5>Collection</h5><a href="#showcase">Showcase</a><a href="#collection">Featured listings</a><a href="#collection">Off-market register</a><a href="#house">Sell privately</a></div>
+<div><h5>The House</h5><a href="#house">Eleanor Vane</a><a href="#faq">Our process</a><a href="#faq">Discretion policy</a><a href="#faq">Careers</a></div>
+<div><h5>Contact</h5><a href="#faq">By introduction</a><a href="#faq">+44 20 7946 0000</a><a href="#faq">private@luxehomes.example</a></div>
+</div><div class="fine"><span>© 2026 LuxeHomes — concept demo site.</span><span style="letter-spacing:.24em;text-transform:uppercase;font-size:11px">Discretion assured</span></div></div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<div class="modal-card"><button class="x" id="modalX" aria-label="Close">✕</button>
+<div class="eyebrow">Private viewing</div><h3 id="modalTitle">Request your hour</h3>
+<p class="sub">Tell us which residence and when. An advisor confirms personally within one working day — never by automated email.</p>
+<form id="viewForm"><div class="fgrid">
+<label>Full name<input required id="vName" placeholder="Your name"></label>
+<label>Email<input required id="vEmail" type="email" placeholder="you@email.com"></label>
+<label>Residence<select id="vHome"></select></label>
+<label>Preferred time<select id="vTime"><option>Saturday morning</option><option>Saturday afternoon</option><option>Sunday morning</option><option>Weekday evening</option></select></label>
+<label class="full">Anything we should prepare?<input id="vNote" placeholder="e.g. floor plans, school distances, discreet arrival"></label>
+</div>
+<button class="btn" type="submit" style="width:100%;margin-top:24px">Send request</button>
+<div class="formmsg" id="formMsg" role="status"></div></form></div></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="mbar"><a href="#collection">Collection</a><button data-open-modal>Private viewing</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const SHOW=[
+{name:'The Ashcombe Estate',loc:'Surrey Hills · 9 bed · 14 acres',price:'$8.4M',img:'mansion'},
+{name:'Penthouse Lumière',loc:'Mayfair · Rooftop pool · Skyline',price:'$6.2M',img:'terrace'},
+{name:'Villa Serena',loc:'Lake District · Private jetty',price:'$4.8M',img:'villa'}];
+const stage=$('#stage');
+SHOW.forEach((s,i)=>{const im=document.createElement('img');im.src=`assets/${s.img}.jpg`;im.alt=s.name;if(!i)im.className='on';stage.prepend(im)});
+function setStage(i){$$('#stage img').forEach((im,j)=>im.classList.toggle('on',j===SHOW.length-1-i));
+ $('#stageName').textContent=SHOW[i].name;$('#stageLoc').textContent=SHOW[i].loc;$('#stagePrice').textContent=SHOW[i].price;
+ $$('.thumb').forEach((t,j)=>t.classList.toggle('on',j===i))}
+$('#thumbs').innerHTML=SHOW.map((s,i)=>`<button class="thumb${i?'':' on'}" data-i="${i}"><img src="assets/${s.img}.jpg" alt="">
+<span class="in"><small>${s.loc}</small><b>${s.name} · ${s.price}</b></span></button>`).join('');
+$$('.thumb').forEach(t=>t.onclick=()=>setStage(+t.dataset.i));
+setStage(0);
+let auto=setInterval(()=>{const cur=$$('.thumb').findIndex(t=>t.classList.contains('on'));setStage((cur+1)%SHOW.length)},6000);
+stage.addEventListener('pointerdown',()=>clearInterval(auto));
+const HOMES=[
+{name:'The Ashcombe Estate',loc:'Surrey Hills',type:'Estates',price:'$8.4M',img:'mansion',tag:'Residence of the season',desc:'Nine bedrooms, pool house, stabling and fourteen acres of old parkland.',beds:9,baths:8,sqft:'12,400 sq ft'},
+{name:'Penthouse Lumière',loc:'Mayfair, London',type:'Penthouses',price:'$6.2M',img:'terrace',tag:'Off-market',desc:'Full-floor penthouse, rooftop infinity pool, 270° skyline.',beds:4,baths:5,sqft:'4,900 sq ft'},
+{name:'Villa Serena',loc:'Lake District',type:'Villas',price:'$4.8M',img:'villa',tag:'Private jetty',desc:'Double-height glass hall, private jetty, boathouse guest suite.',beds:5,baths:4,sqft:'5,600 sq ft'},
+{name:'The Espresso Townhouse',loc:'Kensington, London',type:'Townhouses',price:'$5.5M',img:'living',tag:'New to collection',desc:'Five floors of walnut, marble and quiet, behind a discreet façade.',beds:5,baths:5,sqft:'4,200 sq ft'},
+{name:'Champagne Suite Residence',loc:'Geneva Old Town',type:'Penthouses',price:'$3.9M',img:'bedroom',tag:'By appointment',desc:'Silk-draped principal suite, lake glimpses, concierge building.',beds:3,baths:3,sqft:'2,800 sq ft'},
+{name:'The Marble Bath Villa',loc:'Dubai, Palm Crescent',type:'Villas',price:'$7.1M',img:'bath',tag:'Off-market',desc:'Spa wing, skyline soaking tub, staff quarters, private beach.',beds:6,baths:7,sqft:'8,900 sq ft'}];
+let type='All';
+function renderChips(){$('#typeChips').innerHTML=['All','Estates','Penthouses','Villas','Townhouses'].map(t=>`<button class="chip${t===type?' on':''}" data-t="${t}">${t}</button>`).join('');
+ $$('#typeChips .chip').forEach(b=>b.onclick=()=>{type=b.dataset.t;renderChips();render()})}
+function render(){$('#grid').innerHTML=HOMES.filter(h=>type==='All'||h.type===type).map(h=>`
+<article class="card"><div class="ph"><img src="assets/${h.img}.jpg" alt="${h.name}, ${h.loc}"><span class="tag">${h.tag}</span></div>
+<div class="bd"><span class="loc">${h.loc}</span><h3>${h.name}</h3><p>${h.desc}</p>
+<div class="specs"><span>${h.beds} bed</span><span>${h.baths} bath</span><span>${h.sqft}</span></div>
+<div class="foot"><span class="price">${h.price}<small>Guide price</small></span>
+<button class="viewbtn" data-view="${h.name}">Private viewing</button></div></div></article>`).join('');
+ $$('[data-view]').forEach(b=>b.onclick=()=>openModal(b.dataset.view))}
+renderChips();render();
+$('#vHome').innerHTML=HOMES.map(h=>`<option>${h.name}</option>`).join('')+'<option>Advise me — off-market register</option>';
+const modal=$('#modal');
+function openModal(home){if(home)$('#vHome').value=home;modal.classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow=''}
+$$('[data-open-modal]').forEach(b=>b.onclick=()=>openModal());
+$('#modalX').onclick=closeModal;modal.onclick=e=>{if(e.target===modal)closeModal()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+$('#viewForm').onsubmit=e=>{e.preventDefault();const m=$('#formMsg');m.classList.add('show');
+ m.innerHTML=`✓ Thank you, ${$('#vName').value.split(' ')[0]}. Your private viewing of <b>${$('#vHome').value}</b> (${$('#vTime').value.toLowerCase()}) is requested. An advisor will write personally to ${$('#vEmail').value} within one working day.`};
+const FAQ=[["Must I be introduced to view?","For off-market residences, yes — a brief introduction call first. Featured listings are open to any qualified buyer who books a private viewing."],["Are prices negotiable?","Guide prices reflect private valuations. Terms, inclusions and timing are negotiated discreetly through your advisor."],["Do you represent sellers quietly?","That is our founding service. Most LuxeHomes sales complete without public marketing, photography releases or portal listings."],["Can you source a home not listed?","Our off-market register holds 140+ residences whose owners will sell to the right buyer. Tell us the brief; we make the approach."],["What are your fees?","Sellers pay a success fee agreed in advance. Buyers pay nothing for viewings or introductions."]];
+$('#acc').innerHTML=FAQ.map(f=>`<div class="item"><button aria-expanded="false">${f[0]}<span class="pl">+</span></button><div class="a">${f[1]}</div></div>`).join('');
+$$('.acc .item button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=it.classList.contains('open');$$('.acc .item').forEach(x=>x.classList.remove('open'));if(!o)it.classList.add('open')});
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),3000)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

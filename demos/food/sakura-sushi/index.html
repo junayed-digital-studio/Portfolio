@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sakura Sushi — A Quiet Counter, Twelve Seats</title><meta name="description" content="Minimal Japanese editorial restaurant concept: chef's counter booking, seasonal menu tabs and gallery.">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:Inter,sans-serif;background:#faf7f2;color:#1c1a17;line-height:1.6;overflow-x:hidden}
+:root{--red:#c73e2e;--ink:#1c1a17;--paper:#faf7f2;--line:#e5ddd2;--mut:#7a7267}
+img{display:block;width:100%;height:100%;object-fit:cover}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.wrap{max-width:1240px;margin:auto;padding:0 28px}.serif{font-family:"Cormorant Garamond",serif}.jp{font-family:"Noto Serif JP",serif}
+header{position:sticky;top:0;z-index:50;background:rgba(250,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}.logo{display:flex;align-items:center;gap:11px;font-weight:700;letter-spacing:.14em;font-size:15px}
+.logo i{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-style:normal;font-family:"Noto Serif JP",serif}
+.nav nav{display:flex;gap:30px}.nav nav a{color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.04em}.nav nav a:hover{color:var(--red)}
+.btn{background:var(--ink);color:#fff;border:0;padding:12px 22px;border-radius:99px;font-weight:600;font-size:13.5px;transition:.25s}.btn:hover{background:var(--red);transform:translateY(-1px)}
+.btn.red{background:var(--red)}.btn.red:hover{background:var(--ink)}
+/* HERO editorial */
+.hero{position:relative;padding:64px 0 0}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start}
+.kicker{display:flex;align-items:center;gap:14px;font-size:11.5px;letter-spacing:.32em;text-transform:uppercase;color:var(--red);font-weight:700}
+.kicker::after{content:"";height:1px;width:64px;background:var(--red)}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(54px,7.2vw,104px);line-height:.98;margin:22px 0 24px}
+h1 em{font-style:italic;color:var(--red)}
+.hero p.lede{font-size:17.5px;color:#4c463e;max-width:520px}
+.hero-meta{display:flex;gap:36px;margin-top:36px;border-top:1px solid var(--line);padding-top:22px}
+.hero-meta b{font-family:"Cormorant Garamond",serif;font-size:30px;display:block;line-height:1}.hero-meta span{font-size:12px;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.hero-img{position:relative}.hero-img .frame{aspect-ratio:4/5;overflow:hidden}.hero-img img{transition:transform 1.2s}.hero-img:hover img{transform:scale(1.04)}
+.vert{position:absolute;top:8px;right:-44px;writing-mode:vertical-rl;font-family:"Noto Serif JP",serif;font-size:19px;letter-spacing:.5em;color:var(--ink)}
+.vert b{color:var(--red)}
+.caption{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding-top:12px;letter-spacing:.05em}
+.seal{position:absolute;left:-26px;bottom:52px;width:86px;height:86px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-size:10.5px;letter-spacing:.14em;font-weight:700;line-height:1.5;transform:rotate(-8deg);box-shadow:0 14px 30px rgba(199,62,46,.35)}
+/* booking bar */
+.bookbar{margin-top:58px;background:var(--ink);color:#f5efe6;border-radius:18px;padding:26px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:28px;align-items:center}
+.bookbar h3{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:500;line-height:1.15}.bookbar h3 small{display:block;font-family:Inter;font-size:12px;color:#b8ae9e;letter-spacing:.08em;margin-top:5px}
+.fields{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fields label{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#b8ae9e;display:block}
+.fields input,.fields select{width:100%;margin-top:6px;background:#2a2620;border:1px solid #453e33;color:#fff;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px}
+.bookmsg{grid-column:1/-1;font-size:14px;display:none;background:#2a2620;border-left:3px solid var(--red);padding:13px 16px;border-radius:0 10px 10px 0}.bookmsg.show{display:block}
+/* trust */
+.trust{display:flex;flex-wrap:wrap;gap:14px 44px;justify-content:center;padding:34px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut);letter-spacing:.05em}
+.trust b{color:var(--ink)}
+section{padding:88px 0}.sec-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:44px}
+h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(38px,4.6vw,60px);line-height:1.05}h2 em{color:var(--red)}
+.sec-head p{max-width:380px;color:var(--mut);font-size:15px}
+/* courses */
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.course{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:.3s}.course:hover{transform:translateY(-5px);box-shadow:0 24px 44px rgba(28,26,23,.1)}
+.course .ph{aspect-ratio:4/3;overflow:hidden}.course .bd{padding:24px}.course .no{font-family:"Noto Serif JP",serif;color:var(--red);font-size:13px;letter-spacing:.3em}
+.course h3{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;margin:6px 0}.course p{color:var(--mut);font-size:14px}
+.course .row{display:flex;justify-content:space-between;align-items:center;margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.price{font-weight:700;font-size:18px}.price small{color:var(--mut);font-weight:500;font-size:12px}
+.pick{background:none;border:1px solid var(--ink);border-radius:99px;padding:8px 16px;font-size:12.5px;font-weight:600;transition:.2s}.pick:hover,.pick.on{background:var(--red);border-color:var(--red);color:#fff}
+/* menu tabs */
+.menu-sec{background:#fff;border-block:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}.tab{border:1px solid var(--line);background:var(--paper);padding:11px 22px;border-radius:99px;font-weight:600;font-size:13.5px;transition:.2s}
+.tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.menu-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 64px}
+.mi{display:flex;justify-content:space-between;gap:20px;padding:18px 4px;border-bottom:1px dotted #d8cfc0}
+.mi h4{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}.mi h4 .jp{font-size:13px;color:var(--red);margin-left:8px;letter-spacing:.2em}
+.mi p{font-size:13.5px;color:var(--mut)}.mi .p{font-weight:700;white-space:nowrap;padding-top:4px}
+.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;background:#f7e3df;color:var(--red);padding:3px 8px;border-radius:99px;font-weight:700;vertical-align:middle;margin-left:8px}
+/* chef */
+.chef{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.chef .ph{aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative}
+.chef blockquote{font-family:"Cormorant Garamond",serif;font-size:clamp(26px,3vw,36px);line-height:1.3;font-style:italic;margin:20px 0}
+.chef p{color:#4c463e}.sign{margin-top:26px;display:flex;gap:16px;align-items:center}.sign .jp{font-size:26px}.sign small{display:block;color:var(--mut)}
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.gal button{border:0;padding:0;border-radius:14px;overflow:hidden;aspect-ratio:1;position:relative;background:none}
+.gal img{transition:transform .6s}.gal button:hover img{transform:scale(1.07)}
+.gal span{position:absolute;left:14px;bottom:12px;color:#fff;font-size:12px;font-weight:600;letter-spacing:.08em;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.lightbox{position:fixed;inset:0;background:rgba(20,17,14,.92);z-index:90;display:none;place-items:center;padding:28px}.lightbox.open{display:grid}
+.lightbox figure{max-width:760px;width:100%}.lightbox img{border-radius:16px;aspect-ratio:4/3}.lightbox figcaption{color:#e9e1d4;text-align:center;margin-top:16px;font-family:"Cormorant Garamond",serif;font-size:24px;font-style:italic}
+.lightbox .x{position:absolute;top:22px;right:26px;background:none;border:1px solid #6b6255;color:#fff;width:44px;height:44px;border-radius:50%;font-size:18px}
+/* testi + faq */
+.testi{background:var(--ink);color:#f2ece1}.testi h2 em{color:#e88}.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.tcard{border:1px solid #3a352c;border-radius:18px;padding:28px}.stars{color:#e8b34b;letter-spacing:3px}
+.tcard p{font-family:"Cormorant Garamond",serif;font-size:21px;font-style:italic;line-height:1.45;margin:16px 0}
+.tcard small{color:#a99e8c}.tcard b{display:block;font-size:14px}
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:64px}.acc{border-top:1px solid var(--line)}
+.acc button{width:100%;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;padding:20px 4px;font-weight:600;font-size:16px;display:flex;justify-content:space-between;gap:20px}
+.acc .a{display:none;padding:0 4px 20px;color:var(--mut);font-size:14.5px}.acc .item.open .a{display:block}.acc .item.open .pl{transform:rotate(45deg)}.pl{color:var(--red);transition:.25s;font-size:20px;line-height:1}
+.news{background:linear-gradient(120deg,#f3e7dc,#faf7f2);border:1px solid var(--line);border-radius:22px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
+.news form{display:flex;gap:10px}.news input{flex:1;border:1px solid var(--line);border-radius:99px;padding:14px 20px;font:inherit;background:#fff;min-width:0}
+footer{background:var(--ink);color:#cfc6b8;padding:70px 0 110px}footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px}
+footer h5{color:#fff;font-size:12px;letter-spacing:.24em;text-transform:uppercase;margin-bottom:18px}footer a{display:block;color:#cfc6b8;text-decoration:none;margin-bottom:10px;font-size:14px}footer a:hover{color:#fff}
+.foot-logo{font-family:"Cormorant Garamond",serif;font-size:34px;color:#fff}.fine{border-top:1px solid #3a352c;margin-top:48px;padding-top:22px;font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.mbar{display:none}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){.nav nav{display:none}.hero-grid,.chef,.faq,.news{grid-template-columns:1fr}.vert{display:none}.courses,.tgrid{grid-template-columns:1fr}.menu-grid{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}
+.bookbar{grid-template-columns:1fr}.fields{grid-template-columns:1fr 1fr}footer .cols{grid-template-columns:1fr 1fr}section{padding:60px 0}.news{padding:32px 24px}.news form{flex-direction:column}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:rgba(28,26,23,.96);padding:12px 16px calc(12px + env(safe-area-inset-bottom));gap:10px}
+.mbar a{flex:1;text-align:center;color:#fff;text-decoration:none;font-size:13px;font-weight:600;padding:12px;border:1px solid #4a4438;border-radius:99px}.mbar a:first-child{background:var(--red);border-color:var(--red)}}
+</style></head><body>
+<header><div class="wrap nav"><div class="logo"><i>桜</i>SAKURA&nbsp;SUSHI</div>
+<nav><a href="#courses">Omakase</a><a href="#menu">Menu</a><a href="#chef">Chef</a><a href="#gallery">Gallery</a><a href="#faq">Visit</a></nav>
+<a href="#book"><button class="btn red">Reserve a seat</button></a></div></header>
+
+<div class="wrap hero"><div class="hero-grid">
+<div><div class="kicker">Est. 2016 · Twelve seats · One counter</div>
+<h1>Silence,<br>rice, and<br><em>one perfect</em><br>piece at a time.</h1>
+<p class="lede">Sakura is a twelve-seat chef's counter where the menu is written each morning by the market — never printed, never repeated. Two seatings a night. No music. Just the knife.</p>
+<div class="hero-meta"><div><b>12</b><span>Counter seats</span></div><div><b>2</b><span>Seatings nightly</span></div><div><b>4.9★</b><span>2,314 reviews</span></div><div><b>14</b><span>Courses, omakase</span></div></div></div>
+<div class="hero-img"><div class="vert">桜のカウンター<b>。</b></div><div class="frame"><img src="assets/hero.jpg" alt="Nigiri and maki arranged on dark slate with sakura petals"></div>
+<div class="seal">CHEF'S<br>COUNTER<br>ONLY</div><div class="caption"><span>Fig. 01 — Tonight's first course</span><span class="jp">握り</span></div></div>
+</div>
+
+<div class="bookbar" id="book"><h3>Reserve the counter<small>Bookings open 30 days ahead · $40 deposit per guest</small></h3>
+<div class="fields">
+<label>Date<input type="date" id="bDate"></label>
+<label>Seating<select id="bTime"><option>17:30 — First</option><option>20:15 — Second</option></select></label>
+<label>Guests<select id="bGuests"><option>2 guests</option><option>1 guest</option><option>3 guests</option><option>4 guests</option></select></label>
+<label>Seat preference<select id="bSeat"><option>Chef's centre</option><option>Window end</option><option>Quiet corner</option></select></label>
+</div>
+<button class="btn red" id="bBtn">Check seats →</button>
+<div class="bookmsg" id="bMsg" role="status"></div></div>
+<div class="trust"><span>★ <b>4.9</b> from 2,314 diners</span><span><b>Fish flown in</b> Tue &amp; Fri mornings</span><span><b>No walk-ins</b> — counter only</span><span>Allergies noted <b>48h ahead</b></span></div>
+</div>
+
+<section id="courses"><div class="wrap">
+<div class="sec-head reveal"><div><div class="kicker">Three ways to sit</div><h2>Choose your <em>evening</em></h2></div><p>Every course is decided at dawn. These are the three shapes an evening at Sakura can take.</p></div>
+<div class="courses">
+<article class="course reveal"><div class="ph"><img src="assets/nigiri.jpg" alt="Salmon and tuna nigiri close up"></div><div class="bd"><div class="no">一 · ICHI</div><h3>The Short Course</h3><p>Eight pieces, miso, and the chef's pick of the day. In and out in fifty quiet minutes.</p><div class="row"><span class="price">$68 <small>/ guest</small></span><button class="pick" data-course="The Short Course">Select</button></div></div></article>
+<article class="course reveal"><div class="ph"><img src="assets/sashimi.jpg" alt="Sashimi platter with shiso leaves"></div><div class="bd"><div class="no">二 · NI</div><h3>Full Omakase</h3><p>Fourteen courses from sashimi to tamago, paced by the chef. Our signature since 2016.</p><div class="row"><span class="price">$145 <small>/ guest</small></span><button class="pick" data-course="Full Omakase">Select</button></div></div></article>
+<article class="course reveal"><div class="ph"><img src="assets/matcha.jpg" alt="Matcha dessert and sake cup on a wooden tray"></div><div class="bd"><div class="no">三 · SAN</div><h3>Omakase + Sake Pairing</h3><p>The full course with five pours chosen nightly, ending in matcha and warm sake.</p><div class="row"><span class="price">$210 <small>/ guest</small></span><button class="pick" data-course="Omakase + Sake Pairing">Select</button></div></div></article>
+</div></div></section>
+
+<section class="menu-sec" id="menu"><div class="wrap">
+<div class="sec-head reveal"><div><div class="kicker">À la carte · This week</div><h2>From the <em>morning market</em></h2></div><p>Prices per piece unless noted. The board changes when the fish runs out — usually by the second seating.</p></div>
+<div class="tabs" role="tablist">
+<button class="tab on" data-tab="nigiri">Nigiri 握り</button><button class="tab" data-tab="sashimi">Sashimi 刺身</button><button class="tab" data-tab="maki">Maki 巻き</button><button class="tab" data-tab="sweets">Sweets &amp; Sake</button></div>
+<div class="menu-grid" id="menuGrid"></div>
+</div></section>
+
+<section id="chef"><div class="wrap chef">
+<div class="ph reveal"><img src="assets/chef.jpg" alt="Chef's hands placing salmon nigiri on a wooden board"></div>
+<div class="reveal"><div class="kicker">The chef</div>
+<blockquote>“Rice is seasoned to be felt, not tasted. If you notice it, I have failed — and I start again.”</blockquote>
+<p>Chef Kenji Mori trained eleven years in Ginza before opening Sakura with a single counter and a borrowed knife roll. His rice is blended from two prefectures, his vinegar aged in cedar, and his menu rewritten every morning at 5 a.m.</p>
+<div class="sign"><span class="jp">森 健二</span><span><b>Kenji Mori</b><small>Chef &amp; founder · formerly Ginza, Tokyo</small></span></div></div>
+</div></section>
+
+<section id="gallery" style="padding-top:0"><div class="wrap">
+<div class="sec-head reveal"><div><div class="kicker">Gallery</div><h2>Inside the <em>quiet room</em></h2></div><p>Tap any frame to view it larger. Photography by our guests, with permission.</p></div>
+<div class="gal" id="gal"></div></div></section>
+
+<section class="testi"><div class="wrap">
+<div class="sec-head reveal"><div><div class="kicker" style="color:#e88">Guest book</div><h2>Whispered <em>praise</em></h2></div><p style="color:#a99e8c">4.9 average across 2,314 verified reservations.</p></div>
+<div class="tgrid">
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“The toro course silenced our whole side of the counter. Nobody reached for a phone for two hours.”</p><b>Amelia R.</b><small>Anniversary seating · March</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“I've eaten omakase in Tokyo and New York. Sakura's rice is the one I think about on the flight home.”</p><b>Daniel K.</b><small>Food writer · Full Omakase</small></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Booked the sake pairing for my father's 70th. Chef Mori remembered his name, his pace, everything.”</p><b>Priya S.</b><small>Sake pairing · February</small></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap faq">
+<div class="reveal"><div class="kicker">Before you sit</div><h2>Questions,<br><em>answered quietly</em></h2><p style="color:var(--mut);margin-top:18px">14 Lantern Lane · Tue–Sat<br>Seatings 17:30 &amp; 20:15<br>hello@sakurasushi.example</p></div>
+<div class="acc reveal" id="acc"></div></div>
+<div class="wrap" style="margin-top:64px"><div class="news reveal"><div><h2 style="font-size:36px">The first of the month, <em>first seats</em></h2><p style="color:var(--mut)">One letter monthly: new courses, sake arrivals, and 24-hour early booking.</p></div>
+<form id="newsForm"><input type="email" required placeholder="your@email.com" aria-label="Email address"><button class="btn red" type="submit">Join the list</button></form></div>
+<p id="newsMsg" role="status" style="margin-top:14px;color:var(--red);font-weight:600"></p></div>
+</section>
+
+<footer><div class="wrap"><div class="cols">
+<div><div class="foot-logo">Sakura <span class="jp" style="color:#e88">桜</span></div><p style="margin-top:14px;font-size:14px;max-width:300px">A twelve-seat chef's counter. Two seatings a night, Tuesday to Saturday.</p></div>
+<div><h5>Visit</h5><a href="#book">Reservations</a><a href="#courses">Omakase courses</a><a href="#menu">This week's menu</a><a href="#gallery">Gallery</a></div>
+<div><h5>House rules</h5><a href="#faq">Cancellations</a><a href="#faq">Allergies</a><a href="#faq">Children at the counter</a><a href="#faq">Photography</a></div>
+<div><h5>Find us</h5><a href="#faq">14 Lantern Lane</a><a href="#faq">Tue–Sat · 17:30 / 20:15</a><a href="#faq">+1 (555) 014-2016</a></div>
+</div><div class="fine"><span>© 2026 Sakura Sushi — concept demo site.</span><span class="jp">ありがとうございました</span></div></div></footer>
+
+<div class="lightbox" id="lb"><button class="x" id="lbX" aria-label="Close">✕</button><figure><img id="lbImg" src="" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+<div class="mbar"><a href="#book">Reserve a seat</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a></div>
+
+<script>
+const MENU={
+nigiri:[["Otoro","大トロ","Fatty tuna belly, brushed nikiri, fresh wasabi",14,"Chef's pick"],["Salmon","サーモン","King salmon, yuzu zest, sea salt",7,""],["Hamachi","はまち","Yellowtail, pickled jalapeño, ponzu",8,""],["Uni","うに","Hokkaido sea urchin, nori crisp",16,"Limited"],["Anago","あなご","Sea eel, sweet glaze, sansho pepper",9,""],["Tamago","玉子","Layered egg, castella style — always last",5,""]],
+sashimi:[["Mori Platter","盛り合わせ","Chef's five-fish selection, serves two",48,"For two"],["Tuna Trio","まぐろ","Akami, chutoro and otoro side by side",36,""],["Salmon & Ikura","いくら","Salmon sashimi, salmon roe, shiso",24,""],["Hirame","ひらめ","Fluke, grated daikon, ponzu pearls",22,""],["Saba","さば","Cured mackerel, ginger, scallion",18,""]],
+maki:[["Sakura Roll","桜巻き","Tuna, avocado, pickled sakura leaf",19,"Signature"],["Negitoro","ねぎとろ","Minced fatty tuna, scallion, warm rice",21,""],["Cucumber & Shiso","かっぱ","The palate cleanser, done properly",9,"Vegan"],["Salmon Skin","皮","Crisped skin, cucumber, eel glaze",14,""],["Futomaki","太巻き","Five fillings, thick-cut, weekend only",17,"Sat only"]],
+sweets:[["Matcha Soft Serve","抹茶","Ceremonial matcha, azuki, shiratama",11,""],["Warm Sake","熱燗","Junmai, served at 45°C in cedar masu",16,""],["Yuzu Sorbet","ゆず","Yuzu, shiso sugar, olive oil drop",9,""],["Sake Flight","飲み比べ","Three pours, dry to fragrant",28,""],["Roasted Tea","ほうじ茶","Hojicha, bottomless with dessert",6,""]]};
+const grid=document.getElementById('menuGrid');
+function renderMenu(k){grid.innerHTML=MENU[k].map(m=>`<div class="mi"><div><h4>${m[0]}<span class="jp">${m[1]}</span>${m[4]?`<span class="tag">${m[4]}</span>`:''}</h4><p>${m[2]}</p></div><span class="p">$${m[3]}</span></div>`).join('')}
+renderMenu('nigiri');
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));t.classList.add('on');renderMenu(t.dataset.tab)});
+let course='Full Omakase';
+document.querySelectorAll('.pick').forEach(b=>b.onclick=()=>{document.querySelectorAll('.pick').forEach(x=>{x.classList.remove('on');x.textContent='Select'});b.classList.add('on');b.textContent='Selected ✓';course=b.dataset.course;document.getElementById('book').scrollIntoView({behavior:'smooth'})});
+const d=document.getElementById('bDate');const tmr=new Date(Date.now()+864e5);d.min=tmr.toISOString().slice(0,10);d.value=d.min;
+document.getElementById('bBtn').onclick=()=>{
+ const guests=document.getElementById('bGuests').value,time=document.getElementById('bTime').value,seat=document.getElementById('bSeat').value;
+ const left=2+((d.value.charCodeAt(9)+time.length)%5);
+ const nice=new Date(d.value+'T12:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+ const m=document.getElementById('bMsg');m.classList.add('show');
+ m.innerHTML=`✓ <b>${left} seats remain</b> for ${nice}, ${time.split(' —')[0]} seating. Held for you: <b>${course}</b> · ${guests} · ${seat}. A confirmation link would be emailed to complete the $40/guest deposit.`;};
+const GAL=[["interior","The counter, before service"],["chef","Hands of the chef"],["hero","First course, tonight"],["sashimi","Sashimi, morning market"],["nigiri","Nigiri, up close"],["matcha","Matcha to finish"]];
+const gal=document.getElementById('gal');
+gal.innerHTML=GAL.map(g=>`<button data-img="assets/${g[0]}.jpg" data-cap="${g[1]}"><img src="assets/${g[0]}.jpg" alt="${g[1]}"><span>${g[1]}</span></button>`).join('');
+const lb=document.getElementById('lb');
+gal.querySelectorAll('button').forEach(b=>b.onclick=()=>{document.getElementById('lbImg').src=b.dataset.img;document.getElementById('lbImg').alt=b.dataset.cap;document.getElementById('lbCap').textContent=b.dataset.cap;lb.classList.add('open')});
+document.getElementById('lbX').onclick=()=>lb.classList.remove('open');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open')};
+const FAQ=[["How far ahead can I book?","Reservations open 30 days ahead at 10 a.m. on the first of each month. Newsletter members book 24 hours early."],["What is the cancellation policy?","Full deposit refund up to 72 hours before your seating; inside 72 hours the deposit becomes credit for a future visit."],["Can you handle allergies?","Yes — tell us 48 hours ahead and the chef rebuilds your course around it. Shellfish and gluten are the most common."],["Are children welcome?","Guests aged 10+ are welcome at the first seating, ordering the Short Course."],["Can I take photos?","Quiet photos of your own plate, yes. Flash and video calls, never — the counter stays calm."]];
+document.getElementById('acc').innerHTML=FAQ.map(f=>`<div class="item"><button aria-expanded="false">${f[0]}<span class="pl">+</span></button><div class="a">${f[1]}</div></div>`).join('');
+document.querySelectorAll('.acc .item button').forEach(b=>b.onclick=()=>{const it=b.parentElement,o=it.classList.contains('open');document.querySelectorAll('.acc .item').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!o){it.classList.add('open');b.setAttribute('aria-expanded','true')}});
+document.getElementById('newsForm').onsubmit=e=>{e.preventDefault();document.getElementById('newsMsg').textContent='✓ Welcome to the list — your first early-booking letter arrives on the 1st.';e.target.reset()};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

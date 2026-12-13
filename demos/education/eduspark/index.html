@@ -1,0 +1,374 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduSpark — Learn the skill. Land the job.</title>
+<meta name="description" content="EduSpark is a fictional online-courses concept: project-based courses with mentor reviews, career tracks and a 14-day money-back promise.">
+<link href="assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:Inter,system-ui,sans-serif;background:#f7f7fc;color:#191930;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--ind:#4f46e5;--ind2:#3730a3;--indsoft:#ecebff;--amber:#f59e0b;--amber2:#fbbf24;--ink:#191930;--mut:#67677f;--line:#e4e4f0;--green:#0e9f6e;--pink:#ec4899}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none}img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.disp{font-family:"Space Grotesk",Inter,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:22px;padding:14px 0}
+.logo{font-family:"Space Grotesk";font-size:27px;font-weight:700;letter-spacing:-.03em;color:var(--ind2)}.logo i{font-style:normal;color:var(--amber)}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.3em;font-weight:800;color:var(--mut)}
+nav.main{display:flex;gap:4px}nav.main a{padding:9px 13px;border-radius:10px;font-weight:600;font-size:14.5px}nav.main a:hover{background:var(--indsoft);color:var(--ind2)}
+.hsearch{flex:1;max-width:380px;display:flex;align-items:center;gap:9px;background:#f1f1f9;border:1.5px solid transparent;border-radius:40px;padding:10px 18px;transition:.2s}
+.hsearch:focus-within{background:#fff;border-color:var(--ind);box-shadow:0 0 0 4px var(--indsoft)}
+.hsearch input{border:0;background:none;outline:0;font:600 14.5px Inter;width:100%;color:var(--ink)}
+.head .sp{flex:1}
+.cartbtn{position:relative;width:46px;height:46px;border-radius:14px;background:var(--indsoft);font-size:20px}
+.cartn{position:absolute;top:-6px;right:-6px;background:var(--pink);color:#fff;font-size:11.5px;font-weight:800;min-width:21px;height:21px;border-radius:20px;display:grid;place-items:center;padding:0 5px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ind);color:#fff;font-weight:800;padding:13px 25px;border-radius:14px;transition:.2s;box-shadow:0 12px 28px rgba(79,70,229,.35)}.btn:hover{background:var(--ind2);transform:translateY(-1px)}
+.btn.amber{background:var(--amber);color:#2b1a00;box-shadow:0 12px 28px rgba(245,158,11,.4)}.btn.amber:hover{background:var(--amber2)}
+.btn.line{background:#fff;color:var(--ind2);box-shadow:inset 0 0 0 1.5px var(--line)}
+.hero{padding:44px 0 10px;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 88% -40px,#e0e7ff,transparent 70%),radial-gradient(520px 300px at 4% 30%,#fef3c7,transparent 70%);pointer-events:none}
+.bento{position:relative;display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:auto auto;gap:18px}
+.cell{background:#fff;border:1px solid var(--line);border-radius:28px;padding:32px;overflow:hidden;position:relative}
+.cell.main{grid-row:span 2;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(150deg,#fff,#f0efff)}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--indsoft);color:var(--ind2);font-weight:800;font-size:12.5px;padding:7px 15px;border-radius:30px;width:fit-content}
+.eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--green)}
+h1{font-family:"Space Grotesk";font-size:clamp(40px,4.6vw,62px);line-height:1.03;letter-spacing:-.035em;color:#14142e;margin:20px 0 16px}
+h1 em{font-style:normal;color:var(--ind)}h1 .hl{box-shadow:inset 0 -15px 0 #fde68a}
+.hero p.sub{font-size:17.5px;line-height:1.6;color:var(--mut);max-width:470px}
+.hero-cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.hero-proof{display:flex;align-items:center;gap:13px;margin-top:26px;font-size:13.5px;color:var(--mut);font-weight:600}
+.avas{display:flex}.avas span{width:36px;height:36px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;color:#fff;font-weight:800;font-size:12px;margin-left:-9px}.avas span:first-child{margin-left:0}
+.cell.photo{padding:0;min-height:250px}.cell.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cell.photo .tag{position:absolute;z-index:2;left:18px;bottom:18px;background:rgba(255,255,255,.94);border-radius:16px;padding:11px 16px;font-size:13px;font-weight:700;color:var(--ink);box-shadow:0 14px 34px rgba(0,0,0,.18)}
+.cell.photo .tag b{color:var(--ind)}
+.cell.live{background:var(--ind2);color:#e3e1ff;border:0}
+.cell.live .k{font-size:11.5px;letter-spacing:.18em;font-weight:800;color:var(--amber2);text-transform:uppercase}
+.cell.live h3{font-family:"Space Grotesk";font-size:23px;color:#fff;margin:10px 0 6px;line-height:1.25}
+.cell.live p{font-size:14px;color:#b9b5f2;line-height:1.55}
+.live-row{display:flex;align-items:center;gap:12px;margin-top:18px}
+.pulse{width:11px;height:11px;border-radius:50%;background:#f87171;box-shadow:0 0 0 0 rgba(248,113,113,.6);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 11px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.cell.stat{display:flex;flex-direction:column;justify-content:center}
+.cell.stat b{font-family:"Space Grotesk";font-size:44px;letter-spacing:-.03em;color:#14142e}.cell.stat b i{font-style:normal;color:var(--amber)}
+.cell.stat span{color:var(--mut);font-size:14px;line-height:1.5;margin-top:5px}
+.cell.progress{display:flex;align-items:center;gap:20px}
+.ring{width:104px;height:104px;flex:none;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:11}.ring .bgc{stroke:var(--indsoft)}.ring .fgc{stroke:var(--ind);stroke-linecap:round;stroke-dasharray:289;stroke-dashoffset:289;transition:stroke-dashoffset 1.4s ease}
+.ring-wrap{position:relative}.ring-wrap b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Space Grotesk";font-size:22px;color:var(--ind2)}
+.cell.progress h3{font-size:17px;margin-bottom:5px}.cell.progress p{color:var(--mut);font-size:13.5px;line-height:1.55}
+.logos{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:30px 0 4px;color:var(--mut);font-size:13.5px;font-weight:700}
+.logos .lg{font-family:"Space Grotesk";font-size:19px;color:#9a9ab2;font-weight:700;letter-spacing:-.02em}
+section{padding:72px 0 6px}.sec-head{display:flex;align-items:end;gap:22px;margin-bottom:28px;flex-wrap:wrap}
+.kicker{font-size:12px;letter-spacing:.22em;font-weight:800;color:var(--ind);text-transform:uppercase}
+h2{font-family:"Space Grotesk";font-size:clamp(30px,3.8vw,46px);letter-spacing:-.03em;line-height:1.08;margin-top:9px;color:#14142e}
+h2 em{font-style:normal;color:var(--amber)}
+.sec-head p{color:var(--mut);max-width:440px;line-height:1.6}.sec-head .sp{flex:1}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.cat{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:22px 16px;text-align:left;transition:.2s}
+.cat:hover{transform:translateY(-4px);border-color:var(--ind);box-shadow:0 18px 38px rgba(79,70,229,.14)}
+.cat.on{border-color:var(--ind);background:var(--indsoft)}
+.cat .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;margin-bottom:13px}
+.cat b{display:block;font-size:15.5px;color:#14142e}.cat span{font-size:12.5px;color:var(--mut)}
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{padding:9px 18px;border-radius:30px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:13.5px;color:var(--mut)}
+.chip:hover{border-color:var(--ind);color:var(--ind2)}.chip.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.filters select{margin-left:auto;border:1.5px solid var(--line);border-radius:30px;padding:9px 16px;font:700 13.5px Inter;color:var(--ind2);background:#fff}
+.count-note{font-size:13.5px;color:var(--mut);margin-bottom:20px}.count-note b{color:var(--ind2)}
+.courses{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.course{background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.course:hover{transform:translateY(-6px);box-shadow:0 28px 54px rgba(25,25,70,.15)}
+.course .ph{height:196px;position:relative;overflow:hidden}.course .ph img{width:100%;height:100%;object-fit:cover;transition:.55s}.course:hover .ph img{transform:scale(1.07)}
+.lvl{position:absolute;top:14px;left:14px;background:rgba(20,20,46,.88);color:#fff;font-weight:800;font-size:11.5px;padding:6px 12px;border-radius:20px}
+.best{position:absolute;top:14px;right:14px;background:var(--amber);color:#2b1a00;font-weight:800;font-size:11.5px;padding:6px 12px;border-radius:20px}
+.course .bd{padding:21px;display:flex;flex-direction:column;flex:1}
+.course .cat-l{font-size:11.5px;letter-spacing:.16em;font-weight:800;color:var(--ind);text-transform:uppercase}
+.course h3{font-size:19.5px;line-height:1.3;margin:8px 0 8px;color:#14142e}
+.course .by{color:var(--mut);font-size:13.5px}
+.course .meta{display:flex;gap:13px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:14px 0;padding-top:14px;border-top:1px dashed var(--line)}
+.course .meta b{color:var(--amber)}.course .meta .rt{color:var(--ink);font-weight:800}
+.course .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto}
+.was{text-decoration:line-through;color:var(--mut);font-size:13.5px;margin-right:6px}.amt{font-family:"Space Grotesk";font-size:27px;font-weight:700;color:#14142e}
+.add{background:var(--indsoft);color:var(--ind2);font-weight:800;padding:11px 18px;border-radius:12px;transition:.18s}.add:hover{background:var(--ind);color:#fff}.add.in{background:#e2f6ec;color:#067a4e}
+.empty{grid-column:1/-1;text-align:center;padding:52px 20px;color:var(--mut);background:#fff;border:1.5px dashed var(--line);border-radius:24px}
+.tracks{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.track{border-radius:26px;padding:32px;color:#fff;position:relative;overflow:hidden;min-height:270px;display:flex;flex-direction:column}
+.track h3{font-family:"Space Grotesk";font-size:27px;line-height:1.2;margin:12px 0 10px}.track p{font-size:14.5px;line-height:1.6;opacity:.92;flex:1}
+.track .k{font-size:11.5px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;opacity:.85}
+.track .foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;font-weight:800}
+.track button{background:rgba(255,255,255,.2);color:#fff;font-weight:800;padding:10px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.45)}.track button:hover{background:#fff;color:#14142e}
+.mentors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.mentor{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px 22px;text-align:center}
+.mentor .ava{width:78px;height:78px;border-radius:26px;margin:0 auto 16px;display:grid;place-items:center;font-family:"Space Grotesk";font-size:27px;font-weight:700;color:#fff}
+.mentor h3{font-size:18px}.mentor .role{color:var(--ind);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:5px 0 10px}
+.mentor p{color:var(--mut);font-size:13.5px;line-height:1.6}
+.pricing-toggle{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:30px;font-weight:800}
+.switch{width:58px;height:32px;border-radius:30px;background:#d6d6ea;position:relative;transition:.25s}
+.switch:after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.25s;box-shadow:0 3px 8px rgba(0,0,0,.2)}
+.switch.on{background:var(--ind)}.switch.on:after{left:30px}
+.save-tag{background:#e2f6ec;color:#067a4e;font-size:12px;padding:4px 11px;border-radius:20px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:stretch}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:28px;padding:34px;display:flex;flex-direction:column;position:relative}
+.plan.hot{border-color:var(--ind);box-shadow:0 30px 60px rgba(79,70,229,.2);transform:translateY(-10px)}
+.plan .pop{position:absolute;top:-15px;left:50%;transform:translateX(-50%);background:var(--amber);color:#2b1a00;font-weight:800;font-size:12px;padding:6px 16px;border-radius:20px;white-space:nowrap}
+.plan h3{font-family:"Space Grotesk";font-size:21px}.plan .desc{color:var(--mut);font-size:14px;line-height:1.55;margin:8px 0 20px}
+.plan .price{font-family:"Space Grotesk";font-size:50px;font-weight:700;letter-spacing:-.03em;color:#14142e}.plan .per{color:var(--mut);font-size:14px}
+.plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:11px;flex:1}.plan li{font-size:14.5px;color:#3c3c55;display:flex;gap:10px}.plan li:before{content:"✓";color:var(--green);font-weight:800}
+.plan .btn{justify-content:center}
+.testi{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px}
+.stars{color:var(--amber);letter-spacing:3px}.tcard p{line-height:1.68;color:#3c3c55;margin:14px 0 20px}
+.who{display:flex;gap:12px;align-items:center}.who .ava{width:47px;height:47px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:var(--ind)}
+.who b{display:block}.who span{font-size:12.5px;color:var(--mut)}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:44px;align-items:start}
+.acc{background:#fff;border:1px solid var(--line);border-radius:18px;margin-bottom:12px;overflow:hidden}
+.acc button{width:100%;text-align:left;padding:19px 22px;font-weight:800;display:flex;justify-content:space-between;gap:14px;font-size:15.5px;color:#14142e}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .35s}.acc .ans p{padding:0 22px 20px;color:var(--mut);line-height:1.65;font-size:14.5px}
+.acc.open .ans{max-height:230px}.acc .chev{color:var(--ind);transition:.3s}.acc.open .chev{transform:rotate(180deg)}
+.cta{background:linear-gradient(125deg,var(--ind2),var(--ind) 65%);border-radius:30px;color:#e3e1ff;padding:54px;text-align:center;position:relative;overflow:hidden}
+.cta:after{content:"✦";position:absolute;left:36px;top:4px;font-size:120px;color:rgba(251,191,36,.16)}
+.cta h2{color:#fff}.cta p{margin:14px auto 28px;max-width:520px;line-height:1.65;color:#c7c3f7;position:relative;z-index:2}
+footer{background:#14142e;color:#a3a3c2;margin-top:88px;padding:62px 0 0}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px;padding-bottom:44px}
+footer h4{color:#fff;margin-bottom:16px;font-size:15px}footer a{display:block;padding:5px 0;font-size:14px}footer a:hover{color:#fff}
+footer .logo{color:#fff}.fbot{border-top:1px solid rgba(255,255,255,.13);padding:20px 0;font-size:13px;display:flex;gap:18px;flex-wrap:wrap}.fbot .sp{flex:1}
+.reveal{opacity:0;transform:translateY(26px);transition:.7s ease}.reveal.in{opacity:1;transform:none}
+.toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,90px);background:#14142e;color:#fff;padding:15px 24px;border-radius:16px;font-weight:700;z-index:130;transition:.4s;box-shadow:0 24px 50px rgba(0,0,0,.3);max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(410px,94vw);background:#fff;z-index:110;transform:translateX(105%);transition:.38s ease;box-shadow:-30px 0 70px rgba(20,20,60,.25);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.scrim{position:fixed;inset:0;background:rgba(20,20,46,.5);z-index:105;opacity:0;pointer-events:none;transition:.3s}.scrim.show{opacity:1;pointer-events:auto}
+.drawer .dh{padding:24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.drawer .dh h3{font-family:"Space Grotesk";font-size:22px}
+.drawer .items{flex:1;overflow:auto;padding:18px 24px;display:grid;gap:14px;align-content:start}
+.citem{display:flex;gap:14px;background:#f7f7fc;border:1px solid var(--line);border-radius:16px;padding:13px}
+.citem img{width:74px;height:64px;object-fit:cover;border-radius:11px}
+.citem b{font-size:14px;line-height:1.35;display:block}.citem span{font-size:13px;color:var(--mut)}
+.citem .rm{margin-left:auto;color:#c0392b;font-weight:800;align-self:start}
+.drawer .df{padding:22px 24px;border-top:1px solid var(--line)}
+.drawer .df .row{display:flex;justify-content:space-between;font-size:15px;padding:5px 0;color:var(--mut)}
+.drawer .df .tot{font-weight:800;color:#14142e;font-size:18px;border-top:1.5px dashed var(--line);margin-top:9px;padding-top:13px}
+.mbar{display:none}
+@media(max-width:1060px){nav.main{display:none}.bento{grid-template-columns:1fr 1fr}.cell.main{grid-column:span 2}.cats{grid-template-columns:repeat(3,1fr)}.courses,.tracks,.plans,.testi{grid-template-columns:repeat(2,1fr)}.mentors{grid-template-columns:repeat(2,1fr)}.plan.hot{transform:none}.faq{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.wrap{padding:0 18px}.hsearch{display:none}.bento{grid-template-columns:1fr}.cell.main{grid-column:auto}.cell{padding:26px 22px}.cats{grid-template-columns:repeat(2,1fr)}.courses,.tracks,.plans,.testi,.mentors{grid-template-columns:1fr}.cta{padding:38px 22px}body{padding-bottom:66px}
+.mbar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:70;padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.mbar a{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}.mbar a b{display:block;font-size:19px}.mbar a.on{color:var(--ind)}}
+</style></head><body>
+<header><div class="wrap head">
+<a class="logo" href="#">Edu<i>Spark</i><small>LEARN · BUILD · HIRED</small></a>
+<nav class="main"><a href="#courses">Courses</a><a href="#tracks">Career tracks</a><a href="#mentors">Mentors</a><a href="#pricing">Pricing</a></nav>
+<div class="hsearch">🔍<input id="hSearch" type="search" placeholder="Search courses, skills, mentors…" aria-label="Search courses"></div>
+<span class="sp"></span>
+<button class="cartbtn" id="cartBtn" aria-label="Open cart">🛒<span class="cartn" id="cartN">0</span></button>
+<button class="btn" onclick="document.querySelector('#pricing').scrollIntoView({behavior:'smooth'})">Start free</button>
+</div></header>
+
+<div class="hero"><div class="wrap">
+<div class="bento">
+<div class="cell main">
+<span class="eyebrow"><span class="dot"></span> 2,418 learners online right now</span>
+<h1>Learn the skill.<br><span class="hl">Build the thing.</span><br><em>Land the job.</em></h1>
+<p class="sub">Project-based courses with mentor code reviews, career tracks that end in interviews, and certificates employers actually recognise.</p>
+<div class="hero-cta"><button class="btn amber" onclick="document.querySelector('#courses').scrollIntoView({behavior:'smooth'})">Browse courses ↓</button>
+<button class="btn line" onclick="toast('Free plan activated — first lesson of any course is on us ✦')">Try free for 7 days</button></div>
+<div class="hero-proof"><div class="avas"><span style="background:#4f46e5">AR</span><span style="background:#ec4899">SM</span><span style="background:#f59e0b">JK</span><span style="background:#0e9f6e">TP</span></div>
+<span><b style="color:var(--ink)">480,000+ learners</b> · ★ 4.8 average course rating</span></div>
+</div>
+<div class="cell photo"><img src="assets/hero.jpg" alt="Learner studying on a laptop with headphones at a bright desk">
+<div class="tag">🎓 <b>12,400 graduates</b> hired in 2026</div></div>
+<div class="cell live"><span class="k">● Live now</span><h3>React Server Components, explained with a real store</h3>
+<p>with mentor Dana Osei · Q&amp;A in the last 20 minutes</p>
+<div class="live-row"><span class="pulse"></span><b id="liveCount">1,284 watching</b>
+<button class="btn amber" style="margin-left:auto;padding:10px 18px" onclick="toast('Seat saved — join link sent to your inbox 🎥')">Join free</button></div></div>
+<div class="cell stat"><b>94<i>%</i></b><span>of career-track graduates get an interview within 90 days of finishing</span></div>
+<div class="cell progress"><div class="ring-wrap"><svg class="ring" viewBox="0 0 104 104"><circle class="bgc" cx="52" cy="52" r="46"></circle><circle class="fgc" id="ringFg" cx="52" cy="52" r="46"></circle></svg><b>78%</b></div>
+<div><h3>Your week, on track</h3><p>5 of 6 lessons done. One project review left to keep your 21-day streak alive 🔥</p></div></div>
+</div>
+<div class="logos"><span>Graduates hired at</span><span class="lg">Northwind</span><span class="lg">Helios</span><span class="lg">Craftly</span><span class="lg">Datawise</span><span class="lg">Fernbank</span><span class="lg">Orbital</span></div>
+</div></div>
+
+<section id="categories" style="padding-top:44px"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Categories</span><h2>What will you <em>spark</em> today?</h2></div></div>
+<div class="cats" id="catGrid"></div>
+</div></section>
+
+<section id="courses"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Course catalogue</span><h2>Courses people <em>actually finish</em></h2></div><span class="sp"></span><p>Every course is project-based with mentor feedback — which is why our completion rate is 71%, not the industry-standard 8%.</p></div>
+<div class="filters" id="filters">
+<button class="chip on" data-f="all">All courses</button><button class="chip" data-f="dev">Development</button><button class="chip" data-f="design">Design</button><button class="chip" data-f="data">Data &amp; AI</button><button class="chip" data-f="business">Business</button><button class="chip" data-f="marketing">Marketing</button>
+<select id="sortSel" aria-label="Sort courses"><option value="pop">Most popular</option><option value="rate">Top rated</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
+</div>
+<p class="count-note" id="countNote"></p>
+<div class="courses" id="courseGrid"></div>
+</div></section>
+
+<section id="tracks"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Career tracks</span><h2>From zero to <em>job-ready</em></h2></div><span class="sp"></span><p>Sequenced courses, portfolio projects and interview prep — with a coach who has hired for the role you want.</p></div>
+<div class="tracks">
+<div class="track reveal" style="background:linear-gradient(140deg,#3730a3,#6366f1)"><span class="k">6 months · part-time</span><h3>Full-Stack Developer</h3><p>JavaScript, React, Node and databases — finishing with a deployed capstone and mock interviews with working engineers.</p><div class="foot"><span>8 courses · 214 lessons</span><button onclick="toast('Full-Stack track syllabus sent — check your inbox 💻')">View track</button></div></div>
+<div class="track reveal" style="background:linear-gradient(140deg,#b45309,#f59e0b)"><span class="k">4 months · part-time</span><h3>Product Designer</h3><p>UX research, UI systems and Figma mastery. Graduate with three case studies and a portfolio that gets replies.</p><div class="foot"><span>6 courses · 158 lessons</span><button onclick="toast('Product Designer track syllabus sent — check your inbox 🎨')">View track</button></div></div>
+<div class="track reveal" style="background:linear-gradient(140deg,#065f46,#0e9f6e)"><span class="k">5 months · part-time</span><h3>Data Analyst</h3><p>SQL, Python, dashboards and storytelling with data — ending in a real client project you can show employers.</p><div class="foot"><span>7 courses · 186 lessons</span><button onclick="toast('Data Analyst track syllabus sent — check your inbox 📊')">View track</button></div></div>
+</div></div></section>
+
+<section id="mentors"><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Mentors</span><h2>Learn from people <em>who ship</em></h2></div></div>
+<div class="mentors">
+<div class="mentor reveal"><div class="ava" style="background:#4f46e5">DO</div><h3>Dana Osei</h3><div class="role">Senior Engineer</div><p>Ex-fintech lead. Reviews your code like a kind but honest tech lead — because she is one.</p></div>
+<div class="mentor reveal"><div class="ava" style="background:#ec4899">MR</div><h3>Maya Rahman</h3><div class="role">Design Director</div><p>Shipped products used by 40M people. Her portfolio critiques have a waiting list for a reason.</p></div>
+<div class="mentor reveal"><div class="ava" style="background:#0e9f6e">JT</div><h3>Jonas Tran</h3><div class="role">Data Lead</div><p>Turns messy spreadsheets into boardroom stories. Believes every chart should earn its place.</p></div>
+<div class="mentor reveal"><div class="ava" style="background:#f59e0b">AK</div><h3>Amara Khan</h3><div class="role">Growth Strategist</div><p>Scaled two startups past 1M users. Teaches marketing as experiments, not guesswork.</p></div>
+</div></div></section>
+
+<section id="pricing"><div class="wrap">
+<div class="sec-head reveal" style="justify-content:center;text-align:center"><div><span class="kicker">Pricing</span><h2>One plan. <em>Every course.</em></h2></div></div>
+<div class="pricing-toggle"><span id="lblMonthly">Monthly</span>
+<button class="switch on" id="billSwitch" role="switch" aria-checked="true" aria-label="Toggle yearly billing"></button>
+<span id="lblYearly">Yearly</span><span class="save-tag">save 40%</span></div>
+<div class="plans" id="planGrid"></div>
+<p style="text-align:center;color:var(--mut);font-size:13.5px;margin-top:24px">14-day money-back promise on every plan · cancel in two taps · student discount 50% with a school email</p>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head reveal"><div><span class="kicker">Learner stories</span><h2>480,000 learners. <em>Real outcomes.</em></h2></div></div>
+<div class="testi">
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“I finished courses here that I'd abandoned twice elsewhere. The mentor reviews are the difference — someone actually looks at your work and tells you the truth kindly.”</p><div class="who"><div class="ava">AR</div><div><b>Arif Rahman</b><span>Junior Developer · hired Mar 2026</span></div></div></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“The design track portfolio got me three interviews in two weeks. One interviewer literally opened my case study and said 'this is the standard we want'.”</p><div class="who"><div class="ava" style="background:var(--pink)">SM</div><div><b>Sofia Marino</b><span>Product Designer · hired Jun 2026</span></div></div></div>
+<div class="tcard reveal"><div class="stars">★★★★★</div><p>“Studied 40 minutes a night after putting the kids to bed. Eight months later I moved from support into the data team at double the salary. Still a bit stunned.”</p><div class="who"><div class="ava" style="background:var(--green)">TP</div><div><b>Tomás Pereira</b><span>Data Analyst · hired Sep 2026</span></div></div></div>
+</div></div></section>
+
+<section id="faq"><div class="wrap"><div class="faq">
+<div class="reveal"><span class="kicker">Questions</span><h2>Before you enrol</h2><p style="color:var(--mut);line-height:1.65;margin-top:14px">Advisors reply within a few hours and will happily tell you if a cheaper course fits you better.</p><button class="btn line" style="margin-top:20px" onclick="toast('An advisor will reply within a few hours 💬')">Talk to an advisor</button></div>
+<div id="faqList"></div>
+</div></div></section>
+
+<section><div class="wrap"><div class="cta reveal">
+<h2>Your first lesson is free.<br>Your streak starts tonight.</h2>
+<p>Join 480,000 learners building skills that pay rent. 7 days free, no card, cancel anytime.</p>
+<button class="btn amber" style="position:relative;z-index:2" onclick="toast('Welcome to EduSpark — pick any course, first lesson unlocked ✦')">Start learning free</button>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="fgrid">
+<div><a class="logo" href="#">Edu<i>Spark</i></a><p style="margin-top:16px;line-height:1.65;font-size:14px">A fictional online-courses concept about finishing what you start — mentors, projects and honest pricing.</p></div>
+<div><h4>Learn</h4><a href="#courses">All courses</a><a href="#tracks">Career tracks</a><a href="#mentors">Mentors</a><a href="#">Live classes</a><a href="#">Certificates</a></div>
+<div><h4>Company</h4><a href="#">About</a><a href="#">Teach with us</a><a href="#">Careers</a><a href="#">Press</a><a href="#">For teams</a></div>
+<div><h4>Support</h4><a href="#faq">FAQ</a><a href="#pricing">Pricing</a><a href="#">Student discount</a><a href="#">Refunds</a><a href="#">Accessibility</a></div>
+<div><h4>Contact</h4><a href="#">hello@eduspark.example</a><a href="#">+880 9612-345678</a><a href="#">Dhaka · Remote-first</a><a href="#">Mon–Sat, 9am–9pm</a></div>
+</div>
+<div class="fbot"><span>© 2026 EduSpark (concept demo)</span><span class="sp"></span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Cookies</a></div>
+</div></footer>
+
+<nav class="mbar"><a href="#courses" class="on"><b>✦</b>Courses</a><a href="#tracks"><b>🎯</b>Tracks</a><a href="#mentors"><b>👩‍🏫</b>Mentors</a><a href="#pricing"><b>⭐</b>Pricing</a><a href="#faq"><b>💬</b>FAQ</a></nav>
+
+<div class="scrim" id="scrim" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer" aria-label="Cart">
+<div class="dh"><h3>Your cart <span id="cartTitleN" style="color:var(--mut);font-size:16px"></span></h3><button onclick="closeCart()" aria-label="Close cart" style="font-size:20px;font-weight:800">✕</button></div>
+<div class="items" id="cartItems"></div>
+<div class="df" id="cartFoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),3400)}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+$$('.reveal').forEach(el=>io.observe(el));
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){$('#ringFg').style.strokeDashoffset=289*(1-.78);o.disconnect()}}).observe($('#ringFg'));
+let live=1284;setInterval(()=>{live+=Math.floor(Math.random()*17)-6;$('#liveCount').textContent=live.toLocaleString()+' watching'},4000);
+
+const cats=[
+ {id:'dev',ic:'💻',bg:'#ecebff',name:'Development',n:'214 courses'},
+ {id:'design',ic:'🎨',bg:'#fce7f3',name:'Design',n:'132 courses'},
+ {id:'data',ic:'📊',bg:'#d1fae5',name:'Data & AI',n:'168 courses'},
+ {id:'business',ic:'💼',bg:'#fef3c7',name:'Business',n:'96 courses'},
+ {id:'marketing',ic:'📣',bg:'#ffe4e6',name:'Marketing',n:'84 courses'},
+ {id:'all',ic:'✦',bg:'#e0e7ff',name:'All courses',n:'694 courses'}];
+$('#catGrid').innerHTML=cats.map(c=>`<button class="cat" data-cat="${c.id}"><span class="ic" style="background:${c.bg}">${c.ic}</span><b>${c.name}</b><span>${c.n}</span></button>`).join('');
+
+const courses=[
+ {id:0,img:'assets/c-code.jpg',alt:'Programmer coding on dual monitors',cat:'dev',catLabel:'Development',title:'Full-Stack JavaScript: Zero to Deployed',by:'Dana Osei · Senior Engineer',price:89,was:149,rating:4.9,reviews:8412,students:96400,hours:42,level:'Beginner',best:true},
+ {id:1,img:'assets/c-design.jpg',alt:'Designer drawing on a graphics tablet',cat:'design',catLabel:'Design',title:'Product Design & Figma Systems',by:'Maya Rahman · Design Director',price:79,was:129,rating:4.8,reviews:6204,students:58700,hours:31,level:'All levels',best:true},
+ {id:2,img:'assets/c-business.jpg',alt:'Small team in an online class around a table',cat:'business',catLabel:'Business',title:'Startup Finance for Non-Finance Founders',by:'Priya Nair · CFO & mentor',price:69,was:119,rating:4.7,reviews:3108,students:34200,hours:18,level:'Beginner'},
+ {id:3,img:'assets/c-teacher.jpg',alt:'Teacher on a video call waving to a student',cat:'data',catLabel:'Data & AI',title:'Python for Data Analysis & AI Tools',by:'Jonas Tran · Data Lead',price:94,was:159,rating:4.9,reviews:9930,students:112300,hours:48,level:'Intermediate',best:true},
+ {id:4,img:'assets/c-grad.jpg',alt:'Graduates throwing caps in the air',cat:'marketing',catLabel:'Marketing',title:'Growth Marketing: Experiments That Scale',by:'Amara Khan · Growth Strategist',price:74,was:124,rating:4.8,reviews:4417,students:41900,hours:24,level:'Intermediate'},
+ {id:5,img:'assets/hero.jpg',alt:'Learner studying on a laptop with headphones',cat:'dev',catLabel:'Development',title:'React & Next.js: Build Real Products',by:'Dana Osei · Senior Engineer',price:99,was:169,rating:4.9,reviews:7206,students:78600,hours:38,level:'Intermediate'}];
+let filter='all',query='',cart=new Set();
+function setFilter(f){filter=f;$$('#filters .chip').forEach(x=>x.classList.toggle('on',x.dataset.f===f));
+ $$('#catGrid .cat').forEach(x=>x.classList.toggle('on',x.dataset.cat===f));render()}
+function render(){
+ let list=courses.filter(c=>(filter==='all'||c.cat===filter)&&(!query||(c.title+' '+c.by+' '+c.catLabel).toLowerCase().includes(query)));
+ const s=$('#sortSel').value;
+ if(s==='rate')list.sort((a,b)=>b.rating-a.rating);
+ if(s==='low')list.sort((a,b)=>a.price-b.price);
+ if(s==='high')list.sort((a,b)=>b.price-a.price);
+ if(s==='pop')list.sort((a,b)=>b.students-a.students);
+ $('#countNote').innerHTML=`Showing <b>${list.length}</b> of ${courses.length} featured courses${query?` for “${query}”`:''} · all include mentor reviews &amp; certificate`;
+ $('#courseGrid').innerHTML=list.length?list.map(c=>`<article class="course">
+  <div class="ph"><span class="lvl">${c.level}</span>${c.best?'<span class="best">Bestseller</span>':''}<img src="${c.img}" alt="${c.alt}" loading="lazy"></div>
+  <div class="bd"><span class="cat-l">${c.catLabel}</span><h3>${c.title}</h3><p class="by">by ${c.by}</p>
+  <div class="meta"><span><b>★</b> <span class="rt">${c.rating.toFixed(1)}</span> (${c.reviews.toLocaleString()})</span><span>👥 ${c.students.toLocaleString()} students</span><span>▶ ${c.hours}h video</span></div>
+  <div class="row"><div><span class="was">$${c.was}</span><span class="amt">$${c.price}</span></div>
+  <button class="add ${cart.has(c.id)?'in':''}" data-add="${c.id}">${cart.has(c.id)?'✓ In cart':'Add to cart'}</button></div>
+  </div></article>`).join('')
+ :`<div class="empty"><p style="font-size:34px">🔍</p><p style="margin-top:10px">No courses match “${query}” in this category.<br>Try “Python”, “design” or clear the search.</p></div>`;
+ $$('[data-add]').forEach(b=>b.onclick=()=>toggleCart(+b.dataset.add));
+}
+$$('#filters .chip').forEach(c=>c.onclick=()=>setFilter(c.dataset.f));
+$$('#catGrid .cat').forEach(c=>c.onclick=()=>{setFilter(c.dataset.cat);document.querySelector('#courses').scrollIntoView({behavior:'smooth'})});
+$('#sortSel').onchange=render;
+$('#hSearch').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render()});
+render();
+
+/* cart */
+function toggleCart(id){const c=courses[id];
+ if(cart.has(id)){cart.delete(id);toast('Removed from cart')}else{cart.add(id);toast(`Added: ${c.title} — $${c.price} 🛒`)}
+ syncCart();render()}
+function syncCart(){
+ $('#cartN').textContent=cart.size;$('#cartTitleN').textContent=cart.size?`(${cart.size})`:'';
+ const items=[...cart].map(id=>courses[id]);
+ $('#cartItems').innerHTML=items.length?items.map(c=>`<div class="citem"><img src="${c.img}" alt="">
+  <div><b>${c.title}</b><span>${c.hours}h · certificate included</span><br><b style="color:var(--ind2)">$${c.price}</b> <span class="was">$${c.was}</span></div>
+  <button class="rm" data-rm="${c.id}" aria-label="Remove ${c.title}">✕</button></div>`).join('')
+ :`<p style="text-align:center;color:var(--mut);padding:36px 0">Your cart is empty.<br>Your future self suggests the Python course. 🐍</p>`;
+ const sub=items.reduce((a,c)=>a+c.price,0),was=items.reduce((a,c)=>a+c.was,0);
+ $('#cartFoot').innerHTML=items.length?`
+  <div class="row"><span>Subtotal</span><span>$${sub}</span></div>
+  <div class="row"><span style="color:#067a4e;font-weight:700">You save vs list price</span><span style="color:#067a4e;font-weight:700">−$${was-sub}</span></div>
+  <div class="row tot"><span>Total</span><span>$${sub}</span></div>
+  <button class="btn" style="width:100%;justify-content:center;margin-top:14px;padding:15px" onclick="checkout()">Checkout · 14-day guarantee</button>`:'';
+ $$('[data-rm]').forEach(b=>b.onclick=()=>toggleCart(+b.dataset.rm));
+}
+function openCart(){$('#drawer').classList.add('show');$('#scrim').classList.add('show')}
+function closeCart(){$('#drawer').classList.remove('show');$('#scrim').classList.remove('show')}
+$('#cartBtn').onclick=openCart;
+function checkout(){const n=cart.size;cart.clear();syncCart();render();closeCart();toast(`Enrolled in ${n} course${n>1?'s':''} — first lesson unlocked, streak starts now ✦`)}
+syncCart();
+
+/* pricing */
+const plans=[
+ {name:'Starter',desc:'Dip a toe in. Perfect for one skill at a time.',m:12,y:7,feats:['Access to 200+ beginner courses','Community forums','Certificates of completion','Mobile & offline downloads']},
+ {name:'Pro',desc:'The full catalogue plus a mentor in your corner.',m:24,y:14,hot:true,feats:['All 694 courses & career tracks','Mentor project reviews (2/month)','Live classes every week','Verified certificates','Interview prep & job board']},
+ {name:'Teams',desc:'Upskill a whole team with progress you can see.',m:49,y:29,feats:['Everything in Pro, per seat','Team dashboard & assignments','Private mentor sessions','Custom learning paths','Priority support']}];
+let yearly=true;
+function renderPlans(){
+ $('#planGrid').innerHTML=plans.map(p=>`<div class="plan ${p.hot?'hot':''}">${p.hot?'<span class="pop">Most popular</span>':''}
+  <h3>${p.name}</h3><p class="desc">${p.desc}</p>
+  <div><span class="price">$${yearly?p.y:p.m}</span> <span class="per">/ month${yearly?', billed yearly':''}</span></div>
+  <ul>${p.feats.map(f=>`<li>${f}</li>`).join('')}</ul>
+  <button class="btn ${p.hot?'amber':'line'}" onclick="toast('${p.name} plan — 7 days free, then $${yearly?p.y:p.m}/month. No card needed today ✦')">Start 7 days free</button></div>`).join('');
+ $('#lblMonthly').style.opacity=yearly?.45:1;$('#lblYearly').style.opacity=yearly?1:.45;
+}
+$('#billSwitch').onclick=()=>{yearly=!yearly;const sw=$('#billSwitch');sw.classList.toggle('on',yearly);sw.setAttribute('aria-checked',yearly);renderPlans();
+ toast(yearly?'Yearly billing — 40% saved 🎉':'Monthly billing — switch anytime')};
+renderPlans();
+
+/* faq */
+const faqs=[['Do I get a certificate?','Yes — every course and track ends with a verifiable certificate you can add to LinkedIn. Pro certificates are mentor-assessed, which is why employers in our network ask for them by name.'],
+['What if a course is not for me?','Every purchase and plan has a 14-day money-back promise, no questions and no retention maze. Refunds land within 3–5 business days.'],
+['How do mentor reviews work?','Submit your project and a working professional in that field reviews it within 48 hours — line-by-line for code, annotated frames for design. Pro includes two reviews a month; extra reviews are $15.'],
+['Can I learn on my phone, offline?','Yes. iOS and Android apps with offline downloads, background audio for lessons, and progress that syncs everywhere. Most learners do 40% of their studying on commutes.'],
+['Is there a student discount?','50% off Pro with a school or university email, renewed yearly while you study. Teams of 5+ get volume pricing automatically at checkout.']];
+$('#faqList').innerHTML=faqs.map(f=>`<div class="acc"><button aria-expanded="false">${f[0]}<span class="chev">▾</span></button><div class="ans"><p>${f[1]}</p></div></div>`).join('');
+$$('.acc button').forEach(b=>b.onclick=()=>{const a=b.parentElement,open=a.classList.contains('open');$$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')});if(!open){a.classList.add('open');b.setAttribute('aria-expanded','true')}});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>

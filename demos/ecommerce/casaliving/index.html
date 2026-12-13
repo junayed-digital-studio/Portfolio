@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CasaLiving — Furniture & Home, Warmly Made</title><meta name="description" content="CasaLiving is a fictional warm-editorial furniture store concept: shop-by-room routing, a shoppable room scene with hotspots, and hand-finished pieces in cream, terracotta and walnut.">
+<link href="assets/fonts.css" rel="stylesheet"><style>:root{--bg:#faf5ec;--surface:#fffdf8;--soft:#f3e8d8;--ink:#2e2118;--mut:#7d6a58;--line:#e8dbc7;--brand:#bc5633;--brand2:#a04727;--accent:#8a5a2b;--deep:#33241a;--headbg:rgba(250,245,236,.95);--onbrand:#fff7ee;--utilink:#d8c3ab;--utilb:#ffffff}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--r:18px}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{display:block;max-width:100%}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+.utility{background:var(--deep);color:var(--utilink);font-size:12.5px}.utility .wrap{display:flex;gap:22px;align-items:center;min-height:36px;flex-wrap:wrap;padding-top:4px;padding-bottom:4px}
+.utility b{color:var(--utilb)}.utility .sp{flex:1}.utility a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:60;background:var(--headbg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:.25s}
+header.scrolled{box-shadow:0 10px 34px rgba(0,0,0,.16)}
+.head{display:flex;align-items:center;gap:20px;padding:13px 0 11px;flex-wrap:wrap}
+.logo{font-family:"Space Grotesk",Inter,sans-serif;font-size:29px;font-weight:700;letter-spacing:-.04em;color:var(--ink);white-space:nowrap;line-height:1}
+.logo i{font-style:normal;color:var(--brand)}.logo small{display:block;font-family:Inter;font-size:9px;letter-spacing:.26em;font-weight:700;color:var(--mut);margin-top:3px;text-transform:uppercase}
+.deliver{font-size:12px;color:var(--mut);line-height:1.25;white-space:nowrap}.deliver b{display:block;font-size:13.5px;color:var(--ink)}
+.search{flex:1 1 0;min-width:0;display:flex;background:var(--surface);border:2px solid var(--brand);border-radius:14px;overflow:hidden;height:50px}
+.search input{flex:1;border:0;outline:0;padding:0 16px;font-size:15px;min-width:0;background:transparent;color:var(--ink)}
+.search button{background:var(--brand);color:var(--onbrand);font-weight:800;padding:0 22px;display:flex;align-items:center;gap:8px}.search button:hover{background:var(--brand2)}
+.hact{display:flex;gap:4px;margin-left:auto;flex:none}.logo{flex:none}.hbtn{position:relative;padding:8px 11px;border-radius:12px;font-size:12px;color:var(--mut);text-align:center;line-height:1.15}
+.hbtn b{display:block;font-size:13.5px;color:var(--ink)}.hbtn:hover{background:var(--soft)}
+.cartn{position:absolute;top:-8px;right:-6px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;min-width:20px;height:20px;border-radius:20px;display:grid;place-items:center;padding:0 5px}
+.nav{border-top:1px solid var(--line)}.nav .wrap{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}
+.nav a,.nav button{padding:11px 13px;font-size:13.5px;font-weight:600;white-space:nowrap;border-radius:8px}.nav a:hover,.nav button:hover{background:var(--soft);color:var(--brand)}
+.nav .hot{color:var(--accent)}.nav .all{background:var(--brand);color:var(--onbrand);margin:5px 6px 5px 0;padding:7px 14px;border-radius:20px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:var(--brand);border:1px solid var(--line);padding:7px 13px;border-radius:30px;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(38px,5.2vw,66px);line-height:.99;letter-spacing:-.045em;font-weight:800;margin:18px 0 15px}
+h1 em{font-style:normal;color:var(--brand)}
+h2{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:clamp(27px,3.4vw,42px);letter-spacing:-.035em;line-height:1.05;font-weight:800}
+h2 em{font-style:normal;color:var(--brand)}
+.lead{font-size:16.5px;line-height:1.6;color:var(--mut);max-width:520px}.lead b{color:var(--ink)}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--brand);color:var(--onbrand);font-weight:800;padding:15px 25px;border-radius:14px;transition:.2s;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.cta:hover{transform:translateY(-2px);background:var(--brand2)}
+.cta.ghost{background:transparent;color:var(--ink);border:2px solid var(--line);box-shadow:none}
+section{padding:52px 0 8px}.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:24px;flex-wrap:wrap}
+.sec-head p{color:var(--mut);margin-top:8px;max-width:560px;line-height:1.55}
+.trust{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:20px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}
+.trust div{padding:19px 22px;border-right:1px solid var(--line)}.trust div:last-child{border-right:0}
+.trust b{font-family:"Plus Jakarta Sans";font-size:21px;display:block;letter-spacing:-.02em}.trust span{font-size:12.5px;color:var(--mut);line-height:1.4;display:block;margin-top:3px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{position:relative;border-radius:20px;overflow:hidden;min-height:190px;border:1px solid var(--line);text-align:left;padding:0;width:100%}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}.tile:hover img{transform:scale(1.06)}
+.tile:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.68))}
+.tile .tc{position:absolute;z-index:2;left:18px;right:18px;bottom:15px;color:#fff}.tile h3{font-family:"Plus Jakarta Sans";font-size:20px;letter-spacing:-.02em}
+.tile p{font-size:12.5px;opacity:.88;margin-top:2px}.tile .go{position:absolute;z-index:2;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:grid;place-items:center;font-weight:800}
+.chips{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.chip{padding:9px 16px;border-radius:30px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13.5px;transition:.18s}
+.chip:hover{border-color:var(--brand);color:var(--brand)}.chip.on{background:var(--brand);color:var(--onbrand);border-color:var(--brand)}
+.resultline{font-size:13px;color:var(--mut);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(0,0,0,.15);border-color:var(--brand)}
+.card .ph{position:relative;aspect-ratio:1/.82;overflow:hidden;background:var(--soft)}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}.card:hover .ph img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;letter-spacing:.02em;z-index:2}
+.wish{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;font-size:17px;color:#888;z-index:2;transition:.2s}
+.wish.on{color:#e23a3a;transform:scale(1.12)}
+.card .bd{padding:16px 17px 17px;display:flex;flex-direction:column;gap:5px;flex:1}
+.card .cat{font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand)}
+.card h3{font-size:15.5px;line-height:1.35;letter-spacing:-.01em}
+.card .spec{font-size:12.5px;color:var(--mut);line-height:1.45}
+.stars{color:#f59e0b;font-size:13px;letter-spacing:1px}.stars span{color:var(--mut);letter-spacing:0;font-size:12px}
+.pricerow{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.price{font-family:"Plus Jakarta Sans";font-size:21px;font-weight:800;letter-spacing:-.02em}
+.old{color:var(--mut);text-decoration:line-through;font-size:13px}
+.off{background:var(--soft);color:var(--brand);font-size:11px;font-weight:800;padding:3px 8px;border-radius:12px}
+.note{font-size:11.5px;color:var(--mut)}
+.add{margin-top:10px;width:100%;background:var(--brand);color:var(--onbrand);font-weight:800;padding:12px;border-radius:12px;transition:.2s}
+.add:hover{background:var(--brand2)}.add:active{transform:scale(.98)}
+.stepper{display:flex;align-items:center;gap:0;margin-top:10px;border:2px solid var(--brand);border-radius:12px;overflow:hidden}
+.stepper button{width:44px;height:44px;font-size:19px;font-weight:800;color:var(--brand);background:var(--soft)}
+.stepper b{flex:1;text-align:center;font-size:14px}
+.band{border-radius:26px;padding:clamp(28px,4vw,52px);position:relative;overflow:hidden}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px}
+.review p{line-height:1.65;color:var(--mut);margin:12px 0 16px;font-size:14.5px}
+.who{display:flex;gap:12px;align-items:center}.ava{width:44px;height:44px;border-radius:50%;background:var(--brand);color:var(--onbrand);display:grid;place-items:center;font-weight:800;flex:none}
+.who b{display:block;font-size:14px}.who span{font-size:12px;color:var(--mut)}
+.faq{display:grid;grid-template-columns:1fr 1.4fr;gap:36px;align-items:start}
+.acc{border:1px solid var(--line);border-radius:16px;background:var(--surface);margin-bottom:10px;overflow:hidden}
+.acc button{width:100%;text-align:left;padding:17px 20px;font-weight:700;display:flex;justify-content:space-between;gap:14px;font-size:15px}
+.acc .ans{max-height:0;overflow:hidden;transition:max-height .35s ease}.acc .ans p{padding:0 20px 18px;color:var(--mut);line-height:1.6;font-size:14px}
+.acc.open .ans{max-height:220px}.acc .pm{color:var(--brand);font-size:20px;line-height:1;flex:none}
+.news{border-radius:26px;background:var(--deep);color:#fff;padding:clamp(30px,4.5vw,56px);display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:center}
+.news p{color:var(--utilink);line-height:1.6;margin-top:10px}
+.newsform{display:flex;background:#fff;border-radius:14px;overflow:hidden;padding:5px}
+.newsform input{flex:1;border:0;outline:0;padding:0 14px;font-size:15px;min-width:0;color:#111}
+.newsform button{background:var(--brand);color:var(--onbrand);font-weight:800;padding:13px 20px;border-radius:10px}
+footer{margin-top:64px;background:var(--deep);color:var(--utilink)}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1.2fr;gap:34px;padding:54px 0 38px}
+.foot h4{color:#fff;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:16px}
+.foot a{display:block;padding:5px 0;font-size:13.5px}.foot a:hover{color:#fff}
+.foot p{font-size:13.5px;line-height:1.65}.foot .logo{color:#fff}
+.pay{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pay span{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:5px 10px;font-size:11.5px;font-weight:700;color:#fff}
+.copy{border-top:1px solid rgba(255,255,255,.14);padding:18px 0 90px;font-size:12.5px;display:flex;gap:16px;flex-wrap:wrap}
+.drawerwrap{position:fixed;inset:0;z-index:90;pointer-events:none}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:.3s}
+.drawer{position:absolute;top:0;right:0;height:100%;width:min(410px,92vw);background:var(--surface);color:var(--ink);transform:translateX(105%);transition:.35s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column;box-shadow:-20px 0 50px rgba(0,0,0,.25)}
+.drawerwrap.open{pointer-events:auto}.drawerwrap.open .scrim{opacity:1}.drawerwrap.open .drawer{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;border-bottom:1px solid var(--line)}
+.dhead h3{font-family:"Plus Jakarta Sans";font-size:20px}.dhead button{font-size:22px;width:38px;height:38px;border-radius:50%;background:var(--soft)}
+.shipbar{padding:16px 22px;border-bottom:1px solid var(--line);font-size:13px}.shipbar b{color:var(--brand)}
+.bar{height:8px;background:var(--soft);border-radius:10px;margin-top:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--brand);border-radius:10px;transition:width .4s}
+.ditems{flex:1;overflow-y:auto;padding:8px 22px}
+.ditem{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
+.ditem img{width:62px;height:62px;border-radius:12px;object-fit:cover;flex:none}
+.ditem h4{font-size:13.5px;line-height:1.35}.ditem .dp{font-weight:800;margin-top:3px}
+.qty{display:flex;align-items:center;gap:9px;margin-top:7px}.qty button{width:26px;height:26px;border-radius:8px;background:var(--soft);font-weight:800}
+.rm{color:var(--accent);font-size:12px;font-weight:700;margin-top:5px}
+.dfoot{padding:19px 22px;border-top:1px solid var(--line)}.dfoot .row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;color:var(--mut)}
+.dfoot .row.tot{font-size:17px;font-weight:800;color:var(--ink)}
+.checkout{width:100%;background:var(--brand);color:var(--onbrand);font-weight:800;padding:15px;border-radius:13px;margin-top:10px}
+.empty{text-align:center;color:var(--mut);padding:46px 10px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);background:#141414;color:#fff;padding:13px 21px;border-radius:30px;font-weight:700;font-size:14px;z-index:99;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 16px 40px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mnav{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:70;background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 42px rgba(0,0,0,.22);padding:8px}
+.mnav button,.mnav a{flex:1;text-align:center;font-size:11px;font-weight:700;color:var(--mut);padding:6px 2px;border-radius:13px}
+.mnav b{display:block;font-size:18px;color:var(--ink);line-height:1.2}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}.reveal.in{opacity:1;transform:none}
+.count{display:flex;gap:8px}.count div{background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.3);border-radius:12px;min-width:58px;padding:8px 6px;text-align:center;color:#fff}
+.count b{font-family:"Space Grotesk";font-size:23px;display:block;line-height:1}.count span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+@media(max-width:1180px){.deliver{display:none}.search{min-width:150px}}
+@media(max-width:1020px){.grid{grid-template-columns:repeat(3,1fr)}.tiles{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr 1fr 1fr}.reviews{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .wrap{padding:0 16px}.deliver{display:none}.hbtn.hideM{display:none}.logo{font-size:21px}.hbtn{padding:8px 6px}
+ .search{order:3;flex-basis:100%}.head{gap:12px}
+ .grid{grid-template-columns:repeat(2,1fr);gap:11px}.card .bd{padding:12px}.price{font-size:17px}.card h3{font-size:13.5px}
+ .trust{grid-template-columns:1fr 1fr}.trust div{border-bottom:1px solid var(--line)}
+ .tiles{grid-template-columns:1fr 1fr}.tile{min-height:150px}
+ .reviews{grid-template-columns:1fr}.faq{grid-template-columns:1fr}.news{grid-template-columns:1fr}
+ .foot{grid-template-columns:1fr 1fr;padding-bottom:20px}section{padding:38px 0 4px}
+ .mnav{display:flex}.utility .hidem{display:none}
+}
+@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.tiles{grid-template-columns:1fr}.tile{min-height:140px}}
+
+ h1,h2{font-family:Georgia,"Plus Jakarta Sans",serif;font-weight:700;letter-spacing:-.02em}
+ .hero{position:relative;border-radius:30px;overflow:hidden;margin-top:24px;min-height:640px;border:1px solid var(--line)}
+ .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(51,36,26,.34),transparent 55%)}
+ .overlaycard{position:relative;z-index:3;max-width:480px;margin:44px;background:rgba(255,253,248,.94);backdrop-filter:blur(10px);border-radius:24px;padding:34px 36px;box-shadow:0 30px 70px rgba(51,36,26,.28)}
+ .overlaycard h1{font-size:clamp(36px,4.4vw,54px)}
+ .hotspot{position:absolute;z-index:4;width:34px;height:34px;border-radius:50%;background:rgba(255,253,248,.95);border:2px solid var(--brand);color:var(--brand);font-weight:800;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+ .hotspot:before{content:"";position:absolute;inset:-9px;border-radius:50%;border:2px solid rgba(255,255,255,.85);animation:pulse 2.2s infinite}
+ @keyframes pulse{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.25);opacity:0}}
+ .pop{position:absolute;z-index:5;width:230px;background:#fffdf8;color:#2e2118;border-radius:16px;padding:15px 17px;box-shadow:0 24px 50px rgba(51,36,26,.35);display:none}
+ .pop.open{display:block}.pop h3{font-size:14.5px;line-height:1.35}.pop .pp{font-family:"Plus Jakarta Sans";font-weight:800;font-size:19px;color:var(--brand);margin:5px 0 9px}
+ .pop button{width:100%;background:var(--brand);color:#fff7ee;font-weight:800;padding:10px;border-radius:10px}
+ .bundle{background:linear-gradient(120deg,#f6ead9,#f1dfc8);border:1px solid var(--line);border-radius:28px;padding:clamp(26px,4vw,46px);display:grid;grid-template-columns:1.35fr 1fr;gap:36px}
+ .bitem{display:flex;gap:14px;align-items:center;background:rgba(255,253,248,.85);border:1.5px solid var(--line);border-radius:16px;padding:12px 15px;margin-top:11px;cursor:pointer;text-align:left;width:100%}
+ .bitem img{width:58px;height:58px;border-radius:11px;object-fit:cover}.bitem h4{font-size:14.5px}.bitem p{font-size:12.5px;color:var(--mut)}
+ .bitem .tick{margin-left:auto;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;color:transparent;flex:none}
+ .bitem.on{border-color:var(--brand)}.bitem.on .tick{background:var(--brand);border-color:var(--brand);color:#fff}
+ .offerband{background:linear-gradient(105deg,#8a3b20,#bc5633 55%,#d97c4a);color:#fff7ee;display:grid;grid-template-columns:1.4fr 1fr;gap:26px;align-items:center}
+ .offerband p{color:#f6ddcb;line-height:1.6;margin-top:10px;max-width:560px}
+ @media(max-width:900px){.bundle,.offerband{grid-template-columns:1fr}.hero{min-height:560px}.overlaycard{margin:20px;padding:26px}}
+ @media(max-width:560px){.pop{width:200px}.hotspot.hs4{display:none}}
+ </style></head>
+<body>
+<div class="utility"><div class="wrap"><span>🏡 <b>Autumn Home Event:</b> up to 35% off + free white-glove delivery over $499</span><span class="hidem">60-night home trial · 10-year frame warranty</span><span class="sp"></span><a href="#faq" class="hidem">Help centre</a><a href="#faq">☎ 1800-CASA-LIV</a></div></div>
+<header><div class="wrap"><div class="head">
+<a class="logo" href="#">Casa<i>Living</i><small>Furniture & Home</small></a>
+<div class="deliver">Deliver to<b>Portland 97205 ▾</b></div>
+<form class="search" id="searchform" role="search"><input id="searchinput" type="search" placeholder="Search sofas, walnut, boucle, lamps…" aria-label="Search products"><button type="submit">⌕ <span>Search</span></button></form>
+<div class="hact"><button class="hbtn hideM" onclick="toast('Demo account — sign-in is disabled in this concept.')"><b>Account</b>Sign in</button>
+<button class="hbtn hideM" onclick="toast(wish.size?('♥ '+wish.size+' item(s) in your wishlist'):'Tap a heart on any product to save it.')"><b>Wishlist</b>Saved</button>
+<button class="hbtn" id="cartbtn"><b>Cart</b>View<span class="cartn" id="cartn">0</span></button></div>
+</div></div>
+<nav class="nav" aria-label="Categories"><div class="wrap"><button class="all" data-catlink="All">☰ All</button><button data-catlink="Living">Living</button><button data-catlink="Dining">Dining</button><button data-catlink="Bedroom">Bedroom</button><button data-catlink="Decor">Decor</button><a class="hot" href="#offer">🍂 Autumn Event −35%</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a></div></nav>
+</header>
+<main class="wrap">
+
+ <div class="hero"><img src="assets/hero.jpg" alt="Sunlit Mediterranean living room with cream boucle sofa, terracotta cushions, walnut coffee table and brass arc lamp">
+  <div class="overlaycard"><span class="eyebrow"><i></i>Autumn Home Event · up to −35%</span>
+   <h1>A home that <em>exhales</em> when you walk in.</h1>
+   <p class="lead">Hand-finished furniture in <b>boucle, walnut and terracotta</b> — made in small batches, delivered white-glove, and yours to live with for <b>60 nights</b> before you decide.</p>
+   <p style="display:flex;gap:11px;flex-wrap:wrap;margin-top:22px"><a class="cta" href="#shop">Shop the collection →</a><a class="cta ghost" href="#rooms">Shop by room</a></p>
+   <p class="note" style="margin-top:16px">★ 4.9 from 38,200 homes · Tap the <b>+</b> dots to shop this room</p></div>
+  <button class="hotspot" style="left:41%;top:56%" data-pop="pop-sofa" aria-label="Shop the boucle sofa">+</button>
+  <button class="hotspot" style="left:62%;top:22%" data-pop="pop-lamp" aria-label="Shop the brass arc lamp">+</button>
+  <button class="hotspot" style="left:59%;top:71%" data-pop="pop-vase" aria-label="Shop the ceramic vases">+</button>
+  <button class="hotspot hs4" style="left:89%;top:64%" data-pop="pop-chair" aria-label="Shop the accent chair">+</button>
+  <div class="pop" id="pop-sofa" style="left:36%;top:62%"><h3>Alba Boucle 3-Seat Sofa</h3><div class="pp">$1,499 <s style="font-size:13px;color:#7d6a58">$1,899</s></div><button data-hotadd="0">Add to cart</button></div>
+  <div class="pop" id="pop-lamp" style="left:55%;top:29%"><h3>Arco Brass Floor Lamp</h3><div class="pp">$329 <s style="font-size:13px;color:#7d6a58">$429</s></div><button data-hotadd="8">Add to cart</button></div>
+  <div class="pop" id="pop-vase" style="left:52%;top:40%"><h3>Terra Vase Trio, hand-thrown</h3><div class="pp">$89 <s style="font-size:13px;color:#7d6a58">$119</s></div><button data-hotadd="5">Add to cart</button></div>
+  <div class="pop" id="pop-chair" style="left:72%;top:42%"><h3>Olmo Cane Accent Chair</h3><div class="pp">$549 <s style="font-size:13px;color:#7d6a58">$699</s></div><button data-hotadd="3">Add to cart</button></div>
+ </div>
+<div class="trust reveal"><div><b>38,200+</b><span>homes furnished · 4.9★ average</span></div><div><b>60-night trial</b><span>live with it, return free</span></div><div><b>10-year warranty</b><span>on every sofa & bed frame</span></div><div><b>White-glove</b><span>room-of-choice delivery over $499</span></div></div>
+<section class="reveal" id="cats"><div class="sec-head"><div><span class="eyebrow"><i></i>Shop by room</span><h2 style="margin-top:12px">Start with the <em>room,</em> not the catalogue.</h2><p>Four rooms, curated as complete looks. Tap a room to filter the collection to pieces that belong there.</p></div></div>
+<div class="tiles"><button class="tile" data-catlink="Living"><img src="assets/p-sofa.jpg" alt="Living Room"><span class="go">→</span><span class="tc"><h3>Living Room</h3><p>Sofas, chairs & light</p></span></button><button class="tile" data-catlink="Dining"><img src="assets/p-dining.jpg" alt="Dining"><span class="go">→</span><span class="tc"><h3>Dining</h3><p>Walnut tables & seating</p></span></button><button class="tile" data-catlink="Bedroom"><img src="assets/p-bed.jpg" alt="Bedroom"><span class="go">→</span><span class="tc"><h3>Bedroom</h3><p>Oak beds & linen calm</p></span></button><button class="tile" data-catlink="Decor"><img src="assets/p-vases.jpg" alt="Decor & Light"><span class="go">→</span><span class="tc"><h3>Decor & Light</h3><p>Ceramics, rugs, lamps</p></span></button></div></section>
+
+ <section class="reveal" id="rooms"><div class="bundle"><div>
+  <span class="eyebrow"><i></i>Room bundle builder</span>
+  <h2 style="margin:13px 0 9px">The Alba Living Room, <em>your way.</em></h2>
+  <p class="lead">Tick the pieces you want from the hero room. Bundle three or more and we take an <b>extra 10% off</b> — applied in the cart, no code needed.</p>
+  <div id="bundlelist"></div></div>
+  <div style="background:#fffdf8;border:1px solid var(--line);border-radius:20px;padding:25px;height:fit-content">
+   <span class="eyebrow"><i></i>Your bundle</span>
+   <div style="font-family:'Plus Jakarta Sans';font-size:38px;font-weight:800;letter-spacing:-.03em;color:var(--brand);margin:14px 0 4px" id="bundle-total">$0</div>
+   <p class="note" id="bundle-note">Select pieces to see your bundle price.</p>
+   <button class="cta" id="bundle-add" style="width:100%;justify-content:center;margin-top:18px">Add bundle to cart →</button>
+   <p class="note" style="text-align:center;margin-top:11px">One white-glove delivery · packaging removed</p>
+  </div></div></section>
+<section class="reveal" id="shop"><div class="sec-head"><div><span class="eyebrow"><i></i>The Autumn collection</span><h2 style="margin-top:12px">Small batches. <em>Honest materials.</em></h2><p>Solid walnut, OEKO-TEX boucle, hand-thrown clay. Every price shows the trial, warranty and delivery promise that comes with it.</p></div>
+<span class="resultline" id="resultline"></span></div>
+<div class="chips"><button class="chip on" data-cat="All">All</button><button class="chip" data-cat="Living">Living</button><button class="chip" data-cat="Dining">Dining</button><button class="chip" data-cat="Bedroom">Bedroom</button><button class="chip" data-cat="Decor">Decor</button></div><div class="grid" id="grid"></div></section>
+
+<section class="reveal" id="offer"><div class="band offerband"><div><span class="eyebrow"><i></i>Ends Sunday midnight</span>
+  <h2 style="margin-top:14px;color:#fff7ee">Autumn Home Event: up to 35% off, trial included</h2>
+  <p>Every discounted piece still comes with the 60-night home trial and 10-year frame warranty. If it doesn't make the room exhale, we collect it free.</p>
+  <p style="margin-top:20px"><a class="cta" href="#shop" style="background:#fff7ee;color:#8a3b20">Shop the event →</a></p></div>
+  <div><p style="font-weight:800;letter-spacing:.1em;text-transform:uppercase;font-size:12px;margin-bottom:12px">Event ends in</p><div class="count" data-countdown></div>
+  <p style="margin-top:16px;font-size:13.5px">🏡 1,940 homes furnished this month</p></div></div></section>
+<section class="reveal" id="reviews"><div class="sec-head"><div><span class="eyebrow"><i></i>From real living rooms</span><h2 style="margin-top:12px">38,200 homes. <em>4.9 stars.</em></h2><p>The trial means nobody keeps a sofa out of politeness — these reviews are from people who chose to keep theirs.</p></div></div>
+<div class="reviews"><article class="review"><div class="stars">★★★★★</div><p>“The Alba sofa is the first thing guests ask about. Boucle still looks new after a year, two kids and one very opinionated cat.”</p><div class="who"><span class="ava">E</span><div><b>Elena M.</b><span>Portland · Alba Sofa</span></div></div></article><article class="review"><div class="stars">★★★★★</div><p>“White-glove crew carried the walnut sideboard up two flights, levelled it, took every scrap of packaging. Furniture buying, civilised.”</p><div class="who"><span class="ava">J</span><div><b>James K.</b><span>Chicago · Arco Sideboard</span></div></div></article><article class="review"><div class="stars">★★★★★</div><p>“We used the 60-night trial on the oak bed, fully expecting to return it. Night three, we threw the box away.”</p><div class="who"><span class="ava">S</span><div><b>Sofia & Ben</b><span>Austin · Sogno Bed</span></div></div></article></div></section>
+<section class="reveal" id="faq"><div class="faq"><div><span class="eyebrow"><i></i>Good to know</span><h2 style="margin:12px 0 10px">Living with it <em>first</em></h2><p class="lead">Trial, delivery and materials — the questions that matter before a sofa moves in.</p>
+<p style="margin-top:18px"><a class="cta ghost" href="#shop">Browse the shop →</a></p></div><div><div class="acc"><button aria-expanded="false">How does the 60-night trial work?<span class="pm">+</span></button><div class="ans"><p>Sleep, sit and live on it for up to 60 nights. If it's not right, we collect it free and refund in full — no restocking fee, no interrogation.</p></div></div><div class="acc"><button aria-expanded="false">What is white-glove delivery?<span class="pm">+</span></button><div class="ans"><p>Two-person delivery to your room of choice, full assembly, levelling, and all packaging taken away. Free on orders over $499, otherwise $49.</p></div></div><div class="acc"><button aria-expanded="false">Are the materials really solid wood?<span class="pm">+</span></button><div class="ans"><p>Yes — walnut and oak pieces are solid timber with natural oil finishes, not veneer over chipboard. Each product page lists the exact species and origin.</p></div></div><div class="acc"><button aria-expanded="false">Can I get fabric swatches first?<span class="pm">+</span></button><div class="ans"><p>Free swatch packs ship in 24 hours: boucle, linen and velvet in every colourway, so you can check them against your light at home.</p></div></div></div></div></section>
+<section class="reveal"><div class="news"><div><h2>First look at <em style='color:#f0b48a'>small batches.</em></h2><p>New pieces are made in runs of a few hundred. Join the list for early access, swatch offers and room-styling notes.</p></div>
+<form class="newsform" id="newsform"><input id="newsemail" type="email" placeholder="you@example.com" aria-label="Email address"><button type="submit">Join the list</button></form></div></section>
+</main>
+<footer><div class="wrap"><div class="foot">
+<div><a class="logo" href="#">Casa<i>Living</i></a><p style="margin-top:14px">CasaLiving is a fictional furniture and home concept — warm editorial styling, honest materials and a trial that lets the room decide.</p><div class="pay"><span>VISA</span><span>Mastercard</span><span>AMEX</span><span>PayPal</span><span>Affirm</span><span>Apple Pay</span></div></div>
+<div><h4>Shop</h4><a href="#shop">Living room</a><a href="#shop">Dining</a><a href="#shop">Bedroom</a><a href="#shop">Decor & light</a><a href="#shop">Outlet</a></div><div><h4>Services</h4><a href="#shop">Free swatches</a><a href="#shop">Design advice</a><a href="#shop">White-glove delivery</a><a href="#shop">Trade program</a><a href="#shop">Gift cards</a></div><div><h4>Support</h4><a href="#shop">60-night trial</a><a href="#shop">Returns</a><a href="#shop">Warranty</a><a href="#shop">Care guides</a><a href="#shop">Showrooms</a></div>
+<div><h4>Get in touch</h4><p>☎ 1800-CASA-LIV (7 days)<br>✉ hello@casaliving.example<br>📍 212 Alder Street, Portland OR<br><br>Showroom open daily 10am–7pm</p></div>
+</div><div class="copy"><span>© 2026 CasaLiving — fictional concept demo. No real orders, prices or brands.</span><span>Privacy</span><span>Terms</span><span>☎ 1800-CASA-LIV</span></div></div></footer>
+<div class="drawerwrap" id="drawerwrap"><div class="scrim" id="scrim"></div><aside class="drawer" aria-label="Shopping cart">
+<div class="dhead"><h3 id="dtitle">Your cart</h3><button id="dclose" aria-label="Close cart">×</button></div>
+<div class="shipbar"><span id="shipmsg"></span><div class="bar"><i id="shipbar" style="width:0%"></i></div></div>
+<div class="ditems" id="ditems"></div>
+<div class="dfoot"><div class="row"><span>Subtotal</span><span id="subtotal"></span></div>
+<div class="row"><span>Delivery</span><span id="deliv"></span></div>
+<div class="row tot"><span>Total</span><span id="grand"></span></div>
+<button class="checkout" id="checkout">Checkout securely →</button>
+<p class="note" style="text-align:center;margin-top:10px">White-glove delivery & packaging removal included over $499</p></div></aside></div>
+<div class="toast" id="toast" role="status"></div>
+<nav class="mnav" aria-label="Mobile"><a href="#"><b>⌂</b>Home</a><a href="#cats"><b>▦</b>Browse</a><a href="#shop"><b>⌕</b>Search</a><button id="mcart"><b>🛒</b>Cart (<span id="mcartn">0</span>)</button></nav>
+<script>
+const PRODUCTS=[{"img": "p-sofa.jpg", "cat": "Living", "name": "Alba Boucle 3-Seat Sofa", "spec": "OEKO-TEX boucle \u00b7 feather-wrapped cushions \u00b7 solid oak feet", "price": 1499, "old": 1899, "rating": 4.9, "reviews": 6214, "note": "60-night trial \u00b7 10-yr frame warranty", "badge": "\u221221% EVENT"}, {"img": "p-dining.jpg", "cat": "Dining", "name": "Noce Walnut Dining Set for 6", "spec": "Solid American walnut \u00b7 natural oil finish \u00b7 seats 6", "price": 1199, "old": 1549, "rating": 4.8, "reviews": 2871, "note": "White-glove delivery \u00b7 assembly included", "badge": ""}, {"img": "p-lamp.jpg", "cat": "Decor", "name": "Lume Terracotta Table Lamp", "spec": "Hand-glazed terracotta \u00b7 linen shade \u00b7 warm 2700K bulb incl.", "price": 129, "old": 169, "rating": 4.7, "reviews": 4102, "note": "Free returns \u00b7 2-yr warranty", "badge": ""}, {"img": "p-chair.jpg", "cat": "Living", "name": "Olmo Cane Accent Chair", "spec": "Steam-bent ash \u00b7 woven cane back \u00b7 boucle seat pad", "price": 549, "old": 699, "rating": 4.8, "reviews": 1938, "note": "60-night trial \u00b7 arrives assembled", "badge": "BEST SELLER"}, {"img": "p-sideboard.jpg", "cat": "Dining", "name": "Arco Walnut Sideboard", "spec": "Arched doors \u00b7 soft-close \u00b7 cable cut-outs for media", "price": 899, "old": 1149, "rating": 4.9, "reviews": 1244, "note": "White-glove delivery \u00b7 10-yr warranty", "badge": ""}, {"img": "p-vases.jpg", "cat": "Decor", "name": "Terra Vase Trio", "spec": "Hand-thrown stoneware \u00b7 three heights \u00b7 watertight glaze", "price": 89, "old": 119, "rating": 4.8, "reviews": 5620, "note": "Gift wrap free \u00b7 ships in 24h", "badge": ""}, {"img": "p-bed.jpg", "cat": "Bedroom", "name": "Sogno Oak Bed Frame, Queen", "spec": "Solid European oak \u00b7 slatted base \u00b7 no tools needed", "price": 1049, "old": 1349, "rating": 4.9, "reviews": 3315, "note": "60-night trial \u00b7 10-yr warranty", "badge": "\u221222% EVENT"}, {"img": "p-rug.jpg", "cat": "Decor", "name": "Juta Handwoven Rug 200\u00d7300", "spec": "Hand-loomed jute \u00b7 terracotta border \u00b7 naturally hard-wearing", "price": 349, "old": 449, "rating": 4.7, "reviews": 2210, "note": "Free rug pad included", "badge": ""}, {"img": "p-floorlamp.jpg", "cat": "Living", "name": "Arco Brass Floor Lamp", "spec": "Brushed brass arc \u00b7 marble base \u00b7 dimmable warm light", "price": 329, "old": 429, "rating": 4.8, "reviews": 1766, "note": "2-yr warranty \u00b7 bulb included", "badge": "NEW"}];
+const CUR="$",DEC=true,FREESHIP=499,DELIVFEE=49,
+CARTWORD="cart",ADDLABEL="Add to cart",
+SAVEWORD="Save",STEPPER=false;
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>CUR+(DEC?n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}):Math.round(n).toLocaleString('en-IN'));
+let cart={},wish=new Set(),activeCat='All',query='';
+function stars(r){let s='';for(let i=1;i<=5;i++)s+=i<=Math.round(r)?'★':'☆';return s}
+function renderProducts(){
+  const list=PRODUCTS.filter(p=>(activeCat==='All'||p.cat===activeCat)&&(p.name+' '+p.cat+' '+p.spec).toLowerCase().includes(query));
+  $('#grid').innerHTML=list.length?list.map(p=>{const i=PRODUCTS.indexOf(p),off=p.old?Math.round((1-p.price/p.old)*100):0,q=cart[i]||0;
+   return `<article class="card"><div class="ph">${p.badge?`<span class="badge">${p.badge}</span>`:''}<button class="wish ${wish.has(i)?'on':''}" data-wish="${i}" aria-label="Save ${p.name} to wishlist">${wish.has(i)?'♥':'♡'}</button><img src="assets/${p.img}" alt="${p.name}" loading="lazy"></div>
+   <div class="bd"><span class="cat">${p.cat}</span><h3>${p.name}</h3><p class="spec">${p.spec}</p>
+   <div class="stars">${stars(p.rating)} <span>${p.rating} (${p.reviews.toLocaleString()})</span></div>
+   <div class="pricerow"><span class="price">${fmt(p.price)}</span>${p.old?`<span class="old">${fmt(p.old)}</span><span class="off">${SAVEWORD} ${fmt(p.old-p.price)}</span>`:''}</div>
+   <p class="note">${p.note}</p>
+   ${STEPPER&&q?`<div class="stepper"><button data-dec="${i}" aria-label="Remove one">−</button><b>${q} in basket</b><button data-inc="${i}" aria-label="Add one">+</button></div>`
+   :`<button class="add" data-add="${i}">${ADDLABEL}</button>`}</div></article>`}).join('')
+  :`<p class="empty" style="grid-column:1/-1">No matches for “${query}” in ${activeCat}. Try another search or category.</p>`;
+  $('#resultline').textContent=list.length+' of '+PRODUCTS.length+' products'+(activeCat!=='All'?' in '+activeCat:'')+(query?' matching “'+query+'”':'');
+  bindCards();
+}
+function bindCards(){
+  $$('[data-add]').forEach(b=>b.onclick=()=>addCart(+b.dataset.add,1));
+  $$('[data-inc]').forEach(b=>b.onclick=()=>addCart(+b.dataset.inc,1,true));
+  $$('[data-dec]').forEach(b=>b.onclick=()=>addCart(+b.dataset.dec,-1,true));
+  $$('[data-wish]').forEach(b=>b.onclick=()=>{const i=+b.dataset.wish;wish.has(i)?wish.delete(i):wish.add(i);
+    toast(wish.has(i)?'♥ Saved to wishlist':'Removed from wishlist');renderProducts();});
+}
+function cartCount(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function cartTotal(){return Object.entries(cart).reduce((a,[i,q])=>a+PRODUCTS[i].price*q,0)}
+function addCart(i,d,quiet){
+  cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];
+  renderCart();if(STEPPER)renderProducts();
+  if(d>0&&!quiet)toast('✓ Added — '+PRODUCTS[i].name);
+  const n=$('#cartn');n.textContent=cartCount();n.animate([{transform:'scale(1.5)'},{transform:'scale(1)'}],{duration:300});
+}
+function renderCart(){
+  const items=Object.entries(cart),tot=cartTotal();
+  $('#cartn').textContent=cartCount();const mn=$('#mcartn');if(mn)mn.textContent=cartCount();
+  $('#dtitle').textContent='Your '+CARTWORD+' ('+cartCount()+')';
+  const pct=Math.min(100,tot/FREESHIP*100);
+  $('#shipmsg').innerHTML=tot>=FREESHIP?'<b>🎉 You unlocked FREE delivery</b>':`Add <b>${fmt(FREESHIP-tot)}</b> more for FREE delivery`;
+  $('#shipbar').style.width=pct+'%';
+  $('#ditems').innerHTML=items.length?items.map(([i,q])=>{const p=PRODUCTS[i];return `<div class="ditem"><img src="assets/${p.img}" alt="${p.name}"><div style="flex:1"><h4>${p.name}</h4><div class="dp">${fmt(p.price*q)}</div>
+    <div class="qty"><button data-ddec="${i}" aria-label="Decrease quantity">−</button><b>${q}</b><button data-dinc="${i}" aria-label="Increase quantity">+</button></div>
+    <button class="rm" data-rm="${i}">Remove</button></div></div>`}).join('')
+   :`<p class="empty">Your ${CARTWORD} is empty.<br>Browse the shelves and add something you love.</p>`;
+  $('#subtotal').textContent=fmt(tot);
+  $('#deliv').textContent=tot===0?fmt(0):(tot>=FREESHIP?'FREE':fmt(DELIVFEE));
+  $('#grand').textContent=fmt(tot+(tot&&tot<FREESHIP?DELIVFEE:0));
+  $$('[data-dinc]').forEach(b=>b.onclick=()=>addCart(+b.dataset.dinc,1,true));
+  $$('[data-ddec]').forEach(b=>b.onclick=()=>addCart(+b.dataset.ddec,-1,true));
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{delete cart[+b.dataset.rm];renderCart();if(STEPPER)renderProducts();});
+}
+function openCart(){$('#drawerwrap').classList.add('open');document.body.style.overflow='hidden'}
+function closeCart(){$('#drawerwrap').classList.remove('open');document.body.style.overflow=''}
+let toastT;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
+function setCat(c){activeCat=c;$$('.chip').forEach(ch=>ch.classList.toggle('on',ch.dataset.cat===c));renderProducts();
+  document.getElementById('shop').scrollIntoView({behavior:'smooth',block:'start'});}
+document.addEventListener('DOMContentLoaded',()=>{
+  renderProducts();renderCart();
+  $$('.chip').forEach(ch=>ch.onclick=()=>setCat(ch.dataset.cat));
+  $$('[data-catlink]').forEach(b=>b.onclick=()=>setCat(b.dataset.catlink));
+  const si=$('#searchinput');
+  si.addEventListener('input',()=>{query=si.value.trim().toLowerCase();renderProducts();});
+  $('#searchform').addEventListener('submit',e=>{e.preventDefault();query=si.value.trim().toLowerCase();renderProducts();
+    document.getElementById('shop').scrollIntoView({behavior:'smooth'});toast(query?'Showing results for “'+si.value.trim()+'”':'Showing all products');});
+  $('#cartbtn').onclick=openCart;const mc=$('#mcart');if(mc)mc.onclick=openCart;
+  $('#dclose').onclick=closeCart;$('#scrim').onclick=closeCart;
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCart()});
+  $('#checkout').onclick=()=>toast(cartCount()?('Demo checkout — '+cartCount()+' item(s), total '+$('#grand').textContent+'. No real order placed.'):'Your '+CARTWORD+' is empty — add something first.');
+  $$('.acc>button').forEach(b=>b.onclick=()=>{const a=b.parentElement,o=a.classList.contains('open');
+    $$('.acc').forEach(x=>{x.classList.remove('open');x.querySelector('.pm').textContent='+'});
+    if(!o){a.classList.add('open');b.querySelector('.pm').textContent='−'}});
+  const nf=$('#newsform');if(nf)nf.addEventListener('submit',e=>{e.preventDefault();const v=$('#newsemail').value.trim();
+    toast(v.includes('@')?'🎉 Welcome aboard — check '+v+' for your offer.':'Please enter a valid email address.');if(v.includes('@'))nf.reset();});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.reveal').forEach(el=>io.observe(el));
+  addEventListener('scroll',()=>$('header').classList.toggle('scrolled',scrollY>10),{passive:true});
+  const cd=$('[data-countdown]');
+  if(cd){const tick=()=>{const now=new Date(),end=new Date(now);end.setHours(23,59,59,999);let s=Math.max(0,Math.floor((end-now)/1000));
+    const h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),x=String(s%60).padStart(2,'0');
+    cd.innerHTML=`<div><b>${h}</b><span>Hours</span></div><div><b>${m}</b><span>Mins</span></div><div><b>${x}</b><span>Secs</span></div>`;};
+    tick();setInterval(tick,1000);}
+  if(window.EXTRA_INIT)EXTRA_INIT();
+});
+
+
+ window.EXTRA_INIT=function(){
+  $$('.hotspot').forEach(h=>h.onclick=e=>{e.stopPropagation();const p=document.getElementById(h.dataset.pop);
+   const was=p.classList.contains('open');$$('.pop').forEach(x=>x.classList.remove('open'));
+   if(!was)p.classList.add('open');});
+  document.addEventListener('click',e=>{if(!e.target.closest('.pop'))$$('.pop').forEach(x=>x.classList.remove('open'))});
+  $$('[data-hotadd]').forEach(b=>b.onclick=()=>{addCart(+b.dataset.hotadd,1);$$('.pop').forEach(x=>x.classList.remove('open'));});
+  const bundleIdx=[0,3,8,5];let chosen=new Set([0,3]);
+  function renderBundle(){
+   $('#bundlelist').innerHTML=bundleIdx.map(i=>{const p=PRODUCTS[i];return `<button class="bitem ${chosen.has(i)?'on':''}" data-b="${i}" aria-pressed="${chosen.has(i)}">
+    <img src="assets/${p.img}" alt="${p.name}"><span><h4>${p.name}</h4><p>${fmt(p.price)}${p.old?' · was '+fmt(p.old):''}</p></span><span class="tick">✓</span></button>`}).join('');
+   $$('[data-b]').forEach(b=>b.onclick=()=>{const i=+b.dataset.b;chosen.has(i)?chosen.delete(i):chosen.add(i);renderBundle();});
+   let t=[...chosen].reduce((a,i)=>a+PRODUCTS[i].price,0);const disc=chosen.size>=3?.9:1;
+   $('#bundle-total').textContent=fmt(t*disc);
+   $('#bundle-note').textContent=chosen.size===0?'Select pieces to see your bundle price.':
+     chosen.size>=3?chosen.size+' pieces · extra 10% bundle saving applied ('+fmt(t*.1)+' off)':
+     chosen.size+' piece(s) · add '+(3-chosen.size)+' more for an extra 10% off';
+  }
+  renderBundle();
+  $('#bundle-add').onclick=()=>{if(!chosen.size){toast('Tick at least one piece for your bundle.');return;}
+   chosen.forEach(i=>addCart(i,1,true));toast('🏡 Bundle added — '+chosen.size+' piece(s)'+(chosen.size>=3?', 10% saving noted at checkout':''));openCart();};
+ };
+ 
+</script><!-- jds-back-pill --><style>
+.studio-pill{opacity:0!important;pointer-events:none!important;transform:translateY(14px)!important;transition:opacity .45s ease,transform .45s ease!important}
+.studio-pill.jds-on{opacity:1!important;pointer-events:auto!important;transform:none!important}
+</style>
+<script>(function(){var p=document.querySelectorAll('.studio-pill');if(!p.length){var a=document.createElement('a');a.className='studio-pill';a.textContent='← Junayed Digital Studio';a.style.cssText='position:fixed;left:16px;bottom:16px;z-index:9999;padding:9px 15px;border-radius:999px;background:rgba(11,19,36,.85);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none';document.body.appendChild(a);p=[a];}
+p.forEach(function(e){e.href='../../../work.html?cat=website-design';e.setAttribute('aria-label','Back to Junayed Digital Studio portfolio');});
+function t(){var on=(window.scrollY||document.documentElement.scrollTop)>window.innerHeight*0.7;p.forEach(function(e){e.classList.toggle('jds-on',on);});}
+window.addEventListener('scroll',t,{passive:true});t();})();</script><!-- /jds-back-pill -->
+</body></html>
